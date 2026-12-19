@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: CHI-SQUARED goodness-of-fit (split from chitest.js)
-import { $, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize, isEn } from '../utils.js';
+import { lessonText, $, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize } from '../utils.js';
 import { drawChi2Curve, updateInfo } from './chitest_common.js';
 
 // chi2CritVal is imported directly; no local alias to avoid bundler-time
@@ -75,9 +74,10 @@ export function gof(clickFx){
   };
 
   if(btnAuto) btnAuto.onclick = () => {
-    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; btnAuto.innerHTML = isEn() ? '<span>▶ Auto-roll</span>' : localize('<span>▶ 自動試行</span>', "<span>▶ 自动试验</span>", "<span>▶ 自動試驗</span>");
+    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; btnAuto.querySelector('span').textContent = lessonText('chitest', 'roll');
       return;
-    }    btnAuto.innerHTML = isEn() ? '<span>■ Stop</span>' : localize('<span>■ 停止</span>', "<span>■ 停止</span>", "<span>■ 停止</span>");
+    }
+    btnAuto.querySelector('span').textContent = lessonText('chitest', 'stop');
     autoTimer = setInterval(() => {
       const loaded = dieSelect && dieSelect.value === 'loaded';
       const face = loaded ? rollLoaded() : Math.floor(Math.random() * 6);
@@ -86,8 +86,7 @@ export function gof(clickFx){
       const N = O.reduce((a, b) => a + b, 0);
       if(N >= 300){
         clearInterval(autoTimer); autoTimer = null;
-        const isEn2 = isEn();
-        btnAuto.innerHTML = isEn2 ? '<span>▶ Auto-roll</span>' : localize('<span>▶ 自動試行</span>', "<span>▶ 自动试验</span>", "<span>▶ 自動試驗</span>");
+        btnAuto.querySelector('span').textContent = lessonText('chitest', 'roll');
       }
     }, 80);
   };
@@ -229,7 +228,7 @@ export function gof(clickFx){
     }
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
-    const hint = isEn() ? 'Click bar = +1 / Shift+Click = -1' : localize('クリック = +1 / Shift+クリック = −1', "点击 +1 / Shift + 点击 −1", "點選 +1 / Shift + 點選 −1");
+    const hint = lessonText('chitest', 'editBars');
     ctx.fillText(hint, pad.l, h - 16);
 
     if(N > 0){
@@ -237,13 +236,13 @@ export function gof(clickFx){
       const pval = 1 - chi2CDF(chiSq, df);
       const critVal = chi2CritVal(alpha, df);
       const reject = chiSq >= critVal;
-      drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, reject, midX, isEn);
-      updateInfo(chiSq, df, pval, reject, alpha, isEn, 'gof');
+      drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, reject, midX);
+      updateInfo(chiSq, df, pval, reject, alpha, 'gof');
       const elN = $('gofN'); if(elN) elN.textContent = N;
     } else {
       ctx.fillStyle = tc.dim; ctx.font = '12px "Courier New"';
-      ctx.fillText(isEn() ? 'Click bars to start' : localize('バーをクリックで開始', "点击柱子开始", "點選柱子開始"), midX + 20, h / 2);
-      updateInfo(0, df, 1, false, alpha, isEn, 'gof');
+      ctx.fillText(lessonText('chitest', 'emptyBars'), midX + 20, h / 2);
+      updateInfo(0, df, 1, false, alpha, 'gof');
       const elN = $('gofN'); if(elN) elN.textContent = '0';
     }
 

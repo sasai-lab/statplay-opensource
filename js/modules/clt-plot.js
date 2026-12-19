@@ -1,5 +1,4 @@
-import { localize } from './localize.js';
-import { resizeCanvas, makeAxisMap, normPDF, themeColors, withAlpha, isEn } from '../utils.js';
+import { lessonText, resizeCanvas, makeAxisMap, normPDF, themeColors, withAlpha } from '../utils.js';
 import { drawLessonField, drawSignal } from './lesson-drawing.js';
 
 function cltHistogram(ctx, rect, domain, values, reference, pdf, colors, pending) {
@@ -70,7 +69,7 @@ function cltHistogram(ctx, rect, domain, values, reference, pdf, colors, pending
 export function drawCltLesson(canvas, population, current, previous, sample, phase) {
   const {ctx,w,h} = resizeCanvas(canvas);
   if (!ctx || !w) return;
-  const tc = themeColors(), en = isEn();
+  const tc = themeColors();
   const points = sample?.values || [];
   // Preserve every observation within the displayed domains; the two compared
   // histograms also share bin edges and a vertical density scale.
@@ -90,19 +89,19 @@ export function drawCltLesson(canvas, population, current, previous, sample, pha
     ctx.fillStyle = tc.text; ctx.font = '650 18px system-ui'; ctx.fillText(label,x+17,y+38);
     ctx.fillStyle = tc.dim; ctx.font = '11px system-ui'; ctx.fillText(detail,x+17,y+55);
   }
-  title(en ? 'Draws' : localize('母集団からとった値', "从总体中抽到的值", "從母體中抽到的值"), en ? 'Population curve · one raw draw per group' : localize('曲線は元の分布、棒は各組の先頭の1個', "曲线表示原分布，柱子统计每组的第一个值", "曲線表示原分配，柱子統計每組的第一個值"),0,0,tc.magenta);
+  title(lessonText('clt', 'draws'), lessonText('clt', 'population'),0,0,tc.magenta);
   const raw = cltHistogram(ctx, {w:pane, top:68, base:rawBase}, sourceRange, current.raw, [], population.pdf,
     {fill:tc.magenta,line:tc.magenta});
-  title(en ? 'Sample means' : localize('標本平均の分布', "样本均值的分布", "樣本平均數的分配"), previous
-    ? (en ? 'Bars n = ' : localize('棒 n = ', "柱子 n = ", "柱子 n = ")) + current.n + (en ? ' · dashed n = ' : localize('　破線 n = ', "　虚线 n = ", "　虛線 n = ")) + previous.n
-    : (en ? 'One mean per group · normal approx.' : localize('1組につき平均1個、曲線は正規近似', "每组得到一个均值，曲线为正态近似", "每組得到一個平均數，曲線為常態近似")), meanLeft,meanTop,tc.cyan);
+  title(lessonText('clt', 'means'), previous
+    ? (lessonText('clt', 'bars')) + current.n + (lessonText('clt', 'dashedLabel')) + previous.n
+    : (lessonText('clt', 'approximation')), meanLeft,meanTop,tc.cyan);
   ctx.save(); ctx.translate(meanLeft,0);
   const meanPlot = cltHistogram(ctx, {w:pane,top:meanTop+68,base:h-44},meanRange,current.means,ref,
     x => normPDF(x,population.mean,Math.sqrt(population.variance/current.n)), {fill:tc.cyan,line:tc.yellow},
     sample && phase < 1 ? {mean:sample.mean,weight:Math.max(0,(phase-0.72)/0.28)} : null);
   ctx.restore();
   ctx.fillStyle = tc.dim; ctx.font = '11px monospace'; ctx.textAlign = 'right';
-  ctx.fillText((en ? 'GROUPS  ' : localize('試行回数  ', "试验次数  ", "試驗次數  ")) + current.means.length.toLocaleString(),w-19,h-8);
+  ctx.fillText((lessonText('clt', 'groups')) + current.means.length.toLocaleString(),w-19,h-8);
   ctx.textAlign = 'left';
   if (!sample) {
     const last = current.means.at(-1);
@@ -147,7 +146,7 @@ export function drawCltLesson(canvas, population, current, previous, sample, pha
     const now = phase===1 ? count : count+1;
     ctx.font='bold 12px system-ui'; ctx.fillStyle=tc.text;
     ctx.textAlign=endX>w-100?'right':'left';
-    ctx.fillText((en ? 'Bin ' : localize('この棒 ', "此柱 ", "此柱 "))+(now-1)+' → '+now,endX+(endX>w-100?-10:10),Math.max(meanTop+82,endY-10));
+    ctx.fillText((lessonText('clt', 'bin'))+(now-1)+' → '+now,endX+(endX>w-100?-10:10),Math.max(meanTop+82,endY-10));
     ctx.textAlign='left';
   }
 }

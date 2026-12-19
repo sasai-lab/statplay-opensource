@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/stdnorm.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/stdnorm.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/stdnorm.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,16 +117,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">直观理解标准正态分布</a></h1>
 <p class="topic-lead">如果熟悉数字1.96，那这就是概率论世界通用的语言。一条曲线就是检验、置信区间以及t分布，它们都是所有研究的起点。</p>
-<section class="reveal in" id="stdnorm">
+<section class="reveal in" data-messages='{"standardNormal":"N(0,1)  标准正态分布","progress":"标准化进度 {t100}%  →  N({mean}, {sd}²)"}' id="stdnorm">
+
 <div class="sec-tag">P.01 / STANDARD NORMAL</div>
 <h2 class="sec-title">标准正态分布 <span class="sec-sub">— 从这里开始</span></h2>
 <div class="story-bridge">先来看看统计学里经常出现的<b>那条钟形曲线</b>— 它就是<span class="next">标准正态分布</span>。中心极限定理、假设检验和置信区间都跟它有关。现在就来<b>动手</b>试试。</div>
-<p class="sec-desc">
-    说来有趣，如果少了 <b>这条曲线</b>，接下来要讲的检验、置信区间、t 分布和回归分析，<b>都得重新想办法解释</b>。<br/>
-<b>标准正态分布 <code>N(0, 1)</code></b> 的均值为 0，标准差为 1，形状像一口钟。任何正态分布只要经过 <code>z = (x − μ) / σ</code> ，就能和它重合。正因为这样，
-    <b>一百年前的统计学家们</b>只用一张纸上的表，就能计算各种正态分布的概率。<br/>
-    所以，这条曲线是统计学的<b>起点</b>。弄懂了它，后面许多内容都可以看作标准正态分布的应用。
-  </p>
+<p class="sec-desc"> 说来有趣，如果少了 <b>这条曲线</b>，接下来要讲的检验、置信区间、t 分布和回归分析，<b>都得重新想办法解释</b>。<br/> <b>标准正态分布 <code>N(0, 1)</code></b> 的均值为 0，标准差为 1，形状像一口钟。任何正态分布只要经过 <code>z = (x − μ) / σ</code> ，就能和它重合。正因为这样， <b>一百年前的统计学家们</b>只用一张纸上的表，就能计算各种正态分布的概率。<br/> 所以，这条曲线是统计学的<b>起点</b>。弄懂了它，后面许多内容都可以看作标准正态分布的应用。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
@@ -136,15 +132,12 @@
 <li><b>步骤 3：</b> 把 k 调到 <b>3.0</b> ，面积接近 100%，外面只剩下一点点。</li>
 </ol>
 </div>
-<!-- @panel:stdnorm_68 -->
 <div class="panel">
 <h3 class="cy-head">▶ 看图就能理解 68、95 和 99.7 这三个数</h3>
-<p class="sec-desc sec-desc--tight-sm">
-      拖动滑块，改变宽度 <code>k</code> 。蓝色区域的面积就是概率。±1σ 内约有七成，±2σ 内约有 95%，±3σ 内几乎全部都在了。<br/>
-<b>z = 1.96</b> 这个数是不是有点眼熟？它是双侧检验在 5% 显著性水平下的正临界值。算 95% 置信区间时也常用到它。
-    </p>
+<p class="sec-desc sec-desc--tight-sm"> 拖动滑块，改变宽度 <code>k</code> 。蓝色区域的面积就是概率。±1σ 内约有七成，±2σ 内约有 95%，±3σ 内几乎全部都在了。<br/> <b>z = 1.96</b> 这个数是不是有点眼熟？它是双侧检验在 5% 显著性水平下的正临界值。算 95% 置信区间时也常用到它。 </p>
 <div class="controls">
-<div class="ctrl"><label><span>范围 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
+<div class="ctrl">
+<label><span>范围 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
 <input aria-label="范围 ±kσ" id="snK" max="3.5" min="0.1" step="0.1" type="range" value="1.0"/>
 </div>
 </div>
@@ -152,28 +145,22 @@
 <div class="info">
 <div>P( |Z| ≤ k )<strong id="snInside">—</strong></div>
 <div>P( Z ≤ k )<strong id="snLeft">—</strong></div>
-<div><span>区间外的概率</span><strong id="snOutside">—</strong></div>
+<div>
+<span>区间外的概率</span>
+<strong id="snOutside">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="snCanvas" data-title="标准正态分布"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:stdnorm_detail -->
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="z = \frac{x - \mu}{\sigma}\,,\quad \varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>φ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">z = \frac{x - \mu}{\sigma}\,,\quad \varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}</annotation></semantics></math></div>
-<p><b>左侧公式：z = (x − μ) / σ</b><br/>
-・x − μ：从数据中减去平均值 → “与平均值的偏差程度”<br/>
-・÷ σ：用标准差进行除算 → 统一使用“σ多少个”作为单位<br/>
-・结果的z值：无论属于何种正态分布，都可以用相同的衡量标准进行比较的“共同分数”</p>
-<p><b>右侧表达式 φ(z)</b><br/>
-・e<sup>−z²/2</sup>：在z=0（平均）时最大，越远离则急剧减小 → 呈钟形结构<br/>
-・1/√(2π)：这是一个调整系数，其作用是使各面积之和恰好等于1（即概率的总和）。<br/>
-・φ(z) 的值：即该 z 值下曲线的“高度”（概率密度）。面积则代表概率。</p>
+<p><b>左侧公式：z = (x − μ) / σ</b><br/> ・x − μ：从数据中减去平均值 → “与平均值的偏差程度”<br/> ・÷ σ：用标准差进行除算 → 统一使用“σ多少个”作为单位<br/> ・结果的z值：无论属于何种正态分布，都可以用相同的衡量标准进行比较的“共同分数”</p>
+<p><b>右侧表达式 φ(z)</b><br/> ・e<sup>−z²/2</sup>：在z=0（平均）时最大，越远离则急剧减小 → 呈钟形结构<br/> ・1/√(2π)：这是一个调整系数，其作用是使各面积之和恰好等于1（即概率的总和）。<br/> ・φ(z) 的值：即该 z 值下曲线的“高度”（概率密度）。面积则代表概率。</p>
 </div>
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 标准化动画</b>
@@ -181,47 +168,55 @@
 <li><b>步骤 1：</b> 点击“▶ 标准化”，看 μ=2、σ=1.5 的曲线逐渐变成 N(0,1)。</li>
 <li><b>步骤 2：</b> 把 μ 设为 <b>−2</b>，σ 设为 <b>2.5</b> ，再点 ▶。原来形状截然不同的曲线，又跟粉色曲线重合了。</li>
 <li><b>步骤 3：</b> 在过程中暂停进度滑块 → 观察转换过程中的状态。μ逐渐趋近于0，σ则趋近于1。</li>
+
 </ol>
 </div>
-<!-- @panel:stdnorm_morph -->
 <div class="panel" data-autorun="snAnim">
 <h3 class="cy-head">▶ 看看不同的正态分布如何变成同一条曲线</h3>
-<p class="sec-desc sec-desc--tight">
-      身高、智商、血压、工厂零件尺寸的误差……这些近似服从正态分布的数据，均值和离散程度各不相同。可只要用 <b>z = (x − μ) / σ</b> 做一次变换，就都能和<b>那条粉色曲线</b>完全重合。<br/>
-      滚动到这里会自动播放，点击 ▶ 可以重看。这就是为什么一张标准正态分布表能派上这么多用场。
-    </p>
+<p class="sec-desc sec-desc--tight"> 身高、智商、血压、工厂零件尺寸的误差……这些近似服从正态分布的数据，均值和离散程度各不相同。可只要用 <b>z = (x − μ) / σ</b> 做一次变换，就都能和<b>那条粉色曲线</b>完全重合。<br/> 滚动到这里会自动播放，点击 ▶ 可以重看。这就是为什么一张标准正态分布表能派上这么多用场。 </p>
 <div class="controls">
-<div class="ctrl"><label>μ = <span class="val" id="snMuVal">2.0</span></label>
+<div class="ctrl">
+<label>μ = <span class="val" id="snMuVal">2.0</span></label>
 <input aria-label="mu" id="snMu" max="3" min="-3" step="0.1" type="range" value="2.0"/>
 </div>
-<div class="ctrl"><label>σ = <span class="val" id="snSdVal">1.5</span></label>
+<div class="ctrl">
+<label>σ = <span class="val" id="snSdVal">1.5</span></label>
 <input aria-label="σ" id="snSd" max="3" min="0.3" step="0.1" type="range" value="1.5"/>
 </div>
-<div class="ctrl"><label><span>进度</span> = <span class="val" id="snTVal">0</span></label>
+<div class="ctrl">
+<label><span>进度</span> = <span class="val" id="snTVal">0</span></label>
 <input aria-label="进度" id="snT" max="100" min="0" type="range" value="0"/>
 </div>
 <button class="btn" id="snAnim"><span>▶ 标准化</span></button>
 </div>
 <canvas aria-busy="true" aria-label="标准化过程动画" height="240" id="snMorphCanvas"></canvas>
 <div class="info">
-<div><span>原分布</span><strong id="snOrig">N(2.0, 1.5²)</strong></div>
-<div><span>变换后的均值</span><strong id="snNewMu">—</strong></div>
-<div><span>变换后的 σ</span><strong id="snNewSd">—</strong></div>
+<div>
+<span>原分布</span>
+<strong id="snOrig">N(2.0, 1.5²)</strong>
+</div>
+<div>
+<span>变换后的均值</span>
+<strong id="snNewMu">—</strong>
+</div>
+<div>
+<span>变换后的 σ</span>
+<strong id="snNewSd">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="snMorphCanvas" data-title="标准化过程"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══ コラム ═══ -->
+
+
 <div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(0,243,255,.2);background:rgba(0,243,255,.03)">
 <h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--cyan);margin:0 0 8px;letter-spacing:1px">// 专栏</h3>
 <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">为什么标准化值Z=(X−μ)/σ被称为“翻译器”呢？它以互动的方式解释了如何以相同的标准对身高、年收入、考试分数进行比较。</p>
 <a href="/zh/columns/standardization.html" style="color:var(--cyan);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📐 标准化指的是什么？——用于比较全球“常规”情况的翻译工具 →</a>
 </div>
-<!-- ═══ よくある誤解 ═══ -->
-<!-- @panel:stdnorm_text -->
+
 <div class="misconception-box">
 <h3>// 常见的误解</h3>
 <div class="misc-item">
@@ -257,8 +252,7 @@
 <li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 通过 z × 10 + 50将标准规范转化为学校的分数，即偏差值。</li>
 <li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 以z作为单位，将不同单位的数据进行比较，作为翻译器的标准规范</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/deviation.html">
 <span aria-hidden="true" class="fr-icon">📊</span>
@@ -278,7 +272,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>看看更一般的情形 <span class="story-arrow">▸</span> <a href="/zh/topics/normal.html">P2 正态分布</a></div>
 </section>
 </main>

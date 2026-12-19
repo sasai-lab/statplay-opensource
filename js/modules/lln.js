@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: 3) LLN
-import { $, canvasPoint, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, isEn } from '../utils.js';
+import { lessonText, $, canvasPoint, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha } from '../utils.js';
 
 import { lessonAnimation } from './lesson-animation.js';
 
@@ -51,7 +50,7 @@ export function initLln(){
     });
     $('llnSnapshot').textContent=selected?history[selected-1]+' / '+selected:'';
     $('llnFlips').textContent=history.slice(0,10).map((v,i)=>v>(history[i-1]||0)?
-      (isEn()?'H':localize('表', "正面", "正面")):(isEn()?'T':localize('裏', "反面", "反面"))).join(' ');
+      (lessonText('lln', 'heads')):(lessonText('lln', 'tails'))).join(' ');
     const {ctx,w,h} = resizeCanvas(canvas);
     drawGrid(ctx,w,h);
     const tc = themeColors();
@@ -82,7 +81,7 @@ export function initLln(){
     ctx.fillText('1',left-6,top+3);ctx.fillText('0',left-6,bottom+3);
     ctx.textAlign='center';
     for(const count of [1,10,100,1000,LLN_MAX]) ctx.fillText(String(count),x(count),bottom+12);
-    ctx.fillText(isEn()?'Trials (log scale)':localize('試行回数（対数目盛）', "试验次数（对数刻度）", "試驗次數（對數刻度）"),w/2,h-3);
+    ctx.fillText(lessonText('lln', 'trials'),w/2,h-3);
   }
   canvas.addEventListener('click',e=>{
     const point=canvasPoint(canvas,e.clientX,e.clientY);

@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: F distribution panel (split from dist.js)
-import { $, fPDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, fPval, fCritVal, isEn, makeAxisMap } from '../utils.js';
+import { lessonText, $, fPDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, fPval, fCritVal, makeAxisMap } from '../utils.js';
 
 // No-op marker so test_site.mjs bundle() can include this file via main.js
 // import without triggering a duplicate panel init. The real entry is via
@@ -57,7 +56,7 @@ export function fdist(){
       ctx.strokeStyle=withAlpha(tc.cyan,.7);ctx.setLineDash([3,3]);ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(mX,10);ctx.lineTo(mX,h-22);ctx.stroke();ctx.setLineDash([]);
       ctx.fillStyle=tc.cyan;ctx.font='10px "Courier New"';
-      ctx.fillText((isEn()?'mean = ':localize('平均 = ', "均值 = ", "平均數 = "))+mean.toFixed(2), mX+4, 14);
+      ctx.fillText((lessonText('dists', 'fMean'))+mean.toFixed(2), mX+4, 14);
     }
     const oneX=xToPx(1);
     ctx.strokeStyle=withAlpha(tc.magenta,.5);ctx.setLineDash([2,3]);
@@ -77,9 +76,9 @@ export function fdist(){
     const tickStep = xmax <= 5 ? 1 : xmax <= 10 ? 2 : Math.ceil(xmax / 5);
     for(let t=0;t<=xmax;t+=tickStep){ctx.fillText(t.toFixed(0),xToPx(t)-4,h-8);}
     ctx.fillStyle=tc.yellow;ctx.fillText('F  ('+d1+', '+d2+')',8,14);
-    ctx.fillStyle=tc.purple;ctx.fillText('┄ '+(isEn() ? 'normal approx' : localize('近似正規', "近似正态", "近似常態")),8,42);
+    ctx.fillStyle=tc.purple;ctx.fillText('┄ '+(lessonText('dists', 'normalApprox')),8,42);
     ctx.fillStyle = tc.yellow;
-    const fconv = (d1 >= 20 && d2 >= 20) ? (isEn() ? ' ≈ normal' : localize(' ≈ 正規に近い', " ≈ 接近正态分布", " ≈ 接近常態分配")) : (isEn() ? ' right-skewed' : localize(' 右に歪む', " 右偏", " 右偏"));
+    const fconv = (d1 >= 20 && d2 >= 20) ? (lessonText('dists', 'approx')) : (lessonText('dists', 'skew'));
     ctx.fillText(fconv, 100, 14);
 
     const n = parseInt(gnS.value);
@@ -112,8 +111,8 @@ export function fdist(){
       ctx.fillText('F=' + fStat.toFixed(2), fx + 4, 56);
     }
     const verdict = pVal < 0.05
-      ? (isEn() ? 'Significantly different' : localize('ばらつきに有意差あり', "离散程度差异显著", "離散程度差異顯著"))
-      : (isEn() ? 'Similar spread' : localize('ばらつきは同程度', "离散程度相近", "離散程度相近"));
+      ? (lessonText('dists', 'different'))
+      : (lessonText('dists', 'similar'));
     ctx.fillStyle = pVal < 0.05 ? tc.magenta : (tc.green || tc.cyan);
     ctx.font = 'bold 11px "Courier New"';
     ctx.fillText('F=' + fStat.toFixed(2) + '  p=' + (pVal < 0.001 ? '<0.001' : pVal.toFixed(3)) + '  ' + verdict, 8, h - 32);
@@ -142,7 +141,7 @@ export function fdist(){
     ctx.strokeRect(cx - aLen / 2, gy1, aLen, gbH);
     ctx.fillStyle = tc.cyan; ctx.font = '11px "Courier New"';
     ctx.textAlign = 'right';
-    ctx.fillText(isEn() ? 'Group A:' : localize('グループA:', "A 组：", "A 組："), cx - aLen / 2 - 6, gy1 + 13);
+    ctx.fillText(lessonText('dists', 'groupA'), cx - aLen / 2 - 6, gy1 + 13);
     ctx.textAlign = 'left';
     ctx.fillText('SD=' + sA, cx + aLen / 2 + 6, gy1 + 13);
     ctx.fillStyle = withAlpha(tc.magenta, 0.4);
@@ -151,7 +150,7 @@ export function fdist(){
     ctx.strokeRect(cx - bLen / 2, gy2, bLen, gbH);
     ctx.fillStyle = tc.magenta; ctx.font = '11px "Courier New"';
     ctx.textAlign = 'right';
-    ctx.fillText(isEn() ? 'Group B:' : localize('グループB:', "B 组：", "B 組："), cx - bLen / 2 - 6, gy2 + 13);
+    ctx.fillText(lessonText('dists', 'groupB'), cx - bLen / 2 - 6, gy2 + 13);
     ctx.textAlign = 'left';
     ctx.fillText('SD=' + sB, cx + bLen / 2 + 6, gy2 + 13);
     ctx.textAlign = 'start';

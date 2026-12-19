@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/prob.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/prob.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/prob.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,21 +117,13 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">機率的基本法則 — 用文氏圖理解機率</a></h1>
 <p class="topic-lead">P(A∪B)和P(A|B)都不是需要死記硬背的，只要從面積的角度來看就能輕鬆解決。其實只是兩個圓重疊在一起的問題罷了。</p>
-<section class="reveal in" id="prob">
+<section class="reveal in" data-messages='{"independent":"獨立","dependent":"不獨立","sampleSpace":"Ω（樣本空間）"}' id="prob">
+
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">機率的基本法則 <span class="sec-sub">— 用文氏圖理解機率</span></h2>
 <div class="story-bridge">看過常態曲線後，來<b>退一步</b>，看看這些面積背後的<span class="next">機率的基本法則</span>。加法公式、乘法公式和條件機率，都可以從<b>面積</b>上看出來。</div>
-<p class="sec-desc">
-    先不急著記公式。看看兩個圓重疊的部分，能讀出幾個機率？<br/>
-<b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把兩個圓的面積相加，再減去重複計算的部分。條件機率 P(A∣B) 則是 B 圓中與 A 重疊的面積佔比。點選<br/>
-<b>「設為相互獨立」</b>，圖形會自動調整到 P(A∩B) = P(A)·P(B)。這就是相互獨立的情形。
-  </p>
-<div class="example-box">
-<b>來看個例子</b><br/>
-    從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/>
-    A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/>
-<span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span>
-</div>
+<p class="sec-desc"> 先不急著記公式。看看兩個圓重疊的部分，能讀出幾個機率？<br/> <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把兩個圓的面積相加，再減去重複計算的部分。條件機率 P(A∣B) 則是 B 圓中與 A 重疊的面積佔比。點選<br/> <b>「設為相互獨立」</b>，圖形會自動調整到 P(A∩B) = P(A)·P(B)。這就是相互獨立的情形。 </p>
+<div class="example-box"> <b>來看個例子</b><br/> 從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
@@ -142,17 +134,19 @@
 <li><b>步驟 4：</b> 讓 P(A∩B) 趨近於 P(B) → <b>P(A|B)</b> 欄位接近1。當B發生時，幾乎也會發生A。這就是這種關係。</li>
 </ol>
 </div>
-<!-- @panel:prob_venn -->
 <div class="panel">
 <h3 class="cy-head">▶ 互動文氏圖</h3>
 <div class="controls">
-<div class="ctrl"><label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
+<div class="ctrl">
+<label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
 <input aria-label="P(A)" id="probPA" max="0.95" min="0.05" step="0.01" type="range" value="0.4"/>
 </div>
-<div class="ctrl"><label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
+<div class="ctrl">
+<label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
 <input aria-label="P(B)" id="probPB" max="0.95" min="0.05" step="0.01" type="range" value="0.3"/>
 </div>
-<div class="ctrl"><label>P(A∩B) = <span class="val" id="probPABVal">0.12</span></label>
+<div class="ctrl">
+<label>P(A∩B) = <span class="val" id="probPABVal">0.12</span></label>
 <input aria-label="A 和 B 同時發生的機率" id="probPAB" max="0.30" min="0" step="0.0001" type="range" value="0.12"/>
 </div>
 <button class="btn yellow" id="probIndep"><span>設為相互獨立</span></button>
@@ -163,37 +157,30 @@
 <div>P(A∪B)<strong id="probUnion">—</strong></div>
 <div>P(A|B)<strong id="probCondAB">—</strong></div>
 <div>P(B|A)<strong id="probCondBA">—</strong></div>
-<div><span>獨立？</span><strong id="probIndepCheck">—</strong></div>
+<div>
+<span>獨立？</span>
+<strong id="probIndepCheck">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="機率的基本法則"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:prob_text -->
+
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)</annotation></semantics></math></div>
-<p><b>左側公式：條件機率 P(A|B)</b><br/>
-・P(A∩B)：A和B同時發生的機率（即文氏圖中重疊的部分）<br/>
-・÷ P(B)：在「B 發生」這一條件下，限定了世界的範圍<br/>
-・含義：已知B發生了，且其中A也發生的機率</p>
-<p><b>右側公式：加法定理 P(A∪B)</b><br/>
-・P(A) + P(B)：簡單相加後，就會重複計算交集(A∩B)的情況。<br/>
-・− P(A∩B)：減去雙重計數部分，得到正確的數值。<br/>
-・如果排反（A∩B = ∅），只需簡單相加即可。</p>
-<p><b>與獨立的關係</b><br/>
-・A 與 B 獨立 ⇔ P(A|B) = P(A)（即使知道 B 的情況，A 的機率也不變）<br/>
-・此時 P(A∩B) = P(A)·P(B) 成立（由乘積關係得出）。</p>
+<p><b>左側公式：條件機率 P(A|B)</b><br/> ・P(A∩B)：A和B同時發生的機率（即文氏圖中重疊的部分）<br/> ・÷ P(B)：在「B 發生」這一條件下，限定了世界的範圍<br/> ・含義：已知B發生了，且其中A也發生的機率</p>
+<p><b>右側公式：加法定理 P(A∪B)</b><br/> ・P(A) + P(B)：簡單相加後，就會重複計算交集(A∩B)的情況。<br/> ・− P(A∩B)：減去雙重計數部分，得到正確的數值。<br/> ・如果排反（A∩B = ∅），只需簡單相加即可。</p>
+<p><b>與獨立的關係</b><br/> ・A 與 B 獨立 ⇔ P(A|B) = P(A)（即使知道 B 的情況，A 的機率也不變）<br/> ・此時 P(A∩B) = P(A)·P(B) 成立（由乘積關係得出）。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
 <div class="misc-item">
 <b>❌「排反=獨立」←最常見的混淆點</b>
-<p>排反：A∩B = ∅（擲骰子時，1點和2點不能同時出現）<br/>
-獨立：P(A∩B) = P(A)P(B)（第一次出現1的情況下，第二次出現的機率也不變）<br/>
-兩個餘事件（P&gt;0）並非獨立。如果A和B不能同時發生，那麼當A發生時，B發生的機率就會降為0。</p>
+<p>排反：A∩B = ∅（擲骰子時，1點和2點不能同時出現）<br/> 獨立：P(A∩B) = P(A)P(B)（第一次出現1的情況下，第二次出現的機率也不變）<br/> 兩個餘事件（P&gt;0）並非獨立。如果A和B不能同時發生，那麼當A發生時，B發生的機率就會降為0。</p>
 </div>
 <div class="misc-item">
 <b>❌「有條件的機率的分母為 P(A∪B)」</b>
@@ -223,8 +210,7 @@
 <li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 作為計算機率的第一個工具，標準正規化方法之前就出現了。</li>
 <li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 當將餘事象與獨立試驗相結合時，會產生違背直覺的機率，這是典型的例子。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
@@ -236,8 +222,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
-<!-- ═══ コラム ═══ -->
 <div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,0,128,.15);background:rgba(255,0,128,.03)">
 <h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--magenta);margin:0 0 8px;letter-spacing:1px">// 專欄</h3>
 <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">「在23人的班級中，生日相同的機率超過50%」——通過模擬實驗，可以直觀感受到機率的基本法則與直覺有多麼矛盾。</p>

@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: Probability Rules (Venn Diagram)
-import { $, TAU, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, debouncedResize, getLang } from '../utils.js';
+import { lessonText, $, TAU, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, debouncedResize } from '../utils.js';
 
 export function initProb(){
   if(!document.getElementById('probCanvas')) return;
@@ -10,8 +9,6 @@ export function initProb(){
   const slPA=$('probPA'), slPB=$('probPB'), slPAB=$('probPAB');
   const btnIndep=$('probIndep');
 
-  const lang=()=>getLang();
-  const lbl=(ja,en)=>lang()==='en'?en:ja;
 
   function getPA(){return parseFloat(slPA.value);}
   function getPB(){return parseFloat(slPB.value);}
@@ -40,8 +37,8 @@ export function initProb(){
     if($('probCondAB')) $('probCondAB').textContent=pB>0?pCondAB.toFixed(4):'—';
     if($('probCondBA')) $('probCondBA').textContent=pA>0?pCondBA.toFixed(4):'—';
     if($('probIndepCheck')) $('probIndepCheck').textContent=indep
-      ?lbl(localize('独立 (Yes)', "独立", "獨立"),'Independent (Yes)')
-      :lbl(localize('非独立 (No)', "不独立", "不獨立"),'Not Independent (No)');
+      ?lessonText('prob', 'independent')
+      :lessonText('prob', 'dependent');
   }
 
   let handle;
@@ -164,7 +161,7 @@ export function initProb(){
     ctx.textAlign='left';
     ctx.fillStyle=withAlpha(tc.text,0.4);
     ctx.font=`${fs-2}px "Courier New",monospace`;
-    ctx.fillText(lbl(localize('\u03a9 (\u6a19\u672c\u7a7a\u9593)', "Ω（样本空间）", "Ω（樣本空間）"),'\u03a9 (Sample Space)'),pad+4,pad+12);
+    ctx.fillText(lessonText('prob', 'sampleSpace'),pad+4,pad+12);
   }
 
   // --- event handlers ---

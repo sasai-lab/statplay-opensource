@@ -1,0 +1,134 @@
+<section class="reveal" id="stdnorm">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/stdnorm.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHubHtml|descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{snGuideHeading}}</b>
+      <ol>
+        <li>{{snGuideStepHubHtml|snGuideStepHtml}}</li>
+        <li>{{snGuideStep2Html}}</li>
+        <li>{{snGuideStep3Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head">{{cyHead}}</h3>
+      <p class="sec-desc sec-desc--tight-sm"> {{description2Html}} </p>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{snKLabel}}</span> = <span class="val" id="snKVal">1.0</span></label>
+          <input id="snK" max="3.5" min="0.1" step="0.1" type="range" value="1.0" aria-label="{{snKLabel2}}"/>
+        </div>
+      </div>
+      <canvas aria-busy="true" height="240" id="snCanvas" aria-label="{{snCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>{{snPanelInfo}}<strong id="snInside">—</strong></div>
+        <div>P( Z ≤ k )<strong id="snLeft">—</strong></div>
+        <div>
+          <span>{{snPanelInfo2}}</span>
+          <strong id="snOutside">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="snCanvas" data-title="{{title}}"><span>{{snCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="z = \frac{x - \mu}{\sigma}\,,\quad \varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{snGuideHeading|snMorphGuideHeading}}</b>
+      <ol>
+        <li>{{snMorphGuideStepHtml}}</li>
+        <li>{{snMorphGuideStep2Html}}</li>
+        <li>{{snMorphGuideStepHubHtml|snMorphGuideStep3Html}}</li>
+        <li data-view="hub">{{snMorphGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" data-autorun="snAnim">
+      <h3 class="cy-head">{{cyHead2}}</h3>
+      <p class="sec-desc sec-desc--tight"> {{description3Html}} </p>
+      <div class="controls">
+        <div class="ctrl">
+          <label>μ = <span class="val" id="snMuVal">2.0</span></label>
+          <input id="snMu" max="3" min="-3" step="0.1" type="range" value="2.0" aria-label="{{snMuLabel}}"/>
+        </div>
+        <div class="ctrl">
+          <label>σ = <span class="val" id="snSdVal">1.5</span></label>
+          <input id="snSd" max="3" min="0.3" step="0.1" type="range" value="1.5" aria-label="{{snSdLabel}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{snTLabel}}</span> = <span class="val" id="snTVal">0</span></label>
+          <input id="snT" max="100" min="0" type="range" value="0" aria-label="{{snTLabel2}}"/>
+        </div>
+        <button class="btn" id="snAnim"><span>{{snAnim}}</span></button>
+      </div>
+      <canvas aria-busy="true" height="240" id="snMorphCanvas" aria-label="{{snMorphCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{snMorphPanelInfo}}</span>
+          <strong id="snOrig">N(2.0, 1.5²)</strong>
+        </div>
+        <div>
+          <span>{{snMorphPanelInfo2}}</span>
+          <strong id="snNewMu">—</strong>
+        </div>
+        <div>
+          <span>{{snMorphPanelInfo3}}</span>
+          <strong id="snNewSd">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="snMorphCanvas" data-title="{{snMorphCanvasShareTitle}}"><span>{{snCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/stdnorm.html">{{readLink}}</a>
+  </div>
+  <div data-view="hub" class="learn-more-link learn-more-link--col">
+    <a class="ln-green" href="columns/standardization.html">{{lnGreen}}</a>
+  </div>
+  <div data-view="detail" class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(0,243,255,.2);background:rgba(0,243,255,.03)">
+    <h3 style="font-family:&#x27;Courier New&#x27;,monospace;font-size:14px;color:var(--cyan);margin:0 0 8px;letter-spacing:1px">{{relatedColumnHeading}}</h3>
+    <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">{{relatedColumnText}}</p>
+    <a href="../columns/standardization.html" style="color:var(--cyan);font-family:&#x27;Courier New&#x27;,monospace;font-size:14px;text-decoration:none">{{relatedColumnLink}}</a>
+  </div>
+  <div data-view="detail" data-only="en" class="panel" style="padding:12px 18px;margin:16px 0;border-left:3px solid var(--cyan)"><a class="ln-cyan" href="../tables/index.html?dist=norm">{{lnCyan}}</a> {{panel}} </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#normal">{{storyNextLink}}</a></div>
+</section>

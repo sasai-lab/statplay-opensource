@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: chi-squared distribution panel (split from dist.js)
-import { $, chi2PDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, chi2Pval, chi2CritVal, isEn, makeAxisMap } from '../utils.js';
+import { lessonText, $, chi2PDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, chi2Pval, chi2CritVal, makeAxisMap } from '../utils.js';
 
 // No-op marker so test_site.mjs bundle() can include this file via main.js
 // import without triggering a duplicate panel init. The real entry is via
@@ -75,7 +74,7 @@ export function chi(){
     ctx.setLineDash([]);
     ctx.fillStyle = tc.yellow; ctx.font = '9px "Courier New"';
     ctx.textAlign = 'left';
-    ctx.fillText(isEn() ? 'expected' : localize('期待値', "期望值", "期望值"), pad.left + chartW + 4, expY + 3);
+    ctx.fillText(lessonText('dists', 'expected'), pad.left + chartW + 4, expY + 3);
 
     for(let i = 0; i < 6; i++){
       const x = pad.left + gap + i * (barW + gap);
@@ -118,13 +117,13 @@ export function chi(){
     ctx.strokeStyle=withAlpha(tc.yellow,.75);ctx.setLineDash([3,3]);ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(meanX,10);ctx.lineTo(meanX,h-22);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=tc.yellow;ctx.font='10px "Courier New"';
-    ctx.fillText((isEn()?'mean = k = ':localize('平均 = k = ', "均值 = k = ", "平均數 = k = "))+df, meanX+4, 14);
+    ctx.fillText((lessonText('dists', 'chiMean'))+df, meanX+4, 14);
     if(df>2){
       const modeX=xToPx(df-2);
       ctx.strokeStyle=withAlpha(tc.cyan,.55);ctx.setLineDash([2,3]);
       ctx.beginPath();ctx.moveTo(modeX,10);ctx.lineTo(modeX,h-22);ctx.stroke();ctx.setLineDash([]);
       ctx.fillStyle=tc.cyan;
-      ctx.fillText((isEn()?'mode = k−2':localize('最頻値 k−2', "众数 k−2", "眾數 k−2")), modeX+4, 28);
+      ctx.fillText((lessonText('dists', 'mode')), modeX+4, 28);
     }
     const nMean=df, nVar=2*df, nSd=Math.sqrt(nVar);
     const nPts=[];for(let px=0;px<=w;px++){const x=px/w*xmax;const z=(x-nMean)/nSd;const y=Math.exp(-0.5*z*z)/(nSd*Math.sqrt(2*Math.PI));nPts.push([px,yToPx(y)]);}
@@ -136,7 +135,7 @@ export function chi(){
     ctx.fillStyle=tc.magenta;ctx.fillText('χ²  (df='+df+')',8,14);
     ctx.fillStyle=tc.purple;ctx.fillText('┄ N(k, 2k)',8,28);
     ctx.fillStyle = tc.yellow;
-    const conv = df >= 20 ? (isEn() ? ' ≈ normal' : localize(' ≈ 正規に近い', " ≈ 接近正态分布", " ≈ 接近常態分配")) : (isEn() ? ' right-skewed' : localize(' 右に歪む', " 右偏", " 右偏"));
+    const conv = df >= 20 ? (lessonText('dists', 'approx')) : (lessonText('dists', 'skew'));
     ctx.fillText(conv, 100, 14);
 
     if (diceObs) {
@@ -173,8 +172,8 @@ export function chi(){
         }
         if (df !== 5) return;
         const verdict = pVal < 0.05
-          ? (isEn() ? 'Biased (p<0.05)' : localize('偏りあり (p<0.05)', "有偏差 (p<0.05)", "有偏差 (p<0.05)"))
-          : (isEn() ? 'Fair (within error)' : localize('偏りなし (誤差の範囲)', "未发现偏差（在误差范围内）", "未發現偏差（在誤差範圍內）"));
+          ? (lessonText('dists', 'biased'))
+          : (lessonText('dists', 'fair'));
         ctx.fillStyle = pVal < 0.05 ? tc.magenta : (tc.green || tc.cyan);
         ctx.font = 'bold 11px "Courier New"';
         ctx.fillText('χ²=' + chi2Stat.toFixed(2) + '  p=' + (pVal < 0.001 ? '<0.001' : pVal.toFixed(3)) + '  ' + verdict, 8, h - 32);
@@ -206,8 +205,8 @@ export function chi(){
       if(eV){
         const biased = pVal < 0.05;
         eV.textContent = biased
-          ? (isEn() ? 'Biased (p<0.05)' : localize('偏りあり (p<0.05)', "有偏差 (p<0.05)", "有偏差 (p<0.05)"))
-          : (isEn() ? 'Fair (within error)' : localize('偏りなし (誤差の範囲)', "未发现偏差（在误差范围内）", "未發現偏差（在誤差範圍內）"));
+          ? (lessonText('dists', 'biased'))
+          : (lessonText('dists', 'fair'));
         eV.style.color = biased ? 'var(--magenta)' : 'var(--green, var(--cyan))';
       }
     }

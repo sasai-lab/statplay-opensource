@@ -1,0 +1,77 @@
+<section id="ci" class="reveal">
+  <div data-view="hub" class="topic-deep-link"><a href="topics/ci.html">{{open}}</a></div>
+  <div data-view="hub" class="sec-tag">{{hubTag}}</div>
+  <div data-view="detail" class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc">{{descriptionHtml}}</p>
+
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{guide}}</b>
+      <ol>
+        <li>{{axis}}</li>
+        <li>{{inspect}}</li>
+        <li>{{repeat}}</li>
+      </ol>
+    </div>
+    <div class="panel lesson-panel ci-panel">
+      <div class="controls">
+        <div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
+          <input type="range" id="ciN" min="5" max="200" step="1" value="30" aria-label="{{sampleLabel}}">
+        </div>
+        <div class="ctrl"><label><span>{{confidence}}</span> = <span class="val" id="ciLvlVal">95%</span></label>
+          <input type="range" id="ciLvl" min="80" max="99" step="1" value="95" aria-label="{{levelLabel}}">
+        </div>
+      </div>
+      <canvas id="ciCanvas" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-describedby="ciResult" aria-label="{{canvas}}" height="240" aria-busy="true"></canvas>
+      <div class="lesson-actions">
+        <button type="button" class="btn lesson-primary" id="ciOne"><span>{{one}}</span></button>
+        <button class="btn" id="ciRun"><span>{{run}}</span></button>
+        <button type="button" class="btn" id="ciCompare"><span>{{compare}}</span></button>
+        <button type="button" class="btn" id="ciMiss" disabled><span>{{miss}}</span></button>
+        <button class="btn magenta" id="ciReset"><span>{{reset}}</span></button>
+      </div>
+      <p class="lesson-result" id="ciResult" role="status"></p>
+      <div class="info">
+        <div><span>{{made}}</span><strong id="ciMade">0</strong></div>
+        <div><span>{{cov}}</span><strong id="ciCov">—</strong></div>
+        <div><span>{{exp}}</span><strong id="ciExp">95%</strong></div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-share="ciCanvas" data-title="{{imageTitle}}" data-kind="dl"><span>{{save}}</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div data-view="hub" class="learn-more-link"><a href="topics/ci.html">{{read}}</a></div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{formula}}</h3>
+    <div class="formula" data-tex="\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}"></div>
+    <p>{{partsHtml}}</p>
+    <p>{{intuitionHtml}}</p>
+    <p data-link="dists.html#dists-t" data-link-class="ln-cyan">{{unknownHtml}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptions}}</h3>
+    <div class="misc-item"><b>{{probabilityClaim}}</b>
+      <p>{{probabilityHtml}}</p></div>
+    <div class="misc-item"><b>{{accuracyClaim}}</b>
+      <p>{{accuracyHtml}}</p></div>
+    <div class="misc-item"><b>{{parametersClaim}}</b>
+      <p>{{parametersHtml}}</p></div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patterns}}</h3>
+    <p>{{patternsIntro}}</p>
+    <ul>
+      <li>{{exampleHtml}}</li>
+      <li>{{widthHtml}}</li>
+      <li>{{testingHtml}}</li>
+      <li>{{levelHtml}}</li>
+    </ul>
+    <p class="pattern-companion pattern-companion--mt" data-link="../tables/index.html?dist=norm&amp;mode=twosided" data-link-class="pattern-companion-link ln-cyan">{{tablesHtml}}</p>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{next}}</span>{{nextIntro}} <span class="story-arrow">▸</span> <a href="#test">{{nextTitle}}</a></div>
+</section>

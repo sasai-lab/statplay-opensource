@@ -1,91 +1,51 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <!-- Google Analytics -->
-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
-
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
-
 <meta name="description" content="Compute P(a≤X≤b) for any N(μ,σ²) and see how standardization Z=(X-μ)/σ turns every normal into N(0,1). Build the reflex behind every z-table lookup.">
-
 <meta name="keywords" content="normal distribution, standardization, z-transform, interval probability, mean, standard deviation">
-
 <meta name="author" content="Sasai Lab">
-
 <meta name="robots" content="index, follow, max-image-preview:large">
-
-<title>Normal Distribution & Standardization — StatPlay</title>
-
-
+<title>Normal Distribution &amp; Standardization — StatPlay</title>
 
 <link rel="canonical" href="https://statplay.sasailab.com/en/topics/normal.html">
-
 <link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/topics/normal.html">
-
 <link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/topics/normal.html">
-
 <link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/topics/normal.html">
 
-
-
 <meta property="og:type" content="article">
-
 <meta property="og:site_name" content="StatPlay">
-
 <meta property="og:title" content="Normal Distribution &amp; Standardization">
-
 <meta property="og:description" content="Compute P(a≤X≤b) for any N(μ,σ²) and see how standardization Z=(X-μ)/σ turns every normal into N(0,1). Build the reflex behind every z-table lookup.">
-
 <meta property="og:url" content="https://statplay.sasailab.com/en/topics/normal.html">
-
 <meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
-
-<meta property="og:image:alt" content="StatPlay — Normal Distribution & Standardization">
-
+<meta property="og:image:alt" content="StatPlay — Normal Distribution &amp; Standardization">
 <meta property="og:locale" content="en_US">
-
 <meta property="og:locale:alternate" content="ja_JP">
-
 <meta name="twitter:card" content="summary_large_image">
-
 <meta name="twitter:title" content="Normal Distribution &amp; Standardization">
-
 <meta name="twitter:description" content="Compute P(a≤X≤b) for any N(μ,σ²) and see how standardization Z=(X-μ)/σ turns every normal into N(0,1). Build the reflex behind every z-table lookup.">
-
 <meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
-
 <meta name="twitter:image:alt" content="StatPlay — Normal Distribution &amp; Standardization">
 
-
-
 <link rel="manifest" href="../../manifest.webmanifest">
-
 <meta name="theme-color" content="#00f3ff">
-
 <link rel="apple-touch-icon" href="../../icons/icon-192.png">
-
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
-
 <link rel="icon" href="../../icons/icon-192.png" type="image/png">
 
-
-
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/">
-
 <link rel="stylesheet" href="../../css/stat_cyber.css">
-
-
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="../../js/katex-render.js"></script>
 
 <script type="application/ld+json">
-
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -96,7 +56,11 @@
       "inLanguage": "en",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
-      "teaches": ["Normal distribution N(μ,σ²)", "Standardization Z=(X-μ)/σ", "Interval probability P(a≤X≤b)"],
+      "teaches": [
+        "Normal distribution N(μ,σ²)",
+        "Standardization Z=(X-μ)/σ",
+        "Interval probability P(a≤X≤b)"
+      ],
       "isPartOf": {
         "@type": "WebSite",
         "name": "StatPlay",
@@ -104,17 +68,17 @@
       },
       "url": "https://statplay.sasailab.com/en/topics/normal.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "Statistics learners"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -140,99 +104,34 @@
     }
   ]
 }
-
 </script>
-
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
-
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
-
-<script defer src="../../js/katex-render.js"></script>
-
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/topics/normal.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/topics/normal.html">
 </head>
-
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
-
 <a href="#main-content" class="skip-to-main">Skip to main content</a>
-
-
 
 <nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
   <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability" aria-current="location">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="stdnorm.html">Standard Normal</a><a href="normal.html" aria-current="page">Normal Distribution</a><a href="prob.html">Probability Rules</a><a href="bayes.html">Bayes&#x27; Theorem</a><a href="morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="clt.html">Central Limit Theorem</a><a href="lln.html">Law of Large Numbers</a><a href="ci.html">Confidence Interval</a><a href="test.html">Hypothesis Testing</a><a href="proptest.html">Proportion Test</a><a href="dists.html">Three Test Distributions</a><a href="chitest.html">Chi-Squared Test</a><a href="anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="corr.html">Correlation</a><a href="reg.html">Simple Regression</a><a href="mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability" aria-current="location">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="stdnorm.html">Standard Normal</a><a href="normal.html" aria-current="page">Normal Distribution</a><a href="prob.html">Probability Rules</a><a href="bayes.html">Bayes&#x27; Theorem</a><a href="morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="clt.html">Central Limit Theorem</a><a href="lln.html">Law of Large Numbers</a><a href="ci.html">Confidence Interval</a><a href="test.html">Hypothesis Testing</a><a href="proptest.html">Proportion Test</a><a href="dists.html">Three Test Distributions</a><a href="chitest.html">Chi-Squared Test</a><a href="anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="corr.html">Correlation</a><a href="reg.html">Simple Regression</a><a href="mreg.html">Multiple Regression</a></div></div><a href="/en/math/" class="site-experience">MathPlay</a><a href="/en/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
     <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
     <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/topics/normal.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/topics/normal.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/topics/normal.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <main id="main-content">
-
-  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Normal Distribution & Standardization</a></h1>
-
-  <p class="topic-lead">What percent of men stand between 165 and 175 cm? About 59.6%. Move μ and σ — and a 'percentage' shows up as visible area.</p>
-
-  <section class="reveal in" id="normal">
-
-
+  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Normal Distribution &amp; Standardization</a></h1>
+  <p class="topic-lead">What percent of men stand between 165 and 175 cm? About 59.6%. Move μ and σ — and a &#x27;percentage&#x27; shows up as visible area.</p>
+  <section class="reveal in" data-messages="{}" id="normal">
 
 <div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
-
-
-
 <h2 class="sec-title">Normal Distribution <span class="sec-sub">— Shaping Mean &amp; Spread</span></h2>
-
-
-
 <div class="story-bridge">The standard normal was fixed at μ=0, σ=1. Real data has <b>any mean and spread</b>. Move <span class="next">μ and σ</span> to wield the normal as a tool. <b>Standardization</b> maps it back to Z, so any normal connects to the standard normal.</div>
-
-
-
-<p class="sec-desc">
-
-    The <b>general version</b> of the standard normal is <code>N(μ, σ²)</code>.
-
-    <code>μ</code> sets the center, <code>σ</code> sets the spread.
-
-    Slide the parameters and the curve glides; the probability of falling inside <code>[a, b]</code> (pink area) updates live.<br/>
-
-<b>That pink area IS the "percentage" you hear in the news.</b>
-
-    Say adult male heights follow <code>N(170, 36)</code> (mean 170cm, σ=6cm). <b>What share falls in 165–175cm?</b>
-
-    Standardize and compute z-scores — you get <b>≈ 59.6%</b>.
-
-    Test scores, measurement errors, IQ — anything roughly normal gets its "X% of people in this range" from <b>exactly this area</b>.
-
-    The sliders below use a standardized scale (μ=0, σ=1 range) so you can feel the same principle.
-
-    <br/><i class="tip-line">Tip: drag directly on the graph to move the <code>a</code>/<code>b</code> bounds — whichever handle is closest follows your finger.</i>
-
-</p>
-
+<p class="sec-desc"> The <b>general version</b> of the standard normal is <code>N(μ, σ²)</code>. <code>μ</code> sets the center, <code>σ</code> sets the spread. Slide the parameters and the curve glides; the probability of falling inside <code>[a, b]</code> (pink area) updates live.<br/> <b>That pink area IS the "percentage" you hear in the news.</b> Say adult male heights follow <code>N(170, 36)</code> (mean 170cm, σ=6cm). <b>What share falls in 165–175cm?</b> Standardize and compute z-scores — you get <b>≈ 59.6%</b>. Test scores, measurement errors, IQ — anything roughly normal gets its "X% of people in this range" from <b>exactly this area</b>. The sliders below use a standardized scale (μ=0, σ=1 range) so you can feel the same principle. <br/><i class="tip-line">Tip: drag directly on the graph to move the <code>a</code>/<code>b</code> bounds — whichever handle is closest follows your finger.</i> </p>
 <div class="sim-layout">
-
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
@@ -242,20 +141,22 @@
 <li><b>Step 4:</b> Drag directly on the graph → the nearest a/b boundary follows your finger.</li>
 </ol>
 </div>
-
-<!-- @panel:normal_main -->
 <div class="panel">
 <div class="controls">
-<div class="ctrl"><label><span>μ (mean)</span> = <span class="val" id="nMuVal">0</span></label>
+<div class="ctrl">
+<label><span>μ (mean)</span> = <span class="val" id="nMuVal">0</span></label>
 <input aria-label="mu (mean)" id="nMu" max="4" min="-4" step="0.1" type="range" value="0"/>
 </div>
-<div class="ctrl"><label><span>σ (std dev)</span> = <span class="val" id="nSdVal">1</span></label>
+<div class="ctrl">
+<label><span>σ (std dev)</span> = <span class="val" id="nSdVal">1</span></label>
 <input aria-label="sigma (std dev)" id="nSd" max="3" min="0.3" step="0.1" type="range" value="1"/>
 </div>
-<div class="ctrl"><label><span>Interval [a,b]: a</span> = <span class="val" id="nAVal">-1</span></label>
+<div class="ctrl">
+<label><span>Interval [a,b]: a</span> = <span class="val" id="nAVal">-1</span></label>
 <input aria-label="Interval a" id="nA" max="5" min="-5" step="0.1" type="range" value="-1"/>
 </div>
-<div class="ctrl"><label>b = <span class="val" id="nBVal">1</span></label>
+<div class="ctrl">
+<label>b = <span class="val" id="nBVal">1</span></label>
 <input aria-label="Interval b" id="nB" max="5" min="-5" step="0.1" type="range" value="1"/>
 </div>
 </div>
@@ -269,27 +170,15 @@
 <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="Normal Distribution"><span>💾 Save image</span></button>
 </div>
 </div>
-<!-- /@panel -->
-
 </div>
 
-
-
-<!-- @panel:normal_text -->
 
 <div class="detail-section">
 <h3>// Formula used here</h3>
 <div class="formula" data-tex="f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)"></div>
-<p><b>Each part</b><br/>
-• (x − μ)²: squared distance from mean → creates the symmetric bell shape<br/>
-• ÷ 2σ²: larger σ means slower exponential decay → wider, flatter curve<br/>
-• exp(…): drops toward zero for extreme values → "extreme values are rare"<br/>
-• 1/√(2πσ²): adjusts height so total area always equals 1</p>
-<p><b>Relation to standard normal</b><br/>
-• Plug in μ=0, σ=1 and you recover φ(z) = e<sup>−z²/2</sup>/√(2π)<br/>
-• General normal = standard normal stretched horizontally by σ and shifted by μ</p>
+<p><b>Each part</b><br/> • (x − μ)²: squared distance from mean → creates the symmetric bell shape<br/> • ÷ 2σ²: larger σ means slower exponential decay → wider, flatter curve<br/> • exp(…): drops toward zero for extreme values → "extreme values are rare"<br/> • 1/√(2πσ²): adjusts height so total area always equals 1</p>
+<p><b>Relation to standard normal</b><br/> • Plug in μ=0, σ=1 and you recover φ(z) = e<sup>−z²/2</sup>/√(2π)<br/> • General normal = standard normal stretched horizontally by σ and shifted by μ</p>
 </div>
-
 <div class="misconception-box">
 <h3>// Common misconceptions</h3>
 <div class="misc-item">
@@ -305,7 +194,6 @@
 <p>If a distribution is normal, these three coincide. But the converse doesn't hold — for example, the symmetric Beta(2,2) distribution also has mean = mode = median. Note that the uniform distribution has equal mean and median, but since every value is equally likely, no unique mode exists.</p>
 </div>
 </div>
-
 <div class="pattern-note">
 <h3>// Shapes you'll meet again</h3>
 <p>Around the normal distribution, the same standardize-and-look-up flow keeps reappearing.</p>
@@ -316,60 +204,46 @@
 <li><b>The standardization picture</b>: z = (x−μ)/σ. "Measure the gap from center in units of spread" is the same picture that carries over into t-statistics and test statistics</li>
 </ul>
 <p class="pattern-companion">To touch only the N(0,1) base in isolation, see <a class="pattern-companion-link" href="./stdnorm.html">Standard Normal</a>.</p></div>
-
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./stdnorm.html">Standard Normal</a> &mdash; z = (x−μ)/σ lands the general normal here — where the table gets read to pull out probabilities</li>
-<li><a href="./clt.html">Central Limit Theorem</a> &mdash; any distribution's sample mean approaches normal — the flow that opens up where the normal works</li>
-<li><a href="./dists.html#dists-t">Three Test Distributions</a> &mdash; when σ is unknown, the t / χ² / F family steps forward in the normal's place</li>
-<li><a href="./morep.html">Discrete & Exponential</a> &mdash; as n grows, the normal approximation lands on top of binomial and exponential — bridging discrete and continuous</li>
-<li><a href="./lln.html">Law of Large Numbers</a> &mdash; the LLN's convergence target meets the normal's center — both point to the true mean μ</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> &mdash; puts heights and TOEIC scores onto the same z-yardstick to compare across units</li>
-<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> &mdash; reads a 10-point gap through z and brings the normal down to Japan's everyday school score, hensachi</li>
+<li><a href="./stdnorm.html">Standard Normal</a> — z = (x−μ)/σ lands the general normal here — where the table gets read to pull out probabilities</li>
+<li><a href="./clt.html">Central Limit Theorem</a> — any distribution's sample mean approaches normal — the flow that opens up where the normal works</li>
+<li><a href="./dists.html#dists-t">Three Test Distributions</a> — when σ is unknown, the t / χ² / F family steps forward in the normal's place</li>
+<li><a href="./morep.html">Discrete &amp; Exponential</a> — as n grows, the normal approximation lands on top of binomial and exponential — bridging discrete and continuous</li>
+<li><a href="./lln.html">Law of Large Numbers</a> — the LLN's convergence target meets the normal's center — both point to the true mean μ</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — puts heights and TOEIC scores onto the same z-yardstick to compare across units</li>
+<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — reads a 10-point gap through z and brings the normal down to Japan's everyday school score, hensachi</li>
 </ul>
 </div>
-
 <div class="further-reading">
 <h3>// Further reading</h3>
-<a href="../../en/columns/standardization.html" class="fr-card">
-  <span class="fr-icon" aria-hidden="true">🌍</span>
-  <span class="fr-body">
-    <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-    <span class="fr-desc">6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z</span>
-  </span>
-  <span class="fr-arrow" aria-hidden="true">&rarr;</span>
+<a class="fr-card" href="../../en/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
+<span class="fr-desc">6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<a href="../../en/columns/deviation.html" class="fr-card">
-  <span class="fr-icon" aria-hidden="true">📊</span>
-  <span class="fr-body">
-    <span class="fr-title">What Is Hensachi? — Japan's School Score Is Just a Rescaled z-Score</span>
-    <span class="fr-desc">Japan's school-ranking score (hensachi) is just a rescaled z-score, 50 + 10·z — a 10-point gap holds about 5× the rarity</span>
-  </span>
-  <span class="fr-arrow" aria-hidden="true">&rarr;</span>
+<a class="fr-card" href="../../en/columns/deviation.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">What Is Hensachi? — Japan's School Score Is Just a Rescaled z-Score</span>
+<span class="fr-desc">Japan's school-ranking score (hensachi) is just a rescaled z-score, 50 + 10·z — a 10-point gap holds about 5× the rarity</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/en/#columns">&laquo; See all columns</a></p>
+<p class="fr-more"><a href="/en/#columns">« See all columns</a></p>
 </div>
-<!-- /@panel -->
-
-<!-- ═══ Column ═══ -->
-
 <div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,230,0,.2);background:rgba(255,230,0,.03)">
-
 <h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--yellow);margin:0 0 8px;letter-spacing:1px">// COLUMN</h3>
-
 <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">Deviation values are built on the normal distribution and standardization — exactly what you just learned. See how they translate to "Top X%."</p>
-
-<a href="../../en/columns/deviation.html" style="color:var(--yellow);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📊 What Is a Deviation Value? — See "Top X%" through the normal curve →</a>
-
+<a href="../columns/deviation.html" style="color:var(--yellow);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📊 What Is a Deviation Value? — See "Top X%" through the normal curve →</a>
 </div>
-
 <div class="story-next"><span class="lbl">UP NEXT —</span>probability rules with Venn diagrams <span class="story-arrow">▸</span> <a href="./prob.html">P3 Probability Rules</a></div>
-
 </section>
-
 </main>
-
 
 
 <footer>
@@ -409,10 +283,7 @@
 </div>
 </footer>
 
-
-
 <script type="module" src="../../js/main.js"></script>
-
 <nav class="side-toc" aria-label="All Topics">
   <div class="side-toc-current" aria-label="Current topic">
     <span class="side-toc-section-label">Current topic</span>
@@ -452,12 +323,9 @@
     </ol>
   </details>
 </nav>
-
 <nav class="topic-nav" aria-label="Previous / Next topic">
   <a href="./stdnorm.html" rel="prev">← Prev</a>
   <a href="./prob.html" rel="next">Next →</a>
 </nav>
-
 </body>
-
 </html>

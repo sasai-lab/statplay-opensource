@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/morep.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/morep.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/morep.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,7 +117,8 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">二项分布、泊松分布与指数分布</a></h1>
 <p class="topic-lead">成功次数、事件次数、等待时间。看似不同的三个分布，在改变 n 和 p 的值后，会汇聚成一条统一的曲线。</p>
-<section class="reveal in" id="morep">
+<section class="reveal in" data-messages='{"dragN":"拖动调整 n / Shift + 拖动调整 p","approx":"≈ 正态近似","dragRate":"拖动调整 λ","remaining":"剩余时间","soon":"“快来了！”","constant":"形状始终相同","mean":"均值 ","minutes":"分钟"}' id="morep">
+
 <div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
 <h2 class="sec-title">二项分布、泊松分布与指数分布 <span class="sec-sub">— 怎样描述事件次数和等待时间？</span></h2>
 <div class="story-bridge">正态分布连续而对称，现实中的数据却常常是另一副模样。抛硬币数的是正面次数，商店数的是客流量，排队时在意的是还要等多久。下面这<span class="next">三种分布</span>，各自能解释什么？</div>
@@ -131,37 +132,32 @@
 <li><b>步骤 3：</b> 保持 n 较大、p 较小的状态 → 可以看到逐渐向泊松分布收敛的过程。</li>
 </ol>
 </div>
-<!-- @panel:morep_binom -->
 <div class="panel">
+
 <div class="panel-title">二项分布 B(n, p)</div>
 <div class="use-case">什么时候用？比如抛 10 次硬币，正面朝上几次？抽查 100 件产品，有几件不合格？</div>
 <canvas aria-busy="true" aria-label="二项分布模拟" height="180" id="binomCanvas"></canvas>
 <div class="controls">
-<div class="ctrl"><label>试验次数 n</label><input aria-label="试验次数 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
-<span class="val" id="binomNVal">20</span></div>
-<div class="ctrl"><label>成功概率 p</label><input aria-label="成功概率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
-<span class="val" id="binomPVal">0.35</span></div>
+<div class="ctrl">
+<label>试验次数 n</label>
+<input aria-label="试验次数 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
+<span class="val" id="binomNVal">20</span>
+</div>
+<div class="ctrl">
+<label>成功概率 p</label>
+<input aria-label="成功概率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
+<span class="val" id="binomPVal">0.35</span>
+</div>
 </div>
 <div class="sec-bridge">当 n → ∞ 且 np → λ 时，二项式趋近于泊松分布。</div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:morep_detail_binom -->
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}</annotation></semantics></math></div>
-<p><b>以具体例子来说明（抛10次硬币，出现3次正面的概率）</b><br/>
-・当p=0.5, n=10, k=3时——<br/>
-· p³ = 0.5³：指定的 3 次都出现正面的概率<br/>
-・(1−p)⁷ = 0.5⁷：“剩余7次全部为反面”的概率<br/>
-· 把两者相乘，得到“正正正反反反反反反反”这种<b>指定顺序</b>出现的概率。<br/>
-· 不过，恰好出现 3 次正面的顺序还有很多种（如正、反、正、反、反……），共有 ₁₀C₃ = 120 种。<br/>
-・因此，P(X=3) = 120 × 0.5³ × 0.5⁷ ≈ 0.117</p>
-<p><b>记住它会有好处的性质</b><br/>
-・平均值 = np（10次×0.5 = 5次，按直觉判断）<br/>
-・方差 = np(1−p)。当p=0.5时，方差最大 ← 最难以理解的结果出现在各占一半的情况中</p>
+<p><b>以具体例子来说明（抛10次硬币，出现3次正面的概率）</b><br/> ・当p=0.5, n=10, k=3时——<br/> · p³ = 0.5³：指定的 3 次都出现正面的概率<br/> ・(1−p)⁷ = 0.5⁷：“剩余7次全部为反面”的概率<br/> · 把两者相乘，得到“正正正反反反反反反反”这种<b>指定顺序</b>出现的概率。<br/> · 不过，恰好出现 3 次正面的顺序还有很多种（如正、反、正、反、反……），共有 ₁₀C₃ = 120 种。<br/> ・因此，P(X=3) = 120 × 0.5³ × 0.5⁷ ≈ 0.117</p>
+<p><b>记住它会有好处的性质</b><br/> ・平均值 = np（10次×0.5 = 5次，按直觉判断）<br/> ・方差 = np(1−p)。当p=0.5时，方差最大 ← 最难以理解的结果出现在各占一半的情况中</p>
 </div>
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 泊松分布</b>
@@ -169,37 +165,30 @@
 <li><b>步骤 1：</b> λ=1时呈向零方向集中的急降状态；λ=5时则接近贝尔型形态。</li>
 <li><b>步骤 2：</b> 把 λ 调到 <b>20</b> 直至如此 → 与正态分布的贝尔曲线极为相似（中心极限定理的预兆）。</li>
 <li><b>步骤 3：</b> λ既是平均值，也是方差。当λ=3时，可查看图表左上方的“E[X] = Var[X] = λ = 3.00”这一结果。</li>
+
 </ol>
 </div>
-<!-- @panel:morep_poisson -->
 <div class="panel">
+
 <div class="panel-title">泊松分布 Poisson(λ)</div>
 <div class="use-case">什么时候使用？ → 每小时到呼叫中心打的电话数量，以及一天内的交通事故数量</div>
 <canvas aria-busy="true" aria-label="泊松分布模拟" height="180" id="poissonCanvas"></canvas>
 <div class="controls">
-<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
-<span class="val" id="poisLVal">3</span></div>
+<div class="ctrl">
+<label>发生率 λ</label>
+<input aria-label="发生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
+<span class="val" id="poisLVal">3</span>
+</div>
 </div>
 <div class="sec-bridge">当λ值变大时，泊松分布会趋近于正态分布。</div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:morep_detail_poisson -->
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}</annotation></semantics></math></div>
-<p><b>以具体例子来说明（每小时平均有3封邮件。收到5封邮件的概率是多少？）</b><br/>
-・当λ=3，k=5时——<br/>
-・λ⁵ = 3⁵ = 243：“5件的力量”（λ越大，力量越多）<br/>
-・e⁻³ ≈ 0.050：以“没有一件来到的概率”作为标准。λ值越大，该数值就越小。<br/>
-・5! = 120：不区分5个事件的排列顺序 ← 不关心邮件A先还是B先<br/>
-・P(X=5) = 243 × 0.050 / 120 ≈ 0.101</p>
-<p><b>与二项分布的关系 ← 这里需要重点说明</b><br/>
-・若将二项分布中的 n 值设置得过大，而 p 值设置得过小，从而保持 np=λ，则就会转化为泊松分布<br/>
-・在上面的模拟中，设 n=50，p=0.06。此时模型形状与λ=3的泊松模型几乎相同。<br/>
-・最大特点：<b>平均值 = 方差 = λ</b>如果将泊松模型应用于无法成立的数据上，就会失败。</p>
+<p><b>以具体例子来说明（每小时平均有3封邮件。收到5封邮件的概率是多少？）</b><br/> ・当λ=3，k=5时——<br/> ・λ⁵ = 3⁵ = 243：“5件的力量”（λ越大，力量越多）<br/> ・e⁻³ ≈ 0.050：以“没有一件来到的概率”作为标准。λ值越大，该数值就越小。<br/> ・5! = 120：不区分5个事件的排列顺序 ← 不关心邮件A先还是B先<br/> ・P(X=5) = 243 × 0.050 / 120 ≈ 0.101</p>
+<p><b>与二项分布的关系 ← 这里需要重点说明</b><br/> ・若将二项分布中的 n 值设置得过大，而 p 值设置得过小，从而保持 np=λ，则就会转化为泊松分布<br/> ・在上面的模拟中，设 n=50，p=0.06。此时模型形状与λ=3的泊松模型几乎相同。<br/> ・最大特点：<b>平均值 = 方差 = λ</b>如果将泊松模型应用于无法成立的数据上，就会失败。</p>
 </div>
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 指数分布</b>
@@ -207,39 +196,33 @@
 <li><b>步骤 1：</b> λ=1 → 平均等待时间为1。λ=2 → 平均为0.5。λ值越大，则“会立刻起床”。</li>
 <li><b>步骤 2：</b> 把 λ 调到 0.1，右尾拉得很长。这就是很少发生的事件所对应的等待时间分布。</li>
 <li><b>步骤 3：</b> 无记忆性：再等10分钟，还需要等多少时间，就和刚来的人一样。</li>
+
 </ol>
 </div>
-<!-- @panel:morep_exp -->
 <div class="panel">
+
 <div class="panel-title">指数分布 Exp(λ) — 等待时间</div>
 <div class="use-case">什么时候用？ → 在下一通电话到来之前的等待时间，以及灯泡耗尽前的使用寿命。</div>
 <canvas aria-busy="true" aria-label="指数分布的概率密度函数" height="180" id="expCanvas"></canvas>
 <div class="controls">
-<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
-<span class="val" id="expLVal">1</span></div>
+<div class="ctrl">
+<label>发生率 λ</label>
+<input aria-label="发生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
+<span class="val" id="expLVal">1</span>
+</div>
 </div>
 <div class="sec-bridge">无记忆性：即使等待10分钟，还需要等待多少时间，则取决于当前的人。过去的等待时间不会影响未来。</div>
 </div>
-<!-- /@panel -->
+
 </div>
-<!-- @panel:morep_text -->
+
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>x</mi></mrow></msup><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}</annotation></semantics></math></div>
-<p><b>以具体例子来说明（平均每5分钟有一辆公交车经过。等待10分钟以上的概率是多少？）</b><br/>
-・当λ=1/5（每分0.2根）、t=10时——<br/>
-・P(X &gt; 10) = e⁻⁰·²×¹⁰ = e⁻² ≈ 0.135 → 约13.5%<br/>
-・右侧的式子表示“需要等待 t 分钟以上的概率”。t 越大，该概率就越快趋近于零。</p>
-<p><b>泊松分布与这一现象之间的对立关系</b><br/>
-・泊松指的是“在固定时间内出现的次数”（次数的分布）<br/>
-・指数分布表示“再出现前需要等待多少分钟”（时间的分布）<br/>
-・只是将相同的λ以“次数”还是“等待时间”来看待，这两种方式之间的区别而已</p>
-<p><b>无记忆性 ← 这是指数分布最显著的特征</b><br/>
-・即使已经等待了10分钟，从一开始就计算“在5分钟内到达的概率”也是一样的。<br/>
-・“已经等了这么久，应该快到了”这种说法并不适用<br/>
-・实际上，只有“发生率不随时间而变化”的情况才会如此（例如：放射性衰变）。<br/>
-· 公交车和列车通常按时刻表运行，等待时间并不具有无记忆性。<br/>
-· 如果班车准点，等得越久，离下一班就越近。此时已经等了多久会影响剩余等待时间的分布。</p>
+<p><b>以具体例子来说明（平均每5分钟有一辆公交车经过。等待10分钟以上的概率是多少？）</b><br/> ・当λ=1/5（每分0.2根）、t=10时——<br/> ・P(X &gt; 10) = e⁻⁰·²×¹⁰ = e⁻² ≈ 0.135 → 约13.5%<br/> ・右侧的式子表示“需要等待 t 分钟以上的概率”。t 越大，该概率就越快趋近于零。</p>
+<p><b>泊松分布与这一现象之间的对立关系</b><br/> ・泊松指的是“在固定时间内出现的次数”（次数的分布）<br/> ・指数分布表示“再出现前需要等待多少分钟”（时间的分布）<br/> ・只是将相同的λ以“次数”还是“等待时间”来看待，这两种方式之间的区别而已</p>
+<p><b>无记忆性 ← 这是指数分布最显著的特征</b><br/> ・即使已经等待了10分钟，从一开始就计算“在5分钟内到达的概率”也是一样的。<br/> ・“已经等了这么久，应该快到了”这种说法并不适用<br/> ・实际上，只有“发生率不随时间而变化”的情况才会如此（例如：放射性衰变）。<br/> · 公交车和列车通常按时刻表运行，等待时间并不具有无记忆性。<br/> · 如果班车准点，等得越久，离下一班就越近。此时已经等了多久会影响剩余等待时间的分布。</p>
 </div>
 <div class="detail-section">
 <h3>// 三种分布的关联——如果各自独立学习的话就太可惜了</h3>
@@ -286,8 +269,7 @@
 <li><a href="/zh/topics/lln.html">大数定律</a> — 指数分布具有总体均值，而柯西分布没有。需要针对每种分布验证大数定律的条件。</li>
 <li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> ——“至少一人”的额外事件计算开始运作，形成了与直觉相悖的离散概率现象。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
@@ -299,8 +281,7 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
-<!-- @panel:morep_memoryless -->
+
 <div class="panel">
 <div class="panel-title">无记忆性演示——“再等10分钟”没有意义吗？</div>
 <div class="sec-bridge">左侧是正态分布的等待时间。等待时间越长，“即将到来”的概率就越高。右侧则是指数分布。无论移动t多少，曲线都不会改变——这就是无记忆性。</div>
@@ -317,17 +298,27 @@
 </div>
 </div>
 <div class="controls">
-<div class="ctrl"><label>已等待时间 t</label><input aria-label="已等待的时间 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/><span class="val" id="memTVal">0</span></div>
-<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/><span class="val" id="memLVal">0.20</span></div>
+<div class="ctrl">
+<label>已等待时间 t</label>
+<input aria-label="已等待的时间 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/>
+<span class="val" id="memTVal">0</span>
+</div>
+<div class="ctrl">
+<label>发生率 λ</label>
+<input aria-label="发生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/>
+<span class="val" id="memLVal">0.20</span>
 </div>
 </div>
-<!-- /@panel -->
-<!-- @panel:morep_callcenter -->
+</div>
 <div class="panel">
 <div class="panel-title">同样的现象，三个视角——科尔中心的一小时</div>
 <div class="sec-bridge">可以同时用三种分布来查看“每小时有λ个电话来电”的情况。移动滑块后三种分布都会发生变化。这种现象在“按次数计算”与“按时间计算”两种方式下会有差异。</div>
 <div class="controls controls--mb-12">
-<div class="ctrl"><label>每小时平均事件数 λ</label><input aria-label="每小时来电次数 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/><span class="val" id="ccLambdaVal">3.0</span></div>
+<div class="ctrl">
+<label>每小时平均事件数 λ</label>
+<input aria-label="每小时来电次数 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/>
+<span class="val" id="ccLambdaVal">3.0</span>
+</div>
 </div>
 <div class="cc-trio">
 <div class="cc-col">
@@ -347,7 +338,7 @@
 </div>
 </div>
 </div>
-<!-- /@panel -->
+
 <div class="story-next"><span class="lbl">下一节 —</span>取平均值后就会变成正态分布吗？ <span class="story-arrow">▸</span> <a href="/zh/topics/clt.html">I1 中心极限定理</a></div>
 </section>
 </main>

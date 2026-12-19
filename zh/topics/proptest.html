@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -60,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/proptest.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -96,10 +100,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/proptest.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/proptest.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -118,17 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1">总体比例的置信区间与 z 检验 — 单样本与双样本</h1>
 <p class="topic-lead">在估计中用 p̂表示，在检验中用 p₀表示。一个字的差異就改变了标准误的算式——比率检验的难点就在于此。</p>
-<section class="reveal in" id="proptest">
+<section class="reveal in" data-messages='{"responses":"{n} 人中有 {x}人（{percent}）","dragN":"← 拖动调整 n →","zeroWidth":"所有人的回答都一样，所以用这个正态近似得到的区间宽度为 0。总体比例仍不确定。","unreliable":"赞成或不赞成的人数少于 5 人，用正态近似算出的区间可能不准确。","region":"拒绝域","dragP":"← 拖动调整 p̂ →","reject":"拒绝 H₀","retain":"未能拒绝 H₀","dragFirst":"← 拖动调整 p̂₁ →","hit":"包含总体比例","miss":"不包含总体比例","trueP":"总体比例 p = "}' id="proptest">
+
 <div class="sec-tag">总体比例的检验与估计</div>
 <h2 class="sec-title">总体比例的检验与估计 <span class="sec-sub">— 从样本比例推断总体比例</span></h2>
 <div class="story-bridge">和估计、检验总体均值的思路一样。区别在于，现在数的是成功或失败的次数，因此<span class="next">标准误的公式</span>会有一点变化。先动手看看，再回到教材里比较一下。</div>
-<p class="sec-desc">
-    每次试验只有成功、失败两种结果。<b>样本比例 p̂ = x/n</b> 是计算的起点。在独立试验中，如果预期成功和失败的次数都足够多，就可以用正态分布近似样本比例的分布。<br/>
-    依次试试 <b>① 区间估计</b> → <b>② 单样本检验</b> → <b>③ 双样本检验</b> 。和总体均值的情况比一比，哪些步骤一样，哪些变了？
-</p>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ① 母比率の区間推定                                       -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<p class="sec-desc"> 每次试验只有成功、失败两种结果。<b>样本比例 p̂ = x/n</b> 是计算的起点。在独立试验中，如果预期成功和失败的次数都足够多，就可以用正态分布近似样本比例的分布。<br/> 依次试试 <b>① 区间估计</b> → <b>② 单样本检验</b> → <b>③ 双样本检验</b> 。和总体均值的情况比一比，哪些步骤一样，哪些变了？ </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
@@ -139,63 +134,74 @@
 <li><b>步骤 4：</b> 在10人中，有9人同意，只有1人不同意。需要注意正则近似的相关问题。</li>
 </ol>
 </div>
-<!-- @panel:proptest_ci -->
 <div class="panel">
 <h3 class="cy-head">▶ ①总体比例的区间估计</h3>
 <div class="controls">
-<div class="ctrl"><label><span>样本量 n</span> = <span class="val" id="ptCiNVal">15</span></label>
+<div class="ctrl">
+<label><span>样本量 n</span> = <span class="val" id="ptCiNVal">15</span></label>
 <input aria-label="样本量 n" id="ptCiN" max="200" min="10" step="1" type="range" value="15"/>
 </div>
-<div class="ctrl"><label for="ptCiX"><span>赞成的人数</span> = <span class="val" id="ptCiXVal">8</span></label>
+<div class="ctrl">
+<label for="ptCiX"><span>赞成的人数</span> = <span class="val" id="ptCiXVal">8</span></label>
 <input id="ptCiX" max="15" min="0" step="1" type="range" value="8"/>
 </div>
-<div class="ctrl"><label><span>置信水平</span></label>
+<div class="ctrl">
+<label><span>置信水平</span></label>
 <select aria-label="置信水平" id="ptCiLvl">
-<option data-en="90%" data-ja="90%" value="90">90%</option>
-<option data-en="95%" data-ja="95%" selected="" value="95">95%</option>
-<option data-en="99%" data-ja="99%" value="99">99%</option>
+<option value="90">90%</option>
+<option selected="" value="95">95%</option>
+<option value="99">99%</option>
 </select>
 </div>
 </div>
 <p class="lesson-result" id="ptCiPVal"><span>15人中有8人（53.3%）</span></p>
 <canvas aria-busy="true" aria-label="总体比例的置信区间的可视化。可以互动地查看以样本比例为中心的置信区间如何扩展。" class="canvas-aspect-16-9" id="ptCiCanvas"></canvas>
 <div class="info">
-<div><span>标准误 SE</span><strong id="ptCiSE">—</strong></div>
-<div><span>置信区间 下限</span><strong id="ptCiLo">—</strong></div>
-<div><span>置信区间 上限</span><strong id="ptCiHi">—</strong></div>
-<div><span>误差幅度 E</span><strong id="ptCiMoe">—</strong></div>
+<div>
+<span>标准误 SE</span>
+<strong id="ptCiSE">—</strong>
+</div>
+<div>
+<span>置信区间 下限</span>
+<strong id="ptCiLo">—</strong>
+</div>
+<div>
+<span>置信区间 上限</span>
+<strong id="ptCiHi">—</strong>
+</div>
+<div>
+<span>误差幅度 E</span>
+<strong id="ptCiMoe">—</strong>
+</div>
 </div>
 <p class="lesson-result" id="ptCiApprox"></p>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="总体比例的区间估计"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ①-b 信頼区間シミュレーション                               -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>模拟——确认“95%”的含义</b>
-<p>“95%置信区间究竟意味着什么？”──这是最容易产生困惑的地方。答案就是：“如果多次进行相同的调查，大约95%的区间能够准确反映总体比例。”<br/>
-点击“Run”并尝试200次，就可以确认这个“95%”是否真实。</p>
+<p>“95%置信区间究竟意味着什么？”──这是最容易产生困惑的地方。答案就是：“如果多次进行相同的调查，大约95%的区间能够准确反映总体比例。”<br/> 点击“Run”并尝试200次，就可以确认这个“95%”是否真实。</p>
 </div>
-<!-- @panel:proptest_sim -->
 <div class="panel lesson-panel proportion-sim">
 <h3 class="cy-head">▶ ①-b 置信区间模拟</h3>
 <div class="controls">
-<div class="ctrl"><label><span>总体比例 p（真实值）</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
+<div class="ctrl">
+<label><span>总体比例 p（真实值）</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
 <input aria-label="真实比例 p" id="ptCiSimP" max="0.95" min="0.05" step="0.01" type="range" value="0.50"/>
 </div>
-<div class="ctrl"><label><span>样本量 n</span> = <span class="val" id="ptCiSimNVal">30</span></label>
+<div class="ctrl">
+<label><span>样本量 n</span> = <span class="val" id="ptCiSimNVal">30</span></label>
 <input aria-label="样本量 n" id="ptCiSimN" max="200" min="10" step="1" type="range" value="30"/>
 </div>
-<div class="ctrl"><label><span>置信水平</span></label>
+<div class="ctrl">
+<label><span>置信水平</span></label>
 <select aria-label="置信水平" id="ptCiSimLvl">
-<option data-en="90%" data-ja="90%" value="90">90%</option>
-<option data-en="95%" data-ja="95%" selected="" value="95">95%</option>
-<option data-en="99%" data-ja="99%" value="99">99%</option>
+<option value="90">90%</option>
+<option selected="" value="95">95%</option>
+<option value="99">99%</option>
 </select>
 </div>
 </div>
@@ -210,15 +216,17 @@
 </div>
 <output class="lesson-result" for="ptCiInspect" id="ptCiDetail"></output>
 <div class="info">
-<div><span>生成数</span><strong id="ptCiSimMade">0</strong></div>
-<div><span>覆盖率</span><strong id="ptCiSimCov">—</strong></div>
+<div>
+<span>生成数</span>
+<strong id="ptCiSimMade">0</strong>
+</div>
+<div>
+<span>覆盖率</span>
+<strong id="ptCiSimCov">—</strong>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ② 母比率の検定（1標本z検定）                              -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+</div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南——体验比率检验</b>
@@ -229,50 +237,59 @@
 <li><b>步骤 4：</b> 检验类型选择“右侧” → 只询问“是否大于50%”的单侧检验。p值为一半。</li>
 </ol>
 </div>
-<!-- @panel:proptest_test -->
 <div class="panel">
 <h3 class="cy-head">▶ ② 总体比例检验（单样本 z 检验）</h3>
-<p class="sec-desc sec-desc--tight">
-    与总体均值的检验过程相同。只需提出原假设 H₀: p = p₀，然后查看从样本计算出的 z 值是否落在拒绝域内。<br/>
-    只要掌握标准误的公式为 √(p₀(1−p₀)/n)，就不会再迷茫了。
-  </p>
+<p class="sec-desc sec-desc--tight"> 与总体均值的检验过程相同。只需提出原假设 H₀: p = p₀，然后查看从样本计算出的 z 值是否落在拒绝域内。<br/> 只要掌握标准误的公式为 √(p₀(1−p₀)/n)，就不会再迷茫了。 </p>
 <div class="controls">
-<div class="ctrl"><label><span>样本量 n</span> = <span class="val" id="ptTNVal">100</span></label>
+<div class="ctrl">
+<label><span>样本量 n</span> = <span class="val" id="ptTNVal">100</span></label>
 <input aria-label="样本量 n" id="ptTN" max="1000" min="10" step="1" type="range" value="100"/>
 </div>
-<div class="ctrl"><label><span>样本比例 p̂</span> = <span class="val" id="ptTPVal">0.60</span></label>
+<div class="ctrl">
+<label><span>样本比例 p̂</span> = <span class="val" id="ptTPVal">0.60</span></label>
 <input aria-label="样本比例" id="ptTP" max="0.99" min="0.01" step="0.01" type="range" value="0.60"/>
 </div>
-<div class="ctrl"><label><span>原假设 p₀</span> = <span class="val" id="ptTP0Val">0.50</span></label>
+<div class="ctrl">
+<label><span>原假设 p₀</span> = <span class="val" id="ptTP0Val">0.50</span></label>
 <input aria-label="原假设比例 p₀" id="ptTP0" max="0.99" min="0.01" step="0.01" type="range" value="0.50"/>
 </div>
-<div class="ctrl"><label><span>显著性水平 α</span> = <span class="val" id="ptTAVal">0.050</span></label>
+<div class="ctrl">
+<label><span>显著性水平 α</span> = <span class="val" id="ptTAVal">0.050</span></label>
 <input aria-label="显著性水平 α" id="ptTA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
 </div>
-<div class="ctrl"><label><span>检验类型</span></label>
+<div class="ctrl">
+<label><span>检验类型</span></label>
 <select aria-label="检验类型" id="ptTType">
-<option data-en="Two-sided" data-ja="双侧" value="two">双侧</option>
-<option data-en="Right" data-ja="右侧" value="right">右侧</option>
-<option data-en="Left" data-ja="左侧" value="left">左侧</option>
+<option value="two">双侧</option>
+<option value="right">右侧</option>
+<option value="left">左侧</option>
 </select>
 </div>
 </div>
 <canvas aria-busy="true" aria-label="总体比例检验的可视化功能。可以互动式地查看检验统计量z与拒绝域之间的关系。" height="260" id="ptTestCanvas"></canvas>
 <div class="info">
-<div><span>检验统计量 z</span><strong id="ptTZstat">—</strong></div>
-<div><span>临界值</span><strong id="ptTCrit">—</strong></div>
-<div><span>p值</span><strong id="ptTPval">—</strong></div>
-<div><span>判定</span><strong id="ptTDecision">—</strong></div>
+<div>
+<span>检验统计量 z</span>
+<strong id="ptTZstat">—</strong>
+</div>
+<div>
+<span>临界值</span>
+<strong id="ptTCrit">—</strong>
+</div>
+<div>
+<span>p值</span>
+<strong id="ptTPval">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="ptTDecision">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptTestCanvas" data-title="总体比例检验"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ③ 2つの母比率の差の検定                                   -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 比较两组的比例</b>
@@ -283,96 +300,86 @@
 <li><b>步骤 4：</b> 设 n₁=50，n₂=200，呈非对称状态 → 较小的n值成为精度上的瓶颈。</li>
 </ol>
 </div>
-<!-- @panel:proptest_two -->
 <div class="panel">
 <h3 class="cy-head">▶ ③ 两个总体比例之差的检验</h3>
-<p class="sec-desc sec-desc--tight">
-    “药物A和药物B，哪种更有效？”“广告A与B，点击率有差异吗？”——这就是用于两组比较的检验。<br/>
-    假设H₀：p₁ = p₂<b>泳池比例</b>关键在于创建相同的SE。只要抓住这一点，就能与一个样本一致。
-  </p>
+<p class="sec-desc sec-desc--tight"> “药物A和药物B，哪种更有效？”“广告A与B，点击率有差异吗？”——这就是用于两组比较的检验。<br/> 假设H₀：p₁ = p₂<b>泳池比例</b>关键在于创建相同的SE。只要抓住这一点，就能与一个样本一致。 </p>
 <div class="controls">
-<div class="ctrl"><label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
+<div class="ctrl">
+<label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
 <input aria-label="样本量 n₁" id="ptTwoN1" max="500" min="10" step="1" type="range" value="100"/>
 </div>
-<div class="ctrl"><label>p̂₁ = <span class="val" id="ptTwoP1Val">0.60</span></label>
+<div class="ctrl">
+<label>p̂₁ = <span class="val" id="ptTwoP1Val">0.60</span></label>
 <input aria-label="样本比例 p₁" id="ptTwoP1" max="0.99" min="0.01" step="0.01" type="range" value="0.60"/>
 </div>
-<div class="ctrl"><label>n₂ = <span class="val" id="ptTwoN2Val">100</span></label>
+<div class="ctrl">
+<label>n₂ = <span class="val" id="ptTwoN2Val">100</span></label>
 <input aria-label="样本量 n₂" id="ptTwoN2" max="500" min="10" step="1" type="range" value="100"/>
 </div>
-<div class="ctrl"><label>p̂₂ = <span class="val" id="ptTwoP2Val">0.45</span></label>
+<div class="ctrl">
+<label>p̂₂ = <span class="val" id="ptTwoP2Val">0.45</span></label>
 <input aria-label="样本比例 p₂" id="ptTwoP2" max="0.99" min="0.01" step="0.01" type="range" value="0.45"/>
 </div>
-<div class="ctrl"><label><span>显著性水平 α</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
+<div class="ctrl">
+<label><span>显著性水平 α</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
 <input aria-label="显著性水平 α" id="ptTwoA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
 </div>
-<div class="ctrl"><label><span>检验类型</span></label>
+<div class="ctrl">
+<label><span>检验类型</span></label>
 <select aria-label="检验类型" id="ptTwoType">
-<option data-en="Two-sided" data-ja="双侧" value="two">双侧</option>
-<option data-en="Right" data-ja="右侧" value="right">右侧</option>
-<option data-en="Left" data-ja="左侧" value="left">左侧</option>
+<option value="two">双侧</option>
+<option value="right">右侧</option>
+<option value="left">左侧</option>
 </select>
 </div>
 </div>
 <canvas aria-busy="true" aria-label="对两个总体比例的差值进行检验。根据两组的样本比例计算z值，并可视化其与拒绝域的关系。" height="260" id="ptTwoCanvas"></canvas>
 <div class="info">
-<div><span>泳池比例 p̂</span><strong id="ptTwoPool">—</strong></div>
-<div><span>检验统计量 z</span><strong id="ptTwoZstat">—</strong></div>
-<div><span>p值</span><strong id="ptTwoPval">—</strong></div>
-<div><span>判定</span><strong id="ptTwoDecision">—</strong></div>
+<div>
+<span>泳池比例 p̂</span>
+<strong id="ptTwoPool">—</strong>
+</div>
+<div>
+<span>检验统计量 z</span>
+<strong id="ptTwoZstat">—</strong>
+</div>
+<div>
+<span>p值</span>
+<strong id="ptTwoPval">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="ptTwoDecision">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptTwoCanvas" data-title="两个总体比例之差的检验"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- 解説セクション                                                  -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- @panel:proptest_text -->
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
-<p class="star-note">
-<b class="star-note__title">★ 通过推定和检验，SE的内容会有所不同</b><br/>
-<b>根据假设，SE = √(p̂(1−p̂)/n)；在检验中，SE = √(p₀(1−p₀)/n)。</b> 即使是相同的“比率的 SE”这一名称，<b>推测是样本的世界</b>（以手头的数据为基准）<b>检验就是H₀的世界</b>以（假设的总体比例作为基准）为基准。对比下面前两式的分母，只有这一项不同。
-</p>
+<p class="star-note"> <b class="star-note__title">★ 通过推定和检验，SE的内容会有所不同</b><br/> <b>根据假设，SE = √(p̂(1−p̂)/n)；在检验中，SE = √(p₀(1−p₀)/n)。</b> 即使是相同的“比率的 SE”这一名称，<b>推测是样本的世界</b>（以手头的数据为基准）<b>检验就是H₀的世界</b>以（假设的总体比例作为基准）为基准。对比下面前两式的分母，只有这一项不同。 </p>
 <h4 class="h4-cyan">总体比例的区间估计（Wald型置信区间）</h4>
 <div class="formula" data-tex="\hat{p} \;\pm\; z_{\alpha/2}\,\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mtext>  </mtext><mo>±</mo><mtext>  </mtext><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mtext> </mtext><msqrt><mfrac><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\hat{p} \;\pm\; z_{\alpha/2}\,\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}</annotation></semantics></math></div>
-<p>
-・p̂ = x/n：样本比例（n人中x人“成功”）<br/>
-・z<sub>α/2</sub>：标准正态分布的右上α/2区域。α为<b>显著性水平</b>（＝“超出置信区间的概率”）。若为95%置信区间，则α=0.05，z值为<sub>0.025</sub>=1.96<br/>
-・√(p̂(1−p̂)/n)：<b>样本比例的标准误</b>。与平均值的标准误 SE = σ/√n类似，但方差由 p(1−p)决定，这是比例的特征所在
-</p>
+<p> ・p̂ = x/n：样本比例（n人中x人“成功”）<br/> ・z<sub>α/2</sub>：标准正态分布的右上α/2区域。α为<b>显著性水平</b>（＝“超出置信区间的概率”）。若为95%置信区间，则α=0.05，z值为<sub>0.025</sub>=1.96<br/> ・√(p̂(1−p̂)/n)：<b>样本比例的标准误</b>。与平均值的标准误 SE = σ/√n类似，但方差由 p(1−p)决定，这是比例的特征所在 </p>
 <h4 class="h4-cyan">总体比例的检验（1样本z检验）</h4>
 <div class="formula" data-tex="z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0\,(1-p_0)}{n}}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mfrac><mrow><msub><mi>p</mi><mn>0</mn></msub><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0\,(1-p_0)}{n}}}</annotation></semantics></math></div>
-<p>
-· p₀ 是原假设给出的总体比例。例如，假设比例为 50%，就取 p₀ = 0.5。<br/>
-・分母的SE是 <b>使用 p₀</b>（不是基于推测，而是进行检验，因此以H₀的世界为基准）<br/>
-・利用该z值遵循标准正态分布这一特性来计算p值
-</p>
+<p> · p₀ 是原假设给出的总体比例。例如，假设比例为 50%，就取 p₀ = 0.5。<br/> ・分母的SE是 <b>使用 p₀</b>（不是基于推测，而是进行检验，因此以H₀的世界为基准）<br/> ・利用该z值遵循标准正态分布这一特性来计算p值 </p>
 <h4 class="h4-cyan">两个总体比例之差的检验</h4>
 <div class="formula" data-tex="z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}\,(1-\hat{p})\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}\,,\quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mn>2</mn></msub></mrow><msqrt><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}\,(1-\hat{p})\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}\,,\quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}</annotation></semantics></math></div>
-<p>
-・p̂：<b>泳池比例</b>（将两个组合并后的总体比例）。H₀：在p₁ = p₂的情况下，两个组的总体比例应该是相同的，因此会进行合并后估计。<br/>
-・分母为“差异标准误”。通过1/n₁ + 1/n₂这一表达式，可知样本量越小，就更容易出现瓶颈问题。
-</p>
+<p> ・p̂：<b>泳池比例</b>（将两个组合并后的总体比例）。H₀：在p₁ = p₂的情况下，两个组的总体比例应该是相同的，因此会进行合并后估计。<br/> ・分母为“差异标准误”。通过1/n₁ + 1/n₂这一表达式，可知样本量越小，就更容易出现瓶颈问题。 </p>
 </div>
 <div class="detail-section">
 <h3>// 正态近似条件——何时可以使用这种方法</h3>
-<p>
-比率的z检验与置信区间都是基于“样本比率p̂服从正态分布”这一前提而建立的。<br/>
-这种近似成立的依据是：
-</p>
+<p> 比率的z检验与置信区间都是基于“样本比率p̂服从正态分布”这一前提而建立的。<br/> 这种近似成立的依据是： </p>
 <ul>
 <li><b>np ≥ 5</b> 以及 <b>n(1−p) ≥ 5</b>（检验中会使用 p₀）</li>
 <li>从直觉上来说，“成功或失败都可能会发生5次以上”</li>
 <li>当p接近0或1时，分布会变得不对称，正则近似也会失效。</li>
 </ul>
-<p>
-不符合条件时，<b>二项检验（精确二项检验）</b>使用它，或者增加 n 值再重新生成。<br/>
-在上面的①图表中，当n变小或p̂接近0.01时，就会出现⚠警告。
-</p>
+<p> 不符合条件时，<b>二项检验（精确二项检验）</b>使用它，或者增加 n 值再重新生成。<br/> 在上面的①图表中，当n变小或p̂接近0.01时，就会出现⚠警告。 </p>
 </div>
 <div class="detail-section">
 <h3>// 什么时候做估计，什么时候做检验？</h3>
@@ -381,9 +388,7 @@
 <li><b>检验</b>：“总体比例与p₀不同吗？”对于此问题，希望以YES/NO的形式回答 → 以p值进行判定</li>
 <li>两者是表里一体：<b>95%置信区间不包含p₀ ⟺ 在显著性水平α=0.05下拒绝H₀</b></li>
 </ul>
-<p>
-通过让①和②相互关联来确认这一对应关系，可以明显看到两者在表达相同的内容。当使用相同的n和p̂时，如果①的CI中不包含p₀，那么②就会被拒绝。
-</p>
+<p> 通过让①和②相互关联来确认这一对应关系，可以明显看到两者在表达相同的内容。当使用相同的n和p̂时，如果①的CI中不包含p₀，那么②就会被拒绝。 </p>
 </div>
 <div class="misconception-box">
 <h3>// 常见的误解</h3>
@@ -420,8 +425,7 @@
 <li><a href="/zh/topics/chitest.html">卡方检验</a> — 2个样本比例的z²值，与2×2独立性检验的χ²值相同；比例检验与卡方检验是相互关联的。</li>
 <li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 即使进行比率检验，α、β、检验功效的框架依然保持不变，符合2×2错误模型。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/error_types.html">
 <span aria-hidden="true" class="fr-icon">⚠️</span>
@@ -433,7 +437,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>进入一个不知道σ的世界 <span class="story-arrow">▸</span> <a href="/zh/topics/dists.html">I6 t・χ²・F</a></div>
 </section>
 </main>

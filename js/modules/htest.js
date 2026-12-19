@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: 5) HYPOTHESIS TEST
-import { $, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, isEn, makeAxisMap } from '../utils.js';
+import { lessonText, $, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap } from '../utils.js';
 
 export function initHtest(){
   if(!document.getElementById('testCanvas')) return;
@@ -44,7 +43,7 @@ export function initHtest(){
     // annotation: rejection region labels
     const greekFont10='bold 10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
     ctx.fillStyle=withAlpha(tc.magenta,.85);ctx.font=greekFont10;
-    const rejLabel=isEn()?'Reject H₀':localize('棄却域', "拒绝域", "拒絕域");
+    const rejLabel=lessonText('test', 'region');
     if(w>=520 && t==='two'){
       ctx.fillText(rejLabel,xToPx(-4.3),h-28);
       ctx.fillText(rejLabel,xToPx(2.6),h-28);
@@ -123,7 +122,7 @@ export function initHtest(){
     $('tCrit').textContent=(t==='two'?'±':'')+crit.toFixed(3);
     $('tPval').textContent=pval.toFixed(4);
     $('tPval').style.color=pval<parseFloat(a.value)?'var(--magenta)':'var(--green)';
-    $('tDecision').textContent=(isEn())?(reject?'Reject H₀':'Fail to reject H₀'):(reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 棄却できず', "未能拒绝 H₀", "未能拒絕 H₀"));
+    $('tDecision').textContent=reject ? lessonText('test', 'reject') : lessonText('test', 'retain');
     $('tDecision').style.color=reject?'var(--magenta)':'var(--green)';
 
     // axis

@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/morep.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/morep.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/morep.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,7 +117,8 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">二項分配、卜瓦松分配與指數分配</a></h1>
 <p class="topic-lead">成功次數、事件次數、等待時間。看似不同的三個分配，在改變 n 和 p 的值後，會匯聚成一條統一的曲線。</p>
-<section class="reveal in" id="morep">
+<section class="reveal in" data-messages='{"dragN":"拖曳調整 n / Shift + 拖曳調整 p","approx":"≈ 常態近似","dragRate":"拖曳調整 λ","remaining":"剩餘時間","soon":"“快來了！”","constant":"形狀始終相同","mean":"平均數 ","minutes":"分鐘"}' id="morep">
+
 <div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
 <h2 class="sec-title">二項分配、卜瓦松分配與指數分配 <span class="sec-sub">— 怎樣描述事件次數和等待時間？</span></h2>
 <div class="story-bridge">常態分配連續而對稱，現實中的資料卻常常是另一副模樣。拋硬幣數的是正面次數，商店數的是客流量，排隊時在意的是還要等多久。下面這<span class="next">三種分配</span>，各自能解釋什麼？</div>
@@ -131,37 +132,32 @@
 <li><b>步驟 3：</b> 保持 n 較大、p 較小的狀態 → 可以看到逐漸向卜瓦松分配收斂的過程。</li>
 </ol>
 </div>
-<!-- @panel:morep_binom -->
 <div class="panel">
+
 <div class="panel-title">二項分配 B(n, p)</div>
 <div class="use-case">什麼時候用？比如拋 10 次硬幣，正面朝上幾次？抽查 100 件產品，有幾件不合格？</div>
 <canvas aria-busy="true" aria-label="二項分配模擬" height="180" id="binomCanvas"></canvas>
 <div class="controls">
-<div class="ctrl"><label>試驗次數 n</label><input aria-label="試驗次數 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
-<span class="val" id="binomNVal">20</span></div>
-<div class="ctrl"><label>成功機率 p</label><input aria-label="成功機率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
-<span class="val" id="binomPVal">0.35</span></div>
+<div class="ctrl">
+<label>試驗次數 n</label>
+<input aria-label="試驗次數 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
+<span class="val" id="binomNVal">20</span>
+</div>
+<div class="ctrl">
+<label>成功機率 p</label>
+<input aria-label="成功機率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
+<span class="val" id="binomPVal">0.35</span>
+</div>
 </div>
 <div class="sec-bridge">當 n → ∞ 且 np → λ 時，二項式趨近於卜瓦松分配。</div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:morep_detail_binom -->
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}</annotation></semantics></math></div>
-<p><b>以具體例子來說明（拋10次硬幣，出現3次正面的機率）</b><br/>
-・當p=0.5, n=10, k=3時——<br/>
-· p³ = 0.5³：指定的 3 次都出現正面的機率<br/>
-・(1−p)⁷ = 0.5⁷：「剩餘7次全部為反面」的機率<br/>
-· 把兩者相乘，就能算出「正正正反反反反反反反」這種<b>指定順序</b>出現的機率。<br/>
-· 不過，恰好出現 3 次正面的順序還有很多種（如正、反、正、反、反……），共有 ₁₀C₃ = 120 種。<br/>
-・因此，P(X=3) = 120 × 0.5³ × 0.5⁷ ≈ 0.117</p>
-<p><b>記住它會有好處的性質</b><br/>
-・平均數 = np（10次×0.5 = 5次，按直覺判斷）<br/>
-・變異數 = np(1−p)。當p=0.5時，變異數最大 ← 最難以理解的結果出現在各佔一半的情況中</p>
+<p><b>以具體例子來說明（拋10次硬幣，出現3次正面的機率）</b><br/> ・當p=0.5, n=10, k=3時——<br/> · p³ = 0.5³：指定的 3 次都出現正面的機率<br/> ・(1−p)⁷ = 0.5⁷：「剩餘7次全部為反面」的機率<br/> · 把兩者相乘，就能算出「正正正反反反反反反反」這種<b>指定順序</b>出現的機率。<br/> · 不過，恰好出現 3 次正面的順序還有很多種（如正、反、正、反、反……），共有 ₁₀C₃ = 120 種。<br/> ・因此，P(X=3) = 120 × 0.5³ × 0.5⁷ ≈ 0.117</p>
+<p><b>記住它會有好處的性質</b><br/> ・平均數 = np（10次×0.5 = 5次，按直覺判斷）<br/> ・變異數 = np(1−p)。當p=0.5時，變異數最大 ← 最難以理解的結果出現在各佔一半的情況中</p>
 </div>
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 卜瓦松分配</b>
@@ -169,37 +165,30 @@
 <li><b>步驟 1：</b> λ=1時呈向零方向集中的急降狀態；λ=5時則接近貝爾型形態。</li>
 <li><b>步驟 2：</b> 把 λ 調到 <b>20</b> 直至如此 → 與常態分配的貝爾曲線極為相似（中央極限定理的預兆）。</li>
 <li><b>步驟 3：</b> λ既是平均數，也是變異數。當λ=3時，可查看圖表左上方的「E[X] = Var[X] = λ = 3.00」這一結果。</li>
+
 </ol>
 </div>
-<!-- @panel:morep_poisson -->
 <div class="panel">
+
 <div class="panel-title">卜瓦松分配 Poisson(λ)</div>
 <div class="use-case">什麼時候使用？ → 每小時到呼叫中心打的電話數量，以及一天內的交通事故數量</div>
 <canvas aria-busy="true" aria-label="卜瓦松分配模擬" height="180" id="poissonCanvas"></canvas>
 <div class="controls">
-<div class="ctrl"><label>發生率 λ</label><input aria-label="發生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
-<span class="val" id="poisLVal">3</span></div>
+<div class="ctrl">
+<label>發生率 λ</label>
+<input aria-label="發生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
+<span class="val" id="poisLVal">3</span>
+</div>
 </div>
 <div class="sec-bridge">當λ值變大時，卜瓦松分配會趨近於常態分配。</div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:morep_detail_poisson -->
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}</annotation></semantics></math></div>
-<p><b>以具體例子來說明（每小時平均有3封郵件。收到5封郵件的機率是多少？）</b><br/>
-・當λ=3，k=5時——<br/>
-・λ⁵ = 3⁵ = 243：「5件的力量」（λ越大，力量越多）<br/>
-・e⁻³ ≈ 0.050：以「沒有一件來到的機率」作為標準。λ值越大，該數值就越小。<br/>
-・5! = 120：不區分5個事件的排列順序 ← 不關心郵件A先還是B先<br/>
-・P(X=5) = 243 × 0.050 / 120 ≈ 0.101</p>
-<p><b>與二項分配的關係 ← 這裡需要重點說明</b><br/>
-・若將二項分配中的 n 值設定得過大，而 p 值設定得過小，從而保持 np=λ，則就會轉化為卜瓦松分配<br/>
-・在上面的模擬中，設 n=50，p=0.06。此時模型形狀與λ=3的卜瓦松模型幾乎相同。<br/>
-・最大特點：<b>平均數 = 變異數 = λ</b>如果將卜瓦松模型應用於無法成立的資料上，就會失敗。</p>
+<p><b>以具體例子來說明（每小時平均有3封郵件。收到5封郵件的機率是多少？）</b><br/> ・當λ=3，k=5時——<br/> ・λ⁵ = 3⁵ = 243：「5件的力量」（λ越大，力量越多）<br/> ・e⁻³ ≈ 0.050：以「沒有一件來到的機率」作為標準。λ值越大，該數值就越小。<br/> ・5! = 120：不區分5個事件的排列順序 ← 不關心郵件A先還是B先<br/> ・P(X=5) = 243 × 0.050 / 120 ≈ 0.101</p>
+<p><b>與二項分配的關係 ← 這裡需要重點說明</b><br/> ・若將二項分配中的 n 值設定得過大，而 p 值設定得過小，從而保持 np=λ，則就會轉化為卜瓦松分配<br/> ・在上面的模擬中，設 n=50，p=0.06。此時模型形狀與λ=3的卜瓦松模型幾乎相同。<br/> ・最大特點：<b>平均數 = 變異數 = λ</b>如果將卜瓦松模型應用於無法成立的資料上，就會失敗。</p>
 </div>
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 指數分配</b>
@@ -207,39 +196,33 @@
 <li><b>步驟 1：</b> λ=1 → 平均等待時間為1。λ=2 → 平均為0.5。λ值越大，則「會立即起床」。</li>
 <li><b>步驟 2：</b> 把 λ 調到 0.1，右尾拉得很長。這就是很少發生的事件所對應的等待時間分配。</li>
 <li><b>步驟 3：</b> 無記憶性：再等10分鐘，還需要等多少時間，就和剛來的人一樣。</li>
+
 </ol>
 </div>
-<!-- @panel:morep_exp -->
 <div class="panel">
+
 <div class="panel-title">指數分配 Exp(λ) — 等待時間</div>
 <div class="use-case">什麼時候用？ → 在下一通電話到來之前的等待時間，以及燈泡耗盡前的使用壽命。</div>
 <canvas aria-busy="true" aria-label="指數分配的機率密度函數" height="180" id="expCanvas"></canvas>
 <div class="controls">
-<div class="ctrl"><label>發生率 λ</label><input aria-label="發生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
-<span class="val" id="expLVal">1</span></div>
+<div class="ctrl">
+<label>發生率 λ</label>
+<input aria-label="發生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
+<span class="val" id="expLVal">1</span>
+</div>
 </div>
 <div class="sec-bridge">無記憶性：即使等待10分鐘，還需要等待多少時間，則取決於當前的人。過去的等待時間不會影響未來。</div>
 </div>
-<!-- /@panel -->
+
 </div>
-<!-- @panel:morep_text -->
+
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>x</mi></mrow></msup><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}</annotation></semantics></math></div>
-<p><b>以具體例子來說明（平均每5分鐘有一輛公交車經過。等待10分鐘以上的機率是多少？）</b><br/>
-・當λ=1/5（每分0.2根）、t=10時——<br/>
-・P(X &gt; 10) = e⁻⁰·²×¹⁰ = e⁻² ≈ 0.135 → 約13.5%<br/>
-・右側的式子表示「需要等待 t 分鐘以上的機率」。t 越大，該機率就越快趨近於零。</p>
-<p><b>卜瓦松分配與這一現象之間的對立關係</b><br/>
-・卜瓦松指的是「在固定時間內出現的次數」（次數的分配）<br/>
-・指數分配表示「再出現前需要等待多少分鐘」（時間的分配）<br/>
-・只是將相同的λ以「次數」還是「等待時間」來看待，這兩種方式之間的區別而已</p>
-<p><b>無記憶性 ← 這是指數分配最顯著的特徵</b><br/>
-・即使已經等待了10分鐘，從一開始就計算「在5分鐘內到達的機率」也是一樣的。<br/>
-・「已經等了這麼久，應該快到了」這種說法並不適用<br/>
-・實際上，只有「發生率不隨時間而變化」的情況才會如此（例如：放射性衰變）。<br/>
-· 公交車和列車通常按時刻表執行，等待時間並不具有無記憶性。<br/>
-· 如果班車準點，等得越久，離下一班就越近。此時已經等了多久會影響剩餘等待時間的分配。</p>
+<p><b>以具體例子來說明（平均每5分鐘有一輛公交車經過。等待10分鐘以上的機率是多少？）</b><br/> ・當λ=1/5（每分0.2根）、t=10時——<br/> ・P(X &gt; 10) = e⁻⁰·²×¹⁰ = e⁻² ≈ 0.135 → 約13.5%<br/> ・右側的式子表示「需要等待 t 分鐘以上的機率」。t 越大，該機率就越快趨近於零。</p>
+<p><b>卜瓦松分配與這一現象之間的對立關係</b><br/> ・卜瓦松指的是「在固定時間內出現的次數」（次數的分配）<br/> ・指數分配表示「再出現前需要等待多少分鐘」（時間的分配）<br/> ・只是將相同的λ以「次數」還是「等待時間」來看待，這兩種方式之間的區別而已</p>
+<p><b>無記憶性 ← 這是指數分配最顯著的特徵</b><br/> ・即使已經等待了10分鐘，從一開始就計算「在5分鐘內到達的機率」也是一樣的。<br/> ・「已經等了這麼久，應該快到了」這種說法並不適用<br/> ・實際上，只有「發生率不隨時間而變化」的情況才會如此（例如：放射性衰變）。<br/> · 公交車和列車通常按時刻表執行，等待時間並不具有無記憶性。<br/> · 如果班車準點，等得越久，離下一班就越近。此時已經等了多久會影響剩餘等待時間的分配。</p>
 </div>
 <div class="detail-section">
 <h3>// 三種分配的關聯——如果各自獨立學習的話就太可惜了</h3>
@@ -286,8 +269,7 @@
 <li><a href="/zh-hant/topics/lln.html">大數法則</a> — 指數分配具有母體平均數，而柯西分配沒有。需要針對每種分配驗證大數法則的條件。</li>
 <li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> ——「至少一人」的額外事件計算開始運作，形成了與直覺相悖的離散機率現象。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
@@ -299,8 +281,7 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
-<!-- @panel:morep_memoryless -->
+
 <div class="panel">
 <div class="panel-title">無記憶性演示——「再等10分鐘」沒有意義嗎？</div>
 <div class="sec-bridge">左側是常態分配的等待時間。等待時間越長，「即將到來」的機率就越高。右側則是指數分配。無論移動t多少，曲線都不會改變——這就是無記憶性。</div>
@@ -317,17 +298,27 @@
 </div>
 </div>
 <div class="controls">
-<div class="ctrl"><label>已等待時間 t</label><input aria-label="已等待的時間 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/><span class="val" id="memTVal">0</span></div>
-<div class="ctrl"><label>發生率 λ</label><input aria-label="發生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/><span class="val" id="memLVal">0.20</span></div>
+<div class="ctrl">
+<label>已等待時間 t</label>
+<input aria-label="已等待的時間 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/>
+<span class="val" id="memTVal">0</span>
+</div>
+<div class="ctrl">
+<label>發生率 λ</label>
+<input aria-label="發生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/>
+<span class="val" id="memLVal">0.20</span>
 </div>
 </div>
-<!-- /@panel -->
-<!-- @panel:morep_callcenter -->
+</div>
 <div class="panel">
 <div class="panel-title">同樣的現象，三個視角——科爾中心的一小時</div>
 <div class="sec-bridge">可以同時用三種分配來查看「每小時有λ個電話來電」的情況。移動滑桿後三種分配都會發生變化。這種現象在「按次數計算」與「按時間計算」兩種方式下會有差異。</div>
 <div class="controls controls--mb-12">
-<div class="ctrl"><label>每小時平均事件數 λ</label><input aria-label="每小時來電次數 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/><span class="val" id="ccLambdaVal">3.0</span></div>
+<div class="ctrl">
+<label>每小時平均事件數 λ</label>
+<input aria-label="每小時來電次數 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/>
+<span class="val" id="ccLambdaVal">3.0</span>
+</div>
 </div>
 <div class="cc-trio">
 <div class="cc-col">
@@ -347,7 +338,7 @@
 </div>
 </div>
 </div>
-<!-- /@panel -->
+
 <div class="story-next"><span class="lbl">下一節 —</span>取平均數後就會變成常態分配嗎？ <span class="story-arrow">▸</span> <a href="/zh-hant/topics/clt.html">I1 中央極限定理</a></div>
 </section>
 </main>

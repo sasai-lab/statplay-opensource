@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -60,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/chitest.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -96,10 +100,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/chitest.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/chitest.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -118,15 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">卡方检验 — 拟合优度与独立性</a></h1>
 <p class="topic-lead">骰子公正性，以及出身地与血型之间的独立性，都能由同一个公式来解释。它是将观测值与期望值之间的偏差压缩为单个数字的工具。</p>
-<section class="reveal in" id="chitest">
+<section class="reveal in" data-messages='{"distribution":"分布（df={df})","region":"拒绝域","reject":"拒绝 H₀","retain":"不拒绝 H₀","roll":"▶ 自动试验","stop":"■ 停止","editBars":"点击 +1 / Shift + 点击 −1","emptyBars":"点击柱子开始","column1":"第 1 列","column2":"第 2 列","total":"合计","row1":"第 1 行","row2":"第 2 行","editCells":"点击 +1 / Shift + 点击 −1","emptyCells":"点击单元格开始"}' id="chitest">
+
 <div class="sec-tag">I.06 / CHI-SQUARED TEST</div>
 <h2 class="sec-title">卡方检验 <span class="sec-sub">— 将偏差量化为数值</span></h2>
 <div class="story-bridge">前面检验的是均值。可问卷选项、骰子点数，以及是否吸烟和是否患病的组合，都可以按<b>类别</b>统计次数。要衡量实际次数和预期次数相差有多远，可以用 <span class="next">卡方检验</span>。相对于期望频数，偏差越大，χ² 统计量也越大。</div>
-<p class="sec-desc">
-<b>拟合优度检验</b>问的是“观测到的分类频数和理论分布相符吗？”比如，骰子是否公平？<br/>
-<b>独立性检验</b>问的是“两个分类变量是否独立？”计算列联表中各格观测频数与期望频数的差，按 χ² = Σ (O−E)²/E 相加。<br/>
-<span class="text-sub">为什么用E除以？ → “对10人的预期与2人的偏差”和“对1000人的预期与2人的偏差”具有不同的权重。用E除以就能体现这一点。<b>相对性的偏差</b>已经整理好了。<br/>两者都使用遵循χ²分布的统计量，右尾面积即为p值。对于拟合优度，自由度为k−1；对于独立性，则为(r−1)(c−1)。</span>
-</p>
+<p class="sec-desc"> <b>拟合优度检验</b>问的是“观测到的分类频数和理论分布相符吗？”比如，骰子是否公平？<br/> <b>独立性检验</b>问的是“两个分类变量是否独立？”计算列联表中各格观测频数与期望频数的差，按 χ² = Σ (O−E)²/E 相加。<br/> <span class="text-sub">为什么用E除以？ → “对10人的预期与2人的偏差”和“对1000人的预期与2人的偏差”具有不同的权重。用E除以就能体现这一点。<b>相对性的偏差</b>已经整理好了。<br/>两者都使用遵循χ²分布的统计量，右尾面积即为p值。对于拟合优度，自由度为k−1；对于独立性，则为(r−1)(c−1)。</span> </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 拟合优度检验</b>
@@ -134,25 +131,23 @@
 <li><b>步骤 1：</b> “公平的骰子”中，▶ 自动试验 → 即使 n 增加，χ² 和 p 值仍会波动。即使是公平的骰子，也偶尔会出现拒绝的情况。</li>
 <li><b>步骤 2：</b> 切换到“操纵行为”进行自动测试 → χ²值急剧上升，p值低于α值。这就是异常检测的时刻。</li>
 <li><b>步骤 3：</b> 将α值降至0.01后，判断标准就会更严格。哪怕有微小的偏差，也不会被拒绝。</li>
+
 </ol>
 </div>
-<!-- @panel:chitest_gof -->
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ① 拟合优度检验 — 骰子公平吗？</h3>
-<div class="drag-hint drag-hint--tight"><span>🎲 点击左侧的条状条，依次添加一个数值（使用Shift+点击则减1）</span></div>
+<div class="drag-hint drag-hint--tight">
+<span>🎲 点击左侧的条状条，依次添加一个数值（使用Shift+点击则减1）</span>
+</div>
 <div class="controls controls--tight">
 <div class="ctrl">
-<label>
-<span>显著性水平 α</span>
-
-          = <span class="val" id="gofAVal">0.05</span>
-</label>
+<label><span>显著性水平 α</span> = <span class="val" id="gofAVal">0.05</span></label>
 <input aria-label="显著性水平 α" id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
 </div>
 <div class="ctrl ctrl--narrow">
 <select aria-label="骰子类型" class="select-cyan" id="gofDie">
-<option data-en="Fair die" data-ja="公平骰子" value="fair">公平骰子</option>
-<option data-en="Loaded (⚅ heavy)" data-ja="有偏骰子（⚅ 更常出现）" value="loaded">有偏骰子（⚅ 更常出现）</option>
+<option value="fair">公平骰子</option>
+<option value="loaded">有偏骰子（⚅ 更常出现）</option>
 </select>
 </div>
 <button class="btn" id="gofAutoRoll"><span>▶ 自动试验</span></button>
@@ -160,35 +155,39 @@
 </div>
 <canvas aria-busy="true" aria-label="检验的可视化功能。点击即可添加骰子点数，观察χ²统计量的变化。" class="canvas-crosshair" height="300" id="chitestCanvas"></canvas>
 <div class="info">
-<div><span>试验次数 n</span> <strong id="gofN">0</strong></div>
-<div><span>检验统计量 χ²</span> <strong id="gofStat">—</strong></div>
-<div><span>自由度 df</span> <strong id="gofDf">—</strong></div>
-<div><span>p值</span> <strong id="gofP">—</strong></div>
-<div><span>判定</span> <strong id="gofResult">—</strong></div>
+<div>
+<span>试验次数 n</span>
+<strong id="gofN">0</strong>
+</div>
+<div>
+<span>检验统计量 χ²</span>
+<strong id="gofStat">—</strong>
+</div>
+<div>
+<span>自由度 df</span>
+<strong id="gofDf">—</strong>
+</div>
+<div>
+<span>p值</span>
+<strong id="gofP">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="gofResult">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="chitestCanvas" data-title="拟合优度检验"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:chitest_detail_gof -->
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><msub><mi>E</mi><mi>i</mi></msub></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>d</mi><mi>f</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1</annotation></semantics></math></div>
-<p><b>以具体例子来说明（掷了120次骰子）</b><br/>
-・如果是公平的骰子，每个面出现 E=20 次是理所当然的<br/>
-・实际结果：[25, 17, 15, 23, 22, 18]<br/>
-・第1项：(25−20)²/20 = 1.25<br/>
-・第2项：(17−20)²/20 = 0.45 … 将其全部相加 → χ² = 3.80<br/>
-・当df=6−1=5且α=0.05时，临界值为11.07。3.80 &lt; 11.07 → 无法拒绝该假设。这与公正原则不矛盾。</p>
-<p><b>各部件的作用</b><br/>
-・O：观测次数（实际统计的数值）<br/>
-・E：预期度数（如果理论正确，则“应该会如此”的数值）<br/>
-・(O−E)²/E：如果直接计算(O−E)²，那么类别越大，偏差就越大，这不公平。通过E进行除法运算后，就得到了“与预期相对的偏差”这一指标。<br/>
-・将所有类别相加 → 用一个数字就能了解“整体契合度”如何。</p>
+<p><b>以具体例子来说明（掷了120次骰子）</b><br/> ・如果是公平的骰子，每个面出现 E=20 次是理所当然的<br/> ・实际结果：[25, 17, 15, 23, 22, 18]<br/> ・第1项：(25−20)²/20 = 1.25<br/> ・第2项：(17−20)²/20 = 0.45 … 将其全部相加 → χ² = 3.80<br/> ・当df=6−1=5且α=0.05时，临界值为11.07。3.80 &lt; 11.07 → 无法拒绝该假设。这与公正原则不矛盾。</p>
+<p><b>各部件的作用</b><br/> ・O：观测次数（实际统计的数值）<br/> ・E：预期度数（如果理论正确，则“应该会如此”的数值）<br/> ・(O−E)²/E：如果直接计算(O−E)²，那么类别越大，偏差就越大，这不公平。通过E进行除法运算后，就得到了“与预期相对的偏差”这一指标。<br/> ・将所有类别相加 → 用一个数字就能了解“整体契合度”如何。</p>
 </div>
-<!-- /@panel -->
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 独立性检验</b>
@@ -196,51 +195,58 @@
 <li><b>步骤 1：</b> 只需点击左上角的单元格来产生偏差 → χ²值会大幅上升，从而证明独立性被拒绝。</li>
 <li><b>步骤 2：</b> ↺ 重置后均匀点击每个单元格 → χ²值很小。无偏倚 = 独立。</li>
 <li><b>步骤 3：</b> 改变α值，确认“何种程度的偏差会被判定为独立”。</li>
+
 </ol>
 </div>
-<!-- @panel:chitest_ind -->
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ② 独立性检验 — 两个变量是否独立？</h3>
-<div class="drag-hint drag-hint--tight"><span>点击左侧的单元格，观察值加1（使用Shift+点击则减1）。</span></div>
+<div class="drag-hint drag-hint--tight">
+<span>点击左侧的单元格，观察值加1（使用Shift+点击则减1）。</span>
+</div>
 <div class="controls controls--tight">
 <div class="ctrl">
-<label>
-<span>显著性水平 α</span>
-
-          = <span class="val" id="indAVal">0.05</span>
-</label>
+<label><span>显著性水平 α</span> = <span class="val" id="indAVal">0.05</span></label>
 <input aria-label="显著性水平 α" id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
 </div>
 <button class="btn magenta" id="indReset"><span>↺ 重置</span></button>
 </div>
 <canvas aria-busy="true" aria-label="独立检验的可视化。点击单元格以添加观测值，观察χ²统计量的变化。" class="canvas-crosshair" height="300" id="indCanvas"></canvas>
 <div class="info">
-<div><span>总数 n</span> <strong id="indN">0</strong></div>
-<div><span>检验统计量 χ²</span> <strong id="indStat">—</strong></div>
-<div><span>自由度 df</span> <strong id="indDf">—</strong></div>
-<div><span>p值</span> <strong id="indP">—</strong></div>
-<div><span>判定</span> <strong id="indResult">—</strong></div>
+<div>
+<span>总数 n</span>
+<strong id="indN">0</strong>
+</div>
+<div>
+<span>检验统计量 χ²</span>
+<strong id="indStat">—</strong>
+</div>
+<div>
+<span>自由度 df</span>
+<strong id="indDf">—</strong>
+</div>
+<div>
+<span>p值</span>
+<strong id="indP">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="indResult">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="indCanvas" data-title="独立性检验"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:chitest_text -->
+
+
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>d</mi><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)</annotation></semantics></math></div>
-<p><b>以具体案例为例（性别×吸烟的2×2表）</b><br/>
-・200名男性中有60人吸烟，300名女性中有60人吸烟，总计500人。<br/>
-・如果“性别与吸烟无关（独立）”的话，男性吸烟者的预期值是多少？<br/>
-・E = 200×120/500 = 48人 ← 行合计×列合计÷总数<br/>
-・“如果真的是独立组织的话，应该只有48人，但实际上有60人”→这个差距越大，就越说明“并非独立组织”。</p>
-<p><b>自由度 = (r−1)(c−1) 的直觉</b><br/>
-・2×2 表：一旦确定行总和与列总和，一个单元格的值确定后，其余三个单元格也会自动确定 → df=1<br/>
-・3×4 表格：df = 2×3 = 6</p>
-<p><b>注意：如果有很多单元格的期待度数为5以下，</b><br/>
-・χ²近似的精度会下降。作为参考标准，如果“E值低于5的单元格占整体样本的20%以上”，则应使用小频率类型的精确检验（exact test），或者对类别进行整合处理。</p>
+<p><b>以具体案例为例（性别×吸烟的2×2表）</b><br/> ・200名男性中有60人吸烟，300名女性中有60人吸烟，总计500人。<br/> ・如果“性别与吸烟无关（独立）”的话，男性吸烟者的预期值是多少？<br/> ・E = 200×120/500 = 48人 ← 行合计×列合计÷总数<br/> ・“如果真的是独立组织的话，应该只有48人，但实际上有60人”→这个差距越大，就越说明“并非独立组织”。</p>
+<p><b>自由度 = (r−1)(c−1) 的直觉</b><br/> ・2×2 表：一旦确定行总和与列总和，一个单元格的值确定后，其余三个单元格也会自动确定 → df=1<br/> ・3×4 表格：df = 2×3 = 6</p>
+<p><b>注意：如果有很多单元格的期待度数为5以下，</b><br/> ・χ²近似的精度会下降。作为参考标准，如果“E值低于5的单元格占整体样本的20%以上”，则应使用小频率类型的精确检验（exact test），或者对类别进行整合处理。</p>
 </div>
 <div class="detail-section">
 <h3>// 拟合优度检验和独立性检验有什么区别？</h3>
@@ -297,8 +303,7 @@
 <li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 2×2 独立性检验与2个样本的比例检验得出相同的结果，可见χ²与z²之间的过渡现象。</li>
 <li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> — “被观测到的碰撞真的是偶然吗？”这一问题，与通过χ²值来衡量检验值与预期值差异的拟合优度检验这一思路相关。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
@@ -310,7 +315,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>一次性比较3个以上群体 <span class="story-arrow">▸</span> <a href="/zh/topics/anova.html">I8 方差分析（ANOVA）</a></div>
 </section>
 </main>

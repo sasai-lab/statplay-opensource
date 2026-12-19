@@ -156,10 +156,14 @@ js/
     site-shell.js  column-shell.js   Shared navigation, preferences, and column controls
 content/
   topics.json                  Master metadata for all topics & columns (single source of truth)
+  hub.html                     Shared hub with lesson slots in catalog order
+  lessons/<slug>/              One template and four localized copies per experiment
   partials/                     Reusable content blocks injected at build time
     column_header.html         Shared header template for every page
 scripts/
   build_topics.py              Per-topic build (pages + sitemap.xml + robots.txt + sw.js slugs)
+  site_routes.py               Public language URLs, menu destinations and sitemap entries
+  lesson.py                    Shared lesson compiler and translation checks
   build_columns.py             JA / EN multivariate column build
   site_header.py               Shared header assembly from topics.json + template
   bump_version.py              Version bump (package.json + version.js)
@@ -236,9 +240,11 @@ Requires Node >= 20 and Python 3 for builds and SEO checks. Dev dependencies: `e
 
 ### Adding a lesson or column
 
-Register topics, columns, navigation and published experiences in `content/topics.json`. For bilingual content, add both paths and the corresponding HTML. Existing topic-page editorial bodies live in `content/topic_sources/{ja,en}/`; `topics/` and `en/topics/` are generated outputs. A new topic may be bootstrapped from the hub section, but if it has page-only partials, create its editable topic source with the required `@panel` slots before building. A new topic also needs a lazy widget entry in `js/main.js`; `test_catalog_contract.mjs` detects a missing entry.
+Register topics, columns, navigation and published experiences in `content/topics.json`. A new topic also needs a lazy widget entry in `js/main.js`. The public URL map is built by `scripts/site_routes.py`. Each translation keeps its own canonical URL. Light and dark use the same HTML. The privacy pages have language links and stay out of the sitemap.
 
-Source-backed columns declare `styles`, `module`, `body_class` and `source_dependencies` in the catalog. Shared experiment guides come from the hub. Intentional page-specific guides are editable in `content/topic_guide_overrides.json` with a classification and reason; the builder applies both sources to topic pages. Do not edit generated guides in `topics/` directly. Keep shared numerical examples consistent in both languages.
+All 16 experiments use `content/lessons/<slug>/section.html` and four language files. Edit the matching JSON for headings, instructions, labels and runtime messages. The hub source is `content/hub.html`. Keep its lesson slots in catalog order. All four hubs and the 64 individual topic pages are generated files. See [the editing guide](content/lessons/README.md).
+
+Source-backed columns declare `styles`, `module`, `body_class` and `source_dependencies` in the catalog. Common site strings and translated catalog data use `content/zh-Hans.json` and `content/zh-Hant.json`. The guide exceptions file documents why a dedicated lesson differs from its hub.
 
 Run `npm run build` and `npm run ci` before proposing a release. `scripts/public_files.mjs` defines what may enter `dist/`; an unregistered root file stops packaging. CI and deployment both test generated pages. Deployment builds with the production domain before running `verify:built`.
 

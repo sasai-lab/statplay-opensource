@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/clt.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/clt.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/clt.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,7 +117,8 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">動手理解中央極限定理</a></h1>
 <p class="topic-lead">無論原始分配有多麼扭曲，其平均數仍會呈現貝爾形態。這是在其他主題背後反覆出現的核心機制。</p>
-<section class="reveal in" id="clt">
+<section class="reveal in" data-messages='{"average":"{n} 個數求平均","dashed":"虛線為調整前的分配　n = ","oneMean":"{n} 個數的平均數為 {mean}。這個值所在的柱子增加了 1 次。","compare":"兩組各有 3,000 個樣本平均數。用同一刻度比較兩座峰的寬度。","complete":"已得到 3,000 組樣本的平均數。每組只給一根柱子增加 1 次計數。","draws":"從母體中抽到的值","population":"曲線表示原分配，柱子統計每組的第一個值","means":"樣本平均數的分配","bars":"柱子 n = ","dashedLabel":"　虛線 n = ","approximation":"每組得到一個平均數，曲線為常態近似","groups":"試驗次數  ","bin":"此柱 "}' id="clt">
+
 <div class="sec-tag">I.01 / CENTRAL LIMIT THEOREM</div>
 <h2 class="sec-title">中央極限定理 <span class="sec-sub">— 樣本平均數為什麼會接近常態分配？</span></h2>
 <div class="story-bridge">從一個右尾很長的分配裡隨機抽 5 個數。猜猜它們的平均數會落在哪裡？</div>
@@ -131,17 +132,18 @@
 <li>比較每次取 5 個和 30 個的結果。柱子和虛線，哪一個更集中？</li>
 </ol>
 </div>
-<!-- @panel:clt_main -->
 <div class="panel lesson-panel">
 <div class="controls">
-<div class="ctrl"><label><span>原分配</span></label>
+<div class="ctrl">
+<label><span>原分配</span></label>
 <select aria-label="原始分配" id="cltDist">
-<option data-en="Exponential λ=1 (heavy right-skew)" data-ja="指數分配 λ=1（明顯右偏）" selected="" value="exp">指數分配 λ=1（明顯右偏）</option>
-<option data-en="Uniform [0,1] (flat)" data-ja="均勻分配 [0,1]（平坦）" value="uniform">均勻分配 [0,1]（平坦）</option>
-<option data-en="Bimodal (two peaks)" data-ja="雙峰分配（兩個峰）" value="bimodal">雙峰分配（兩個峰）</option>
+<option selected="" value="exp">指數分配 λ=1（明顯右偏）</option>
+<option value="uniform">均勻分配 [0,1]（平坦）</option>
+<option value="bimodal">雙峰分配（兩個峰）</option>
 </select>
 </div>
-<div class="ctrl"><label><span>每次抽取的個數 n</span> = <span class="val" id="cltNVal">5</span></label>
+<div class="ctrl">
+<label><span>每次抽取的個數 n</span> = <span class="val" id="cltNVal">5</span></label>
 <input aria-label="每次抽樣的樣本數 n" id="cltN" max="50" min="1" type="range" value="5"/>
 </div>
 </div>
@@ -154,39 +156,40 @@
 </div>
 <p class="lesson-result" id="cltStory" role="status"></p>
 <div class="info">
-<div><span>試驗次數</span><strong id="cltCount">0</strong></div>
-<div><span>樣本平均數的平均數</span><strong id="cltMean">—</strong></div>
-<div><span>樣本平均數的標準差</span><strong id="cltSD">—</strong></div>
-<div><span>理論SE = σ/√n</span><strong id="cltSE">—</strong></div>
+<div>
+<span>試驗次數</span>
+<strong id="cltCount">0</strong>
+</div>
+<div>
+<span>樣本平均數的平均數</span>
+<strong id="cltMean">—</strong>
+</div>
+<div>
+<span>樣本平均數的標準差</span>
+<strong id="cltSD">—</strong>
+</div>
+<div>
+<span>理論SE = σ/√n</span>
+<strong id="cltSE">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="cltCanvas" data-title="中央極限定理"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:clt_text -->
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mover><mo minsize="3.0em" stretchy="true">→</mo><mpadded lspace="0.3em" width="+0.6em"><mi>d</mi></mpadded></mover><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)</annotation></semantics></math></div>
-<p><b>這個公式所表達的內容（用日語直譯）</b><br/>
-・「n份測試的平均分，除以標準誤，即可得到與真實平均數的差值」<b>點數相互獨立且遵循相同的分配，其變異數為有限且為正。</b>如果 n 很大，則遵循標準常態分配。</p>
-<p><b>各部件的作用</b><br/>
-・X̄ₙ − μ：樣本平均數與真實平均數的差異 ← 原始數值會受到單位或量綱的影響<br/>
-・÷ σ/√n：以標準誤（SE）對偏差進行「標準化」 → 轉換為「偏離標準誤的多少倍」<br/>
-・→d N(0,1)：當n→∞時，該值的分配趨近於標準常態分配</p>
-<p><b>為什麼用這個就能得到信賴區間和檢定結果呢？</b><br/>
-・得益於中央極限定理，可以斷言「X̄ 大致服從 N(μ, σ²/n)」<br/>
-・在獨立的樣本中，SE = σ/√n。如果已知常態母體的σ值，那麼X̄ ± 1.96 SE所包含的比例約為95%。對於其他分配，則可以使用常態近似。<br/>
-・由於存在中央極限定理，檢定的 z = (X̄−μ₀)/(σ/√n) 也可以通過 N(0,1) 分配表來進行判斷<br/>
-・也就是說，中央極限定理證明了「為何可以對樣本平均數進行常態近似」</p>
+<p><b>這個公式所表達的內容（用日語直譯）</b><br/> ・「n份測試的平均分，除以標準誤，即可得到與真實平均數的差值」<b>點數相互獨立且遵循相同的分配，其變異數為有限且為正。</b>如果 n 很大，則遵循標準常態分配。</p>
+<p><b>各部件的作用</b><br/> ・X̄ₙ − μ：樣本平均數與真實平均數的差異 ← 原始數值會受到單位或量綱的影響<br/> ・÷ σ/√n：以標準誤（SE）對偏差進行「標準化」 → 轉換為「偏離標準誤的多少倍」<br/> ・→d N(0,1)：當n→∞時，該值的分配趨近於標準常態分配</p>
+<p><b>為什麼用這個就能得到信賴區間和檢定結果呢？</b><br/> ・得益於中央極限定理，可以斷言「X̄ 大致服從 N(μ, σ²/n)」<br/> ・在獨立的樣本中，SE = σ/√n。如果已知常態母體的σ值，那麼X̄ ± 1.96 SE所包含的比例約為95%。對於其他分配，則可以使用常態近似。<br/> ・由於存在中央極限定理，檢定的 z = (X̄−μ₀)/(σ/√n) 也可以通過 N(0,1) 分配表來進行判斷<br/> ・也就是說，中央極限定理證明了「為何可以對樣本平均數進行常態近似」</p>
 </div>
 <div class="detail-section">
 <h3>// 為什麼取平均後，分配會越來越像常態分配？</h3>
 <p>從直覺上來說——當計算平均數時，那些較大的數值和較小的數值會相互抵消。n個正數和負數的偏差會相互抵消，從而使得極端平均數難以出現。這種「難以出現」的程度，與常態分配的鐘形曲線恰好相符。</p>
-<p>通過上面的模擬來驗證一下：<br/>
-・選擇指數分配（向右偏態），n=5 → 平均數分配仍然呈偏態。<br/>
-・設為n=30 → 已經相當符合貝爾分配的特徵了。無論原始分配有多扭曲，取平均數後就能接近常態分配。</p>
+<p>通過上面的模擬來驗證一下：<br/> ・選擇指數分配（向右偏態），n=5 → 平均數分配仍然呈偏態。<br/> ・設為n=30 → 已經相當符合貝爾分配的特徵了。無論原始分配有多扭曲，取平均數後就能接近常態分配。</p>
 <h3>// 樣本數 n ≥ 30 就夠了嗎？</h3>
 <p>常見的教材上常寫著「當n ≥ 30時，可以使用中央極限定理」，但實際上這並非數學上的閾值，只是經驗法則而已。</p>
 <ul>
@@ -238,8 +241,7 @@
 <li><a href="/zh-hant/columns/deviation.html">『偏差值是什麼？』專欄</a> — 「平均是規範的」，由中央極限定理作為支撐，而偏差值則作為日常化的工具立於其之上。</li>
 <li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — SE = σ/√n 的幅度由中央極限定理來保證；而SD與SE就像位於不同樓層的兩棟建築一樣並排排列，此時中央極限定理的意義就體現在SE的精度上，這是另一篇專欄的內容。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/standardization.html">
 <span aria-hidden="true" class="fr-icon">🌍</span>
@@ -251,7 +253,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一節 —</span>平均數真的能接近真實值嗎？ <span class="story-arrow">▸</span> <a href="/zh-hant/topics/lln.html">I2 大數法則</a></div>
 </section>
 </main>

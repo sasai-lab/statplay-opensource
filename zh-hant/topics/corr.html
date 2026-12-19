@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -60,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/corr.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -96,10 +100,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/corr.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/corr.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -118,13 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">相關係數 — 從散佈圖看懂 r</a></h1>
 <p class="topic-lead">安斯科姆的4組資料雖然呈現完全不同的散佈圖，但相關係數卻相同。這就是「僅憑相關係數無法看清的世界」能夠一目瞭然的例子。</p>
-<section class="reveal in" id="corr">
+<section class="reveal in" data-messages='{"empty":"點選畫布新增點，或點選“產生”","seriesI":"線性關係","seriesII":"曲線關係","seriesIII":"一個離群點","seriesIV":"一個點決定走勢","summary":"四組均有 x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x"}' id="corr">
+
 <div class="sec-tag">M.00 / CORRELATION</div>
 <h2 class="sec-title">相關係數 <span class="sec-sub">— 測量兩個變數的「關聯」程度</span></h2>
 <div class="story-bridge">卡方檢定能分析兩個分類變數之間的關係。身高與體重、學習時間與考試成績都是<b>連續變數</b>，它們之間的線性關係又該怎樣衡量？ <span class="next">相關係數 r</span> 把這種關係的方向和強弱濃縮成 <b>−1 〜 +1</b> 之間的一個數。</div>
-<p class="sec-desc">
-    衡量兩個變數如何一起變化，可以看<b>相關係數 r</b>+1時，存在完全的正向直線關係；-1時，存在完全的負向直線關係；0時，則不存在直線關係。畫布<b>點選</b>於是點數會增加，r值會即時變化。黃色的虛線就是平均線，會分成四個象限——<b>綠色象限</b>點數越多，正相關性越強。<b>赤色象限</b>相關性越強，負值就越大。這種顏色分類，實際上就是公式 Σ(x−x̄)(y−ȳ) 中的「符號調整」過程。
-  </p>
+<p class="sec-desc"> 衡量兩個變數如何一起變化，可以看<b>相關係數 r</b>+1時，存在完全的正向直線關係；-1時，存在完全的負向直線關係；0時，則不存在直線關係。畫布<b>點選</b>於是點數會增加，r值會即時變化。黃色的虛線就是平均線，會分成四個象限——<b>綠色象限</b>點數越多，正相關性越強。<b>赤色象限</b>相關性越強，負值就越大。這種顏色分類，實際上就是公式 Σ(x−x̄)(y−ȳ) 中的「符號調整」過程。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 體驗相關係數</b>
@@ -135,19 +134,14 @@
 <li><b>步驟 4：</b> 清理乾淨，<b>U型</b>用手放置點 → r ≈ 0，顯然存在關聯！<br/>→ r只能理解「線性關係」。請前往第2個面板。</li>
 </ol>
 </div>
-<!-- @panel:corr_main -->
 <div class="panel" data-autorun="corrGen">
 <div class="controls">
 <div class="ctrl">
-<label><span>目標 r</span>
-          = <span class="val" id="corrTargetR">0.80</span>
-</label>
+<label><span>目標 r</span> = <span class="val" id="corrTargetR">0.80</span></label>
 <input aria-label="目標相關係數 r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
 </div>
 <div class="ctrl">
-<label><span>點數 n</span>
-          = <span class="val" id="corrTargetN">50</span>
-</label>
+<label><span>點數 n</span> = <span class="val" id="corrTargetN">50</span></label>
 <input aria-label="點數 n" id="corrN" max="200" min="10" step="1" type="range" value="50"/>
 </div>
 <button class="btn" id="corrGen"><span>▶ 產生</span></button>
@@ -158,35 +152,30 @@
 <canvas aria-busy="true" aria-label="散佈圖與相關係數。點選即可新增點，觀察相關係數r的變化。" class="canvas-crosshair" height="320" id="corrCanvas"></canvas>
 <div class="info">
 <div>n<strong id="corrNval">0</strong></div>
-<div><span>相關係數 r</span><strong id="corrRval">—</strong><output id="corrChange"></output></div>
+<div>
+<span>相關係數 r</span>
+<strong id="corrRval">—</strong>
+<output id="corrChange"></output>
+</div>
 <div>R²<strong id="corrR2val">—</strong></div>
-<div><span>共變異數 Cov</span><strong id="corrCov">—</strong></div>
+<div>
+<span>共變異數 Cov</span>
+<strong id="corrCov">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相關係數"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:corr_detail_formula -->
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><msqrt><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}</annotation></semantics></math></div>
-<p><b>分子分解——四象限的含義</b><br/>
-・(xᵢ − x̄)：各點的x值與平均數相差多少。<br/>
-・(yᵢ − ȳ)：各點的 y 值與平均數的偏差程度<br/>
-・相乘：如果向同一方向偏移，則……<b>正</b>（綠色象限），若反向則<b>負</b>（紅色象限）<br/>
-・總計：正貢獻與負貢獻<b>拔河</b>如果為正，則 r &gt; 0；如果為負，則 r &lt; 0。</p>
-<p><b>分母的作用</b><br/>
-・將 x 和 y 的標準差分別除以該值，然後進行歸一化，使得 -1 ≤ r ≤ 1。<br/>
-・不依賴於單位（無論是釐米還是英寸，都會產生相同的r）</p>
+<p><b>分子分解——四象限的含義</b><br/> ・(xᵢ − x̄)：各點的x值與平均數相差多少。<br/> ・(yᵢ − ȳ)：各點的 y 值與平均數的偏差程度<br/> ・相乘：如果向同一方向偏移，則……<b>正</b>（綠色象限），若反向則<b>負</b>（紅色象限）<br/> ・總計：正貢獻與負貢獻<b>拔河</b>如果為正，則 r &gt; 0；如果為負，則 r &lt; 0。</p>
+<p><b>分母的作用</b><br/> ・將 x 和 y 的標準差分別除以該值，然後進行歸一化，使得 -1 ≤ r ≤ 1。<br/> ・不依賴於單位（無論是釐米還是英寸，都會產生相同的r）</p>
 <div class="formula" data-tex="R^2 = r^2"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2 = r^2</annotation></semantics></math></div>
-<p><b>R² 的含義</b><br/>
-・「y的變化中，可以用與x的線性關係來解釋的比例」<br/>
-・R² = 0.64 → y的離散程度的64%可以通過x來解釋<br/>
-・剩餘的36%則由其他因素或隨機離散程度導致</p>
+<p><b>R² 的含義</b><br/> ・「y的變化中，可以用與x的線性關係來解釋的比例」<br/> ・R² = 0.64 → y的離散程度的64%可以通過x來解釋<br/> ・剩餘的36%則由其他因素或隨機離散程度導致</p>
 </div>
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 揭示數字背後的真相</b>
@@ -197,7 +186,6 @@
 <li><b>步驟 4：</b> 可以在「再生」中反覆查看。有些內容僅用數字無法顯示出來。</li>
 </ol>
 </div>
-<!-- @panel:corr_anscombe -->
 <div class="panel" data-autorun="anscombeReplay">
 <h3 class="cy-head cy-head--compact"><span>▶ r 的陷阱 — 安斯康姆四重奏</span></h3>
 <div class="controls controls--tight">
@@ -208,9 +196,8 @@
 <button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="安斯康姆四重奏"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:corr_text -->
+
 <div class="detail-section">
 <h3>// 安斯康姆四重奏說明什麼？</h3>
 <p>1973年，統計學家弗朗西斯·安斯科姆建立了這個資料集，旨在證明「相同的彙總統計指標，其資料形態可能截然不同」。</p>
@@ -257,8 +244,7 @@
 <li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 將相關性和迴歸模型應用於實際資料，從資料分析中解讀變數之間的關聯如何影響模型執行。</li>
 <li><a href="/zh-hant/columns/multivariate_analysis.html">《多變量分析能實現的事情》專欄</a> — 從同一份問卷中，可以通過動態圖表來查看對結果的預測以及各項內容的彙總情況。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/income_prediction.html">
 <span aria-hidden="true" class="fr-icon">💰</span>
@@ -270,7 +256,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一節 —</span>將關係轉化為「預測」。 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/reg.html">M1 簡單線性迴歸分析</a></div>
 </section>
 </main>

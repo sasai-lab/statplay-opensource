@@ -4,6 +4,23 @@
  */
 export const TAU = Math.PI * 2;
 export function $(id){return document.getElementById(id);}
+
+// Decode only the active experiment's labels. Animation frames share the result.
+const lessonCopies = new WeakMap();
+export function lessonText(slug, key, values) {
+  const section = $(slug);
+  if (!lessonCopies.has(section)) {
+    lessonCopies.set(section, JSON.parse(section.dataset.messages));
+  }
+  const text = lessonCopies.get(section)[key];
+  if (typeof text !== 'string') throw new Error('Unknown message: ' + slug + '.' + key);
+  if (!values) return text;
+  return text.replace(/{(\w+)}/g, (_, name) => {
+    if (!(name in values)) throw new Error('Missing variable: ' + slug + '.' + key + '.' + name);
+    return values[name];
+  });
+}
+
 export function rng_normal(mu=0,sd=1){ // Box-Muller
   let u = 0, v = 0;
   while(u === 0) u = Math.random();

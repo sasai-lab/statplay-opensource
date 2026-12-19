@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/normal.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/normal.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/normal.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,18 +117,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">正态分布与标准化 — 看看 μ 和 σ 各管什么</a></h1>
 <p class="topic-lead">身高在165〜175厘米的男性占百分比是多少？答案是约59.6%。只需调整μ和σ，就能让“比例”以面积的形式清晰可见。</p>
-<section class="reveal in" id="normal">
+<section class="reveal in" data-messages="{}" id="normal">
+
 <div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
 <h2 class="sec-title">正态分布与标准化 <span class="sec-sub">— 调整均值和离散程度</span></h2>
 <div class="story-bridge">标准正态分布的 μ=0、σ=1。现实数据的<b>均值和离散程度则各不相同</b>。<span class="next">调一调 μ 和 σ</span> ，试着用正态分布描述数据。<b>再通过标准化</b>得到 Z，就能在任意正态分布和标准正态分布之间转换。</div>
-<p class="sec-desc">
-    刚才那条标准正态曲线的 <b>一般形式</b>就是正态分布 <code>N(μ, σ²)</code>。
-    <code>μ</code> 决定中心的位置，<code>σ</code> 决定曲线的宽窄。拖动滑块，曲线会跟着变化。落在区间 <code>[a, b]</code> 内的概率就是实时显示的粉色面积。<br/>
-<b>这片面积代表了落在区间内的比例。</b>
-    比如，假设成年男性的身高服从 <code>N(170, 36)</code>（均值 170 cm，σ=6 cm），那么
-    <b>身高在 165～175 cm 之间的有多少人？</b> → 标准化后算出两个端点的 z 值，就能得到答案： <b>约 59.6%</b> 。偏差值、考试成绩、测量误差……只要可以用正态分布近似，<b>都能用同样的方法算面积</b>，求出落在某个范围内的比例。先在下图中把 μ、σ 设在 0 和 1 附近试试。
-    <br/><i class="tip-line">提示：直接在图上拖动，离手指更近的 <code>a</code>/<code>b</code> 边界会跟着移动。</i>
-</p>
+<p class="sec-desc"> 刚才那条标准正态曲线的 <b>一般形式</b>就是正态分布 <code>N(μ, σ²)</code>。 <code>μ</code> 决定中心的位置，<code>σ</code> 决定曲线的宽窄。拖动滑块，曲线会跟着变化。落在区间 <code>[a, b]</code> 内的概率就是实时显示的粉色面积。<br/> <b>这片面积代表了落在区间内的比例。</b> 比如，假设成年男性的身高服从 <code>N(170, 36)</code>（均值 170 cm，σ=6 cm），那么 <b>身高在 165～175 cm 之间的有多少人？</b> → 标准化后算出两个端点的 z 值，就能得到答案： <b>约 59.6%</b> 。偏差值、考试成绩、测量误差……只要可以用正态分布近似，<b>都能用同样的方法算面积</b>，求出落在某个范围内的比例。先在下图中把 μ、σ 设在 0 和 1 附近试试。 <br/><i class="tip-line">提示：直接在图上拖动，离手指更近的 <code>a</code>/<code>b</code> 边界会跟着移动。</i> </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
@@ -139,19 +133,22 @@
 <li><b>步骤 4：</b> 直接拖动图形，较近的边界 a 或 b 会跟着移动。</li>
 </ol>
 </div>
-<!-- @panel:normal_main -->
 <div class="panel">
 <div class="controls">
-<div class="ctrl"><label><span>μ（平均）</span> = <span class="val" id="nMuVal">0</span></label>
+<div class="ctrl">
+<label><span>μ（平均）</span> = <span class="val" id="nMuVal">0</span></label>
 <input aria-label="μ（均值）" id="nMu" max="4" min="-4" step="0.1" type="range" value="0"/>
 </div>
-<div class="ctrl"><label><span>σ（标准差）</span> = <span class="val" id="nSdVal">1</span></label>
+<div class="ctrl">
+<label><span>σ（标准差）</span> = <span class="val" id="nSdVal">1</span></label>
 <input aria-label="σ（标准差）" id="nSd" max="3" min="0.3" step="0.1" type="range" value="1"/>
 </div>
-<div class="ctrl"><label><span>区间 [a,b] : a</span> = <span class="val" id="nAVal">-1</span></label>
+<div class="ctrl">
+<label><span>区间 [a,b] : a</span> = <span class="val" id="nAVal">-1</span></label>
 <input aria-label="区间端点 a" id="nA" max="5" min="-5" step="0.1" type="range" value="-1"/>
 </div>
-<div class="ctrl"><label>b = <span class="val" id="nBVal">1</span></label>
+<div class="ctrl">
+<label>b = <span class="val" id="nBVal">1</span></label>
 <input aria-label="区间端点 b" id="nB" max="5" min="-5" step="0.1" type="range" value="1"/>
 </div>
 </div>
@@ -165,20 +162,14 @@
 <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="正态分布"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:normal_text -->
+
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mtext> </mtext><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)</annotation></semantics></math></div>
-<p><b>各部件的作用</b><br/>
-・(x − μ)²：距离均值 μ 的平方 → 形成左右对称的钟形曲线<br/>
-・÷ 2σ²：σ值越大，指数的衰减越平缓 → 曲线越宽，山峰越低。<br/>
-・exp(…)：距离增加后会迅速趋近于零 → 表示“极端数值很少出现”<br/>
-・1/√(2πσ²)：根据σ值调整高度，使面积总和始终为1的常数。</p>
-<p><b>与标准正态的关系</b><br/>
-将μ=0，σ=1代入后，就得到φ(z) = e。<sup>−z²/2</sup>等于 √(2π)<br/>
-・也就是说，一般正态就是“将标准正态在水平方向上拉伸为σ倍，再进行μ的平行移动”的结果。</p>
+<p><b>各部件的作用</b><br/> ・(x − μ)²：距离均值 μ 的平方 → 形成左右对称的钟形曲线<br/> ・÷ 2σ²：σ值越大，指数的衰减越平缓 → 曲线越宽，山峰越低。<br/> ・exp(…)：距离增加后会迅速趋近于零 → 表示“极端数值很少出现”<br/> ・1/√(2πσ²)：根据σ值调整高度，使面积总和始终为1的常数。</p>
+<p><b>与标准正态的关系</b><br/> 将μ=0，σ=1代入后，就得到φ(z) = e。<sup>−z²/2</sup>等于 √(2π)<br/> ・也就是说，一般正态就是“将标准正态在水平方向上拉伸为σ倍，再进行μ的平行移动”的结果。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常见的误解</h3>
@@ -216,8 +207,7 @@
 <li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 作为正态分布的应用，将身高和TOEIC分数用z值进行相同处理后进行比较。</li>
 <li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 用 z 来表示10点差的含义，将偏差值转化为正态分布的近似形态</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/standardization.html">
 <span aria-hidden="true" class="fr-icon">🌍</span>
@@ -237,8 +227,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
-<!-- ═══ コラム ═══ -->
 <div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,230,0,.2);background:rgba(255,230,0,.03)">
 <h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--yellow);margin:0 0 8px;letter-spacing:1px">// 专栏</h3>
 <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">偏差值实际上是一种利用正态分布和标准化手段来快速了解“处于什么比例位置”的机制。这里所学的知识就能真正发挥作用。</p>

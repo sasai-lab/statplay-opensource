@@ -1,0 +1,303 @@
+<section class="reveal" id="dists">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/dists.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHubHtml|tagHtml}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{intro}} <b>{{introHeading}}</b>{{intro2}}<span class="next">{{next}}</span>{{intro3}} <b>χ²</b>{{intro4}} <b>F</b>{{intro5}} <span data-only="ja zh-Hans zh-Hant" class="term-gloss" title="{{termGlossHint}}">N(0,1)</span><template data-only="ja zh-Hans zh-Hant"> {{intro6}}</template><b>{{introHeading2}}</b>{{intro7}}</div>
+  <p class="sec-desc"><b>{{descriptionHeading}}</b> {{description}}<b>{{descriptionHeading2}}</b>{{description2}}<br/> {{description3}} <b>t</b>{{description4}} <b>χ²</b>{{description5}} <b>F</b>{{description6}}<br/> <span class="text-sub"><span data-only="ja zh-Hans zh-Hant" class="term-gloss" title="{{termGlossHintHub|termGlossHint2}}">{{termGloss}}</span>{{textSub}}</span></p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{tDistGuideHeadingHub|tDistGuideHeading}}</b>
+      <ol>
+        <li>{{tDistGuideStepHubHtml|tDistGuideStepHtml}}</li>
+        <li>{{tDistGuideStepHub2Html|tDistGuideStep2Html}}</li>
+        <li>{{tDistGuideStep3Html}}</li>
+      </ol>
+      <b data-view="detail">{{tDistGuideHeading2}}</b>
+      <ol data-view="detail" start="4">
+        <li>{{tDistGuideStep4Html}}</li>
+        <li>{{tDistGuideStep5Html}}</li>
+        <li>{{tDistGuideStep6Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" id="dists-t">
+      <h3 class="cy-head cy-head--compact">{{cyHead}}</h3>
+      <div class="dist-card"> {{distCardHtml}} </div>
+      <div class="ctrl ctrl--mb-12">
+        <label><span>{{tNLabel}} </span><span class="val" id="tNVal">5</span> <span class="ctrl-note">(df = <span id="tdVal">4</span>)</span></label>
+        <input id="tN" max="100" min="3" type="range" value="5" aria-label="{{tNLabel2}}"/>
+      </div>
+      <div class="conf-bar">
+        <span class="inline-dim"><span>{{inlineDim}}</span></span>
+        <label><input name="tConf" type="radio" value="0.10"/> 90%</label>
+        <label><input checked="" name="tConf" type="radio" value="0.05"/> 95%</label>
+        <label><input name="tConf" type="radio" value="0.01"/> 99%</label>
+      </div>
+      <div class="drag-hint">
+        <span>{{dragHint}}</span>
+      </div>
+      <canvas aria-busy="true" class="canvas-block" height="360" id="tDistCanvas" aria-label="{{tDistCanvasLabel}}"></canvas>
+      <canvas aria-busy="true" class="canvas-strip" height="56" id="tCICanvas" aria-label="{{tCICanvasLabel}}"></canvas>
+      <div class="info info--mt-6">
+        <div>
+          <span>{{distsTInfo}}</span>
+          <strong id="tInfoN">5</strong>
+        </div>
+        <div>
+          <span>{{distsTInfo2}}</span>
+          <strong id="tInfoDf">4</strong>
+        </div>
+        <div>
+          <span>{{distsTInfo3}}</span>
+          <strong id="tInfoConf">95%</strong>
+        </div>
+        <div>
+          <span>{{distsTInfo4}}</span>
+          <strong class="ln-cyan" id="tInfoTCrit">±2.776</strong>
+        </div>
+        <div>
+          <span>{{distsTInfo5}}</span>
+          <strong class="ln-magenta" id="tInfoZCrit">±1.960</strong>
+        </div>
+        <div>
+          <span>{{distsTInfo6}}</span>
+          <strong id="tInfoRatio">1.416</strong>
+        </div>
+      </div>
+      <p class="dist-caption"><span>{{distCaption}}</span></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="{{tDistCanvasShareTitle}}"><span>{{tDistCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{diceBarGuideHeading}}</b>
+      <ol>
+        <li>{{diceBarGuideStepHtml}}</li>
+        <li>{{diceBarGuideStep2Html}}</li>
+        <li>{{diceBarGuideStep3Html}}</li>
+        <li data-view="hub">{{diceBarGuideStep4Html}}</li>
+      </ol>
+      <b data-view="detail">{{diceBarGuideHeading2}}</b>
+      <ol data-view="detail" start="4">
+        <li>{{diceBarGuideStep5Html}}</li>
+        <li>{{diceBarGuideStep6Html}}</li>
+        <li>{{diceBarGuideStep7Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" id="dists-chi">
+      <h3 class="cy-head cy-head--compact">{{cyHead2}}</h3>
+      <div class="dist-card"> {{distCard2Html}} </div>
+      <div class="controls controls--gap-8">
+        <div class="ctrl">
+          <label><span>{{chiRollsLabel}} </span><span class="val" id="chiRollsVal">60</span></label>
+          <input id="chiRolls" max="300" min="12" type="range" value="60" aria-label="{{chiRollsLabel2}}"/>
+        </div>
+        <div class="ctrl ctrl--narrow">
+          <select class="select-magenta" id="chiDieType" aria-label="{{chiDieTypeLabel}}">
+            <option value="fair">{{chiDieTypeFair}}</option>
+            <option value="loaded">{{chiDieTypeLoaded}}</option>
+          </select>
+        </div>
+        <button class="btn" id="diceRandom"><span>{{diceRandom}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-dice" height="140" id="diceBarCanvas" aria-label="{{diceBarCanvasLabel}}"></canvas>
+      <div class="ctrl ctrl--my-12">
+        <label><span>{{chiDfLabel}}</span> (k) = <span class="val" id="chiVal">5</span></label>
+        <input id="chiDf" max="30" min="1" type="range" value="5" aria-label="{{chiDfLabel2}}"/>
+      </div>
+      <div class="drag-hint">
+        <span>{{dragHint2}}</span>
+      </div>
+      <canvas aria-busy="true" class="canvas-block" height="360" id="chiCanvas" aria-label="{{chiCanvasLabel}}"></canvas>
+      <div class="info info--mt-6">
+        <div>
+          <span>{{distsChiInfo}}</span>
+          <strong id="chiInfoN">60</strong>
+        </div>
+        <div>
+          <span>{{distsTInfo2}}</span>
+          <strong id="chiInfoDf">5</strong>
+        </div>
+        <div>
+          <span>{{distsChiInfo2}}</span>
+          <strong class="ln-magenta" id="chiInfoStat">—</strong>
+        </div>
+        <div>
+          <span>{{distsChiInfo3}}</span>
+          <strong id="chiInfoCrit">11.070</strong>
+        </div>
+        <div>
+          <span>{{distsChiInfo4}}</span>
+          <strong id="chiInfoP">—</strong>
+        </div>
+        <div>
+          <span>{{distsChiInfo5}}</span>
+          <strong id="chiInfoVerdict">—</strong>
+        </div>
+      </div>
+      <p class="dist-caption"><span>{{distCaption2}}</span></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="chiCanvas" data-title="{{chiCanvasShareTitle}}"><span>{{tDistCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{fGuideHeading}}</b>
+      <ol>
+        <li>{{fGuideStepHubHtml|fGuideStepHtml}}</li>
+        <li>{{fGuideStepHub2Html|fGuideStep2Html}}</li>
+        <li>{{fGuideStepHub3Html|fGuideStep3Html}}</li>
+        <li data-view="hub">{{fGuideStep4Html}}</li>
+      </ol>
+      <b data-view="detail">{{diceBarGuideHeading2}}</b>
+      <ol data-view="detail" start="4">
+        <li>{{fGuideStep5Html}}</li>
+        <li>{{fGuideStep6Html}}</li>
+        <li>{{fGuideStep7Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" id="dists-f">
+      <h3 class="cy-head cy-head--compact">{{cyHead3}}</h3>
+      <div class="dist-card"> {{distCard3Html}} </div>
+      <div class="ctrl ctrl--mb-4">
+        <label><span>{{fSdALabel}} </span><span class="val" id="fSdAVal">8</span></label>
+        <input id="fSdA" max="20" min="1" type="range" value="8" aria-label="{{fSdALabel2}}"/>
+      </div>
+      <div class="ctrl ctrl--mb-4">
+        <label><span>{{fSdBLabel}} </span><span class="val" id="fSdBVal">15</span></label>
+        <input id="fSdB" max="20" min="1" type="range" value="15" aria-label="{{fSdBLabel2}}"/>
+      </div>
+      <div class="ctrl ctrl--mb-12">
+        <label><span>{{fGroupNLabel}} </span><span class="val" id="fGroupNVal">20</span> <span class="ctrl-note">(df₁ = df₂ = <span id="fDfLabel">19</span>)</span></label>
+        <input id="fGroupN" max="100" min="5" type="range" value="20" aria-label="{{fGroupNLabel2}}"/>
+      </div>
+      <div class="drag-hint">
+        <span>{{dragHint}}</span>
+      </div>
+      <canvas aria-busy="true" class="canvas-block" height="360" id="fCanvas" aria-label="{{fCanvasLabel}}"></canvas>
+      <canvas aria-busy="true" class="canvas-strip" height="56" id="fGroupCanvas" aria-label="{{fGroupCanvasLabel}}"></canvas>
+      <div class="info info--mt-6">
+        <div>
+          <span>{{distsFInfo}}</span>
+          <strong id="fInfoSdA">8</strong>
+        </div>
+        <div>
+          <span>{{distsFInfo2}}</span>
+          <strong id="fInfoSdB">15</strong>
+        </div>
+        <div>df₁, df₂ <strong id="fInfoDf">19, 19</strong></div>
+        <div>
+          <span>{{distsFInfo3}}</span>
+          <strong class="ln-yellow" id="fInfoF">3.516</strong>
+        </div>
+        <div>
+          <span>{{distsFInfo4}}</span>
+          <strong id="fInfoFCrit">2.168</strong>
+        </div>
+        <div>
+          <span>{{distsChiInfo4}}</span>
+          <strong id="fInfoP">0.005</strong>
+        </div>
+      </div>
+      <p class="dist-caption"><span>{{distCaption3}}</span></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="fCanvas" data-title="{{fCanvasShareTitle}}"><span>{{tDistCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/dists.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" data-only="en" class="panel" style="padding:12px 18px;margin:16px 0;border-left:3px solid var(--cyan)"><a class="ln-cyan" href="../tables/index.html">{{lnCyan}}</a> {{panel}} </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="t_k = \frac{Z}{\sqrt{\chi^2_k / k}}\,,\quad \chi^2_k = \sum_{i=1}^{k} Z_i^2\,,\quad F_{m,n} = \frac{\chi^2_m / m}{\chi^2_n / n}"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+    <p>{{detailSectionText3Html}}</p>
+    <p>{{detailSectionText4Html}}</p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <p>{{detailSectionText}}</p>
+    <p>{{detailSectionText5Html}}</p>
+    <p>{{detailSectionText6Html}}</p>
+    <h3>{{detailSectionHeading3}}</h3>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="{{tableScrollLabel}}">
+      <table>
+        <tr>
+          <th>{{tableScrollRowHeading}}</th>
+          <th>{{tableScrollRowHeading2}}</th>
+          <th>{{tableScrollRowHeading3}}</th>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell}}</td>
+          <td>{{tableScrollRowCell2}}</td>
+          <td>{{tableScrollRowCell3}}</td>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell}}</td>
+          <td>{{tableScrollRowCell4}}</td>
+          <td>{{tableScrollRowCell5}}</td>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell6}}</td>
+          <td>—</td>
+          <td>{{tableScrollRowCell7}}</td>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell8}}</td>
+          <td>—</td>
+          <td>{{tableScrollRowCell9}}</td>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell10}}</td>
+          <td>—</td>
+          <td>{{tableScrollRowCell5}}</td>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell11}}</td>
+          <td>—</td>
+          <td>{{tableScrollRowCell9}}</td>
+        </tr>
+        <tr>
+          <td>{{tableScrollRowCell12}}</td>
+          <td>—</td>
+          <td>{{tableScrollRowCell7}}</td>
+        </tr>
+      </table>
+    </div>
+    <p class="pattern-companion pattern-companion--mt">{{patternCompanion}}<a class="pattern-companion-link ln-cyan" href="../tables/index.html">{{patternCompanionLink}}</a><template data-only="ja zh-Hans zh-Hant">{{patternCompanion2}}</template></p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#chitest">{{storyNextLink}}</a></div>
+</section>

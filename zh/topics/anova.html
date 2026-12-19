@@ -33,6 +33,7 @@
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
@@ -63,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/anova.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -117,14 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">方差分析（ANOVA）— F 值比较的是什么？</a></h1>
 <p class="topic-lead">将差异不大的3个组分成2组进行比较。如果一次检验的显著性水平为5%，那么3次检验中至少有一次出现“显著”结果的比例会如何变化呢？</p>
-<section class="reveal in" id="anova">
+<section class="reveal in" data-messages='{"reject":"拒绝 H₀","retain":"不拒绝 H₀","strip":"条带图","group":"组","distribution":"F 分布","grandLabel":"M̄=","groupMean":"组均值","grandMean":"总均值","between":"组间差异","noFalsePositive":"● 无假阳性","falsePositive":"■ 有假阳性（至少一次“显著”）","rate":"单次检验水平 5%　｜　三组实测 "}' id="anova">
+
 <div class="sec-tag">I.07 / ANOVA</div>
 <h2 class="sec-title">方差分析（ANOVA） <span class="sec-sub">— F 值比较的是什么？</span></h2>
 <div class="story-bridge">卡方检验衡量分类频数的偏差。那要比较三组或更多组的<b>均值</b>，该怎么做？两两反复做 t 检验，出现假阳性的机会就多了。 <span class="next">方差分析（ANOVA）</span>可以一次检验所有组的总体均值是否相同。</div>
-<p class="sec-desc">
-    ANOVA用于比较“群体间的差异”与“群体内的差异”。<br/>
-    如果差异比波动更大，则判定为“有区别”。可以通过滑块来体验一下。
-  </p>
+<p class="sec-desc"> ANOVA用于比较“群体间的差异”与“群体内的差异”。<br/> 如果差异比波动更大，则判定为“有区别”。可以通过滑块来体验一下。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 多重比较</b>
@@ -134,7 +133,6 @@
 <li><b>步骤 3：</b> ▶ 在1000次试验中增加更多试验次数。将实际测得的假阳性率与仅进行1组检验时的5%进行比较。</li>
 </ol>
 </div>
-<!-- @panel:anova_sim -->
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 为什么不能反复进行t检验？</h3>
 <div class="drag-hint drag-hint--tight">
@@ -147,15 +145,23 @@
 </div>
 <canvas aria-busy="true" aria-label="多重比较模拟" class="canvas-block" height="260" id="mcSimCanvas"></canvas>
 <div class="info">
-<div><span>试验次数</span> <strong id="mcTotal">0</strong></div>
-<div><span>假阳性</span> <strong id="mcFP">0</strong></div>
-<div><span>假阳性率</span> <strong id="mcRate">0.0%</strong></div>
+<div>
+<span>试验次数</span>
+<strong id="mcTotal">0</strong>
+</div>
+<div>
+<span>假阳性</span>
+<strong id="mcFP">0</strong>
+</div>
+<div>
+<span>假阳性率</span>
+<strong id="mcRate">0.0%</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="多重比较模拟"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
@@ -168,124 +174,141 @@
 <li><b>步骤 4：</b> 增加样本量 → F值会升高。样本越大，就能检测到更小的差异（检验功效）。</li>
 </ol>
 </div>
-<!-- @panel:anova_main -->
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 群体方差 vs 个体方差 — 通过滑块感受F值</h3>
 <div class="controls controls--tight">
 <div class="ctrl">
-<label>
-<span>组间差异</span>
-
-          = <span class="val" id="anovaEffectVal">1.5</span>
-</label>
+<label><span>组间差异</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
 <input aria-label="组间差异" id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5"/>
 </div>
 <div class="ctrl">
-<label>
-<span>组内标准差 σ</span>
-
-          = <span class="val" id="anovaWithinVal">1.5</span>
-</label>
+<label><span>组内标准差 σ</span> = <span class="val" id="anovaWithinVal">1.5</span></label>
 <input aria-label="组内标准差 σ" id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
 </div>
 <div class="ctrl">
-<label>
-<span>每组样本量 n</span>
-
-          = <span class="val" id="anovaNkVal">20</span>
-</label>
+<label><span>每组样本量 n</span> = <span class="val" id="anovaNkVal">20</span></label>
 <input aria-label="每组人数 n" id="anovaNk" max="80" min="5" step="1" type="range" value="20"/>
 </div>
 <button class="btn" id="anovaGen"><span>↻ 重新生成</span></button>
 </div>
 <canvas aria-busy="true" aria-label="方差分析的可视化。通过滑块调整不同组间的差异以及组内的离散程度，观察F值的变化。" class="canvas-block" height="320" id="anovaCanvas"></canvas>
 <div class="info">
-<div><span>F</span> <strong id="anovaF">—</strong></div>
-<div><span>群间 df</span> <strong id="anovaDfB">—</strong></div>
-<div><span>群内 df</span> <strong id="anovaDfW">—</strong></div>
-<div><span>p</span> <strong id="anovaP">—</strong></div>
-<div><span>SSB</span> <strong id="anovaSSB">—</strong></div>
-<div><span>SSW</span> <strong id="anovaSSW">—</strong></div>
-<div><span>η²</span> <strong id="anovaEta2">—</strong></div>
-<div><span>判定</span> <strong id="anovaResult">—</strong></div>
+<div>
+<span>F</span>
+<strong id="anovaF">—</strong>
+</div>
+<div>
+<span>群间 df</span>
+<strong id="anovaDfB">—</strong>
+</div>
+<div>
+<span>群内 df</span>
+<strong id="anovaDfW">—</strong>
+</div>
+<div>
+<span>p</span>
+<strong id="anovaP">—</strong>
+</div>
+<div>
+<span>SSB</span>
+<strong id="anovaSSB">—</strong>
+</div>
+<div>
+<span>SSW</span>
+<strong id="anovaSSW">—</strong>
+</div>
+<div>
+<span>η²</span>
+<strong id="anovaEta2">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="anovaResult">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="anovaCanvas" data-title="方差分析（ANOVA）"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:anova_text -->
+
 <div class="detail-section">
 <h3>// 方差分析表</h3>
 <div aria-label="方差分析" class="table-scroll" role="region" tabindex="0">
 <table class="anova-tbl" id="anovaTable">
-<thead><tr>
-<th><span>因素</span></th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th>
-</tr></thead>
+<thead>
+<tr>
+<th>
+<span>因素</span>
+</th>
+<th>SS</th>
+<th>df</th>
+<th>MS</th>
+<th>F</th>
+<th>p</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><span>群间（B）</span></td><td data-cell="ssb">—</td><td data-cell="dfb">—</td><td data-cell="msb">—</td><td data-cell="f">—</td><td data-cell="p">—</td></tr>
-<tr><td><span>群内（W）</span></td><td data-cell="ssw">—</td><td data-cell="dfw">—</td><td data-cell="msw">—</td><td></td><td></td></tr>
-<tr class="total"><td><span>全体</span></td><td data-cell="sst">—</td><td data-cell="dft">—</td><td></td><td></td><td></td></tr>
+<tr>
+<td><span>群间（B）</span></td>
+<td data-cell="ssb">—</td>
+<td data-cell="dfb">—</td>
+<td data-cell="msb">—</td>
+<td data-cell="f">—</td>
+<td data-cell="p">—</td>
+</tr>
+<tr>
+<td><span>群内（W）</span></td>
+<td data-cell="ssw">—</td>
+<td data-cell="dfw">—</td>
+<td data-cell="msw">—</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="total">
+<td><span>全体</span></td>
+<td data-cell="sst">—</td>
+<td data-cell="dft">—</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="detail-section">
 <h3>// F值到底是用来做什么的？</h3>
-<p>假设想要比较三个班级的测试结果。<br/>
-“各班级的平均水平差异较大”＝教学方式可能存在差异。<br/>
-“但班级内每个人的差异也很大”＝ 也许只是偶然而已。</p>
-<p>F值就是比较这二者所得出的数字。<br/>
-<b>“各班级间的离散程度”÷“各班级内的离散程度”</b> —— 就这些。<br/>
-分子越大，就可以判断“各群体之间存在差异”。</p>
-<p>按照公式来说就是这样，不必一下子就记住。<br/>
-先拖动上面的图表，在拖动滑块的同时观察效果会更好。</p>
+<p>假设想要比较三个班级的测试结果。<br/> “各班级的平均水平差异较大”＝教学方式可能存在差异。<br/> “但班级内每个人的差异也很大”＝ 也许只是偶然而已。</p>
+<p>F值就是比较这二者所得出的数字。<br/> <b>“各班级间的离散程度”÷“各班级内的离散程度”</b> —— 就这些。<br/> 分子越大，就可以判断“各群体之间存在差异”。</p>
+<p>按照公式来说就是这样，不必一下子就记住。<br/> 先拖动上面的图表，在拖动滑块的同时观察效果会更好。</p>
 <div class="formula" data-tex="F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mtext>MSB</mtext><mtext>MSW</mtext></mfrac><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}</annotation></semantics></math></div>
-<p>・SS<sub>B</sub>（群体变化）= 组均值与整体平均值的偏差程度<br/>
-・SS<sub>W</sub>（群内变化）= 各个组中数据分布得有多散乱<br/>
-・通过除以df，以“每自由度”为单位进行整理，即MS<br/>
-、<b>F ≈ 1</b> 那么“不能说有差距”<b>F 很大</b>似乎“差距很大”</p>
-<p>达到何种程度才算具有显著性，取决于自由度与显著性水平α。<br/>
-<a class="ln-cyan" href="/zh/tables/index.html?dist=f">交互式概率分布表</a>可以确认出临界值。</p>
+<p>・SS<sub>B</sub>（群体变化）= 组均值与整体平均值的偏差程度<br/> ・SS<sub>W</sub>（群内变化）= 各个组中数据分布得有多散乱<br/> ・通过除以df，以“每自由度”为单位进行整理，即MS<br/> 、<b>F ≈ 1</b> 那么“不能说有差距”<b>F 很大</b>似乎“差距很大”</p>
+<p>达到何种程度才算具有显著性，取决于自由度与显著性水平α。<br/> <a class="ln-cyan" href="/zh/tables/index.html?dist=f">交互式概率分布表</a>可以确认出临界值。</p>
 </div>
 <div class="detail-section">
 <h3>// 动手算一算 — 考试成绩的例子</h3>
 <p>假设由15人分别比较了三种教学方法A、B、C。</p>
-<p>① 首先看平均值。<br/>
-　群A = 65分，群B = 72分，群C = 73分，整体平均 = 70分</p>
-<p>② 群体间变化 SS<sub>B</sub> 进行计算<br/>
-　各群体的人数 × (群体均值 - 整体均值)² 相加<br/>
-　= 15×(65−70)² + 15×(72−70)² + 15×(73−70)² = 15×(25+4+9) = <b>570</b></p>
-<p>③ 群内波动 SS<sub>W</sub><br/>
-　各群中数据与平均值的偏差总和 = 假设如此 <b>2520</b></p>
-<p>④ 获得自由度<br/>
-　df<sub>B</sub> = 群体数量−1 = 3−1 = 2<br/>
-　df<sub>W</sub> = 总人数 - 群体数量 = 45 - 3 = 42</p>
-<p>⑤ 输出MS值至F值<br/>
-　MSB = 570÷2 = 285、MSW = 2520÷42 = 60<br/>
-　<b>F = 285÷60 = 4.75</b></p>
-<p>⑥ 判定<br/>
-　F(2, 42)的临界值（α=0.05）约为3.22。<br/>
-　4.75 &gt; 3.22 → <b>拒绝</b>（至少与其中一个群体存在差异）。<br/>
-　——不过，“属于哪一组与哪一组”目前还不清楚（→ 需要进行多重比较）。</p>
+<p>① 首先看平均值。<br/>　群A = 65分，群B = 72分，群C = 73分，整体平均 = 70分</p>
+<p>② 群体间变化 SS<sub>B</sub> 进行计算<br/>　各群体的人数 × (群体均值 - 整体均值)² 相加<br/>　= 15×(65−70)² + 15×(72−70)² + 15×(73−70)² = 15×(25+4+9) = <b>570</b></p>
+<p>③ 群内波动 SS<sub>W</sub><br/>　各群中数据与平均值的偏差总和 = 假设如此 <b>2520</b></p>
+<p>④ 获得自由度<br/>　df<sub>B</sub> = 群体数量−1 = 3−1 = 2<br/>　df<sub>W</sub> = 总人数 - 群体数量 = 45 - 3 = 42</p>
+<p>⑤ 输出MS值至F值<br/>　MSB = 570÷2 = 285、MSW = 2520÷42 = 60<br/>　<b>F = 285÷60 = 4.75</b></p>
+<p>⑥ 判定<br/>　F(2, 42)的临界值（α=0.05）约为3.22。<br/>　4.75 &gt; 3.22 → <b>拒绝</b>（至少与其中一个群体存在差异）。<br/>　——不过，“属于哪一组与哪一组”目前还不清楚（→ 需要进行多重比较）。</p>
 </div>
 <div class="misconception-box">
 <h3>// 容易卡住的地方</h3>
 <div class="misc-item">
 <b>“ANOVA分析有显著性 = 可以知道哪个组之间存在差异？”</b>
-<p>单凭这个结果还看不出来。方差分析只能告诉你，至少有一组的总体均值与其他组不同。<br/>
-要确定哪些组之间存在差异，就需要使用Tukey法或Bonferroni法等多重比较方法。</p>
+<p>单凭这个结果还看不出来。方差分析只能告诉你，至少有一组的总体均值与其他组不同。<br/> 要确定哪些组之间存在差异，就需要使用Tukey法或Bonferroni法等多重比较方法。</p>
 </div>
 <div class="misc-item">
 <b>“多次进行t检验不就好了？”</b>
-<p>对比A与B、A与C、B与C的情况，每个组的数据各被使用两次。由于三种检验结果之间存在关联，无法使用独立的3次检验公式1 - 0.95³，该公式无法用于至少一次出现“显著”结果的概率。图的实际值，即至少出现一次“显著”结果的频率。<br/>
-像这个实验那样，如果满足正态性、等方差和样本独立性条件，那么就可以在5%的显著性水平下，一次性对“整个群体均值相等”的假设进行检验。</p>
+<p>对比A与B、A与C、B与C的情况，每个组的数据各被使用两次。由于三种检验结果之间存在关联，无法使用独立的3次检验公式1 - 0.95³，该公式无法用于至少一次出现“显著”结果的概率。图的实际值，即至少出现一次“显著”结果的频率。<br/> 像这个实验那样，如果满足正态性、等方差和样本独立性条件，那么就可以在5%的显著性水平下，一次性对“整个群体均值相等”的假设进行检验。</p>
 </div>
 <div class="misc-item">
 <b>“F值大 = 效果也大”？</b>
-<p>样本量越大，即使差异很小，F值也会变大。<br/>
-“实际存在多大的差异”建议通过效应量（η²）来衡量。</p>
+<p>样本量越大，即使差异很小，F值也会变大。<br/> “实际存在多大的差异”建议通过效应量（η²）来衡量。</p>
 </div>
 </div>
 <div class="pattern-note">
@@ -307,8 +330,7 @@
 <li><a href="/zh/topics/ci.html">置信区间</a> — 通过ANOVA检测到群间差异后，通过各群平均值的CI，以区间的形式来解读“各个群之间的差异有多大”。</li>
 <li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 在多重比较导致 α 值膨胀的情况下，可以将效应量与检验功效的整理内容合并在一段中阅读理解</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/error_types.html">
 <span aria-hidden="true" class="fr-icon">⚠️</span>
@@ -320,7 +342,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>测量两个变量的“关联”程度 <span class="story-arrow">▸</span> <a href="/zh/topics/corr.html">M0 相关系数</a></div>
 </section>
 </main>

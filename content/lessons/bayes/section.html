@@ -1,0 +1,97 @@
+<section class="reveal" id="bayes">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/bayes.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHubHtml|descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{bayesGuideHeading}}</b>
+      <ol>
+        <li>{{bayesGuideStepHtml}}</li>
+        <li>{{bayesGuideStep2Html}}</li>
+        <li>{{bayesGuideStep3Html}}</li>
+        <li>{{bayesGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{bPdLabel}}</span> = <span class="val" id="bPdVal"><span>{{bPdVal}}</span></span></label>
+          <input id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05" aria-label="{{bPdLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{bSensLabel}}</span> = <span class="val" id="bSensVal">99%</span></label>
+          <input id="bSens" max="0.999" min="0.5" step="0.001" type="range" value="0.99" aria-label="{{bSensLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{bSpecLabel}}</span> = <span class="val" id="bSpecVal">95%</span></label>
+          <input id="bSpec" max="0.999" min="0.5" step="0.001" type="range" value="0.95" aria-label="{{bSpecLabel2}}"/>
+        </div>
+      </div>
+      <button aria-pressed="false" class="btn" id="bPositives" type="button"><span>{{bPositives}}</span></button>
+      <canvas aria-busy="true" class="canvas-bayes" id="bayesCanvas" aria-label="{{bayesCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{bayesPanelInfo}}</span>
+          <strong id="bCount">—</strong>
+        </div>
+        <div>
+          <span>{{bayesPanelInfo2}}</span>
+          <strong id="bTp">—</strong>
+        </div>
+        <div>
+          <span>{{bayesPanelInfo3}}</span>
+          <strong id="bFp">—</strong>
+        </div>
+        <div>
+          <span>{{bayesPanelInfo4}}</span>
+          <strong id="bPpv">—</strong>
+        </div>
+        <div>
+          <span>{{bayesPanelInfo5}}</span>
+          <strong id="bNpv">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="{{title}}"><span>{{bayesCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/bayes.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}"></div>
+    <p>{{detailSectionTextHtml}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li><b>{{patternNoteItemHeading}}</b>{{patternNoteItem}}<span class="math" data-tex="P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})"></span> {{patternNoteItem2}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#morep">{{storyNextLink}}</a></div>
+</section>

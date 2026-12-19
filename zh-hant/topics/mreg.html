@@ -33,6 +33,7 @@
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
@@ -63,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/mreg.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -117,17 +118,22 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">多元線性迴歸 — 用多個變數預測成績</a></h1>
 <p class="topic-lead">無論是僅根據學習時間進行預測，還是加上睡眠時間來看。即使是相同的資料，學習時間的係數也可能發生變化。</p>
-<section class="reveal in" id="mreg">
+<section class="reveal in" data-messages='{"simple":"簡單迴歸  y ~ x₁","study":"學習時間 (h)","multiple":"多元迴歸  y ~ x₁ + x₂","adjusted":"學習時間 (h) · 已控制睡眠時間","perHour":" 分/h","studyAxis":"學習 (h)","sleepAxis":"睡眠 (h)","score":"分數","rotate":"↻ 拖曳旋轉","prediction":"學習 {study} h＋睡眠 {sleep}h → ","points":" 分"}' id="mreg">
+
 <div class="sec-tag">M2 / 多元線性迴歸</div>
 <h2 class="sec-title">多元線性迴歸 <span class="sec-sub">— 通過多個變數進行預測</span></h2>
-<!-- @panel:mreg_intro -->
-<div class="story-bridge">先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class="next">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。</div><p class="sec-desc">一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。</p>
-<!-- /@panel -->
+<div class="story-bridge">先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class="next">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。</div>
+<p class="sec-desc">一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。</p>
 <div class="sim-layout">
-<!-- @panel:mreg_guide -->
-<div class="guided-steps"><b>動手試試 — 觀察係數的變化</b><ol><li>在相關性為-0.5的設定下，比較兩個β₁的值。</li><li>將相關性設定為0試試。差異可能會變小，但基於樣本的離散程度仍然存在。</li><li>將相關性設為+0.5後，差異的方向會如何變化呢？重新產生一下來驗證一下。</li><li>也會進行R²的對比。對於相同的資料，即使增加變數也不會導致結果變差。在未知資料上的預測不一定會更好。</li></ol></div>
-<!-- /@panel -->
-<!-- @panel:mreg_vs -->
+<div class="guided-steps">
+<b>動手試試 — 觀察係數的變化</b>
+<ol>
+<li>在相關性為-0.5的設定下，比較兩個β₁的值。</li>
+<li>將相關性設定為0試試。差異可能會變小，但基於樣本的離散程度仍然存在。</li>
+<li>將相關性設為+0.5後，差異的方向會如何變化呢？重新產生一下來驗證一下。</li>
+<li>也會進行R²的對比。對於相同的資料，即使增加變數也不會導致結果變差。在未知資料上的預測不一定會更好。</li>
+</ol>
+</div>
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 簡單線性迴歸 vs 多元線性迴歸 — β₁發生變化的時刻</h3>
 <div class="drag-hint drag-hint--tight">
@@ -135,36 +141,42 @@
 </div>
 <div class="controls controls--tight">
 <div class="ctrl">
-<label>
-<span>學習時間與睡眠時間的相關係數</span>
-
-          = <span class="val" id="mvCorrVal">−0.50</span>
-</label>
+<label><span>學習時間與睡眠時間的相關係數</span> = <span class="val" id="mvCorrVal">−0.50</span></label>
 <input aria-label="學習時間與睡眠時間的相關係數" id="mvCorr" max="0.8" min="-0.8" step="0.05" type="range" value="-0.5"/>
 </div>
 <div class="ctrl">
-<label>
-<span>樣本數 n</span>
-
-          = <span class="val" id="mvNVal">50</span>
-</label>
+<label><span>樣本數 n</span> = <span class="val" id="mvNVal">50</span></label>
 <input aria-label="樣本數 n" id="mvN" max="100" min="20" step="5" type="range" value="50"/>
 </div>
 <button class="btn" id="mvGen"><span>↻ 重新產生</span></button>
 </div>
 <canvas aria-busy="true" aria-label="簡單迴歸與多元迴歸中的 β₁" class="canvas-block" height="320" id="mvCanvas"></canvas>
 <div class="info">
-<div><span>簡單線性迴歸 β₁</span> <strong id="mvSimpleB1">—</strong></div>
-<div><span>多元線性迴歸 β₁</span> <strong id="mvMultiB1">—</strong></div>
-<div><span>係數差異</span> <strong id="mvGap">—</strong></div>
-<div><span>簡單線性迴歸 R²</span> <strong id="mvSimpleR2">—</strong></div>
-<div><span>多元線性迴歸 R²</span> <strong id="mvMultiR2">—</strong></div>
+<div>
+<span>簡單線性迴歸 β₁</span>
+<strong id="mvSimpleB1">—</strong>
+</div>
+<div>
+<span>多元線性迴歸 β₁</span>
+<strong id="mvMultiB1">—</strong>
+</div>
+<div>
+<span>係數差異</span>
+<strong id="mvGap">—</strong>
+</div>
+<div>
+<span>簡單線性迴歸 R²</span>
+<strong id="mvSimpleR2">—</strong>
+</div>
+<div>
+<span>多元線性迴歸 R²</span>
+<strong id="mvMultiR2">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="簡單迴歸與多元迴歸"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
@@ -176,22 +188,33 @@
 <li><b>步驟 4：</b> 再次進行多次抽樣 → β₁、β₂、R²每次都會略有變化。估計值也存在「離散程度」。</li>
 </ol>
 </div>
-<!-- @panel:mreg_main -->
 <div class="panel">
 <div class="controls">
-<div class="ctrl"><label><span>學習時間 x₁</span> = <span class="val" id="mStudyVal">5.0</span><span>小時</span></label>
+<div class="ctrl">
+<label><span>學習時間 x₁</span> = <span class="val" id="mStudyVal">5.0</span><span>小時</span></label>
 <input aria-label="學習時間 x₁" id="mStudy" max="9" min="1" step="0.1" type="range" value="5"/>
 </div>
-<div class="ctrl"><label><span>睡眠時間 x₂</span> = <span class="val" id="mSleepVal">7.0</span><span>小時</span></label>
+<div class="ctrl">
+<label><span>睡眠時間 x₂</span> = <span class="val" id="mSleepVal">7.0</span><span>小時</span></label>
 <input aria-label="睡眠時間 x₂" id="mSleep" max="10" min="4" step="0.1" type="range" value="7"/>
 </div>
 <button class="btn" id="mGen"><span>↺ 再次取樣</span></button>
 </div>
 <canvas aria-busy="true" aria-label="三維散佈圖與迴歸平面" height="500" id="mregCanvas"></canvas>
 <div class="info">
-<div><span id="mPredLabel"></span><strong id="mPredBig">—</strong></div>
-<div><span>β̂₁（每1小時學習量）</span><strong id="mCoefStudy">—</strong></div>
-<div><span>β̂₂（每1小時睡眠）</span><strong id="mCoefSleep">—</strong></div>
+<div>
+<span id="mPredLabel"></span>
+
+<strong id="mPredBig">—</strong>
+</div>
+<div>
+<span>β̂₁（每1小時學習量）</span>
+<strong id="mCoefStudy">—</strong>
+</div>
+<div>
+<span>β̂₂（每1小時睡眠）</span>
+<strong id="mCoefSleep">—</strong>
+</div>
 <div>R²<strong id="mR2">—</strong></div>
 </div>
 <div class="mpred-sub" id="mPredSub"></div>
@@ -199,12 +222,12 @@
 <button class="share-btn dl" data-kind="dl" data-share="mregCanvas" data-title="多元線性迴歸"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
+
 <div class="learn-more-link" style="margin:8px 0 16px;text-align:center">
 <a class="ln-yellow" href="/zh-hant/columns/income_prediction.html">📊 專欄：通過多元線性迴歸體驗收入預測 →</a>
 </div>
-<!-- @panel:mreg_text -->
+
 <div class="detail-section">
 <h3>// 新增變數後，為什麼係數會發生變化？</h3>
 <p>上面的面板是一些虛構的資料，這些資料反映了學習時間與睡眠時間之間的關係。成績則由「40 + 3 × 學習時間 + 2 × 睡眠時間 + 隨機誤差」計算得出。</p>
@@ -216,37 +239,18 @@
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2</annotation></semantics></math></div>
-<p><b>各部件的作用</b><br/>
-・β₀（切片）：所有變數均為0時的預測值。基準值<br/>
-・β₁x₁：「當x₂保持不變時，x₁增加1後y會變化多少」×x₁的值<br/>
-・β₂x₂：同樣地，在「x₁保持不變的情況下，x₂增加1」的貢獻部分</p>
-<p><b>與簡單線性迴歸的區別</b><br/>
-・簡單線性迴歸的β₁：僅基於x₁進行預測時的斜率<br/>
-・多元線性迴歸的β₁：在模型中將x₂設定為相同值後，與x₁的迴歸係數<br/>
-・將產生時的相關性設為0後，兩個係數會更接近，但樣本間的差異仍然存在</p>
-<p><b>幾何的形象</b><br/>
-・如果是兩個變數，預測面則是一個平面（3D圖中的半透明面）。選擇使資料點與該平面之間的偏差（殘差）的平方和最小的斜率。</p>
+<p><b>各部件的作用</b><br/> ・β₀（切片）：所有變數均為0時的預測值。基準值<br/> ・β₁x₁：「當x₂保持不變時，x₁增加1後y會變化多少」×x₁的值<br/> ・β₂x₂：同樣地，在「x₁保持不變的情況下，x₂增加1」的貢獻部分</p>
+<p><b>與簡單線性迴歸的區別</b><br/> ・簡單線性迴歸的β₁：僅基於x₁進行預測時的斜率<br/> ・多元線性迴歸的β₁：在模型中將x₂設定為相同值後，與x₁的迴歸係數<br/> ・將產生時的相關性設為0後，兩個係數會更接近，但樣本間的差異仍然存在</p>
+<p><b>幾何的形象</b><br/> ・如果是兩個變數，預測面則是一個平面（3D圖中的半透明面）。選擇使資料點與該平面之間的偏差（殘差）的平方和最小的斜率。</p>
 </div>
 <div class="detail-section">
 <h3>// 試著動手操作一下 — 具體示例</h3>
 <p>這是用於預測30名學產生績情況的計算示例。以下數值僅為說明之用，與上面的面板無關。</p>
-<p>① 首先確認平均數。<br/>
-　平均學習時間 = 5.0 小時，平均睡眠時間 = 7.0 小時，平均成績 = 65 分<br/>
-　學習與睡眠的關聯 r = −0.45（學習越多，睡眠時間就越短）</p>
-<p>② 簡單線性迴歸 y ~ x₁（僅學習時間）<br/>
-　β₁ = +2.4 點/小時，R² = 0.32<br/>
-　→ 如果學習時間增加1小時，預測值會高2.4分。</p>
-<p>③ 多元線性迴歸 y ~ x₁ + x₂（增加睡眠時間）<br/>
-　β₁ = +3.1 點/小時，β₂ = +2.0 點/小時，R² = 0.57<br/>
-　在比較相同睡眠時間的模型中，學習時間的係數為<b>3.1</b></p>
-<p>④ 為什麼改變了？<br/>
-　在這個例子中，學習時間與睡眠時間存在負相關關係。<br/>
-　通過包括睡眠時間在內的預測，學習時間的係數也發生了變化。<br/>
-　僅從這種差異來看，無法決定學習與睡眠之間的因果關係。</p>
-<p>⑤ 嘗試預測一下<br/>
-　β₀ 等於 ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1×5 − 2.0×7 = 35.5（OLS迴歸總是通過平均點）。<br/>
-　學習6小時、睡眠7小時的學生 → ŷ = 35.5 + 3.1×6 + 2.0×7 = 35.5 + 18.6 + 14.0 = <b>68.1分</b><br/>
-　β₀指的是「學習0小時、睡眠0小時的虛擬分數」，在此時它並不具有直觀的含義（請注意其可能屬於類比推理）。</p>
+<p>① 首先確認平均數。<br/>　平均學習時間 = 5.0 小時，平均睡眠時間 = 7.0 小時，平均成績 = 65 分<br/>　學習與睡眠的關聯 r = −0.45（學習越多，睡眠時間就越短）</p>
+<p>② 簡單線性迴歸 y ~ x₁（僅學習時間）<br/>　β₁ = +2.4 點/小時，R² = 0.32<br/>　→ 如果學習時間增加1小時，預測值會高2.4分。</p>
+<p>③ 多元線性迴歸 y ~ x₁ + x₂（增加睡眠時間）<br/>　β₁ = +3.1 點/小時，β₂ = +2.0 點/小時，R² = 0.57<br/>　在比較相同睡眠時間的模型中，學習時間的係數為<b>3.1</b></p>
+<p>④ 為什麼改變了？<br/>　在這個例子中，學習時間與睡眠時間存在負相關關係。<br/>　通過包括睡眠時間在內的預測，學習時間的係數也發生了變化。<br/>　僅從這種差異來看，無法決定學習與睡眠之間的因果關係。</p>
+<p>⑤ 嘗試預測一下<br/>　β₀ 等於 ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1×5 − 2.0×7 = 35.5（OLS迴歸總是通過平均點）。<br/>　學習6小時、睡眠7小時的學生 → ŷ = 35.5 + 3.1×6 + 2.0×7 = 35.5 + 18.6 + 14.0 = <b>68.1分</b><br/>　β₀指的是「學習0小時、睡眠0小時的虛擬分數」，在此時它並不具有直觀的含義（請注意其可能屬於類比推理）。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
@@ -285,8 +289,7 @@
 <li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 結合年齡、性別、都道府縣這3個變數，利用實際資料來分析收入水平的差異，即多元線性迴歸的應用場景。</li>
 <li><a href="/zh-hant/columns/multivariate_analysis.html">《多變量分析能實現的事情》專欄</a> — 從同一份問卷中，可以通過動態圖表來查看對結果的預測以及各項內容的彙總情況。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/income_prediction.html">
 <span aria-hidden="true" class="fr-icon">💰</span>
@@ -306,7 +309,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
 </section>
 </main>
 <nav aria-label="主題內容" class="topic-nav">

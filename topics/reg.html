@@ -40,6 +40,10 @@
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/">
 <link rel="stylesheet" href="../css/stat_cyber.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="../js/katex-render.js"></script>
 
 <script type="application/ld+json">
 {
@@ -52,7 +56,12 @@
       "inLanguage": "ja",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
-      "teaches": ["単回帰分析", "最小二乗法", "決定係数 R²", "残差"],
+      "teaches": [
+        "単回帰分析",
+        "最小二乗法",
+        "決定係数 R²",
+        "残差"
+      ],
       "isPartOf": {
         "@type": "WebSite",
         "name": "StatPlay",
@@ -60,17 +69,17 @@
       },
       "url": "https://statplay.sasailab.com/topics/reg.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計学初学者全般"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -97,10 +106,6 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="../js/katex-render.js"></script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/topics/reg.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/topics/reg.html">
 </head>
@@ -109,45 +114,24 @@
 <a href="#main-content" class="skip-to-main">メインコンテンツへスキップ</a>
 
 <nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
-  <a class="logo" href="/ja.html" aria-label="StatPlay ホーム">StatPlay</a>
+  <a class="logo" href="/" aria-label="StatPlay ホーム">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/ja.html#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/ja.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/ja.html#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/ja.html#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html">大数の法則</a><a href="ci.html">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling" aria-current="location">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/ja.html#cat-modeling">一覧へ</a><a href="corr.html">相関係数</a><a href="reg.html" aria-current="page">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html">大数の法則</a><a href="ci.html">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling" aria-current="location">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/#cat-modeling">一覧へ</a><a href="corr.html">相関係数</a><a href="reg.html" aria-current="page">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
     <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
     <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/topics/reg.html" id="langToggle" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/topics/reg.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/topics/reg.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 <main id="main-content">
-  <h1 class="topic-h1"><a href="/ja.html" style="color:inherit;text-decoration:none">単回帰分析 — 最小二乗法をビジュアルで</a></h1>
+  <h1 class="topic-h1"><a href="/" style="color:inherit;text-decoration:none">単回帰分析 — 最小二乗法をビジュアルで</a></h1>
   <p class="topic-lead">点を1つ足すだけで直線がぴろんと動く。最小二乗法が幾何として見えてくると、β₁ も R² も暗号ではなくなる。</p>
-  <section class="reveal in" id="reg">
+  <section class="reveal in" data-messages='{"slope":"傾き ","residual":"　追加した点の残差 ","points":"点の数　","remove":"加えた点を外す","add":"外れた点を1個加える","newSlope":"点を外した後の傾き　","empty":"図をクリックして点を追加","previous":"破線は追加前の直線"}' id="reg">
 
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">単回帰分析 <span class="sec-sub">— 最小二乗法で線を引く</span></h2>
-
 <div class="story-bridge">ここまで <b>1つの変数</b>の話。現実の問題は「身長と体重」「広告費と売上」のように<b>関係</b>を聞いてくる。<span class="next">単回帰</span>は 2 変数に直線を 1 本引くだけ——でも、その傾き β̂ の背後にはさっきまでやった <b>t 検定・信頼区間</b> がしっかり効いている。</div>
-
-<p class="sec-desc">
-    説明変数が1つだけの回帰が<b>単回帰</b>。x が1増えると y は β₁ だけ動く、という線形関係を仮定する。
-    <b>最小二乗法</b>は、全ての点との縦方向の差（残差）の二乗和を最小化する直線を選ぶ方法。
-    キャンバスを<b>クリック</b>すると点が追加され、回帰直線が"ぴろん"と動く。
-    緑のバーが残差。R² は「どれだけ直線で説明できたか」の指標（0〜1）。
-  </p>
-
+<p class="sec-desc"> 説明変数が1つだけの回帰が<b>単回帰</b>。x が1増えると y は β₁ だけ動く、という線形関係を仮定する。 <b>最小二乗法</b>は、全ての点との縦方向の差（残差）の二乗和を最小化する直線を選ぶ方法。 キャンバスを<b>クリック</b>すると点が追加され、回帰直線が"ぴろん"と動く。 緑のバーが残差。R² は「どれだけ直線で説明できたか」の指標（0〜1）。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド</b>
@@ -157,8 +141,6 @@
 <li>ランダムな20点でも試せます。リセット後は好きな位置に点を追加できます。</li>
 </ol>
 </div>
-
-<!-- @panel:reg_main -->
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="単回帰分析の散布図と回帰直線。点をクリックして追加できる" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -169,32 +151,32 @@
 <p class="lesson-result" id="regResult" role="status"></p>
 <div class="info">
 <div>n<strong id="regN">0</strong></div>
-<div><span>傾き β₁</span><strong id="regB1">—</strong></div>
-<div><span>切片 β₀</span><strong id="regB0">—</strong></div>
+<div>
+<span>傾き β₁</span>
+<strong id="regB1">—</strong>
+</div>
+<div>
+<span>切片 β₀</span>
+<strong id="regB0">—</strong>
+</div>
 <div>R²<strong id="regR2">—</strong></div>
-<div><span>相関係数 r</span><strong id="regR">—</strong></div>
+<div>
+<span>相関係数 r</span>
+<strong id="regR">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="単回帰分析"><span>💾 画像保存</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
 
-<!-- @panel:reg_text -->
 <div class="detail-section">
 <h3>// ここで使われる公式</h3>
 <div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}"></div>
-<p><b>ŷ = β₀ + β₁x（予測式）</b><br/>
-・β₁（傾き）：x が1単位増えたとき、y が平均的にいくつ変わるか<br/>
-・β₀（切片）：x = 0 のときの y の予測値。グラフと y 軸の交点</p>
-<p><b>β₁ の計算式を分解</b><br/>
-・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x と y が一緒に動く度合い（共変動）。両方平均より大きいとプラス、片方だけ大きいとマイナス<br/>
-・分母 Σ(xᵢ − x̄)²：x 自体のばらつき（変動）<br/>
-・割り算の意味：「x の変動1単位あたり、y がどれだけ共変動しているか」→ これが傾き<br/>
-・x のばらつきが大きいほど傾きの推定が安定する（分母が大きい = ブレにくい）</p>
+<p><b>ŷ = β₀ + β₁x（予測式）</b><br/> ・β₁（傾き）：x が1単位増えたとき、y が平均的にいくつ変わるか<br/> ・β₀（切片）：x = 0 のときの y の予測値。グラフと y 軸の交点</p>
+<p><b>β₁ の計算式を分解</b><br/> ・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x と y が一緒に動く度合い（共変動）。両方平均より大きいとプラス、片方だけ大きいとマイナス<br/> ・分母 Σ(xᵢ − x̄)²：x 自体のばらつき（変動）<br/> ・割り算の意味：「x の変動1単位あたり、y がどれだけ共変動しているか」→ これが傾き<br/> ・x のばらつきが大きいほど傾きの推定が安定する（分母が大きい = ブレにくい）</p>
 </div>
-
 <div class="misconception-box">
 <h3>// よくある誤解</h3>
 <div class="misc-item">
@@ -210,7 +192,6 @@
 <p>どんなデータにも最小二乗法で直線は必ず引ける。円形に散らばったデータにも直線が出る。上のシミュレーションで「独立に生成した20点」を何度か試すと、偶然のばらつきだけでも直線の傾きと R² が変わる。</p>
 </div>
 </div>
-
 <div class="pattern-note">
 <h3>// よく出会う形</h3>
 <p>単回帰のまわりでは、傾きの組み立てと R² の読み方が、いつもセットで顔を出します。</p>
@@ -221,37 +202,34 @@
 <li><b>残差の三条件</b>：等分散性・正規性・独立性。この三つが揃っているときに、上の最小二乗の絵が信頼区間や検定の根拠として機能する</li>
 </ul>
 </div>
-
 <div class="related-topics">
 <h3>// 関連トピック</h3>
 <ul>
-<li><a href="/math/">MathPlay：偏微分から最小二乗法の谷底へ</a> &mdash; 切片と傾きを動かし、残差の2乗和が小さくなる場所を曲面で確かめる</li>
-<li><a href="./corr.html">相関係数</a> &mdash; r = β₁(s_x/s_y)、R² = r² で r と β₁ を結びつけて、傾きと相関の符号を揃える</li>
-<li><a href="./mreg.html">重回帰分析</a> &mdash; 説明変数を増やすと β₁ がずれていく、交絡を統計的に切り分けるために回帰を拡張する</li>
-<li><a href="./dists.html#dists-t">三大検定分布</a> &mdash; 回帰係数の検定が t 分布に乗って、t 値・p 値・信頼区間を組み立てる</li>
-<li><a href="./test.html">仮説検定</a> &mdash; 「β₁ = 0 か」を H₀ に置き、棄却域で判定する仮説検定の枠組みが回帰係数の有意性を決める</li>
-<li><a href="../columns/income_prediction.html">『年収と統計』コラム</a> &mdash; 「年齢だけで年収を説明できるか」を実データで動かして、単回帰の限界が重回帰への必要性を浮かび上がらせる</li>
-<li><a href="../columns/multivariate_analysis.html">『多変量解析でできること』コラム</a> &mdash; 同じアンケートから、予測したり、項目をまとめたりする様子を動く図で見てみます。</li>
+<li><a href="/math/">MathPlay：偏微分から最小二乗法の谷底へ</a> — 切片と傾きを動かし、残差の2乗和が小さくなる場所を曲面で確かめる</li>
+<li><a href="./corr.html">相関係数</a> — r = β₁(s_x/s_y)、R² = r² で r と β₁ を結びつけて、傾きと相関の符号を揃える</li>
+<li><a href="./mreg.html">重回帰分析</a> — 説明変数を増やすと β₁ がずれていく、交絡を統計的に切り分けるために回帰を拡張する</li>
+<li><a href="./dists.html#dists-t">三大検定分布</a> — 回帰係数の検定が t 分布に乗って、t 値・p 値・信頼区間を組み立てる</li>
+<li><a href="./test.html">仮説検定</a> — 「β₁ = 0 か」を H₀ に置き、棄却域で判定する仮説検定の枠組みが回帰係数の有意性を決める</li>
+<li><a href="../columns/income_prediction.html">『年収と統計』コラム</a> — 「年齢だけで年収を説明できるか」を実データで動かして、単回帰の限界が重回帰への必要性を浮かび上がらせる</li>
+<li><a href="../columns/multivariate_analysis.html">『多変量解析でできること』コラム</a> — 同じアンケートから、予測したり、項目をまとめたりする様子を動く図で見てみます。</li>
 </ul>
 </div>
-
 <div class="further-reading">
 <h3>// もっと読む</h3>
-<a href="../columns/income_prediction.html" class="fr-card">
-  <span class="fr-icon" aria-hidden="true">💰</span>
-  <span class="fr-body">
-    <span class="fr-title">あなたの年収は、統計でどこまで当てられるか</span>
-    <span class="fr-desc">年齢・性別・都道府県の3変数で年収の幅を読む、重回帰分析の物語版</span>
-  </span>
-  <span class="fr-arrow" aria-hidden="true">&rarr;</span>
+<a class="fr-card" href="../columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">あなたの年収は、統計でどこまで当てられるか</span>
+<span class="fr-desc">年齢・性別・都道府県の3変数で年収の幅を読む、重回帰分析の物語版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/ja.html#columns">&laquo; 全コラム一覧を見る</a></p>
+<p class="fr-more"><a href="/#columns">« 全コラム一覧を見る</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">次は —</span>他の影響を取り除く <span class="story-arrow">▸</span> <a href="./mreg.html">M2 重回帰分析</a></div>
-
 </section>
 </main>
+
 
 <footer>
 <div class="foot-grid">

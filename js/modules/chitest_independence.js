@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: CHI-SQUARED independence test (split from chitest.js)
-import { $, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize, isEn } from '../utils.js';
+import { lessonText, $, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize } from '../utils.js';
 import { drawChi2Curve, updateInfo } from './chitest_common.js';
 
 // chi2CritVal is imported directly; no local alias to avoid bundler-time
@@ -168,8 +167,8 @@ export function ind(clickFx){
     ctx.fillText('n=' + grand, midX - 40, 16);
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
-    const colLabels = isEn() ? ['Col 1', 'Col 2', 'Total'] : [localize('列1', "第 1 列", "第 1 列"), localize('列2', "第 2 列", "第 2 列"), localize('計', "合计", "合計")];
-    const rowLabels = isEn() ? ['Row 1', 'Row 2', 'Total'] : [localize('行1', "第 1 行", "第 1 行"), localize('行2', "第 2 行", "第 2 行"), localize('計', "合计", "合計")];
+    const colLabels = [lessonText('chitest', 'column1'), lessonText('chitest', 'column2'), lessonText('chitest', 'total')];
+    const rowLabels = [lessonText('chitest', 'row1'), lessonText('chitest', 'row2'), lessonText('chitest', 'total')];
     ctx.fillText(colLabels[0], tblX + 20 + cellW * 0.3, tblY - 6);
     ctx.fillText(colLabels[1], tblX + 20 + cellW * 1.3, tblY - 6);
     ctx.fillText(colLabels[2], tblX + 20 + cellW * 2.1, tblY - 6);
@@ -250,7 +249,7 @@ export function ind(clickFx){
     ctx.fillText(grand.toString(), tblX + 20 + cellW * 2.1, tblY + cellH * 2.3);
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
-    const hint = isEn() ? 'Click cell = +1 / Shift+Click = -1' : localize('クリック = +1 / Shift+クリック = −1', "点击 +1 / Shift + 点击 −1", "點選 +1 / Shift + 點選 −1");
+    const hint = lessonText('chitest', 'editCells');
     ctx.fillText(hint, tblX, h - 8);
 
     const df = 1;
@@ -258,13 +257,13 @@ export function ind(clickFx){
       const pval = 1 - chi2CDF(chiSq, df);
       const critVal = chi2CritVal(alpha, df);
       const reject = chiSq >= critVal;
-      drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, reject, midX, isEn);
-      updateInfo(chiSq, df, pval, reject, alpha, isEn, 'ind');
+      drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, reject, midX);
+      updateInfo(chiSq, df, pval, reject, alpha, 'ind');
       const elN = $('indN'); if(elN) elN.textContent = grand;
     } else {
       ctx.fillStyle = tc.dim; ctx.font = '12px "Courier New"';
-      ctx.fillText(isEn() ? 'Click cells to start' : localize('セルをクリックで開始', "点击单元格开始", "點選單元格開始"), midX + 20, h / 2);
-      updateInfo(0, df, 1, false, alpha, isEn, 'ind');
+      ctx.fillText(lessonText('chitest', 'emptyCells'), midX + 20, h / 2);
+      updateInfo(0, df, 1, false, alpha, 'ind');
       const elN = $('indN'); if(elN) elN.textContent = grand;
     }
 

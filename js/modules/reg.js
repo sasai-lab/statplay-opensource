@@ -1,5 +1,4 @@
-import { localize } from './localize.js';
-import { $, resizeCanvas, makeAxisMap, themeColors, withAlpha, isEn, TAU } from '../utils.js';
+import { lessonText, $, resizeCanvas, makeAxisMap, themeColors, withAlpha, TAU } from '../utils.js';
 import { lessonAnimation, onLessonView } from './lesson-animation.js';
 import { drawLessonField, drawSignal } from './lesson-drawing.js';
 
@@ -45,10 +44,10 @@ export function initReg(){
     clearTrace(); before = fit; latest = {x,y}; points.push(latest); turn=0; update();
     if (before && fit) {
       const residual = y - (fit.intercept + fit.slope * x);
-      result.textContent = (isEn() ? 'Slope ' : localize('傾き ', "斜率 ", "斜率 ")) + fmt(before.slope) + ' → ' + fmt(fit.slope) +
-        (isEn() ? '　New point’s residual ' : localize('　追加した点の残差 ', "　新增点的残差 ", "　新增點的殘差 ")) + fmt(residual);
+      result.textContent = (lessonText('reg', 'slope')) + fmt(before.slope) + ' → ' + fmt(fit.slope) +
+        (lessonText('reg', 'residual')) + fmt(residual);
     } else {
-      result.textContent = (isEn() ? 'Points: ' : localize('点の数　', "点数　", "點數　")) + points.length;
+      result.textContent = (lessonText('reg', 'points')) + points.length;
     }
     animateChange();
   }
@@ -60,12 +59,12 @@ export function initReg(){
     if (x >= 0 && x <= 10 && y >= 0 && y <= 10) add(x,y);
   });
   function exampleLabel(){
-    $('regExample').textContent=example ? (isEn()?'Remove that point':localize('加えた点を外す', "移除新增的点", "移除新增的點")) : (isEn()?'Add an outlying point':localize('外れた点を1個加える', "添加一个离群点", "新增一個離群點"));
+    $('regExample').textContent=example ? (lessonText('reg', 'remove')) : (lessonText('reg', 'add'));
   }
   $('regExample').onclick = () => {
     if (example) {
       clearTrace(); before=fit; points.splice(points.indexOf(example),1); example=null; turn=0; update();
-      result.textContent=(isEn()?'Slope after removal: ':localize('点を外した後の傾き　', "移除该点后的斜率　", "移除該點後的斜率　"))+fmt(fit?.slope);
+      result.textContent=(lessonText('reg', 'newSlope'))+fmt(fit?.slope);
       animateChange();
     } else { add(8.8,1.2); example=latest; }
     exampleLabel();
@@ -132,11 +131,11 @@ export function initReg(){
     }
     ctx.restore();
     ctx.fillStyle=tc.text; ctx.font='12px system-ui';
-    if (!points.length) ctx.fillText(isEn() ? 'Click the plot to add a point' : localize('図をクリックして点を追加', "点击图表添加点", "點選圖表新增點"),xToPx(0)+8,yToPx(10)+17);
+    if (!points.length) ctx.fillText(lessonText('reg', 'empty'),xToPx(0)+8,yToPx(10)+17);
     if (fit) {
       const equation = 'ŷ = '+fmt(fit.intercept)+' '+(fit.slope<0?'−':'+')+' '+fmt(Math.abs(fit.slope))+'x';
       if(turn>=0.99) ctx.fillText(equation + '    R² = ' + fmt(fit.r != null ? fit.r ** 2 : null),xToPx(0)+8,yToPx(10)+17);
-      if (before) ctx.fillText(isEn() ? 'Dashed: previous fit' : localize('破線は追加前の直線', "虚线是添加前的直线", "虛線是新增前的直線"),xToPx(0)+8,yToPx(10)+35);
+      if (before) ctx.fillText(lessonText('reg', 'previous'),xToPx(0)+8,yToPx(10)+35);
     }
   }
   [2.1,2.4,4,3.3,5.1,5.4,5.2,6.8].forEach((y,i) => points.push({x:i+1,y}));

@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay - module: MORE DISTRIBUTIONS (binomial, Poisson, exponential)
-import { $, resizeCanvas, drawGrid, neonLine, neonFill, normPDF, normCDF, binomPMF, poissonPMF, expPDF, themeColors, withAlpha, throttledDraw, debouncedResize, isEn } from '../utils.js';
+import { lessonText, $, resizeCanvas, drawGrid, neonLine, neonFill, normPDF, normCDF, binomPMF, poissonPMF, expPDF, themeColors, withAlpha, throttledDraw, debouncedResize } from '../utils.js';
 
 export function initMorep(){
   if(!document.getElementById('binomCanvas')) return;
@@ -60,7 +59,7 @@ export function initMorep(){
       ctx.fillText('σ² = np(1−p) = ' + variance.toFixed(2), xMu + 6, pad + 28);
       ctx.fillStyle = tc.dim;
       ctx.font = '10px "Courier New", monospace';
-      const hintBin = isEn()?'Drag: n / Shift+Drag: p':localize('ドラッグ: n / Shift+ドラッグ: p', "拖动调整 n / Shift + 拖动调整 p", "拖曳調整 n / Shift + 拖曳調整 p");
+      const hintBin = lessonText('morep', 'dragN');
       ctx.fillText(hintBin, pad + 4, pad + gh - 4);
     }
     const schedBin=throttledDraw(draw);
@@ -116,14 +115,14 @@ export function initMorep(){
         // annotation: normal approximation label
         ctx.fillStyle = tc.cyan;
         ctx.font = '10px "Courier New", monospace';
-        ctx.fillText(isEn()?'≈ Normal approx':localize('≈ 正規近似', "≈ 正态近似", "≈ 常態近似"), pad + gw - 120, pad + 28);
+        ctx.fillText(lessonText('morep', 'approx'), pad + gw - 120, pad + 28);
       }
       ctx.fillStyle = tc.yellow;
       ctx.font = '12px "Courier New", monospace';
       ctx.fillText('E[X] = Var[X] = λ = ' + lam.toFixed(2), pad + 4, pad + 14);
       ctx.fillStyle = tc.dim;
       ctx.font = '10px "Courier New", monospace';
-      ctx.fillText(isEn()?'Drag to adjust λ':localize('ドラッグで λ を調整', "拖动调整 λ", "拖曳調整 λ"), pad + 4, pad + gh - 4);
+      ctx.fillText(lessonText('morep', 'dragRate'), pad + 4, pad + gh - 4);
     }
     const schedPois=throttledDraw(draw);
     slL.addEventListener('input', schedPois);
@@ -172,7 +171,7 @@ export function initMorep(){
       ctx.fillText('E[X] = 1/λ = ' + mean.toFixed(2), xm + 6, pad + 14);
       ctx.fillStyle = tc.dim;
       ctx.font = '10px "Courier New", monospace';
-      ctx.fillText(isEn()?'Drag to adjust λ':localize('ドラッグで λ を調整', "拖动调整 λ", "拖曳調整 λ"), pad + 4, pad + gh - 4);
+      ctx.fillText(lessonText('morep', 'dragRate'), pad + 4, pad + gh - 4);
     }
     const schedExp=throttledDraw(draw);
     slL.addEventListener('input', schedExp);
@@ -231,12 +230,12 @@ export function initMorep(){
         neonLine(ctx, pts, tc.yellow, 10, 2);
         ctx.fillStyle = tc.dim;
         ctx.font = '10px "Courier New", monospace';
-        const lbl = isEn()?'remaining time':localize('残り時間', "剩余时间", "剩餘時間");
+        const lbl = lessonText('morep', 'remaining');
         ctx.fillText(lbl, pad+4, pad+gh-4);
         if(t > mu*0.8){
           ctx.fillStyle = tc.magenta;
           ctx.font = '11px "Courier New", monospace';
-          const warn = isEn()?'"should come soon!"':localize('「そろそろ来る！」', "“快来了！”", "“快來了！”");
+          const warn = lessonText('morep', 'soon');
           ctx.fillText(warn, pad+gw/2-40, pad+20);
         }
       }
@@ -261,11 +260,11 @@ export function initMorep(){
         neonLine(ctx, pts, tc.cyan, 10, 2);
         ctx.fillStyle = tc.dim;
         ctx.font = '10px "Courier New", monospace';
-        const lbl = isEn()?'remaining time':localize('残り時間', "剩余时间", "剩餘時間");
+        const lbl = lessonText('morep', 'remaining');
         ctx.fillText(lbl, pad+4, pad+gh-4);
         ctx.fillStyle = tc.cyan;
         ctx.font = '11px "Courier New", monospace';
-        const same = isEn()?'always the same shape':localize('常に同じ形', "形状始终相同", "形狀始終相同");
+        const same = lessonText('morep', 'constant');
         ctx.fillText(same, pad+gw/2-40, pad+20);
       }
     }
@@ -383,7 +382,7 @@ export function initMorep(){
         ctx.setLineDash([]);
         ctx.fillStyle = tc.magenta;
         ctx.font = '10px "Courier New", monospace';
-        ctx.fillText((isEn()?'mean ':localize('平均 ', "均值 ", "平均數 "))+meanMin.toFixed(1)+(isEn()?' min':localize('分', "分钟", "分鐘")), pad+2, pad+12);
+        ctx.fillText((lessonText('morep', 'mean'))+meanMin.toFixed(1)+(lessonText('morep', 'minutes')), pad+2, pad+12);
       }
     }
 

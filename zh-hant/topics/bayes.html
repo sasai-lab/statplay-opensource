@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/bayes.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/bayes.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/bayes.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,15 +117,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">貝氏定理 — 檢測陽性意味著什麼？</a></h1>
 <p class="topic-lead">答案：僅16.7%。這一選擇題甚至讓一半的醫生無法回答，其關鍵不在於敏感度或特異度，而在於**盛行率**。如果追蹤「1000人的城市」這一數字，就能明白其中的原因。</p>
-<section class="reveal in" id="bayes">
+<section class="reveal in" data-messages='{"population":"{n}人 / 1000","everyone":"查看所有人","showPositive":"只看陽性者","positive":"檢測呈陽性的人","truePositive":"真陽性","falsePositive":"偽陽性","town":"1000 人的小鎮 ▸ 全員檢測","sickShort":"罹病 · {count}","sick":"罹病 · {count}人","healthyShort":"健康 · {count}","healthy":"健康 · {count}人","positiveSymbol":"陽","negativeSymbol":"陰","people":"{count}人","hint":"列寬 ≈ 人數　行高 ≈ 判斷正確率","explanation":"列寬表示人數（罹病的人很少），行高表示檢測結果正確的比例。"}' id="bayes">
+
 <div class="sec-tag">P.04 / BAYES THEOREM</div>
 <h2 class="sec-title">貝氏定理 <span class="sec-sub">— 檢測陽性，真有病的機率多大？</span></h2>
 <div class="story-bridge">已知罹病的人有多大機率測出陽性，現在想<b>把條件反過來</b>。這就用到了<span class="next">貝氏定理</span>。檢測呈陽性，罹病的機率有多大？這個問題很容易猜錯。</div>
-<p class="sec-desc">
-<b>檢測的敏感度為 99%，特異度為 95%。測出陽性，罹病的機率就是 99% 嗎？</b><br/>
-    …<b>在下面這個例子裡，只有約 16.7%</b>「啊，不是99%嗎？」這是最初讓人困惑的地方。這可是個非常著名的測驗題，連醫生也有一半以上的人答錯，所以這種基於直覺的設定也是理所當然的。<br/>
-    來數一數。<b>一個有 1,000 人的小鎮</b>裡，10 人罹病，990 人健康。給所有人做檢測，預計呈陽性的約有 <b>60 人</b>。其中約 10 人確實罹病（真陽性），約 50 人其實健康（偽陽性）。在這 60 人裡，真正罹病的比例約為 <b>10 ÷ 60 ＝ 16.7%</b>。健康的人數量很大，即使只有一小部分被誤判，也會產生很多偽陽性。
-  </p>
+<p class="sec-desc"> <b>檢測的敏感度為 99%，特異度為 95%。測出陽性，罹病的機率就是 99% 嗎？</b><br/> …<b>在下面這個例子裡，只有約 16.7%</b>「啊，不是99%嗎？」這是最初讓人困惑的地方。這可是個非常著名的測驗題，連醫生也有一半以上的人答錯，所以這種基於直覺的設定也是理所當然的。<br/> 來數一數。<b>一個有 1,000 人的小鎮</b>裡，10 人罹病，990 人健康。給所有人做檢測，預計呈陽性的約有 <b>60 人</b>。其中約 10 人確實罹病（真陽性），約 50 人其實健康（偽陽性）。在這 60 人裡，真正罹病的比例約為 <b>10 ÷ 60 ＝ 16.7%</b>。健康的人數量很大，即使只有一小部分被誤判，也會產生很多偽陽性。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
@@ -136,7 +133,6 @@
 <li><b>步驟 4：</b> 看著1000人的城市圖，確認TP（真陽性）和FP（偽陽性）的比例。</li>
 </ol>
 </div>
-<!-- @panel:bayes_main -->
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
@@ -155,25 +151,37 @@
 <button aria-pressed="false" class="btn" id="bPositives" type="button"><span>只看陽性者</span></button>
 <canvas aria-busy="true" aria-label="貝氏定理示意圖" class="canvas-bayes" id="bayesCanvas"></canvas>
 <div class="info">
-<div><span>圖中的陽性人數 / 所有陽性人數</span><strong id="bCount">—</strong></div>
-<div><span>真陽性 TP（疾病 &amp; 陽性）</span><strong id="bTp">—</strong></div>
-<div><span>偽陽性 FP（健康卻呈陽性）</span><strong id="bFp">—</strong></div>
-<div><span>理論值：確實罹病的人出現陽性的機率</span><strong id="bPpv">—</strong></div>
-<div><span>陰性的人真正健康的機率</span><strong id="bNpv">—</strong></div>
+<div>
+<span>圖中的陽性人數 / 所有陽性人數</span>
+<strong id="bCount">—</strong>
+</div>
+<div>
+<span>真陽性 TP（疾病 &amp; 陽性）</span>
+<strong id="bTp">—</strong>
+</div>
+<div>
+<span>偽陽性 FP（健康卻呈陽性）</span>
+<strong id="bFp">—</strong>
+</div>
+<div>
+<span>理論值：確實罹病的人出現陽性的機率</span>
+<strong id="bPpv">—</strong>
+</div>
+<div>
+<span>陰性的人真正健康的機率</span>
+<strong id="bNpv">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="貝氏定理"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:bayes_text -->
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}</annotation></semantics></math></div>
-<p><span class="symbol-note">這裡將A理解為「真的生病了」，B理解為「檢查結果為陽性」。</span><br/>
-P(A|B)＝陽性→罹病的機率（陽性預測值），P(B|A)＝敏感度，P(A)＝盛行率，P(B)＝出現陽性的總機率。<br/>
-盛行率較低時，分子會縮小，包含偽陽性的分母則相對較大——上面提到的「60人中的10人」正是這種情況。</p>
+<p><span class="symbol-note">這裡將A理解為「真的生病了」，B理解為「檢查結果為陽性」。</span><br/> P(A|B)＝陽性→罹病的機率（陽性預測值），P(B|A)＝敏感度，P(A)＝盛行率，P(B)＝出現陽性的總機率。<br/> 盛行率較低時，分子會縮小，包含偽陽性的分母則相對較大——上面提到的「60人中的10人」正是這種情況。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
@@ -209,8 +217,7 @@ P(A|B)＝陽性→罹病的機率（陽性預測值），P(B|A)＝敏感度，P(
 <li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 敏感度、異質性、盛行率這些指標需要通過樣本來估算，因此需要用 CI 來界定區間，不確定性則通過區間來處理。</li>
 <li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 將偽陽性的2×2與PPV的關係排列在一張圖表上，從而解讀出偽陽性與第一類錯誤處於同一機率空間中的情況。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/error_types.html">
 <span aria-hidden="true" class="fr-icon">⚠️</span>
@@ -222,7 +229,6 @@ P(A|B)＝陽性→罹病的機率（陽性預測值），P(B|A)＝敏感度，P(
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一節 —</span>二項分配、卜瓦松分配與指數分配 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/morep.html">P5 二項・卜瓦松・指數分配</a></div>
 </section>
 </main>

@@ -1,0 +1,98 @@
+<section class="reveal" id="prob">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/prob.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHubHtml|descriptionHtml}} </p>
+  <div class="example-box"> {{exampleBoxHtml}} </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{probGuideHeading}}</b>
+      <ol>
+        <li>{{probGuideStepHubHtml|probGuideStepHtml}}</li>
+        <li>{{probGuideStep2Html}}</li>
+        <li>{{probGuideStep3Html}}</li>
+        <li>{{probGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head">{{cyHead}}</h3>
+      <div class="controls">
+        <div class="ctrl">
+          <label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
+          <input id="probPA" max="0.95" min="0.05" step="0.01" type="range" value="0.4" aria-label="{{probPALabel}}"/>
+        </div>
+        <div class="ctrl">
+          <label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
+          <input id="probPB" max="0.95" min="0.05" step="0.01" type="range" value="0.3" aria-label="{{probPBLabel}}"/>
+        </div>
+        <div class="ctrl">
+          <label>{{probPABLabel}} <span class="val" id="probPABVal">0.12</span></label>
+          <input id="probPAB" max="0.30" min="0" step="0.0001" type="range" value="0.12" aria-label="{{probPABLabel2}}"/>
+        </div>
+        <button class="btn yellow" id="probIndep"><span>{{probIndep}}</span></button>
+      </div>
+      <canvas aria-busy="true" height="320" id="probCanvas" aria-label="{{probCanvasLabel}}"></canvas>
+      <p class="hint"><span>{{hint}}</span></p>
+      <div class="info">
+        <div>{{probPanelInfo}}<strong id="probUnion">—</strong></div>
+        <div>{{probPanelInfo2}}<strong id="probCondAB">—</strong></div>
+        <div>{{probPanelInfo3}}<strong id="probCondBA">—</strong></div>
+        <div>
+          <span>{{probPanelInfo4}}</span>
+          <strong id="probIndepCheck">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="{{probCanvasShareTitle}}"><span>{{probCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/prob.html">{{readLink}}</a>
+  </div>
+  <div data-view="hub" class="learn-more-link learn-more-link--col">
+    <a class="ln-magenta" href="columns/birthday.html">{{lnMagenta}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+    <p>{{detailSectionText3Html}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemTextHtml}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div data-view="detail" class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,0,128,.15);background:rgba(255,0,128,.03)">
+    <h3 style="font-family:&#x27;Courier New&#x27;,monospace;font-size:14px;color:var(--magenta);margin:0 0 8px;letter-spacing:1px">{{relatedColumnHeading}}</h3>
+    <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">{{relatedColumnText}}</p>
+    <a href="../columns/birthday.html" style="color:var(--magenta);font-family:&#x27;Courier New&#x27;,monospace;font-size:14px;text-decoration:none">{{relatedColumnLink}}</a>
+  </div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#bayes">{{storyNextLink}}</a></div>
+</section>

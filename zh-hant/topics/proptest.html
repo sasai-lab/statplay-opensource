@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -60,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/proptest.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -96,10 +100,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/proptest.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/proptest.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -118,17 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1">母體比例的信賴區間與 z 檢定 — 單樣本與雙樣本</h1>
 <p class="topic-lead">在估計中用 p̂表示，在檢定中用 p₀表示。一個字的差異就改變了標準誤的算式——比率檢定的難點就在於此。</p>
-<section class="reveal in" id="proptest">
+<section class="reveal in" data-messages='{"responses":"{n} 人中有 {x}人（{percent}）","dragN":"← 拖曳調整 n →","zeroWidth":"所有人的回答都一樣，所以用這個常態近似得到的區間寬度為 0。母體比例仍不確定。","unreliable":"贊成或不贊成的人數少於 5 人，用常態近似算出的區間可能不準確。","region":"拒絕域","dragP":"← 拖曳調整 p̂ →","reject":"拒絕 H₀","retain":"未能拒絕 H₀","dragFirst":"← 拖曳調整 p̂₁ →","hit":"包含母體比例","miss":"不包含母體比例","trueP":"母體比例 p = "}' id="proptest">
+
 <div class="sec-tag">母體比例的檢定與估計</div>
 <h2 class="sec-title">母體比例的檢定與估計 <span class="sec-sub">— 從樣本比例推論母體比例</span></h2>
 <div class="story-bridge">和估計、檢定母體平均數的思路一樣。區別在於，現在數的是成功或失敗的次數，因此<span class="next">標準誤的公式</span>會有一點變化。先動手看看，再回到教材裡比較一下。</div>
-<p class="sec-desc">
-    每次試驗只有成功、失敗兩種結果。<b>樣本比例 p̂ = x/n</b> 是計算的起點。在獨立試驗中，如果預期成功和失敗的次數都足夠多，就可以用常態分配近似樣本比例的分配。<br/>
-    依次試試 <b>① 區間估計</b> → <b>② 單樣本檢定</b> → <b>③ 雙樣本檢定</b> 。和母體平均數的情況比一比，哪些步驟一樣，哪些變了？
-</p>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ① 母比率の区間推定                                       -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<p class="sec-desc"> 每次試驗只有成功、失敗兩種結果。<b>樣本比例 p̂ = x/n</b> 是計算的起點。在獨立試驗中，如果預期成功和失敗的次數都足夠多，就可以用常態分配近似樣本比例的分配。<br/> 依次試試 <b>① 區間估計</b> → <b>② 單樣本檢定</b> → <b>③ 雙樣本檢定</b> 。和母體平均數的情況比一比，哪些步驟一樣，哪些變了？ </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
@@ -139,63 +134,74 @@
 <li><b>步驟 4：</b> 在10人中，有9人同意，只有1人不同意。需要注意正則近似的相關問題。</li>
 </ol>
 </div>
-<!-- @panel:proptest_ci -->
 <div class="panel">
 <h3 class="cy-head">▶ ①母體比例的區間估計</h3>
 <div class="controls">
-<div class="ctrl"><label><span>樣本數 n</span> = <span class="val" id="ptCiNVal">15</span></label>
+<div class="ctrl">
+<label><span>樣本數 n</span> = <span class="val" id="ptCiNVal">15</span></label>
 <input aria-label="樣本數 n" id="ptCiN" max="200" min="10" step="1" type="range" value="15"/>
 </div>
-<div class="ctrl"><label for="ptCiX"><span>贊成的人數</span> = <span class="val" id="ptCiXVal">8</span></label>
+<div class="ctrl">
+<label for="ptCiX"><span>贊成的人數</span> = <span class="val" id="ptCiXVal">8</span></label>
 <input id="ptCiX" max="15" min="0" step="1" type="range" value="8"/>
 </div>
-<div class="ctrl"><label><span>信賴水準</span></label>
+<div class="ctrl">
+<label><span>信賴水準</span></label>
 <select aria-label="信賴水準" id="ptCiLvl">
-<option data-en="90%" data-ja="90%" value="90">90%</option>
-<option data-en="95%" data-ja="95%" selected="" value="95">95%</option>
-<option data-en="99%" data-ja="99%" value="99">99%</option>
+<option value="90">90%</option>
+<option selected="" value="95">95%</option>
+<option value="99">99%</option>
 </select>
 </div>
 </div>
 <p class="lesson-result" id="ptCiPVal"><span>15人中有8人（53.3%）</span></p>
 <canvas aria-busy="true" aria-label="母體比例的信賴區間的視覺化。可以互動地查看以樣本比例為中心的信賴區間如何擴充套件。" class="canvas-aspect-16-9" id="ptCiCanvas"></canvas>
 <div class="info">
-<div><span>標準誤 SE</span><strong id="ptCiSE">—</strong></div>
-<div><span>信賴區間 下限</span><strong id="ptCiLo">—</strong></div>
-<div><span>信賴區間 上限</span><strong id="ptCiHi">—</strong></div>
-<div><span>誤差幅度 E</span><strong id="ptCiMoe">—</strong></div>
+<div>
+<span>標準誤 SE</span>
+<strong id="ptCiSE">—</strong>
+</div>
+<div>
+<span>信賴區間 下限</span>
+<strong id="ptCiLo">—</strong>
+</div>
+<div>
+<span>信賴區間 上限</span>
+<strong id="ptCiHi">—</strong>
+</div>
+<div>
+<span>誤差幅度 E</span>
+<strong id="ptCiMoe">—</strong>
+</div>
 </div>
 <p class="lesson-result" id="ptCiApprox"></p>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="母體比例的區間估計"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ①-b 信頼区間シミュレーション                               -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>模擬——確認「95%」的含義</b>
-<p>「95%信賴區間究竟意味著什麼？」──這是最容易產生困惑的地方。答案就是：「如果多次進行相同的調查，大約95%的區間能夠準確反映母體比例。」<br/>
-點選「Run」並嘗試200次，就可以確認這個「95%」是否真實。</p>
+<p>「95%信賴區間究竟意味著什麼？」──這是最容易產生困惑的地方。答案就是：「如果多次進行相同的調查，大約95%的區間能夠準確反映母體比例。」<br/> 點選「Run」並嘗試200次，就可以確認這個「95%」是否真實。</p>
 </div>
-<!-- @panel:proptest_sim -->
 <div class="panel lesson-panel proportion-sim">
 <h3 class="cy-head">▶ ①-b 信賴區間模擬</h3>
 <div class="controls">
-<div class="ctrl"><label><span>母體比例 p（真實值）</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
+<div class="ctrl">
+<label><span>母體比例 p（真實值）</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
 <input aria-label="真實比例 p" id="ptCiSimP" max="0.95" min="0.05" step="0.01" type="range" value="0.50"/>
 </div>
-<div class="ctrl"><label><span>樣本數 n</span> = <span class="val" id="ptCiSimNVal">30</span></label>
+<div class="ctrl">
+<label><span>樣本數 n</span> = <span class="val" id="ptCiSimNVal">30</span></label>
 <input aria-label="樣本數 n" id="ptCiSimN" max="200" min="10" step="1" type="range" value="30"/>
 </div>
-<div class="ctrl"><label><span>信賴水準</span></label>
+<div class="ctrl">
+<label><span>信賴水準</span></label>
 <select aria-label="信賴水準" id="ptCiSimLvl">
-<option data-en="90%" data-ja="90%" value="90">90%</option>
-<option data-en="95%" data-ja="95%" selected="" value="95">95%</option>
-<option data-en="99%" data-ja="99%" value="99">99%</option>
+<option value="90">90%</option>
+<option selected="" value="95">95%</option>
+<option value="99">99%</option>
 </select>
 </div>
 </div>
@@ -210,15 +216,17 @@
 </div>
 <output class="lesson-result" for="ptCiInspect" id="ptCiDetail"></output>
 <div class="info">
-<div><span>產生數</span><strong id="ptCiSimMade">0</strong></div>
-<div><span>涵蓋率</span><strong id="ptCiSimCov">—</strong></div>
+<div>
+<span>產生數</span>
+<strong id="ptCiSimMade">0</strong>
+</div>
+<div>
+<span>涵蓋率</span>
+<strong id="ptCiSimCov">—</strong>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ② 母比率の検定（1標本z検定）                              -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+</div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南——體驗比率檢定</b>
@@ -229,50 +237,59 @@
 <li><b>步驟 4：</b> 檢定型別選擇「右側」 → 只詢問「是否大於50%」的單尾檢定。p值為一半。</li>
 </ol>
 </div>
-<!-- @panel:proptest_test -->
 <div class="panel">
 <h3 class="cy-head">▶ ② 母體比例檢定（單樣本 z 檢定）</h3>
-<p class="sec-desc sec-desc--tight">
-    與母體平均數的檢定過程相同。只需提出虛無假設 H₀: p = p₀，然後查看從樣本計算出的 z 值是否落在拒絕域內。<br/>
-    只要掌握標準誤的公式為 √(p₀(1−p₀)/n)，就不會再迷茫了。
-  </p>
+<p class="sec-desc sec-desc--tight"> 與母體平均數的檢定過程相同。只需提出虛無假設 H₀: p = p₀，然後查看從樣本計算出的 z 值是否落在拒絕域內。<br/> 只要掌握標準誤的公式為 √(p₀(1−p₀)/n)，就不會再迷茫了。 </p>
 <div class="controls">
-<div class="ctrl"><label><span>樣本數 n</span> = <span class="val" id="ptTNVal">100</span></label>
+<div class="ctrl">
+<label><span>樣本數 n</span> = <span class="val" id="ptTNVal">100</span></label>
 <input aria-label="樣本數 n" id="ptTN" max="1000" min="10" step="1" type="range" value="100"/>
 </div>
-<div class="ctrl"><label><span>樣本比例 p̂</span> = <span class="val" id="ptTPVal">0.60</span></label>
+<div class="ctrl">
+<label><span>樣本比例 p̂</span> = <span class="val" id="ptTPVal">0.60</span></label>
 <input aria-label="樣本比例" id="ptTP" max="0.99" min="0.01" step="0.01" type="range" value="0.60"/>
 </div>
-<div class="ctrl"><label><span>虛無假設 p₀</span> = <span class="val" id="ptTP0Val">0.50</span></label>
+<div class="ctrl">
+<label><span>虛無假設 p₀</span> = <span class="val" id="ptTP0Val">0.50</span></label>
 <input aria-label="虛無假設比例 p₀" id="ptTP0" max="0.99" min="0.01" step="0.01" type="range" value="0.50"/>
 </div>
-<div class="ctrl"><label><span>顯著水準 α</span> = <span class="val" id="ptTAVal">0.050</span></label>
+<div class="ctrl">
+<label><span>顯著水準 α</span> = <span class="val" id="ptTAVal">0.050</span></label>
 <input aria-label="顯著水準 α" id="ptTA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
 </div>
-<div class="ctrl"><label><span>檢定型別</span></label>
+<div class="ctrl">
+<label><span>檢定型別</span></label>
 <select aria-label="檢定型別" id="ptTType">
-<option data-en="Two-sided" data-ja="雙尾" value="two">雙尾</option>
-<option data-en="Right" data-ja="右側" value="right">右側</option>
-<option data-en="Left" data-ja="左側" value="left">左側</option>
+<option value="two">雙尾</option>
+<option value="right">右側</option>
+<option value="left">左側</option>
 </select>
 </div>
 </div>
 <canvas aria-busy="true" aria-label="母體比例檢定的視覺化功能。可以互動式地查看檢定統計量z與拒絕域之間的關係。" height="260" id="ptTestCanvas"></canvas>
 <div class="info">
-<div><span>檢定統計量 z</span><strong id="ptTZstat">—</strong></div>
-<div><span>臨界值</span><strong id="ptTCrit">—</strong></div>
-<div><span>p值</span><strong id="ptTPval">—</strong></div>
-<div><span>判定</span><strong id="ptTDecision">—</strong></div>
+<div>
+<span>檢定統計量 z</span>
+<strong id="ptTZstat">—</strong>
+</div>
+<div>
+<span>臨界值</span>
+<strong id="ptTCrit">—</strong>
+</div>
+<div>
+<span>p值</span>
+<strong id="ptTPval">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="ptTDecision">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptTestCanvas" data-title="母體比例檢定"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- Panel ③ 2つの母比率の差の検定                                   -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 比較兩組的比例</b>
@@ -283,96 +300,86 @@
 <li><b>步驟 4：</b> 設 n₁=50，n₂=200，呈非對稱狀態 → 較小的n值成為精度上的瓶頸。</li>
 </ol>
 </div>
-<!-- @panel:proptest_two -->
 <div class="panel">
 <h3 class="cy-head">▶ ③ 兩個母體比例之差的檢定</h3>
-<p class="sec-desc sec-desc--tight">
-    「藥物A和藥物B，哪種更有效？」「廣告A與B，點選率有差異嗎？」——這就是用於兩組比較的檢定。<br/>
-    假設H₀：p₁ = p₂<b>泳池比例</b>關鍵在於建立相同的SE。只要抓住這一點，就能與一個樣本一致。
-  </p>
+<p class="sec-desc sec-desc--tight"> 「藥物A和藥物B，哪種更有效？」「廣告A與B，點選率有差異嗎？」——這就是用於兩組比較的檢定。<br/> 假設H₀：p₁ = p₂<b>泳池比例</b>關鍵在於建立相同的SE。只要抓住這一點，就能與一個樣本一致。 </p>
 <div class="controls">
-<div class="ctrl"><label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
+<div class="ctrl">
+<label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
 <input aria-label="樣本數 n₁" id="ptTwoN1" max="500" min="10" step="1" type="range" value="100"/>
 </div>
-<div class="ctrl"><label>p̂₁ = <span class="val" id="ptTwoP1Val">0.60</span></label>
+<div class="ctrl">
+<label>p̂₁ = <span class="val" id="ptTwoP1Val">0.60</span></label>
 <input aria-label="樣本比例 p₁" id="ptTwoP1" max="0.99" min="0.01" step="0.01" type="range" value="0.60"/>
 </div>
-<div class="ctrl"><label>n₂ = <span class="val" id="ptTwoN2Val">100</span></label>
+<div class="ctrl">
+<label>n₂ = <span class="val" id="ptTwoN2Val">100</span></label>
 <input aria-label="樣本數 n₂" id="ptTwoN2" max="500" min="10" step="1" type="range" value="100"/>
 </div>
-<div class="ctrl"><label>p̂₂ = <span class="val" id="ptTwoP2Val">0.45</span></label>
+<div class="ctrl">
+<label>p̂₂ = <span class="val" id="ptTwoP2Val">0.45</span></label>
 <input aria-label="樣本比例 p₂" id="ptTwoP2" max="0.99" min="0.01" step="0.01" type="range" value="0.45"/>
 </div>
-<div class="ctrl"><label><span>顯著水準 α</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
+<div class="ctrl">
+<label><span>顯著水準 α</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
 <input aria-label="顯著水準 α" id="ptTwoA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
 </div>
-<div class="ctrl"><label><span>檢定型別</span></label>
+<div class="ctrl">
+<label><span>檢定型別</span></label>
 <select aria-label="檢定型別" id="ptTwoType">
-<option data-en="Two-sided" data-ja="雙尾" value="two">雙尾</option>
-<option data-en="Right" data-ja="右側" value="right">右側</option>
-<option data-en="Left" data-ja="左側" value="left">左側</option>
+<option value="two">雙尾</option>
+<option value="right">右側</option>
+<option value="left">左側</option>
 </select>
 </div>
 </div>
 <canvas aria-busy="true" aria-label="對兩個母體比例的差值進行檢定。根據兩組的樣本比例計算z值，並視覺化其與拒絕域的關係。" height="260" id="ptTwoCanvas"></canvas>
 <div class="info">
-<div><span>泳池比例 p̂</span><strong id="ptTwoPool">—</strong></div>
-<div><span>檢定統計量 z</span><strong id="ptTwoZstat">—</strong></div>
-<div><span>p值</span><strong id="ptTwoPval">—</strong></div>
-<div><span>判定</span><strong id="ptTwoDecision">—</strong></div>
+<div>
+<span>泳池比例 p̂</span>
+<strong id="ptTwoPool">—</strong>
+</div>
+<div>
+<span>檢定統計量 z</span>
+<strong id="ptTwoZstat">—</strong>
+</div>
+<div>
+<span>p值</span>
+<strong id="ptTwoPval">—</strong>
+</div>
+<div>
+<span>判定</span>
+<strong id="ptTwoDecision">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptTwoCanvas" data-title="兩個母體比例之差的檢定"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- 解説セクション                                                  -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- @panel:proptest_text -->
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
-<p class="star-note">
-<b class="star-note__title">★ 通過推定和檢定，SE的內容會有所不同</b><br/>
-<b>根據假設，SE = √(p̂(1−p̂)/n)；在檢定中，SE = √(p₀(1−p₀)/n)。</b> 即使是相同的「比率的 SE」這一名稱，<b>推測是樣本的世界</b>（以手頭的資料為基準）<b>檢定就是H₀的世界</b>以（假設的母體比例作為基準）為基準。對比下面前兩式的分母，只有這一項不同。
-</p>
+<p class="star-note"> <b class="star-note__title">★ 通過推定和檢定，SE的內容會有所不同</b><br/> <b>根據假設，SE = √(p̂(1−p̂)/n)；在檢定中，SE = √(p₀(1−p₀)/n)。</b> 即使是相同的「比率的 SE」這一名稱，<b>推測是樣本的世界</b>（以手頭的資料為基準）<b>檢定就是H₀的世界</b>以（假設的母體比例作為基準）為基準。對比下面前兩式的分母，只有這一項不同。 </p>
 <h4 class="h4-cyan">母體比例的區間估計（Wald型信賴區間）</h4>
 <div class="formula" data-tex="\hat{p} \;\pm\; z_{\alpha/2}\,\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mtext>  </mtext><mo>±</mo><mtext>  </mtext><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mtext> </mtext><msqrt><mfrac><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\hat{p} \;\pm\; z_{\alpha/2}\,\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}</annotation></semantics></math></div>
-<p>
-・p̂ = x/n：樣本比例（n人中x人「成功」）<br/>
-・z<sub>α/2</sub>：標準常態分配的右上α/2區域。α為<b>顯著水準</b>（＝「超出信賴區間的機率」）。若為95%信賴區間，則α=0.05，z值為<sub>0.025</sub>=1.96<br/>
-・√(p̂(1−p̂)/n)：<b>樣本比例的標準誤</b>。與平均數的標準誤 SE = σ/√n類似，但變異數由 p(1−p)決定，這是比例的特徵所在
-</p>
+<p> ・p̂ = x/n：樣本比例（n人中x人「成功」）<br/> ・z<sub>α/2</sub>：標準常態分配的右上α/2區域。α為<b>顯著水準</b>（＝「超出信賴區間的機率」）。若為95%信賴區間，則α=0.05，z值為<sub>0.025</sub>=1.96<br/> ・√(p̂(1−p̂)/n)：<b>樣本比例的標準誤</b>。與平均數的標準誤 SE = σ/√n類似，但變異數由 p(1−p)決定，這是比例的特徵所在 </p>
 <h4 class="h4-cyan">母體比例的檢定（1樣本z檢定）</h4>
 <div class="formula" data-tex="z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0\,(1-p_0)}{n}}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mfrac><mrow><msub><mi>p</mi><mn>0</mn></msub><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0\,(1-p_0)}{n}}}</annotation></semantics></math></div>
-<p>
-· p₀ 是虛無假設給定的母體比例。假設比例為 50%，就取 p₀ = 0.5。<br/>
-・分母的SE是 <b>使用 p₀</b>（不是基於推測，而是進行檢定，因此以H₀的世界為基準）<br/>
-・利用該z值遵循標準常態分配這一特性來計算p值
-</p>
+<p> · p₀ 是虛無假設給定的母體比例。假設比例為 50%，就取 p₀ = 0.5。<br/> ・分母的SE是 <b>使用 p₀</b>（不是基於推測，而是進行檢定，因此以H₀的世界為基準）<br/> ・利用該z值遵循標準常態分配這一特性來計算p值 </p>
 <h4 class="h4-cyan">兩個母體比例之差的檢定</h4>
 <div class="formula" data-tex="z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}\,(1-\hat{p})\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}\,,\quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mn>2</mn></msub></mrow><msqrt><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}\,(1-\hat{p})\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}\,,\quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}</annotation></semantics></math></div>
-<p>
-・p̂：<b>泳池比例</b>（將兩個組合並後的母體比例）。H₀：在p₁ = p₂的情況下，兩個組的母體比例應該是相同的，因此會進行合併後估計。<br/>
-・分母為「差異標準誤」。通過1/n₁ + 1/n₂這一表達式，可知樣本數越小，就更容易出現瓶頸問題。
-</p>
+<p> ・p̂：<b>泳池比例</b>（將兩個組合並後的母體比例）。H₀：在p₁ = p₂的情況下，兩個組的母體比例應該是相同的，因此會進行合併後估計。<br/> ・分母為「差異標準誤」。通過1/n₁ + 1/n₂這一表達式，可知樣本數越小，就更容易出現瓶頸問題。 </p>
 </div>
 <div class="detail-section">
 <h3>// 常態近似條件——何時可以使用這種方法</h3>
-<p>
-比率的z檢定與信賴區間都是基於「樣本比率p̂服從常態分配」這一前提而建立的。<br/>
-這種近似成立的依據是：
-</p>
+<p> 比率的z檢定與信賴區間都是基於「樣本比率p̂服從常態分配」這一前提而建立的。<br/> 這種近似成立的依據是： </p>
 <ul>
 <li><b>np ≥ 5</b> 以及 <b>n(1−p) ≥ 5</b>（檢定中會使用 p₀）</li>
 <li>從直覺上來說，「成功或失敗都可能會發生5次以上」</li>
 <li>當p接近0或1時，分配會變得不對稱，正則近似也會失效。</li>
 </ul>
-<p>
-不符合條件時，<b>二項檢定（精確二項檢定）</b>使用它，或者增加 n 值再重新產生。<br/>
-在上面的①圖表中，當n變小或p̂接近0.01時，就會出現⚠警告。
-</p>
+<p> 不符合條件時，<b>二項檢定（精確二項檢定）</b>使用它，或者增加 n 值再重新產生。<br/> 在上面的①圖表中，當n變小或p̂接近0.01時，就會出現⚠警告。 </p>
 </div>
 <div class="detail-section">
 <h3>// 什麼時候做估計，什麼時候做檢定？</h3>
@@ -381,9 +388,7 @@
 <li><b>檢定</b>：「母體比例與p₀不同嗎？」對於此問題，希望以YES/NO的形式回答 → 以p值進行判定</li>
 <li>兩者是表裡一體：<b>95%信賴區間不包含p₀ ⟺ 在顯著水準α=0.05下拒絕H₀</b></li>
 </ul>
-<p>
-通過讓①和②相互關聯來確認這一對應關係，可以明顯看到兩者在表達相同的內容。當使用相同的n和p̂時，如果①的CI中不包含p₀，那麼②就會被拒絕。
-</p>
+<p> 通過讓①和②相互關聯來確認這一對應關係，可以明顯看到兩者在表達相同的內容。當使用相同的n和p̂時，如果①的CI中不包含p₀，那麼②就會被拒絕。 </p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
@@ -420,8 +425,7 @@
 <li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 2個樣本比例的z²值，與2×2獨立性檢定的χ²值相同；比例檢定與卡方檢定是相互關聯的。</li>
 <li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 即使進行比率檢定，α、β、檢定力的框架依然保持不變，符合2×2錯誤模型。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/error_types.html">
 <span aria-hidden="true" class="fr-icon">⚠️</span>
@@ -433,7 +437,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一節 —</span>進入一個不知道σ的世界 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/dists.html">I6 t・χ²・F</a></div>
 </section>
 </main>

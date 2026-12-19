@@ -1,0 +1,183 @@
+<section class="reveal" id="chitest">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/chitest.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHubHtml|tagHtml}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{chitestGuideHeadingHub|chitestGuideHeading}}</b>
+      <ol>
+        <li>{{chitestGuideStepHubHtml|chitestGuideStepHtml}}</li>
+        <li>{{chitestGuideStepHub2Html|chitestGuideStep2Html}}</li>
+        <li>{{chitestGuideStepHub3Html|chitestGuideStep3Html}}</li>
+        <li data-view="hub">{{chitestGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head cy-head--compact">{{cyHead}}</h3>
+      <div class="drag-hint drag-hint--tight">
+        <span>{{dragHint}}</span>
+      </div>
+      <div class="controls controls--tight">
+        <div class="ctrl">
+          <label><span>{{gofALabel}}</span> = <span class="val" id="gofAVal">0.05</span></label>
+          <input id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05" aria-label="{{gofALabel2}}"/>
+        </div>
+        <div class="ctrl ctrl--narrow">
+          <select class="select-cyan" id="gofDie" aria-label="{{gofDieLabel}}">
+            <option value="fair">{{gofDieFair}}</option>
+            <option value="loaded">{{gofDieLoaded}}</option>
+          </select>
+        </div>
+        <button class="btn" id="gofAutoRoll"><span>{{gofAutoRoll}}</span></button>
+        <button class="btn magenta" id="gofReset"><span>{{gofReset}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-crosshair" height="300" id="chitestCanvas" aria-label="{{chitestCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{chitestPanelInfo}}</span>
+          <strong id="gofN">0</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo2}}</span>
+          <strong id="gofStat">—</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo3}}</span>
+          <strong id="gofDf">—</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo4}}</span>
+          <strong id="gofP">—</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo5}}</span>
+          <strong id="gofResult">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="chitestCanvas" data-title="{{chitestCanvasShareTitle}}"><span>{{chitestCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <template data-view="detail" data-only="ja zh-Hans zh-Hant" data-insert="formula"></template>
+  <div data-view="detail" data-block="formula" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{chitestGuideHeadingHub|indGuideHeading}}</b>
+      <ol>
+        <li>{{indGuideStepHubHtml|indGuideStepHtml}}</li>
+        <li>{{indGuideStepHub2Html|indGuideStep2Html}}</li>
+        <li>{{indGuideStepHub3Html|indGuideStep3Html}}</li>
+        <li data-view="hub">{{indGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head cy-head--compact">{{cyHead2}}</h3>
+      <div class="drag-hint drag-hint--tight">
+        <span>{{dragHint2}}</span>
+      </div>
+      <div class="controls controls--tight">
+        <div class="ctrl">
+          <label><span>{{gofALabel}}</span> = <span class="val" id="indAVal">0.05</span></label>
+          <input id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05" aria-label="{{gofALabel2}}"/>
+        </div>
+        <button class="btn magenta" id="indReset"><span>{{gofReset}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-crosshair" height="300" id="indCanvas" aria-label="{{indCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{indPanelInfo}}</span>
+          <strong id="indN">0</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo2}}</span>
+          <strong id="indStat">—</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo3}}</span>
+          <strong id="indDf">—</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo4}}</span>
+          <strong id="indP">—</strong>
+        </div>
+        <div>
+          <span>{{chitestPanelInfo5}}</span>
+          <strong id="indResult">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="indCanvas" data-title="{{indCanvasShareTitle}}"><span>{{chitestCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/chitest.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" data-only="en" class="panel" style="padding:12px 18px;margin:16px 0;border-left:3px solid var(--cyan)"><a class="ln-cyan" href="../tables/index.html?dist=chi2">{{lnCyan}}</a> {{panel}} </div>
+  <template data-view="detail" data-only="en" data-insert="formula"></template>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <div class="formula" data-tex="E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)"></div>
+    <p>{{detailSectionText3Html}}</p>
+    <p>{{detailSectionText4Html}}</p>
+    <p>{{detailSectionText5Html}}</p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading3}}</h3>
+    <p>{{detailSectionText}}</p>
+    <ul>
+      <li>{{detailSectionItemHtml}}</li>
+      <li>{{detailSectionItem2Html}}</li>
+    </ul>
+    <p>{{detailSectionText2}}</p>
+    <ul>
+      <li>{{detailSectionItem}}</li>
+      <li>{{detailSectionItem2}}</li>
+    </ul>
+    <h3>{{detailSectionHeading4}}</h3>
+    <p>{{detailSectionText3}}</p>
+    <ul>
+      <li>{{detailSectionItem3}}</li>
+      <li>{{detailSectionItem4}}</li>
+      <li>{{detailSectionItem5}}</li>
+    </ul>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+    <p class="pattern-companion pattern-companion--mt">{{patternCompanion}}<a class="pattern-companion-link ln-cyan" href="../tables/index.html?dist=chi2">{{patternCompanionLink}}</a><template data-only="ja zh-Hans zh-Hant">{{patternCompanion2}}</template></p>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#anova">{{storyNextLink}}</a></div>
+</section>

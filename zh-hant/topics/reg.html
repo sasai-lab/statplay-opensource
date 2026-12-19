@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -60,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/reg.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -96,10 +100,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/reg.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/reg.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -118,14 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">簡單線性迴歸 — 用最小平方法擬合直線</a></h1>
 <p class="topic-lead">只需增加一點點，直線就能完美地移動。當從幾何學的角度理解最小平方法時，β₁和R²就不再屬於密碼範疇了。</p>
-<section class="reveal in" id="reg">
+<section class="reveal in" data-messages='{"slope":"斜率 ","residual":"　新增點的殘差 ","points":"點數　","remove":"移除新增的點","add":"新增一個離群點","newSlope":"移除該點後的斜率　","empty":"點選圖表新增點","previous":"虛線是新增前的直線"}' id="reg">
+
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">簡單線性迴歸 <span class="sec-sub">— 使用最小平方法畫直線</span></h2>
 <div class="story-bridge">至此為止 <b>一個變數</b>關於這個問題。現實中的問題就像「身高與體重」以及「廣告費用與銷售額」那樣。<b>關係</b>來聽一下。<span class="next">簡單線性迴歸</span>只是在兩個變數上畫一條直線而已——不過，其斜率β̂背後，其實還有之前所做的事情。 <b>t 檢定和信賴區間</b> 又派上了用場。</div>
-<p class="sec-desc">
-    只有一個解釋變數的線性迴歸叫作<b>簡單線性迴歸</b>假設當x增加1時，y僅會按β₁的規律變化。
-    <b>最小平方法</b>這是一種選擇能夠最小化所有點與該直線在垂直方向上的差值（殘差）平方和的直線的方法。畫布<b>點選</b>於是會新增一點，迴歸線就會「咔咔」地移動。綠色線條代表殘差。R²則是衡量「直線能解釋多少資料」的指標（0~1）。
-  </p>
+<p class="sec-desc"> 只有一個解釋變數的線性迴歸叫作<b>簡單線性迴歸</b>假設當x增加1時，y僅會按β₁的規律變化。 <b>最小平方法</b>這是一種選擇能夠最小化所有點與該直線在垂直方向上的差值（殘差）平方和的直線的方法。畫布<b>點選</b>於是會新增一點，迴歸線就會「咔咔」地移動。綠色線條代表殘差。R²則是衡量「直線能解釋多少資料」的指標（0~1）。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試</b>
@@ -135,7 +133,6 @@
 <li>也可以隨機選擇20個點來測試。重設後，可以把點新增到任意位置。</li>
 </ol>
 </div>
-<!-- @panel:reg_main -->
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="簡單線性迴歸的散佈圖和迴歸線。點選新增資料點。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -146,29 +143,31 @@
 <p class="lesson-result" id="regResult" role="status"></p>
 <div class="info">
 <div>n<strong id="regN">0</strong></div>
-<div><span>傾斜度 β₁</span><strong id="regB1">—</strong></div>
-<div><span>切片 β₀</span><strong id="regB0">—</strong></div>
+<div>
+<span>傾斜度 β₁</span>
+<strong id="regB1">—</strong>
+</div>
+<div>
+<span>切片 β₀</span>
+<strong id="regB0">—</strong>
+</div>
 <div>R²<strong id="regR2">—</strong></div>
-<div><span>相關係數 r</span><strong id="regR">—</strong></div>
+<div>
+<span>相關係數 r</span>
+<strong id="regR">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="簡單線性迴歸"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:reg_text -->
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}</annotation></semantics></math></div>
-<p><b>ŷ = β₀ + β₁x（預測公式）</b><br/>
-・β₁（傾斜度）：當x增加1單位時，y平均會變化多少？<br/>
-・β₀（切片）：x = 0時y的預測值。與圖表及y軸交點的座標。</p>
-<p><b>分解β₁的計算公式</b><br/>
-・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x與y的同步程度（共變性）。若該值大於兩者平均數，則為正數；若僅某一方有較高值，則為負數。<br/>
-・分母 Σ(xᵢ − x̄)²：x本身的離散程度（波動）<br/>
-· 這個比值就是斜率。它表示 x 每增加 1 個單位，預測的 y 會改變多少。<br/>
-・x的離散程度越大，對傾角的估計就越穩定（分母越大，即波動越小）。</p>
+<p><b>ŷ = β₀ + β₁x（預測公式）</b><br/> ・β₁（傾斜度）：當x增加1單位時，y平均會變化多少？<br/> ・β₀（切片）：x = 0時y的預測值。與圖表及y軸交點的座標。</p>
+<p><b>分解β₁的計算公式</b><br/> ・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x與y的同步程度（共變性）。若該值大於兩者平均數，則為正數；若僅某一方有較高值，則為負數。<br/> ・分母 Σ(xᵢ − x̄)²：x本身的離散程度（波動）<br/> · 這個比值就是斜率。它表示 x 每增加 1 個單位，預測的 y 會改變多少。<br/> ・x的離散程度越大，對傾角的估計就越穩定（分母越大，即波動越小）。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
@@ -206,8 +205,7 @@
 <li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 「僅通過年齡就能解釋收入水平嗎？」通過實際資料來驗證這一假設，從而凸顯出簡單線性迴歸的侷限性以及多元線性迴歸的必要性。</li>
 <li><a href="/zh-hant/columns/multivariate_analysis.html">《多變量分析能實現的事情》專欄</a> — 從同一份問卷中，可以通過動態圖表來查看對結果的預測以及各項內容的彙總情況。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/income_prediction.html">
 <span aria-hidden="true" class="fr-icon">💰</span>
@@ -219,7 +217,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一節 —</span>消除其他影響 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/mreg.html">M2 多元線性迴歸分析</a></div>
 </section>
 </main>

@@ -1,0 +1,208 @@
+<section class="reveal" id="morep">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/morep.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <div class="sec-desc">{{descriptionHtml}}</div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{binomGuideHeadingHub|binomGuideHeading}}</b>
+      <ol>
+        <li>{{binomGuideStepHubHtml|binomGuideStepHtml}}</li>
+        <li>{{binomGuideStepHub2Html|binomGuideStep2Html}}</li>
+        <li>{{binomGuideStepHub3Html|binomGuideStep3Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div data-only="en" class="use-case">{{useCase}}</div>
+      <div class="panel-title">{{panelTitle}}</div>
+      <div data-only="ja zh-Hans zh-Hant" class="use-case">{{useCase2}}</div>
+      <canvas aria-busy="true" height="180" id="binomCanvas" aria-label="{{binomCanvasLabel}}"></canvas>
+      <div class="controls">
+        <div class="ctrl">
+          <label>{{binomNLabel}}</label>
+          <input id="binomN" max="50" min="1" step="1" type="range" value="20" aria-label="{{binomNLabel2}}"/>
+          <span class="val" id="binomNVal">20</span>
+        </div>
+        <div class="ctrl">
+          <label>{{binomPLabel}}</label>
+          <input id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35" aria-label="{{binomPLabel2}}"/>
+          <span class="val" id="binomPVal">0.35</span>
+        </div>
+      </div>
+      <div class="sec-bridge">{{secBridge}}</div>
+    </div>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{poissonGuideHeading}}</b>
+      <ol>
+        <li>{{poissonGuideStepHubHtml|poissonGuideStepHtml}}</li>
+        <li>{{poissonGuideStepHub2Html|poissonGuideStep2Html}}</li>
+        <li>{{poissonGuideStepHub3Html|poissonGuideStep3Html}}</li>
+        <li data-view="hub">{{poissonGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div data-only="en" class="use-case">{{useCase3}}</div>
+      <div class="panel-title">{{panelTitle2}}</div>
+      <div data-only="ja zh-Hans zh-Hant" class="use-case">{{useCase4}}</div>
+      <canvas aria-busy="true" height="180" id="poissonCanvas" aria-label="{{poissonCanvasLabel}}"></canvas>
+      <div class="controls">
+        <div class="ctrl">
+          <label>{{poisLLabel}}</label>
+          <input id="poisL" max="20" min="0.5" step="0.1" type="range" value="3" aria-label="{{poisLLabel2}}"/>
+          <span class="val" id="poisLVal">3</span>
+        </div>
+      </div>
+      <div class="sec-bridge">{{secBridge2}}</div>
+    </div>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <div class="formula" data-tex="P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}"></div>
+    <p>{{detailSectionText3Html}}</p>
+    <p>{{detailSectionText4Html}}</p>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{expGuideHeading}}</b>
+      <ol>
+        <li>{{expGuideStepHubHtml|expGuideStepHtml}}</li>
+        <li>{{expGuideStepHub2Html|expGuideStep2Html}}</li>
+        <li>{{expGuideStepHub3Html|expGuideStep3Html}}</li>
+        <li data-view="hub">{{expGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div data-only="en" class="use-case">{{useCase5}}</div>
+      <div class="panel-title">{{panelTitle3}}</div>
+      <div data-only="ja zh-Hans zh-Hant" class="use-case">{{useCase6}}</div>
+      <canvas aria-busy="true" height="180" id="expCanvas" aria-label="{{expCanvasLabel}}"></canvas>
+      <div class="controls">
+        <div class="ctrl">
+          <label>{{poisLLabel}}</label>
+          <input id="expL" max="3" min="0.1" step="0.05" type="range" value="1" aria-label="{{poisLLabel2}}"/>
+          <span class="val" id="expLVal">1</span>
+        </div>
+      </div>
+      <div class="sec-bridge">{{secBridge3}}</div>
+    </div>
+    <template data-view="hub" data-insert="extras"></template>
+  </div>
+  <template data-block="extras">
+  <div class="panel">
+    <div class="panel-title">{{panelTitle4}}</div>
+    <div class="sec-bridge">{{secBridge4}}</div>
+    <div class="memoryless-pair">
+      <div class="memoryless-col">
+        <div class="memoryless-label">{{memorylessLabel}}</div>
+        <canvas aria-busy="true" height="200" id="memNormCanvas" aria-label="{{memNormCanvasLabel}}"></canvas>
+        <div class="memoryless-note">{{memorylessNote}}</div>
+      </div>
+      <div class="memoryless-col">
+        <div class="memoryless-label">{{memorylessLabel2}}</div>
+        <canvas aria-busy="true" height="200" id="memExpCanvas" aria-label="{{memExpCanvasLabel}}"></canvas>
+        <div class="memoryless-note">{{memorylessNote2}}</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="ctrl">
+        <label>{{memTLabel}}</label>
+        <input id="memT" max="30" min="0" step="0.5" type="range" value="0" aria-label="{{memTLabel2}}"/>
+        <span class="val" id="memTVal">0</span>
+      </div>
+      <div class="ctrl">
+        <label>{{poisLLabel}}</label>
+        <input id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2" aria-label="{{poisLLabel2}}"/>
+        <span class="val" id="memLVal">0.20</span>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">{{panelTitle5}}</div>
+    <div class="sec-bridge">{{secBridge5}}</div>
+    <div class="controls controls--mb-12">
+      <div class="ctrl">
+        <label>{{ccLambdaLabel}}</label>
+        <input id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3" aria-label="{{ccLambdaLabel2}}"/>
+        <span class="val" id="ccLambdaVal">3.0</span>
+      </div>
+    </div>
+    <div class="cc-trio">
+      <div class="cc-col">
+        <div class="cc-dist-label">{{ccDistLabel}}</div>
+        <canvas aria-busy="true" height="160" id="ccBinomCanvas" aria-label="{{ccBinomCanvasLabel}}"></canvas>
+        <div class="cc-caption">{{ccCaptionHtml}}</div>
+      </div>
+      <div class="cc-col">
+        <div class="cc-dist-label">{{ccDistLabel2}}</div>
+        <canvas aria-busy="true" height="160" id="ccPoissonCanvas" aria-label="{{ccPoissonCanvasLabel}}"></canvas>
+        <div class="cc-caption">{{ccCaption}}</div>
+      </div>
+      <div class="cc-col">
+        <div class="cc-dist-label">{{ccDistLabel3}}</div>
+        <canvas aria-busy="true" height="160" id="ccExpCanvas" aria-label="{{ccExpCanvasLabel}}"></canvas>
+        <div class="cc-caption">{{ccCaption2Html}}</div>
+      </div>
+    </div>
+  </div>
+  </template>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/morep.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading3}}</h3>
+    <div class="formula" data-tex="f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}"></div>
+    <p>{{detailSectionText5Html}}</p>
+    <p>{{detailSectionText6Html}}</p>
+    <p>{{detailSectionText7Html}}</p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading4}}</h3>
+    <p>{{detailSectionText}}</p>
+    <div class="connection-diagram">{{connectionDiagram}}</div>
+    <ul>
+      <li>{{detailSectionItemHtml}}</li>
+      <li>{{detailSectionItem2Html}}</li>
+      <li>{{detailSectionItem3Html}}</li>
+    </ul>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+      <p class="external-pointer">{{externalPointer}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <template data-view="detail" data-insert="extras"></template>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#clt">{{storyNextLink}}</a></div>
+</section>

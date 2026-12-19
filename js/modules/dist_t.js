@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: t distribution panel (split from dist.js)
-import { $, normPDF, tPDF, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, throttledDraw, zCritical, tCrit, isEn, makeAxisMap } from '../utils.js';
+import { lessonText, $, normPDF, tPDF, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, throttledDraw, zCritical, tCrit, makeAxisMap } from '../utils.js';
 
 // No-op marker so test_site.mjs bundle() can include this file via main.js
 // import without triggering a duplicate panel init. The real entry is via
@@ -47,14 +46,14 @@ export function tdist(){
     ctx.fillStyle=tc.purple;
     ctx.fillText('─ N(0,1)',8,28);
     ctx.fillStyle=tc.yellow;
-    const conv = df>=30 ? ' ≈ N(0,1)' : (isEn()?' fatter tails':localize(' 裾が重い', " 厚尾", " 厚尾"));
+    const conv = df>=30 ? ' ≈ N(0,1)' : (lessonText('dists', 'tails'));
     ctx.fillText(conv, 80, 14);
     if(df<20){
       const tY=tPDF(2.5,df),nY=normPDF(2.5);
       if(tY>nY*1.2){
         const ax=xToPx(2.5),ay=yToPx(tY);
         ctx.fillStyle=withAlpha(tc.cyan,.7);ctx.font='9px "Courier New"';
-        ctx.fillText(isEn()?'↑ heavier tail':localize('↑ 裾が重い', "↑ 厚尾", "↑ 厚尾"),ax+4,ay-4);
+        ctx.fillText(lessonText('dists', 'tail'),ax+4,ay-4);
       }
     }
   }
@@ -87,7 +86,7 @@ export function tdist(){
     ctx.strokeRect(cx - tLen / 2, y1, tLen, barH);
     ctx.fillStyle = tc.cyan; ctx.font = '11px "Courier New"';
     ctx.textAlign = 'right';
-    ctx.fillText(isEn() ? 't-dist:' : localize('t分布:', "t 分布：", "t 分配："), cx - tLen / 2 - 6, y1 + 13);
+    ctx.fillText(lessonText('dists', 'tLabel'), cx - tLen / 2 - 6, y1 + 13);
     ctx.textAlign = 'left';
     ctx.fillText('±' + tC.toFixed(3), cx + tLen / 2 + 6, y1 + 13);
     ctx.fillStyle = withAlpha(tc.magenta, 0.5);
@@ -96,9 +95,9 @@ export function tdist(){
     ctx.strokeRect(cx - zLen / 2, y2, zLen, barH);
     ctx.fillStyle = tc.magenta; ctx.font = '11px "Courier New"';
     ctx.textAlign = 'right';
-    ctx.fillText(isEn() ? 'Normal:' : localize('正規分布:', "正态分布：", "常態分配："), cx - zLen / 2 - 6, y2 + 13);
+    ctx.fillText(lessonText('dists', 'normalLabel'), cx - zLen / 2 - 6, y2 + 13);
     ctx.textAlign = 'left';
-    const warn = n < 30 ? (isEn() ? '  ⚠ Overconfident' : localize('  ⚠ 過信', "  ⚠ 过于自信", "  ⚠ 過於自信")) : '';
+    const warn = n < 30 ? (lessonText('dists', 'warning')) : '';
     ctx.fillText('±' + zC.toFixed(3) + warn, cx + zLen / 2 + 6, y2 + 13);
     ctx.textAlign = 'start';
 
@@ -112,7 +111,7 @@ export function tdist(){
     const elRatio = $('tInfoRatio');
     if(elRatio){
       const pctWider = ((ratio - 1) * 100).toFixed(1);
-      elRatio.textContent = ratio.toFixed(3) + (isEn() ? ' (' + pctWider + '% wider)' : ' (' + pctWider + localize('%広い)', "% 更宽)", "% 更寬)"));
+      elRatio.textContent = ratio.toFixed(3) + (lessonText('dists', 'wider', { pctWider }));
       elRatio.style.color = ratio > 1.05 ? 'var(--magenta)' : '';
     }
   }

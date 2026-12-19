@@ -1,17 +1,26 @@
-// StatPlay — module: LANGUAGE TOGGLE (Route A: JA/EN are separate pages)
-
-// Persist the user's explicit language choice in BOTH localStorage (for the
-// UI to read on subsequent loads) and a first-party cookie. The cookie is
-// what the CloudFront viewer-request function reads to skip Accept-Language
-// auto-redirection — without it, a JA-pinned user on an English-OS browser
-// would keep getting bounced to /en/.
+// The requested URL determines the language. Remember explicit selections
+// locally without redirecting a future visit to a different URL.
 function persistLangChoice(lang){
   try { localStorage.setItem('sp:lang', lang); } catch(_) {}
-  try {
-    const secure = location.protocol === 'https:' ? '; Secure' : '';
-    // 2 years; SameSite=Lax so the cookie travels on top-level GET nav.
-    document.cookie = `sp_lang=${lang}; Path=/; Max-Age=63072000; SameSite=Lax${secure}`;
-  } catch(_) {}
+}
+
+// Keep the static links canonical. Carry only the active lesson's range
+// settings on an explicit switch, never unrelated query strings or free text.
+function lessonLanguageURL(href) {
+  const target = new URL(href);
+  const anchor = document.getElementById(window.location.hash.slice(1));
+  const lesson = anchor?.closest('section[data-messages]') ||
+    document.querySelector('body.topic-page section[data-messages]');
+  if (!lesson || target.origin !== window.location.origin) return href;
+  if (lesson.contains(anchor)) target.hash = window.location.hash;
+  for (const input of lesson.querySelectorAll('input[type="range"][id], select[id]')) {
+    // Browsers normalize range values (e.g. "1.0" becomes "1").
+    const changed = input.tagName === 'SELECT'
+      ? input.value !== ([...input.options].find(option => option.defaultSelected) || input.options[0])?.value
+      : input.valueAsNumber !== Number(input.defaultValue);
+    if (changed) target.searchParams.set(input.id, input.value);
+  }
+  return target.href;
 }
 
 const langInitialized = new WeakSet();
@@ -33,7 +42,11 @@ export function initLang(){
     links.forEach(link => {
       if (langInitialized.has(link)) return;
       langInitialized.add(link);
-      link.addEventListener('click', () => persistLangChoice(link.dataset.siteLang));
+      const href = link.href;
+      link.addEventListener('click', () => {
+        persistLangChoice(link.dataset.siteLang);
+        link.href = lessonLanguageURL(href);
+      });
     });
     return;
   }
@@ -46,7 +59,7 @@ export function initLang(){
   btn.addEventListener('click',()=>{
     if(htmlLang==='en'){
       persistLangChoice('ja');
-      window.location.href='../ja.html';
+      window.location.href='/';
     } else {
       persistLangChoice('en');
       window.location.href='en/index.html';

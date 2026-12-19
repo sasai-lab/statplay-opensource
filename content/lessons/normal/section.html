@@ -1,0 +1,93 @@
+<section class="reveal" id="normal">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/normal.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHubHtml|descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{normalGuideHeading}}</b>
+      <ol>
+        <li>{{normalGuideStepHtml}}</li>
+        <li>{{normalGuideStep2Html}}</li>
+        <li>{{normalGuideStep3Html}}</li>
+        <li>{{normalGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{nMuLabel}}</span> = <span class="val" id="nMuVal">0</span></label>
+          <input id="nMu" max="4" min="-4" step="0.1" type="range" value="0" aria-label="{{nMuLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{nSdLabel}}</span> = <span class="val" id="nSdVal">1</span></label>
+          <input id="nSd" max="3" min="0.3" step="0.1" type="range" value="1" aria-label="{{nSdLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{nALabel}}</span> = <span class="val" id="nAVal">-1</span></label>
+          <input id="nA" max="5" min="-5" step="0.1" type="range" value="-1" aria-label="{{nALabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label>b = <span class="val" id="nBVal">1</span></label>
+          <input id="nB" max="5" min="-5" step="0.1" type="range" value="1" aria-label="{{nBLabel}}"/>
+        </div>
+      </div>
+      <canvas aria-busy="true" height="260" id="normalCanvas" aria-label="{{normalCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>P(a ≤ X ≤ b)<strong id="nProb">—</strong></div>
+        <div>{{normalPanelInfo}}<strong id="nZa">—</strong></div>
+        <div>{{normalPanelInfo2}}<strong id="nZb">—</strong></div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="{{normalCanvasShareTitle}}"><span>{{normalCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/normal.html">{{readLink}}</a>
+  </div>
+  <div data-view="hub" class="learn-more-link learn-more-link--col">
+    <a class="ln-yellow" href="columns/deviation.html">{{lnYellow}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div data-view="detail" class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,230,0,.2);background:rgba(255,230,0,.03)">
+    <h3 style="font-family:&#x27;Courier New&#x27;,monospace;font-size:14px;color:var(--yellow);margin:0 0 8px;letter-spacing:1px">{{relatedColumnHeading}}</h3>
+    <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">{{relatedColumnText}}</p>
+    <a href="../columns/deviation.html" style="color:var(--yellow);font-family:&#x27;Courier New&#x27;,monospace;font-size:14px;text-decoration:none">{{relatedColumnLink}}</a>
+  </div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#prob">{{storyNextLink}}</a></div>
+</section>

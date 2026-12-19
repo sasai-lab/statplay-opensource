@@ -40,6 +40,10 @@
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/">
 <link rel="stylesheet" href="../css/stat_cyber.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="../js/katex-render.js"></script>
 
 <script type="application/ld+json">
 {
@@ -52,7 +56,11 @@
       "inLanguage": "ja",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
-      "teaches": ["大数の法則", "標本平均の収束", "期待値"],
+      "teaches": [
+        "大数の法則",
+        "標本平均の収束",
+        "期待値"
+      ],
       "isPartOf": {
         "@type": "WebSite",
         "name": "StatPlay",
@@ -60,17 +68,17 @@
       },
       "url": "https://statplay.sasailab.com/topics/lln.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計学初学者全般"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -97,10 +105,6 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="../js/katex-render.js"></script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/topics/lln.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/topics/lln.html">
 </head>
@@ -109,45 +113,24 @@
 <a href="#main-content" class="skip-to-main">メインコンテンツへスキップ</a>
 
 <nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
-  <a class="logo" href="/ja.html" aria-label="StatPlay ホーム">StatPlay</a>
+  <a class="logo" href="/" aria-label="StatPlay ホーム">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/ja.html#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/ja.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/ja.html#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference" aria-current="location">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/ja.html#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html" aria-current="page">大数の法則</a><a href="ci.html">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/ja.html#cat-modeling">一覧へ</a><a href="corr.html">相関係数</a><a href="reg.html">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference" aria-current="location">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html" aria-current="page">大数の法則</a><a href="ci.html">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/#cat-modeling">一覧へ</a><a href="corr.html">相関係数</a><a href="reg.html">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
     <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
     <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/topics/lln.html" id="langToggle" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/topics/lln.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/topics/lln.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 <main id="main-content">
-  <h1 class="topic-h1"><a href="/ja.html" style="color:inherit;text-decoration:none">大数の法則 — 試行回数と真の平均</a></h1>
+  <h1 class="topic-h1"><a href="/" style="color:inherit;text-decoration:none">大数の法則 — 試行回数と真の平均</a></h1>
   <p class="topic-lead">コインで10連続の表が出ても珍しくない。1万回投げれば必ず半々に近づく。データが「証拠」になり得る根拠がここにある。</p>
-  <section class="reveal in" id="lln">
+  <section class="reveal in" data-messages='{"heads":"表","tails":"裏","trials":"試行回数（対数目盛）"}' id="lln">
 
 <div class="sec-tag">I.02 / LAW OF LARGE NUMBERS</div>
 <h2 class="sec-title">大数の法則 <span class="sec-sub">— 試行を重ねれば真値に近づく</span></h2>
-
 <div class="story-bridge">同じコインを何度も投げると、表が出た割合はどう変わるでしょうか。投げる回数を増やすと、表の割合は表が出る確率に近づいていきます。これが<span class="next">大数の法則</span>です。</div>
-
-<p class="sec-desc">
-    コイン投げで最初の10回連続で表が出た — これ、別に珍しいことじゃない。
-    でも <b>1万回</b>投げたら、表の割合はほぼ <b>ぴったり 0.5</b> に収まる。<br/>
-    これが<b>大数の法則</b>。サンプルを増やすほど、観測値は"真の値"に吸い寄せられていく。
-    <b>統計が"なんとなく"じゃなく"証拠"になる理由</b>がここにある。
-  </p>
-
+<p class="sec-desc"> コイン投げで最初の10回連続で表が出た — これ、別に珍しいことじゃない。 でも <b>1万回</b>投げたら、表の割合はほぼ <b>ぴったり 0.5</b> に収まる。<br/> これが<b>大数の法則</b>。サンプルを増やすほど、観測値は"真の値"に吸い寄せられていく。 <b>統計が"なんとなく"じゃなく"証拠"になる理由</b>がここにある。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — 順番に試してみよう</b>
@@ -158,54 +141,54 @@
 <li><b>Step 4:</b> p を <b>0.05</b>（レアイベント）に → 最初はゼロ付近で張り付くが、やはり p に収束する。</li>
 </ol>
 </div>
-
-<!-- @panel:lln_main -->
 <div class="panel" data-autorun="llnRun">
 <div class="controls">
-<div class="ctrl"><label><span>確率 p</span> = <span class="val" id="llnPVal">0.5</span></label>
+<div class="ctrl">
+<label><span>確率 p</span> = <span class="val" id="llnPVal">0.5</span></label>
 <input aria-label="Probability p" id="llnP" max="0.95" min="0.05" step="0.01" type="range" value="0.5"/>
 </div>
 <button class="btn" id="llnRun"><span>▶ シミュレート</span></button>
 <button class="btn magenta" id="llnReset"><span>↺ リセット</span></button>
 </div>
 <canvas aria-busy="true" aria-label="Law of Large Numbers simulation" height="240" id="llnCanvas"></canvas>
-<div><span>最初の10回</span> <output id="llnFlips">—</output></div>
-<div class="controls" id="llnMarks"><span>表の枚数 / 試行回数</span>
+<div>
+<span>最初の10回</span>
+<output id="llnFlips">—</output>
+</div>
+<div class="controls" id="llnMarks">
+<span>表の枚数 / 試行回数</span>
 <button class="btn" disabled="" type="button" value="10">10</button>
 <button class="btn" disabled="" type="button" value="100">100</button>
 <button class="btn" disabled="" type="button" value="1000">1,000</button>
 <output id="llnSnapshot"></output>
 </div>
 <div class="info">
-<div><span>試行回数</span><strong id="llnN">0</strong></div>
-<div><span>現在の平均</span><strong id="llnCur">—</strong></div>
-<div><span>理論値</span><strong id="llnTrue">0.50</strong></div>
+<div>
+<span>試行回数</span>
+<strong id="llnN">0</strong>
+</div>
+<div>
+<span>現在の平均</span>
+<strong id="llnCur">—</strong>
+</div>
+<div>
+<span>理論値</span>
+<strong id="llnTrue">0.50</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="llnCanvas" data-title="大数の法則"><span>💾 画像保存</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
 
-<!-- @panel:lln_text -->
 <div class="detail-section">
 <h3>// ここで使われる公式</h3>
 <div class="formula" data-tex="P\!\left(|\bar{X}_n - \mu| \geq \varepsilon\right) \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0"></div>
-<p><b>左辺を日本語にすると</b><br/>
-・「n人の平均身長が、日本人全体の平均身長から ε cm 以上ずれちゃう確率」</p>
-<p><b>右辺の意味</b><br/>
-・σ²/nε²：この確率の<b>上限</b>。実際にはもっと小さいかもしれないけど、少なくともこれ以下<br/>
-・分母に n がある → n を大きくすれば上限がどんどんゼロに近づく<br/>
-・つまり「サンプルを増やせば、平均はいくらでも真値に近づけられる」← これが大数の法則</p>
-<p><b>具体例（コイン投げ）</b><br/>
-・p=0.5（表の確率）、σ²=0.25、ε=0.01（1%以内のズレ）のとき——<br/>
-・n=100：P ≤ 0.25/(100×0.0001) = 25 → 上限が25じゃ何も言えない（確率は1以下なので）<br/>
-・n=100,000：P ≤ 0.025 → 2.5%以下に抑えられる<br/>
-・n=1,000,000：P ≤ 0.0025 → 0.25%以下。ほぼ真値に張り付く<br/>
-・チェビシェフの不等式は"ゆるい"上限なので、実際にはもっと速く収束する</p>
+<p><b>左辺を日本語にすると</b><br/> ・「n人の平均身長が、日本人全体の平均身長から ε cm 以上ずれちゃう確率」</p>
+<p><b>右辺の意味</b><br/> ・σ²/nε²：この確率の<b>上限</b>。実際にはもっと小さいかもしれないけど、少なくともこれ以下<br/> ・分母に n がある → n を大きくすれば上限がどんどんゼロに近づく<br/> ・つまり「サンプルを増やせば、平均はいくらでも真値に近づけられる」← これが大数の法則</p>
+<p><b>具体例（コイン投げ）</b><br/> ・p=0.5（表の確率）、σ²=0.25、ε=0.01（1%以内のズレ）のとき——<br/> ・n=100：P ≤ 0.25/(100×0.0001) = 25 → 上限が25じゃ何も言えない（確率は1以下なので）<br/> ・n=100,000：P ≤ 0.025 → 2.5%以下に抑えられる<br/> ・n=1,000,000：P ≤ 0.0025 → 0.25%以下。ほぼ真値に張り付く<br/> ・チェビシェフの不等式は"ゆるい"上限なので、実際にはもっと速く収束する</p>
 </div>
-
 <div class="detail-section">
 <h3>// なぜこの定理が統計学の「免許証」なのか</h3>
 <p>地味に見える定理だが、大数の法則がないと「サンプルから全体を推測する」が正当化できない。つまり統計の根っこが折れる。</p>
@@ -220,15 +203,30 @@
 <h3>// 大数の法則と中心極限定理の違い — ここは混同しやすい</h3>
 <div aria-label="大数の法則と中心極限定理の比較表" class="table-scroll" role="region" tabindex="0">
 <table>
-<tr><th></th><th>大数の法則</th><th>中心極限定理</th></tr>
-<tr><td>何の話？</td><td>平均の<b>値</b>が真値に近づく</td><td>平均の<b>分布の形</b>が正規分布に近づく</td></tr>
-<tr><td>一言で</td><td>「どこに向かうか」</td><td>「途中でどう散らばるか」</td></tr>
-<tr><td>必要な条件</td><td>平均が存在すること</td><td>平均と分散が存在すること</td></tr>
+<tr>
+<th></th>
+<th>大数の法則</th>
+<th>中心極限定理</th>
+</tr>
+<tr>
+<td>何の話？</td>
+<td>平均の<b>値</b>が真値に近づく</td>
+<td>平均の<b>分布の形</b>が正規分布に近づく</td>
+</tr>
+<tr>
+<td>一言で</td>
+<td>「どこに向かうか」</td>
+<td>「途中でどう散らばるか」</td>
+</tr>
+<tr>
+<td>必要な条件</td>
+<td>平均が存在すること</td>
+<td>平均と分散が存在すること</td>
+</tr>
 </table>
 </div>
 <p>ざっくり言えば：大数の法則が「ゴールの場所」を教えてくれて、中心極限定理が「ゴールまでの道の形」を教えてくれる。</p>
 </div>
-
 <div class="misconception-box">
 <h3>// よくある誤解</h3>
 <div class="misc-item">
@@ -244,7 +242,6 @@
 <p>「平均が存在する」ことが条件。コーシー分布のように平均が定義できない分布では、サンプルをどれだけ増やしても平均は収束しない。</p>
 </div>
 </div>
-
 <div class="pattern-note">
 <h3>// よく出会う形</h3>
 <p>大数の法則のまわりでは、上限の式と「双子の定理」との対比が繰り返し顔を出します。</p>
@@ -254,36 +251,33 @@
 <li><b>大数の法則と中心極限定理の住み分け</b>：「平均の値が真値に近づく」のが大数の法則、「平均の分布の形が正規になる」のが中心極限定理。役割の違いがこの一対の形で見えてくる</li>
 </ul>
 </div>
-
 <div class="related-topics">
 <h3>// 関連トピック</h3>
 <ul>
-<li><a href="./clt.html">中心極限定理</a> &mdash; 大数の法則で見た標本平均を何度も作り、その分布の形を中心極限定理の実験で確かめる</li>
-<li><a href="./normal.html">正規分布と標準化</a> &mdash; 正規分布の中心 μ は、大数の法則で標本平均が近づいていく母平均でもある</li>
-<li><a href="./ci.html">信頼区間</a> &mdash; 有限個の標本から母平均をどのくらいの幅で推定できるか、信頼区間を作って確かめる</li>
-<li><a href="./morep.html">二項・ポアソン・指数分布</a> &mdash; 母平均を持つ指数分布と、母平均を持たないコーシー分布で、大数の法則の条件を比べる</li>
-<li><a href="../columns/standardization.html">『標準化とは？』コラム</a> &mdash; 測定値から母平均を引き、標準偏差で割ると、平均からの距離を共通の尺度で比べられる</li>
-<li><a href="../columns/se_vs_sd.html">『標準偏差と標準誤差』コラム</a> &mdash; 同じ分布から独立に取る場合、標本サイズを4倍にすると標本平均の標準誤差は半分になる</li>
+<li><a href="./clt.html">中心極限定理</a> — 大数の法則で見た標本平均を何度も作り、その分布の形を中心極限定理の実験で確かめる</li>
+<li><a href="./normal.html">正規分布と標準化</a> — 正規分布の中心 μ は、大数の法則で標本平均が近づいていく母平均でもある</li>
+<li><a href="./ci.html">信頼区間</a> — 有限個の標本から母平均をどのくらいの幅で推定できるか、信頼区間を作って確かめる</li>
+<li><a href="./morep.html">二項・ポアソン・指数分布</a> — 母平均を持つ指数分布と、母平均を持たないコーシー分布で、大数の法則の条件を比べる</li>
+<li><a href="../columns/standardization.html">『標準化とは？』コラム</a> — 測定値から母平均を引き、標準偏差で割ると、平均からの距離を共通の尺度で比べられる</li>
+<li><a href="../columns/se_vs_sd.html">『標準偏差と標準誤差』コラム</a> — 同じ分布から独立に取る場合、標本サイズを4倍にすると標本平均の標準誤差は半分になる</li>
 </ul>
 </div>
-
 <div class="further-reading">
 <h3>// もっと読む</h3>
-<a href="../columns/standardization.html" class="fr-card">
-  <span class="fr-icon" aria-hidden="true">🌍</span>
-  <span class="fr-body">
-    <span class="fr-title">標準化とは？ — zスコアで異なる単位を比べる</span>
-    <span class="fr-desc">身長 182cm と TOEIC 860、どっちが「ふつう」から遠い？ z で単位を超えて比べる</span>
-  </span>
-  <span class="fr-arrow" aria-hidden="true">&rarr;</span>
+<a class="fr-card" href="../columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">標準化とは？ — zスコアで異なる単位を比べる</span>
+<span class="fr-desc">身長 182cm と TOEIC 860、どっちが「ふつう」から遠い？ z で単位を超えて比べる</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/ja.html#columns">&laquo; 全コラム一覧を見る</a></p>
+<p class="fr-more"><a href="/#columns">« 全コラム一覧を見る</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">次は —</span>有限サンプルで不確実性をどう表す？ <span class="story-arrow">▸</span> <a href="./ci.html">I3 信頼区間</a></div>
-
 </section>
 </main>
+
 
 <footer>
 <div class="foot-grid">

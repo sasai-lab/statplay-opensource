@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -60,17 +64,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/reg.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -96,10 +100,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/reg.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/reg.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -118,14 +118,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">一元线性回归 — 用最小二乘法拟合直线</a></h1>
 <p class="topic-lead">只需增加一点点，直线就能完美地移动。当从几何学的角度理解最小二乘法时，β₁和R²就不再属于密码范畴了。</p>
-<section class="reveal in" id="reg">
+<section class="reveal in" data-messages='{"slope":"斜率 ","residual":"　新增点的残差 ","points":"点数　","remove":"移除新增的点","add":"添加一个离群点","newSlope":"移除该点后的斜率　","empty":"点击图表添加点","previous":"虚线是添加前的直线"}' id="reg">
+
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">一元线性回归 <span class="sec-sub">— 使用最小二乘法画直线</span></h2>
 <div class="story-bridge">至此为止 <b>一个变量</b>关于这个问题。现实中的问题就像“身高与体重”以及“广告费用与销售额”那样。<b>关系</b>来听一下。<span class="next">一元线性回归</span>只是在两个变量上画一条直线而已——不过，其斜率β̂背后，其实还有之前所做的事情。 <b>t 检验和置信区间</b> 又派上了用场。</div>
-<p class="sec-desc">
-    只有一个解释变量的线性回归叫作<b>一元线性回归</b>假设当x增加1时，y仅会按β₁的规律变化。
-    <b>最小二乘法</b>这是一种选择能够最小化所有点与该直线在垂直方向上的差值（残差）平方和的直线的方法。画布<b>点击</b>于是会新增一点，回归直线就会“咔咔”地移动。绿色线条代表残差。R²则是衡量“直线能解释多少数据”的指标（0~1）。
-  </p>
+<p class="sec-desc"> 只有一个解释变量的线性回归叫作<b>一元线性回归</b>假设当x增加1时，y仅会按β₁的规律变化。 <b>最小二乘法</b>这是一种选择能够最小化所有点与该直线在垂直方向上的差值（残差）平方和的直线的方法。画布<b>点击</b>于是会新增一点，回归直线就会“咔咔”地移动。绿色线条代表残差。R²则是衡量“直线能解释多少数据”的指标（0~1）。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试</b>
@@ -135,7 +133,6 @@
 <li>也可以随机选择20个点来测试。重置后，可以把点添加到任意位置。</li>
 </ol>
 </div>
-<!-- @panel:reg_main -->
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="一元线性回归的散点图和回归直线。点击添加数据点。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -146,29 +143,31 @@
 <p class="lesson-result" id="regResult" role="status"></p>
 <div class="info">
 <div>n<strong id="regN">0</strong></div>
-<div><span>倾斜度 β₁</span><strong id="regB1">—</strong></div>
-<div><span>切片 β₀</span><strong id="regB0">—</strong></div>
+<div>
+<span>倾斜度 β₁</span>
+<strong id="regB1">—</strong>
+</div>
+<div>
+<span>切片 β₀</span>
+<strong id="regB0">—</strong>
+</div>
 <div>R²<strong id="regR2">—</strong></div>
-<div><span>相关系数 r</span><strong id="regR">—</strong></div>
+<div>
+<span>相关系数 r</span>
+<strong id="regR">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="一元线性回归"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:reg_text -->
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}</annotation></semantics></math></div>
-<p><b>ŷ = β₀ + β₁x（预测公式）</b><br/>
-・β₁（倾斜度）：当x增加1单位时，y平均会变化多少？<br/>
-・β₀（切片）：x = 0时y的预测值。与图表及y轴交点的坐标。</p>
-<p><b>分解β₁的计算公式</b><br/>
-・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x与y的同步程度（共变性）。若该值大于两者平均值，则为正数；若仅某一方有较高值，则为负数。<br/>
-・分母 Σ(xᵢ − x̄)²：x本身的离散程度（波动）<br/>
-· 这个比值就是斜率。它表示 x 每增加 1 个单位，预测的 y 会改变多少。<br/>
-・x的离散程度越大，对倾角的估计就越稳定（分母越大，即波动越小）。</p>
+<p><b>ŷ = β₀ + β₁x（预测公式）</b><br/> ・β₁（倾斜度）：当x增加1单位时，y平均会变化多少？<br/> ・β₀（切片）：x = 0时y的预测值。与图表及y轴交点的坐标。</p>
+<p><b>分解β₁的计算公式</b><br/> ・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x与y的同步程度（共变性）。若该值大于两者平均值，则为正数；若仅某一方有较高值，则为负数。<br/> ・分母 Σ(xᵢ − x̄)²：x本身的离散程度（波动）<br/> · 这个比值就是斜率。它表示 x 每增加 1 个单位，预测的 y 会改变多少。<br/> ・x的离散程度越大，对倾角的估计就越稳定（分母越大，即波动越小）。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常见的误解</h3>
@@ -206,8 +205,7 @@
 <li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — “仅通过年龄就能解释收入水平吗？”通过实际数据来验证这一假设，从而凸显出一元线性回归的局限性以及多元线性回归的必要性。</li>
 <li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能实现的事情》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/income_prediction.html">
 <span aria-hidden="true" class="fr-icon">💰</span>
@@ -219,7 +217,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>消除其他影响 <span class="story-arrow">▸</span> <a href="/zh/topics/mreg.html">M2 多元线性回归分析</a></div>
 </section>
 </main>

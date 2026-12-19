@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/clt.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/clt.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/clt.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,7 +117,8 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">动手理解中心极限定理</a></h1>
 <p class="topic-lead">无论原始分布有多么扭曲，其平均值仍会呈现贝尔形态。这是在其他主题背后反复出现的核心机制。</p>
-<section class="reveal in" id="clt">
+<section class="reveal in" data-messages='{"average":"{n} 个数求平均","dashed":"虚线为调整前的分布　n = ","oneMean":"{n} 个数的均值为 {mean}。这个值所在的柱子增加了 1 次。","compare":"两组各有 3,000 个样本均值。用同一刻度比较两座峰的宽度。","complete":"已得到 3,000 组样本的均值。每组只给一根柱子增加 1 次计数。","draws":"从总体中抽到的值","population":"曲线表示原分布，柱子统计每组的第一个值","means":"样本均值的分布","bars":"柱子 n = ","dashedLabel":"　虚线 n = ","approximation":"每组得到一个均值，曲线为正态近似","groups":"试验次数  ","bin":"此柱 "}' id="clt">
+
 <div class="sec-tag">I.01 / CENTRAL LIMIT THEOREM</div>
 <h2 class="sec-title">中心极限定理 <span class="sec-sub">— 样本均值为什么会接近正态分布？</span></h2>
 <div class="story-bridge">从一个右尾很长的分布里随机抽 5 个数。猜猜它们的平均值会落在哪里？</div>
@@ -131,17 +132,18 @@
 <li>比较每次取 5 个和 30 个的结果。柱子和虚线，哪一个更集中？</li>
 </ol>
 </div>
-<!-- @panel:clt_main -->
 <div class="panel lesson-panel">
 <div class="controls">
-<div class="ctrl"><label><span>原分布</span></label>
+<div class="ctrl">
+<label><span>原分布</span></label>
 <select aria-label="原始分布" id="cltDist">
-<option data-en="Exponential λ=1 (heavy right-skew)" data-ja="指数分布 λ=1（明显右偏）" selected="" value="exp">指数分布 λ=1（明显右偏）</option>
-<option data-en="Uniform [0,1] (flat)" data-ja="均匀分布 [0,1]（平坦）" value="uniform">均匀分布 [0,1]（平坦）</option>
-<option data-en="Bimodal (two peaks)" data-ja="双峰分布（两个峰）" value="bimodal">双峰分布（两个峰）</option>
+<option selected="" value="exp">指数分布 λ=1（明显右偏）</option>
+<option value="uniform">均匀分布 [0,1]（平坦）</option>
+<option value="bimodal">双峰分布（两个峰）</option>
 </select>
 </div>
-<div class="ctrl"><label><span>每次抽取的个数 n</span> = <span class="val" id="cltNVal">5</span></label>
+<div class="ctrl">
+<label><span>每次抽取的个数 n</span> = <span class="val" id="cltNVal">5</span></label>
 <input aria-label="每次抽样的样本量 n" id="cltN" max="50" min="1" type="range" value="5"/>
 </div>
 </div>
@@ -154,39 +156,40 @@
 </div>
 <p class="lesson-result" id="cltStory" role="status"></p>
 <div class="info">
-<div><span>试验次数</span><strong id="cltCount">0</strong></div>
-<div><span>样本均值的均值</span><strong id="cltMean">—</strong></div>
-<div><span>样本均值的标准差</span><strong id="cltSD">—</strong></div>
-<div><span>理论SE = σ/√n</span><strong id="cltSE">—</strong></div>
+<div>
+<span>试验次数</span>
+<strong id="cltCount">0</strong>
+</div>
+<div>
+<span>样本均值的均值</span>
+<strong id="cltMean">—</strong>
+</div>
+<div>
+<span>样本均值的标准差</span>
+<strong id="cltSD">—</strong>
+</div>
+<div>
+<span>理论SE = σ/√n</span>
+<strong id="cltSE">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="cltCanvas" data-title="中心极限定理"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:clt_text -->
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mover><mo minsize="3.0em" stretchy="true">→</mo><mpadded lspace="0.3em" width="+0.6em"><mi>d</mi></mpadded></mover><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)</annotation></semantics></math></div>
-<p><b>这个公式所表达的内容（用日语直译）</b><br/>
-・“n份测试的平均分，除以标准误，即可得到与真实平均值的差值”<b>点数相互独立且遵循相同的分布，其方差为有限且为正。</b>如果 n 很大，则遵循标准正态分布。</p>
-<p><b>各部件的作用</b><br/>
-・X̄ₙ − μ：样本均值与真实均值的差异 ← 原始数值会受到单位或量纲的影响<br/>
-・÷ σ/√n：以标准误（SE）对偏差进行“标准化” → 转换为“偏离标准误的多少倍”<br/>
-・→d N(0,1)：当n→∞时，该值的分布趋近于标准正态分布</p>
-<p><b>为什么用这个就能得到置信区间和检验结果呢？</b><br/>
-・得益于中心极限定理，可以断言“X̄ 大致服从 N(μ, σ²/n)”<br/>
-・在独立的样本中，SE = σ/√n。如果已知正态总体的σ值，那么X̄ ± 1.96 SE所包含的比例约为95%。对于其他分布，则可以使用正态近似。<br/>
-・由于存在中心极限定理，检验的 z = (X̄−μ₀)/(σ/√n) 也可以通过 N(0,1) 分布表来进行判断<br/>
-・也就是说，中心极限定理证明了“为何可以对样本均值进行正态近似”</p>
+<p><b>这个公式所表达的内容（用日语直译）</b><br/> ・“n份测试的平均分，除以标准误，即可得到与真实平均值的差值”<b>点数相互独立且遵循相同的分布，其方差为有限且为正。</b>如果 n 很大，则遵循标准正态分布。</p>
+<p><b>各部件的作用</b><br/> ・X̄ₙ − μ：样本均值与真实均值的差异 ← 原始数值会受到单位或量纲的影响<br/> ・÷ σ/√n：以标准误（SE）对偏差进行“标准化” → 转换为“偏离标准误的多少倍”<br/> ・→d N(0,1)：当n→∞时，该值的分布趋近于标准正态分布</p>
+<p><b>为什么用这个就能得到置信区间和检验结果呢？</b><br/> ・得益于中心极限定理，可以断言“X̄ 大致服从 N(μ, σ²/n)”<br/> ・在独立的样本中，SE = σ/√n。如果已知正态总体的σ值，那么X̄ ± 1.96 SE所包含的比例约为95%。对于其他分布，则可以使用正态近似。<br/> ・由于存在中心极限定理，检验的 z = (X̄−μ₀)/(σ/√n) 也可以通过 N(0,1) 分布表来进行判断<br/> ・也就是说，中心极限定理证明了“为何可以对样本均值进行正态近似”</p>
 </div>
 <div class="detail-section">
 <h3>// 为什么取平均后，分布会越来越像正态分布？</h3>
 <p>从直觉上来说——当计算平均值时，那些较大的数值和较小的数值会相互抵消。n个正数和负数的偏差会相互抵消，从而使得极端平均值难以出现。这种“难以出现”的程度，与正态分布的钟形曲线恰好相符。</p>
-<p>通过上面的模拟来验证一下：<br/>
-・选择指数分布（向右偏态），n=5 → 平均值分布仍然呈偏态。<br/>
-・设为n=30 → 已经相当符合贝尔分布的特征了。无论原始分布有多扭曲，取平均值后就能接近正态分布。</p>
+<p>通过上面的模拟来验证一下：<br/> ・选择指数分布（向右偏态），n=5 → 平均值分布仍然呈偏态。<br/> ・设为n=30 → 已经相当符合贝尔分布的特征了。无论原始分布有多扭曲，取平均值后就能接近正态分布。</p>
 <h3>// 样本量 n ≥ 30 就够了吗？</h3>
 <p>常见的教材上常写着“当n ≥ 30时，可以使用中心极限定理”，但实际上这并非数学上的阈值，只是经验法则而已。</p>
 <ul>
@@ -238,8 +241,7 @@
 <li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — “平均是规范的”，由中心极限定理作为支撑，而偏差值则作为日常化的工具立于其之上。</li>
 <li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — SE = σ/√n 的幅度由中心极限定理来保证；而SD与SE就像位于不同楼层的两栋建筑一样并排排列，此时中心极限定理的意义就体现在SE的精度上，这是另一篇专栏的内容。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/standardization.html">
 <span aria-hidden="true" class="fr-icon">🌍</span>
@@ -251,7 +253,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>平均值真的能接近真实值吗？ <span class="story-arrow">▸</span> <a href="/zh/topics/lln.html">I2 大数定律</a></div>
 </section>
 </main>

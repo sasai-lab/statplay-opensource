@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: CORRELATION & SCATTER PLOTS
-import { $, TAU, rng_normal, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize, isEn } from '../utils.js';
+import { lessonText, $, TAU, rng_normal, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize } from '../utils.js';
 
 /* ============================================================
    Panel 1 — Main scatter plot with 4-quadrant coloring
@@ -104,12 +103,10 @@ export function initCorr(){
     if(!ctx) return;
     drawGrid(ctx,w,h);
     const tc=themeColors();
-    const en = isEn();
 
     if(pts.length===0){
       ctx.fillStyle=tc.dim;ctx.font='14px "Courier New"';
-      ctx.fillText(en?'Click canvas to add points, or press Generate'
-                     :localize('キャンバスをクリックで点を追加、または生成ボタン', "点击画布添加点，或点击“生成”", "點選畫布新增點，或點選“產生”"),20,30);
+      ctx.fillText(lessonText('corr', 'empty'),20,30);
       updateStats(0,0,0,0);
       return;
     }
@@ -232,13 +229,13 @@ export function initCorrAnscombe(){
 
   const SETS=[
     {x:[10,8,13,9,11,14,6,4,12,7,5],y:[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68],
-     label:'I',ja:localize('直線的', "线性关系", "線性關係"),en:'Linear'},
+     label:'I',description:lessonText('corr', 'seriesI')},
     {x:[10,8,13,9,11,14,6,4,12,7,5],y:[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74],
-     label:'II',ja:localize('曲線的', "曲线关系", "曲線關係"),en:'Curvilinear'},
+     label:'II',description:lessonText('corr', 'seriesII')},
     {x:[10,8,13,9,11,14,6,4,12,7,5],y:[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73],
-     label:'III',ja:localize('外れ値 1つ', "一个离群点", "一個離群點"),en:'One outlier'},
+     label:'III',description:lessonText('corr', 'seriesIII')},
     {x:[8,8,8,8,8,8,8,19,8,8,8],y:[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89],
-     label:'IV',ja:localize('1点が支配', "一个点决定走势", "一個點決定走勢"),en:'High leverage'}
+     label:'IV',description:lessonText('corr', 'seriesIV')}
   ];
 
   // precompute regression stats
@@ -296,7 +293,7 @@ export function initCorrAnscombe(){
 
   const DX0=2,DX1=21,DY0=2,DY1=14;
 
-  function subplot(ctx,ox,oy,pw,ph,ds,si,tc,en){
+  function subplot(ctx,ox,oy,pw,ph,ds,si,tc){
     ctx.strokeStyle=withAlpha(tc.dim,0.3);ctx.lineWidth=1;
     ctx.strokeRect(ox,oy,pw,ph);
 
@@ -333,7 +330,7 @@ export function initCorrAnscombe(){
     ctx.fillStyle=tc.cyan;ctx.font='bold 13px "Courier New"';
     ctx.fillText(ds.label,ox+6,oy+16);
     ctx.fillStyle=withAlpha(tc.text,0.55);ctx.font='10px "Courier New"';
-    ctx.fillText(en?ds.en:ds.ja,ox+26,oy+16);
+    ctx.fillText(ds.description,ox+26,oy+16);
 
     if(rFade[si]>0){
       ctx.fillStyle=withAlpha(tc.yellow,0.9*rFade[si]);ctx.font='bold 16px "Courier New"';
@@ -346,7 +343,6 @@ export function initCorrAnscombe(){
     if(!ctx) return;
     drawGrid(ctx,w,h);
     const tc=themeColors();
-    const en = isEn();
 
     const GAP=12;
     const P={t:8,r:8,b:20,l:8};
@@ -358,13 +354,11 @@ export function initCorrAnscombe(){
       {x:P.l,y:P.t+ph+GAP},{x:P.l+pw+GAP,y:P.t+ph+GAP}
     ];
 
-    for(let i=0;i<4;i++) subplot(ctx,O[i].x,O[i].y,pw,ph,SETS[i],i,tc,en);
+    for(let i=0;i<4;i++) subplot(ctx,O[i].x,O[i].y,pw,ph,SETS[i],i,tc);
 
     if(reveal.every(r=>r>=N)){
       ctx.fillStyle=withAlpha(tc.yellow,0.45*Math.min(...rFade));ctx.font='10px "Courier New"';
-      ctx.fillText(en
-        ?'All four: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x'
-        :localize('4つとも: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x', "四组均有 x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x", "四組均有 x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x")
+      ctx.fillText(lessonText('corr', 'summary')
       ,P.l+4,h-6);
     }
   }

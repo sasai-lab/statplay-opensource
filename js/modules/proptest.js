@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: PROPORTION TEST & ESTIMATION
-import { $, isEn, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap } from '../utils.js';
+import { lessonText, $, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap } from '../utils.js';
 
 import { initProportionSimulation } from './proportion-simulation.js';
 
@@ -63,10 +62,10 @@ export function initProptest(){
       count.max=nS.value;
       const x=Number(count.value);
       const p=x/n;
-      const en=isEn(), percent=(100*p).toFixed(1)+'%';
+      const percent=(100*p).toFixed(1)+'%';
       $('ptCiNVal').textContent=n;
       $('ptCiXVal').textContent=x;
-      $('ptCiPVal').textContent=en?x+' of '+n+' ('+percent+')':n+localize('人中', " 人中有 ", " 人中有 ")+x+localize('人（', "人（", "人（")+percent+'）';
+      $('ptCiPVal').textContent=lessonText('proptest', 'responses', { n, x, percent });
       const conf=parseFloat(lvl.value)/100;
       const sigLevel=1-conf;
       const z=zCritical(sigLevel);
@@ -158,13 +157,13 @@ export function initProptest(){
 
       // drag hint
       ctx.fillStyle=withAlpha(tc.dim,.5);ctx.font='10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText(en?'← Drag: n →':localize('← ドラッグ: n →', "← 拖动调整 n →", "← 拖曳調整 n →"),w-100,h-10);
+      ctx.fillText(lessonText('proptest', 'dragN'),w-100,h-10);
 
       let note='';
       if(x===0 || x===n){
-        note=en?'All responses are the same. This normal approximation gives zero width even though the population proportion is still uncertain.':localize('全員が同じ回答なので、この正規近似では幅が0になります。母比率が確定したわけではありません。', "所有人的回答都一样，所以用这个正态近似得到的区间宽度为 0。总体比例仍不确定。", "所有人的回答都一樣，所以用這個常態近似得到的區間寬度為 0。母體比例仍不確定。");
+        note=lessonText('proptest', 'zeroWidth');
       }else if(Math.min(x,n-x)<5){
-        note=en?'Fewer than five responses in one group. The normal approximation can give an unreliable interval.':localize('賛成・それ以外のどちらかが5人未満のため、正規近似で求めた区間は不正確になることがあります。', "赞成或不赞成的人数少于 5 人，用正态近似算出的区间可能不准确。", "贊成或不贊成的人數少於 5 人，用常態近似算出的區間可能不準確。");
+        note=lessonText('proptest', 'unreliable');
       }
       $('ptCiApprox').textContent=note;
 
@@ -251,12 +250,12 @@ export function initProptest(){
       ctx.fillStyle=withAlpha(tc.magenta,.85);
       ctx.font='bold 10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
       if(t==='two'){
-        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);
-        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);
+        ctx.fillText(lessonText('proptest', 'region'),xToPx(-4.2),axisY-6);
+        ctx.fillText(lessonText('proptest', 'region'),xToPx(2.8),axisY-6);
       }else if(t==='right'){
-        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);
+        ctx.fillText(lessonText('proptest', 'region'),xToPx(2.8),axisY-6);
       }else{
-        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);
+        ctx.fillText(lessonText('proptest', 'region'),xToPx(-4.2),axisY-6);
       }
 
       const curve=[];
@@ -315,7 +314,7 @@ export function initProptest(){
 
       // drag hint
       ctx.fillStyle=withAlpha(tc.dim,.5);ctx.font='10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText(localize('← ドラッグ: p̂ →', "← 拖动调整 p̂ →", "← 拖曳調整 p̂ →"),w-110,h-8);
+      ctx.fillText(lessonText('proptest', 'dragP'),w-110,h-8);
 
       const npOk=n*p0>=5&&n*(1-p0)>=5;
       if(!npOk){
@@ -332,7 +331,7 @@ export function initProptest(){
       $('ptTCrit').textContent=(t==='two'?'±':'')+Math.abs(crit).toFixed(3);
       $('ptTPval').textContent=pval.toFixed(4);
       $('ptTPval').style.color=pval<sigLevel?'var(--magenta)':'var(--green)';
-      $('ptTDecision').textContent=reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 棄却できず', "未能拒绝 H₀", "未能拒絕 H₀");
+      $('ptTDecision').textContent=reject?lessonText('proptest', 'reject'):lessonText('proptest', 'retain');
       $('ptTDecision').style.color=reject?'var(--magenta)':'var(--green)';
     }
     window.addEventListener('resize',drawTest);
@@ -413,9 +412,9 @@ export function initProptest(){
       });
       ctx.fillStyle=withAlpha(tc.magenta,.85);
       ctx.font='bold 10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      if(t==='two'){ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);}
-      else if(t==='right'){ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);}
-      else{ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);}
+      if(t==='two'){ctx.fillText(lessonText('proptest', 'region'),xToPx(-4.2),axisY-6);ctx.fillText(lessonText('proptest', 'region'),xToPx(2.8),axisY-6);}
+      else if(t==='right'){ctx.fillText(lessonText('proptest', 'region'),xToPx(2.8),axisY-6);}
+      else{ctx.fillText(lessonText('proptest', 'region'),xToPx(-4.2),axisY-6);}
 
       const curve=[];
       for(let px=0;px<=w;px+=1){const x=lo+(px-margin)/(w-margin*2)*(hi-lo);curve.push([px,yToPx(normPDF(x))]);}
@@ -479,7 +478,7 @@ export function initProptest(){
       $('ptTwoZstat').textContent=zObs.toFixed(3);
       $('ptTwoPval').textContent=pval.toFixed(4);
       $('ptTwoPval').style.color=pval<sigLevel?'var(--magenta)':'var(--green)';
-      $('ptTwoDecision').textContent=reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 棄却できず', "未能拒绝 H₀", "未能拒絕 H₀");
+      $('ptTwoDecision').textContent=reject?lessonText('proptest', 'reject'):lessonText('proptest', 'retain');
       $('ptTwoDecision').style.color=reject?'var(--magenta)':'var(--green)';
 
       // ── Proportion comparison bars (below axis, center-aligned) ──
@@ -517,7 +516,7 @@ export function initProptest(){
 
       // drag hint
       ctx.fillStyle=withAlpha(tc.dim,.5);ctx.font='10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText(localize('← ドラッグ: p̂₁ →', "← 拖动调整 p̂₁ →", "← 拖曳調整 p̂₁ →"),w-110,h-4);
+      ctx.fillText(lessonText('proptest', 'dragFirst'),w-110,h-4);
     }
     window.addEventListener('resize',drawTwo);
     drawTwo();

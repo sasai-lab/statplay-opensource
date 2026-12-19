@@ -1,0 +1,304 @@
+<section class="reveal" id="proptest">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/proptest.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitleHub|subtitle}}</span></h2>
+  <div class="story-bridge">{{introHubHtml|introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{ptCiGuideHeading}}</b>
+      <ol>
+        <li>{{ptCiGuideStepHtml}}</li>
+        <li>{{ptCiGuideStep2Html}}</li>
+        <li>{{ptCiGuideStep3Html}}</li>
+        <li>{{ptCiGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head">{{cyHead}}</h3>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{ptCiNLabel}}</span> = <span class="val" id="ptCiNVal">15</span></label>
+          <input id="ptCiN" max="200" min="10" step="1" type="range" value="15" aria-label="{{ptCiNLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label for="ptCiX"><span>{{ptCiXLabel}}</span> = <span class="val" id="ptCiXVal">8</span></label>
+          <input id="ptCiX" max="15" min="0" step="1" type="range" value="8"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptCiLvlLabel}}</span></label>
+          <select id="ptCiLvl" aria-label="{{ptCiLvlLabel2}}">
+            <option value="90">90%</option>
+            <option selected="" value="95">95%</option>
+            <option value="99">99%</option>
+          </select>
+        </div>
+      </div>
+      <p class="lesson-result" id="ptCiPVal"><span>{{ptCiPVal}}</span></p>
+      <canvas aria-busy="true" class="canvas-aspect-16-9" id="ptCiCanvas" aria-label="{{ptCiCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{ptCiPanelInfo}}</span>
+          <strong id="ptCiSE">—</strong>
+        </div>
+        <div>
+          <span>{{ptCiPanelInfo2}}</span>
+          <strong id="ptCiLo">—</strong>
+        </div>
+        <div>
+          <span>{{ptCiPanelInfo3}}</span>
+          <strong id="ptCiHi">—</strong>
+        </div>
+        <div>
+          <span>{{ptCiPanelInfo4}}</span>
+          <strong id="ptCiMoe">—</strong>
+        </div>
+      </div>
+      <p class="lesson-result" id="ptCiApprox"></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="{{ptCiCanvasShareTitle}}"><span>{{ptCiCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{ptCiSimGuideHeading}}</b>
+      <p>{{ptCiSimGuideTextHubHtml|ptCiSimGuideTextHtml}}</p>
+    </div>
+    <div class="panel lesson-panel proportion-sim">
+      <h3 class="cy-head">{{cyHead2}}</h3>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{ptCiSimPLabel}}</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
+          <input id="ptCiSimP" max="0.95" min="0.05" step="0.01" type="range" value="0.50" aria-label="{{ptCiSimPLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptCiNLabel}}</span> = <span class="val" id="ptCiSimNVal">30</span></label>
+          <input id="ptCiSimN" max="200" min="10" step="1" type="range" value="30" aria-label="{{ptCiNLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptCiLvlLabel}}</span></label>
+          <select id="ptCiSimLvl" aria-label="{{ptCiLvlLabel2}}">
+            <option value="90">90%</option>
+            <option selected="" value="95">95%</option>
+            <option value="99">99%</option>
+          </select>
+        </div>
+      </div>
+      <div class="controls controls--my-8">
+        <button class="btn" id="ptCiSimRun"><span>{{ptCiSimRun}}</span></button>
+        <button class="btn magenta" id="ptCiSimReset"><span>{{ptCiSimReset}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-aspect-16-9" id="ptCiSimCanvas" aria-label="{{ptCiSimCanvasLabel}}"></canvas>
+      <div class="ctrl">
+        <label for="ptCiInspect"><span>{{ptCiInspectLabel}}</span> <span class="val" id="ptCiInspectVal">—</span></label>
+        <input disabled="" id="ptCiInspect" max="1" min="1" step="1" type="range" value="1"/>
+      </div>
+      <output class="lesson-result" for="ptCiInspect" id="ptCiDetail"></output>
+      <div class="info">
+        <div>
+          <span>{{ptCiSimPanelInfo}}</span>
+          <strong id="ptCiSimMade">0</strong>
+        </div>
+        <div>
+          <span>{{ptCiSimPanelInfo2}}</span>
+          <strong id="ptCiSimCov">—</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{ptTestGuideHeading}}</b>
+      <ol>
+        <li>{{ptTestGuideStepHubHtml|ptTestGuideStepHtml}}</li>
+        <li>{{ptTestGuideStep2Html}}</li>
+        <li>{{ptTestGuideStep3Html}}</li>
+        <li>{{ptTestGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head">{{cyHead3}}</h3>
+      <p class="sec-desc sec-desc--tight"> {{description2Html}} </p>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{ptCiNLabel}}</span> = <span class="val" id="ptTNVal">100</span></label>
+          <input id="ptTN" max="1000" min="10" step="1" type="range" value="100" aria-label="{{ptCiNLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptTPLabel}}</span> = <span class="val" id="ptTPVal">0.60</span></label>
+          <input id="ptTP" max="0.99" min="0.01" step="0.01" type="range" value="0.60" aria-label="{{ptTPLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptTP0Label}}</span> = <span class="val" id="ptTP0Val">0.50</span></label>
+          <input id="ptTP0" max="0.99" min="0.01" step="0.01" type="range" value="0.50" aria-label="{{ptTP0Label2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptTALabel}}</span> = <span class="val" id="ptTAVal">0.050</span></label>
+          <input id="ptTA" max="0.2" min="0.001" step="0.001" type="range" value="0.05" aria-label="{{ptTALabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptTTypeLabel}}</span></label>
+          <select id="ptTType" aria-label="{{ptTTypeLabel2}}">
+            <option value="two">{{ptTTypeTwo}}</option>
+            <option value="right">{{ptTTypeRight}}</option>
+            <option value="left">{{ptTTypeLeft}}</option>
+          </select>
+        </div>
+      </div>
+      <canvas aria-busy="true" height="260" id="ptTestCanvas" aria-label="{{ptTestCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{ptTestPanelInfo}}</span>
+          <strong id="ptTZstat">—</strong>
+        </div>
+        <div>
+          <span>{{ptTestPanelInfo2}}</span>
+          <strong id="ptTCrit">—</strong>
+        </div>
+        <div>
+          <span>{{ptTestPanelInfo3}}</span>
+          <strong id="ptTPval">—</strong>
+        </div>
+        <div>
+          <span>{{ptTestPanelInfo4}}</span>
+          <strong id="ptTDecision">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="ptTestCanvas" data-title="{{ptTestCanvasShareTitle}}"><span>{{ptCiCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{ptTwoGuideHeading}}</b>
+      <ol>
+        <li>{{ptTwoGuideStepHtml}}</li>
+        <li>{{ptTwoGuideStep2Html}}</li>
+        <li>{{ptTwoGuideStep3Html}}</li>
+        <li>{{ptTwoGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head">{{cyHead4}}</h3>
+      <p class="sec-desc sec-desc--tight"> {{description3Html}} </p>
+      <div class="controls">
+        <div class="ctrl">
+          <label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
+          <input id="ptTwoN1" max="500" min="10" step="1" type="range" value="100" aria-label="{{ptTwoN1Label}}"/>
+        </div>
+        <div class="ctrl">
+          <label>{{ptTwoP1Label}} <span class="val" id="ptTwoP1Val">0.60</span></label>
+          <input id="ptTwoP1" max="0.99" min="0.01" step="0.01" type="range" value="0.60" aria-label="{{ptTwoP1Label2}}"/>
+        </div>
+        <div class="ctrl">
+          <label>n₂ = <span class="val" id="ptTwoN2Val">100</span></label>
+          <input id="ptTwoN2" max="500" min="10" step="1" type="range" value="100" aria-label="{{ptTwoN2Label}}"/>
+        </div>
+        <div class="ctrl">
+          <label>{{ptTwoP2Label}} <span class="val" id="ptTwoP2Val">0.45</span></label>
+          <input id="ptTwoP2" max="0.99" min="0.01" step="0.01" type="range" value="0.45" aria-label="{{ptTwoP2Label2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptTALabel}}</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
+          <input id="ptTwoA" max="0.2" min="0.001" step="0.001" type="range" value="0.05" aria-label="{{ptTALabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{ptTTypeLabel}}</span></label>
+          <select id="ptTwoType" aria-label="{{ptTTypeLabel2}}">
+            <option value="two">{{ptTTypeTwo}}</option>
+            <option value="right">{{ptTTypeRight}}</option>
+            <option value="left">{{ptTTypeLeft}}</option>
+          </select>
+        </div>
+      </div>
+      <canvas aria-busy="true" height="260" id="ptTwoCanvas" aria-label="{{ptTwoCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{ptTwoPanelInfo}}</span>
+          <strong id="ptTwoPool">—</strong>
+        </div>
+        <div>
+          <span>{{ptTestPanelInfo}}</span>
+          <strong id="ptTwoZstat">—</strong>
+        </div>
+        <div>
+          <span>{{ptTestPanelInfo3}}</span>
+          <strong id="ptTwoPval">—</strong>
+        </div>
+        <div>
+          <span>{{ptTestPanelInfo4}}</span>
+          <strong id="ptTwoDecision">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="ptTwoCanvas" data-title="{{ptTwoCanvasShareTitle}}"><span>{{ptCiCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/proptest.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <p class="star-note"> {{starNoteHtml}} </p>
+    <h4 class="h4-cyan">{{h4Cyan}}</h4>
+    <div class="formula" data-tex="\hat{p} \;\pm\; z_{\alpha/2}\,\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}"></div>
+    <p> {{detailSectionTextHtml}} </p>
+    <h4 class="h4-cyan">{{h4Cyan2}}</h4>
+    <div class="formula" data-tex="z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0\,(1-p_0)}{n}}}"></div>
+    <p> {{detailSectionText2Html}} </p>
+    <h4 class="h4-cyan">{{h4Cyan3}}</h4>
+    <div class="formula" data-tex="z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}\,(1-\hat{p})\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}\,,\quad \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}"></div>
+    <p> {{detailSectionText3Html}} </p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <p> {{detailSectionText4Html}} </p>
+    <ul>
+      <li>{{detailSectionItemHtml}}</li>
+      <li>{{detailSectionItem}}</li>
+      <li>{{detailSectionItem2}}</li>
+    </ul>
+    <p> {{detailSectionText5Html}} </p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading3}}</h3>
+    <ul>
+      <li>{{detailSectionItem2Html}}</li>
+      <li>{{detailSectionItem3Html}}</li>
+      <li>{{detailSectionItem4Html}}</li>
+    </ul>
+    <p> {{detailSectionText}} </p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#dists">{{storyNextLink}}</a></div>
+</section>

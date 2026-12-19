@@ -1,5 +1,4 @@
-import { localize } from './localize.js';
-import { $, rng_exp, rng_uniform, rng_bimodal, bimodalPopulation, normPDF, isEn } from '../utils.js';
+import { lessonText, $, rng_exp, rng_uniform, rng_bimodal, bimodalPopulation, normPDF } from '../utils.js';
 import { lessonAnimation, observeLessonView } from './lesson-animation.js';
 import { drawCltLesson } from './clt-plot.js';
 
@@ -43,7 +42,7 @@ export function initClt(){
     const count = current.means.length, n = current.n;
     const mean = current.sum / count;
     $('cltNVal').textContent = n;
-    button.textContent = isEn() ? 'Average ' + n + ' draws' : n + localize('個とって平均する', " 个数求平均", " 個數求平均");
+    button.textContent = lessonText('clt', 'average', { n });
     $('cltCount').textContent = count;
     $('cltMean').textContent = count ? mean.toFixed(3) : '—';
     $('cltSD').textContent = count > 1 ? Math.sqrt(Math.max(0, current.sumSquares / count - mean ** 2)).toFixed(3) : '—';
@@ -73,7 +72,7 @@ export function initClt(){
     const n = Number(slider.value);
     current = saved?.n === n ? saved : empty(n);
     if (current === previous) previous = null;
-    $('cltStory').textContent = previous ? (isEn() ? 'Dashed outline: previous sample size ' : localize('破線は変更前の分布　n = ', "虚线为调整前的分布　n = ", "虛線為調整前的分配　n = ")) + previous.n : '';
+    $('cltStory').textContent = previous ? (lessonText('clt', 'dashed')) + previous.n : '';
     update();
   };
   selector.onchange = () => {
@@ -91,9 +90,7 @@ export function initClt(){
       if (t < 1) { draw(); return; }
       record(current, sample);
       button.disabled = $('cltRun').disabled = false;
-      $('cltStory').textContent = isEn()
-        ? 'Mean of ' + current.n + ' draws = ' + sample.mean.toFixed(3) + '. One entry added to the histogram.'
-        : current.n + localize('個の平均は ', " 个数的均值为 ", " 個數的平均數為 ") + sample.mean.toFixed(3) + localize('。この値の入る棒に、1回分が加わりました。', "。这个值所在的柱子增加了 1 次。", "。這個值所在的柱子增加了 1 次。");
+      $('cltStory').textContent = lessonText('clt', 'oneMean', { n: current.n, mean: sample.mean.toFixed(3) });
       update();
     });
   };
@@ -131,8 +128,8 @@ export function initClt(){
       if (t === 1) {
         button.disabled = $('cltRun').disabled = false;
         $('cltStory').textContent = compare
-          ? (isEn() ? 'Each distribution contains 3,000 means. Compare their widths on the same scale.' : localize('どちらも3,000組の平均です。同じ目盛りで山の幅を比べられます。', "两组各有 3,000 个样本均值。用同一刻度比较两座峰的宽度。", "兩組各有 3,000 個樣本平均數。用同一刻度比較兩座峰的寬度。"))
-          : (isEn() ? '3,000 sample means. Each group contributed one entry.' : localize('3,000組の平均が集まりました。1組につき、棒に加わるのは1回分です。', "已得到 3,000 组样本的均值。每组只给一根柱子增加 1 次计数。", "已得到 3,000 組樣本的平均數。每組只給一根柱子增加 1 次計數。"));
+          ? (lessonText('clt', 'compare'))
+          : (lessonText('clt', 'complete'));
         window.__notifyDone?.('cltRun');
       }
       update();

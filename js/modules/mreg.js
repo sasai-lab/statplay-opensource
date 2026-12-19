@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: MULTIPLE REGRESSION — 3D regression plane + comparison panel
-import { $, TAU, rng_normal, normCDF, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, isEn } from '../utils.js';
+import { lessonText, $, TAU, rng_normal, normCDF, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw } from '../utils.js';
 
 /* ═══════════════════════════════════════════════════
    PANEL: Simple vs Multiple Regression comparison
@@ -86,7 +85,6 @@ export function initMregVs(){
     if(!ctx) return;
     drawGrid(ctx,w,h);
     const tc=themeColors();
-    const ja = !isEn();
     const mid=Math.floor(w/2);
     const pad={l:48,r:16,t:36,b:36};
 
@@ -103,7 +101,7 @@ export function initMregVs(){
 
     ctx.font='bold 12px "Courier New"';ctx.textAlign='center';
     ctx.fillStyle=tc.dim;
-    ctx.fillText(ja?localize('単回帰  y ~ x₁', "一元回归  y ~ x₁", "簡單迴歸  y ~ x₁"):'Simple  y ~ x₁',pad.l+lW/2,16);
+    ctx.fillText(lessonText('mreg', 'simple'),pad.l+lW/2,16);
 
     // axes
     ctx.strokeStyle=withAlpha(tc.dim,0.3);ctx.lineWidth=1;
@@ -147,14 +145,14 @@ export function initMregVs(){
 
     // axis label
     ctx.font='10px "Courier New"';ctx.fillStyle=tc.dim;ctx.textAlign='center';
-    ctx.fillText(ja?localize('勉強時間 (h)', "学习时间 (h)", "學習時間 (h)"):'Study hours (h)',pad.l+lW/2,pad.t+lH+26);
+    ctx.fillText(lessonText('mreg', 'study'),pad.l+lW/2,pad.t+lH+26);
 
     // --- Right panel: adjusted scatter (x₂ effect removed), same axes ---
     const rL=mid+pad.l, rW=lW;
 
     ctx.font='bold 12px "Courier New"';ctx.textAlign='center';
     ctx.fillStyle=tc.dim;
-    ctx.fillText(ja?localize('重回帰  y ~ x₁ + x₂', "多元回归  y ~ x₁ + x₂", "多元迴歸  y ~ x₁ + x₂"):'Multiple  y ~ x₁ + x₂',rL+rW/2,16);
+    ctx.fillText(lessonText('mreg', 'multiple'),rL+rW/2,16);
 
     ctx.strokeStyle=withAlpha(tc.dim,0.3);ctx.lineWidth=1;
     ctx.beginPath();
@@ -175,7 +173,7 @@ export function initMregVs(){
 
     // axis label
     ctx.font='10px "Courier New"';ctx.fillStyle=tc.dim;ctx.textAlign='center';
-    ctx.fillText(ja?localize('勉強時間 (h)・睡眠を調整済み', "学习时间 (h) · 已控制睡眠时间", "學習時間 (h) · 已控制睡眠時間"):'Study hours (h) · sleep adjusted',rL+rW/2,pad.t+lH+26);
+    ctx.fillText(lessonText('mreg', 'adjusted'),rL+rW/2,pad.t+lH+26);
 
     // adjusted y: remove x₂'s effect → y_adj = y - β₂(x₂ - mean_x₂)
     const meanX2=pool.reduce((s,p)=>s+p.x2,0)/pool.length;
@@ -205,10 +203,9 @@ export function initMregVs(){
   }
 
   function updateUI(){
-    const ja = !isEn();
     const sb=$('mvSimpleB1'),mb=$('mvMultiB1'),gap=$('mvGap');
     const sr=$('mvSimpleR2'),mr=$('mvMultiR2');
-    const unit=ja?localize(' 点/h', " 分/h", " 分/h"):' pts/h';
+    const unit=lessonText('mreg', 'perHour');
     if(sb) sb.textContent='+'+simpleRes.b1.toFixed(2)+unit;
     if(mb) mb.textContent='+'+multiRes.b1.toFixed(2)+unit;
     if(gap){
@@ -313,7 +310,6 @@ export function initMreg(){
     if(!ctx) return;
     drawGrid(ctx,w,h);
     const tc=themeColors();
-    const ja = !isEn();
     const b=cachedB;
 
     const cx=w*0.5, cy=h*0.48;
@@ -343,13 +339,13 @@ export function initMreg(){
     ctx.font='11px "Courier New"';ctx.textAlign='center';
     const lx=project(1.15,-1,-1,cx,cy,sz);
     ctx.fillStyle=tc.cyan;
-    ctx.fillText(ja?localize('勉強(h)', "学习 (h)", "學習 (h)"):'Study(h)',lx.sx,lx.sy+14);
+    ctx.fillText(lessonText('mreg', 'studyAxis'),lx.sx,lx.sy+14);
     const lz=project(-1,-1,1.15,cx,cy,sz);
     ctx.fillStyle=tc.cyan;
-    ctx.fillText(ja?localize('睡眠(h)', "睡眠 (h)", "睡眠 (h)"):'Sleep(h)',lz.sx,lz.sy+14);
+    ctx.fillText(lessonText('mreg', 'sleepAxis'),lz.sx,lz.sy+14);
     const ly=project(-1.15,1.1,-1,cx,cy,sz);
     ctx.fillStyle=tc.dim;
-    ctx.fillText(ja?localize('点数', "分数", "分數"):'Score',ly.sx,ly.sy);
+    ctx.fillText(lessonText('mreg', 'score'),ly.sx,ly.sy);
 
     // Axis ticks
     ctx.font='9px "Courier New"';ctx.fillStyle=withAlpha(tc.dim,0.5);
@@ -463,28 +459,25 @@ export function initMreg(){
     // Drag hint
     if(autoRotate){
       ctx.fillStyle=withAlpha(tc.dim,0.4);ctx.font='11px "Courier New"';ctx.textAlign='center';
-      ctx.fillText(ja?localize('↻ ドラッグで回転', "↻ 拖动旋转", "↻ 拖曳旋轉"):'↻ drag to rotate',w/2,h-10);
+      ctx.fillText(lessonText('mreg', 'rotate'),w/2,h-10);
     }
   }
 
   function updateUI(){
-    const ja = !isEn();
     const b=cachedB;
     const sv=parseFloat(studyS.value),sl=parseFloat(sleepS.value);
     const pred=b[0]+b[1]*sv+b[2]*sl;
 
     const lbl=$('mPredLabel'),lblEn=$('mPredLabelEn'),big=$('mPredBig'),sub=$('mPredSub');
-    const predTxt=ja
-      ?localize('勉強', "学习 ", "學習 ")+sv.toFixed(1)+localize('h＋睡眠', " h＋睡眠 ", " h＋睡眠 ")+sl.toFixed(1)+'h → '
-      :'Study '+sv.toFixed(1)+'h + Sleep '+sl.toFixed(1)+'h → ';
+    const predTxt=lessonText('mreg', 'prediction', { study: sv.toFixed(1), sleep: sl.toFixed(1) });
     if(lbl) lbl.textContent=predTxt;
     if(lblEn) lblEn.textContent=predTxt;
-    if(big) big.textContent=Math.round(pred)+(ja?localize('点', " 分", " 分"):' pts');
+    if(big) big.textContent=Math.round(pred)+(lessonText('mreg', 'points'));
     if(sub) sub.textContent='ŷ = '+b[0].toFixed(1)+' + '+b[1].toFixed(1)+'×'+sv.toFixed(1)+' + '+b[2].toFixed(1)+'×'+sl.toFixed(1);
 
     const cs=$('mCoefStudy'),cl=$('mCoefSleep');
-    if(cs) cs.textContent='+'+b[1].toFixed(1)+(ja?localize(' 点/h', " 分/h", " 分/h"):' pts/h');
-    if(cl) cl.textContent='+'+b[2].toFixed(1)+(ja?localize(' 点/h', " 分/h", " 分/h"):' pts/h');
+    if(cs) cs.textContent='+'+b[1].toFixed(1)+(lessonText('mreg', 'perHour'));
+    if(cl) cl.textContent='+'+b[2].toFixed(1)+(lessonText('mreg', 'perHour'));
 
     const r2=$('mR2');
     if(r2) r2.textContent=b[3].toFixed(3);

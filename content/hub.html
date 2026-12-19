@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- StatPlay (c) 2026 Sasai Lab. Licensed CC BY-NC 4.0 (NonCommercial). See LICENSE. Built with assistance from Anthropic Claude. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KSDDV3KMKL');
+</script>
+
+<meta name="description" content="95%信頼区間の意味がわからない、中心極限定理のイメージが掴めない、t分布とz分布の違いがわからない——統計学の独習でつまずきやすい概念を、スライダーを動かすだけで直感的に掴む可視化学習サイト。標準正規分布、中心極限定理、信頼区間、仮説検定、t・χ²・F分布、回帰分析、ベイズ定理までをインタラクティブにカバー。">
+<meta name="keywords" content="統計学, 可視化, 信頼区間, 仮説検定, 中心極限定理, t分布, カイ二乗分布, F分布, 回帰分析, ベイズ定理, 標準正規分布, 大数の法則, インタラクティブ学習, 統計学入門">
+<meta name="author" content="Sasai Lab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>StatPlay — 統計学を直感で掴む可視化ラボ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<meta property="og:description" content="参考書の数式で止まった統計学習者のための、直感を取り戻す最初の一歩。95%信頼区間の誤解も、t分布がなぜ存在するかも、スライダーを動かせば見える。式の意味が絵で見えたら、参考書に戻ってください。">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:image:alt" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<meta name="twitter:description" content="参考書の数式で止まった統計学習者のための、直感を取り戻す最初の一歩。95%信頼区間の誤解も、t分布がなぜ存在するかも、スライダーを動かせば見える。式の意味が絵で見えたら、参考書に戻ってください。">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta name="twitter:image:alt" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<link rel="canonical" href="https://statplay.sasailab.com/">
+<meta property="og:url" content="https://statplay.sasailab.com/">
+<meta property="og:site_name" content="StatPlay">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "StatPlay",
+      "alternateName": "StatPlay — 統計をさわって学ぶ",
+      "description": "統計学の主要概念を、スライダーとアニメーションで直感的に掴むための学習サイト。標準正規分布、中心極限定理、信頼区間、仮説検定、t分布・χ²分布・F分布、回帰分析、ベイズ定理までをインタラクティブに可視化する。",
+      "url": "https://statplay.sasailab.com/",
+      "inLanguage": ["ja", "en"],
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "確率の基本法則・条件付き確率",
+        "標準正規分布",
+        "正規分布と標準化",
+        "二項分布・ポアソン分布・指数分布",
+        "ベイズ定理",
+        "中心極限定理",
+        "大数の法則",
+        "信頼区間",
+        "母比率の検定と推定",
+        "仮説検定",
+        "t分布・カイ二乗分布・F分布",
+        "カイ二乗検定",
+        "分散分析（ANOVA）",
+        "相関係数",
+        "単回帰分析",
+        "重回帰分析"
+      ],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計学初学者全般（独学者・社会人の学び直し・大学初年次の学生）"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#00f3ff">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/">
+<link rel="stylesheet" href="css/stat_cyber.css">
+<!-- KaTeX (CDN — preconnect early so the render-blocking CSS resolves faster) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="./js/katex-render.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-to-main" data-lang="ja">メインコンテンツへスキップ</a>
+<a href="#main-content" class="skip-to-main" data-lang="en">Skip to main content</a>
+
+<nav id="mainNav"></nav>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <canvas id="heroCanvas" aria-label="Animated particle background" aria-busy="true"></canvas>
+  <h1 class="hero-title glitch" data-text="STATPLAY">STATPLAY</h1>
+  <div class="hero-sub hero-sub--gap">[ <span>PROBABILITY</span> → <span>INFERENCE</span> → <span>MODELING</span> ]</div>
+  <p data-lang="ja" class="hero-lead hero-lead--ja">
+    統計って、じつはめっちゃ面白い。<br>
+    公式を暗記するやつじゃなくて、グラフで感じて「あ、そうだったのか！」と気づく学問だ。
+  </p>
+  <p data-lang="en" class="hero-lead">
+    Statistics is way more fun than it looks.<br>
+    Forget rote formulas — here the graphs move on their own, and the idea takes shape as you watch.
+  </p>
+  <button class="hero-cta" id="heroStart"><span>▶ START</span></button>
+<p data-lang="ja" class="hero-tagline">
+  式は追える。でも絵が浮かばない——そう感じたタイミングで来てください。
+</p>
+<p data-lang="en" class="hero-tagline">
+  Come here when your textbook makes sense — but nothing becomes a picture.
+</p>
+</div>
+
+<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
+<section class="reveal section-tight--lead">
+  <div class="story-bridge story-bridge--lead" data-lang="ja">
+    <b>▼ このサイトの立ち位置</b><br>
+    統計学を独習していて、参考書の数式を前に<b>「式は読める。でも何を見ているのかわからない」</b>で手が止まった人のための、最初の一歩。<br>
+    ここは<b>直感を掴む場所</b>で、体系的な学習や計算演習は良質な参考書・問題集に任せる。95%信頼区間の"よくある誤解"も、t分布が正規分布から生える理由も、<b>スライダーを動かせば一発で見える</b>。<br>
+    そこで「あ、こういうことか」が起きたら、自信を持って<b>参考書に戻ってください</b>。それがここの目的です。
+  </div>
+  <div class="story-bridge story-bridge--lead" data-lang="en">
+    <b>▼ What this site is for</b><br>
+    If you're learning statistics on your own and got stuck at <b>"wait, what does this formula even mean?"</b> — this is your first step back.<br>
+    This is a place to <b>rebuild intuition</b>. Systematic study and calculation drills belong to your textbook and problem set. But the "classic misreading" of the 95% confidence interval, or why the t-distribution even exists — <b>drag a slider and you'll see it</b>.<br>
+    Once "oh, that's what it means" clicks, <b>go back to your textbook</b> with confidence. That's the whole point.
+  </div>
+</section>
+
+<!-- ============ QUICK START — どこから始める？ / Where do I start? ============ -->
+<section id="quick-start" class="reveal section-tight">
+  <div class="story-bridge story-bridge--lead" data-lang="ja">
+    <b>▼ 参考書のどこで止まった？</b><br>
+    順番に全部やる必要はないです。「ここで手が止まった」ところから触ってみてください。同じところで止まった人、たくさんいます。<br>
+    <span class="hub-link-list">
+      <a href="#stdnorm">正規分布って結局何？</a>
+      <span class="sep">|</span>
+      <a href="#normal">標準化って何をしているの？</a>
+      <span class="sep">|</span>
+      <a href="#test">検定って結局どうやるの？</a>
+      <span class="sep">|</span>
+      <a href="#bayes">ベイズの定理が意味不明</a>
+      <span class="sep">|</span>
+      <a href="#clt">中心極限定理がピンとこない</a>
+    </span><br>
+    <span class="hub-link-list-note">触ってみて「あ、そういうことか」が来たら、参考書に戻るとスッと読めるようになるはずです。</span>
+  </div>
+  <div class="story-bridge story-bridge--lead" data-lang="en">
+    <b>▼ Where did your textbook lose you?</b><br>
+    You don't have to go through everything in order. Jump straight to the concept that made you stop. You're not the only one who got stuck there.<br>
+    <span class="hub-link-list">
+      <a href="#stdnorm">What even is a normal distribution?</a>
+      <span class="sep">|</span>
+      <a href="#normal">What is standardization actually doing?</a>
+      <span class="sep">|</span>
+      <a href="#test">How do I actually run a test?</a>
+      <span class="sep">|</span>
+      <a href="#bayes">Bayes' theorem makes no sense</a>
+      <span class="sep">|</span>
+      <a href="#clt">The Central Limit Theorem stays fuzzy</a>
+    </span><br>
+    <span class="hub-link-list-note">Once "oh, that's what it means" hits, go back to your textbook — it'll read differently.</span>
+  </div>
+</section>
+
+<!-- ============ COLUMN PICKS ============ -->
+<section id="columns" class="reveal section-tight">
+  <h2 class="sec-title sec-title--small" data-lang="ja">コラム</h2>
+<h2 class="sec-title sec-title--small" data-lang="en">Columns</h2>
+<div data-lang="ja" class="col-intro">統計は数式だけ眺めていても絵が浮かばない。身近な「あるある」から入ると、公式の意味がすっと見えてくる。</div>
+  <div data-lang="en" class="col-intro">Formulas alone rarely make the picture vivid. Start from everyday surprises and the math behind them becomes intuitive.</div>
+<div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="columns/deviation.html" class="col-card__title">偏差値って何？ &mdash; 「上位○%」が3秒で見える &rarr;</a><br>
+    <span class="col-card__desc">偏差値60と70の差はたった10。でもレア度は5倍。その正体をインタラクティブに掴む。</span>
+    <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--magenta)">
+    <a href="columns/birthday.html" class="col-card__title">誕生日のパラドックス &mdash; 23人で50%超え？ &rarr;</a><br>
+    <span class="col-card__desc">23人集まれば誕生日が被る確率は50%超。直感を裏切る確率の世界をシミュレーションで体感。</span>
+    <span class="col-card__related">関連: <a href="#prob">確率の基本法則</a> &middot; <a href="#morep">二項・ポアソン・指数分布</a> &middot; <a href="#chitest">カイ二乗検定</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--green)">
+    <a href="columns/standardization.html" class="col-card__title">標準化って何？ &mdash; 世界中の「ふつう」を比べる翻訳機 &rarr;</a><br>
+    <span class="col-card__desc">身長182cmとTOEIC 860点、どっちが「ふつう」から遠い？ Z=(X−μ)/σ で単位を超えて比較する方法を3分で掴む。</span>
+    <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a> &middot; <a href="#lln">大数の法則</a> &middot; <a href="#test">仮説検定</a> &middot; <a href="#ci">信頼区間</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="columns/income_prediction.html" class="col-card__title">年収予測 &mdash; 統計でどこまで当てられるか &rarr;</a><br>
+    <span class="col-card__desc">年齢・性別・都道府県の3つだけで年収の「幅」が見える。重回帰分析の実践コラム。</span>
+    <span class="col-card__related">関連: <a href="#reg">単回帰分析</a> &middot; <a href="#mreg">重回帰分析</a> &middot; <a href="#corr">相関係数</a> &middot; <a href="#ci">信頼区間</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="columns/error_types.html" class="col-card__title">第一種・第二種の過誤って何が違うの？ &mdash; 2&times;2の表で全部見える &rarr;</a><br>
+    <span class="col-card__desc">α・β・検出力・効果量・サンプルサイズ。2&times;2に置き直すと、過誤の混乱が一枚絵に収まる。</span>
+    <span class="col-card__related">関連: <a href="#test">仮説検定</a> &middot; <a href="#ci">信頼区間</a> &middot; <a href="#bayes">ベイズの定理</a> &middot; <a href="#anova">分散分析（ANOVA）</a> &middot; <a href="#proptest">母比率の検定と推定</a> &middot; <a href="#dists">三大検定分布</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--orange)">
+    <a href="columns/se_vs_sd.html" class="col-card__title">標準偏差と標準誤差の違い &mdash; SDとSEを1枚の絵で見分ける &rarr;</a><br>
+    <span class="col-card__desc">標準偏差（SD）は個々のばらつき、標準誤差（SE）は平均の精度。字も式も似ているけれど別物で、n を動かすと2つは別の方向に動き出す。</span>
+    <span class="col-card__related">関連: <a href="#clt">中心極限定理</a> &middot; <a href="#ci">信頼区間</a> &middot; <a href="#test">仮説検定</a> &middot; <a href="#lln">大数の法則</a> &middot; <a href="#dists">三大検定分布</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="en/columns/deviation.html" class="col-card__title">What Is Hensachi? &mdash; Japan's School Score Is Just a Rescaled z-Score &rarr;</a><br>
+    <span class="col-card__desc">A 10-point gap in hensachi holds 5× the rarity. See what the number really measures, interactively.</span>
+    <span class="col-card__related">Related: <a href="#stdnorm">Standard Normal</a> &middot; <a href="#normal">Normal Distribution</a> &middot; <a href="#clt">Central Limit Theorem</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--magenta)">
+    <a href="en/columns/birthday.html" class="col-card__title">The Birthday Paradox &mdash; 23 People, 50%+ Chance &rarr;</a><br>
+    <span class="col-card__desc">With just 23 people, a shared birthday is more likely than not. Experience the paradox interactively.</span>
+    <span class="col-card__related">Related: <a href="#prob">Probability Rules</a> &middot; <a href="#morep">Discrete & Exponential</a> &middot; <a href="#chitest">Chi-Squared Test</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--green)">
+    <a href="en/columns/standardization.html" class="col-card__title">What Is Standardization? &mdash; The Universal Translator for "Normal" &rarr;</a><br>
+    <span class="col-card__desc">182 cm tall vs. TOEIC 860 — which is further from "average"? Learn how Z=(X−μ)/σ lets you compare across units in 3 minutes.</span>
+    <span class="col-card__related">Related: <a href="#stdnorm">Standard Normal</a> &middot; <a href="#normal">Normal Distribution</a> &middot; <a href="#clt">Central Limit Theorem</a> &middot; <a href="#lln">Law of Large Numbers</a> &middot; <a href="#test">Hypothesis Testing</a> &middot; <a href="#ci">Confidence Interval</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="en/columns/income_prediction.html" class="col-card__title">Income Prediction &mdash; How Far Can Statistics Go? &rarr;</a><br>
+    <span class="col-card__desc">Age, gender, prefecture — just three inputs reveal a range of income. A hands-on column on multiple regression.</span>
+    <span class="col-card__related">Related: <a href="#reg">Simple Regression</a> &middot; <a href="#mreg">Multiple Regression</a> &middot; <a href="#corr">Correlation</a> &middot; <a href="#ci">Confidence Interval</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="en/columns/error_types.html" class="col-card__title">Type I vs Type II Errors &mdash; One 2&times;2 Table Sorts It Out &rarr;</a><br>
+    <span class="col-card__desc">α, β, power, and effect size all live on a single 2&times;2 table. Once you see it, the confusion disappears.</span>
+    <span class="col-card__related">Related: <a href="#test">Hypothesis Testing</a> &middot; <a href="#ci">Confidence Interval</a> &middot; <a href="#bayes">Bayes' Theorem</a> &middot; <a href="#anova">ANOVA</a> &middot; <a href="#proptest">Proportion Test</a> &middot; <a href="#dists">Three Test Distributions</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--orange)">
+    <a href="en/columns/se_vs_sd.html" class="col-card__title">Standard Deviation vs Standard Error &mdash; Telling SD and SE Apart in One Picture &rarr;</a><br>
+    <span class="col-card__desc">Standard deviation (SD) measures the spread of individuals; standard error (SE) measures the precision of the mean. Same-looking formulas, opposite reactions to n.</span>
+    <span class="col-card__related">Related: <a href="#clt">Central Limit Theorem</a> &middot; <a href="#ci">Confidence Interval</a> &middot; <a href="#test">Hypothesis Testing</a> &middot; <a href="#lln">Law of Large Numbers</a> &middot; <a href="#dists">Three Test Distributions</a></span>
+  </div>
+</section>
+
+<!-- ============ TOOL: DISTRIBUTION TABLES ============ -->
+<section id="dist-tables" class="reveal section-tight">
+  <h2 class="sec-title sec-title--small" data-lang="ja">ツール</h2>
+  <h2 class="sec-title sec-title--small" data-lang="en">Tools</h2>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="tables/index.html" class="col-card__title">インタラクティブ確率分布表 &mdash; 正規・t・χ²・F &rarr;</a><br>
+    <span class="col-card__desc">参考書の巻末にある4つの分布表を、グラフと同期させながら触れるツール。セルをクリックすると曲線上の位置がリアルタイムにハイライト。</span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="en/tables/index.html" class="col-card__title">Interactive Distribution Tables &mdash; Normal · t · χ² · F &rarr;</a><br>
+    <span class="col-card__desc">Four distribution tables from the back of your textbook, synced with live graphs. Click any cell and see its position highlighted on the curve in real time.</span>
+  </div>
+</section>
+
+<!-- ============ CATEGORY: PROBABILITY ============ -->
+<div class="category-header reveal" id="cat-probability">
+  <div class="cat-tag"><span data-lang="ja">確率と分布</span><span data-lang="en">PROBABILITY</span></div>
+  <p class="cat-desc" data-lang="ja">不確実性を数式にする</p>
+  <p class="cat-desc" data-lang="en">Probability &amp; Distributions — quantifying uncertainty</p>
+</div>
+
+<main id="main-content">
+<!-- lesson:stdnorm -->
+
+<!-- lesson:normal -->
+
+<!-- lesson:prob -->
+
+<!-- lesson:bayes -->
+
+<!-- lesson:morep -->
+
+<div class="category-preview reveal">
+  <div class="cat-preview-inner">
+    <h3 data-lang="ja" class="cat-preview-title">▼ この先の展開 — 推測統計へ</h3>
+    <h3 data-lang="en" class="cat-preview-title">▼ What comes next — into Inference</h3>
+    <p data-lang="ja" class="cat-preview-desc">
+      確率と分布の基盤を固めた。ここから先は<b>「サンプルから母集団を推測する」</b>ステージ。<br>
+      <b>中心極限定理</b>が「どんな分布でも平均は正規に近づく」と保証し、
+      <b>大数の法則</b>で「n を増やせば真値に収束する」という安心感を得る。
+      その上で<b>信頼区間</b>（どれくらいの精度？）と<b>仮説検定</b>（差はあるか？）を使いこなし、
+      最後に <b>t・χ²・F</b> の三大検定分布で「σ を知らない現実」に立ち向かう。
+    </p>
+    <p data-lang="en" class="cat-preview-desc">
+      Probability and distributions are locked in. Next up: <b>inferring population truths from samples</b>.<br>
+      The <b>Central Limit Theorem</b> guarantees sample means go normal, the <b>Law of Large Numbers</b> says they converge to the truth.
+      Then <b>confidence intervals</b> (how precise?) and <b>hypothesis tests</b> (is there a difference?),
+      capped by the <b>t, χ², F</b> trio for the real world where σ is unknown.
+    </p>
+  </div>
+</div>
+
+<!-- ============ CATEGORY: INFERENCE ============ -->
+<div class="category-header reveal" id="cat-inference">
+  <div class="cat-tag"><span data-lang="ja">推測統計</span><span data-lang="en">INFERENCE</span></div>
+  <p class="cat-desc" data-lang="ja">サンプルから母集団を推測する</p>
+  <p class="cat-desc" data-lang="en">Statistical Inference — learning about populations from samples</p>
+</div>
+
+<!-- lesson:clt -->
+
+<!-- lesson:lln -->
+
+<!-- lesson:ci -->
+
+<!-- lesson:test -->
+
+<!-- lesson:proptest -->
+
+<!-- lesson:dists -->
+
+<!-- lesson:chitest -->
+
+<!-- lesson:anova -->
+
+<div class="category-preview reveal">
+  <div class="cat-preview-inner">
+    <h3 data-lang="ja" class="cat-preview-title">▼ この先の展開 — モデリングへ</h3>
+    <h3 data-lang="en" class="cat-preview-title">▼ What comes next — into Modeling</h3>
+    <p data-lang="ja" class="cat-preview-desc">
+      検定で「差があるか」「独立か」を判定できるようになった。ここから先は<b>「関係を見つけて予測する」</b>ステージ。<br>
+      <b>相関係数</b>で 2 変数の「つながり」を測り、<b>単回帰</b>で直線を引いて予測に変える。
+      そして<b>重回帰</b>で「複数の要因を組み合わせて予測する」——
+      検定・信頼区間・F 分布が全部ここに合流する。統計の道具箱の集大成へ。
+    </p>
+    <p data-lang="en" class="cat-preview-desc">
+      You can now test for differences and independence. Next: <b>finding relationships and predicting</b>.<br>
+      <b>Correlation</b> measures the "link" between two variables, then <b>simple regression</b> turns it into prediction.
+      Then <b>multiple regression</b> combines several predictors in one model —
+      tests, CIs, and the F-distribution all converge here. The full statistical toolkit comes together.
+    </p>
+  </div>
+</div>
+
+<!-- ============ CATEGORY: MODELING ============ -->
+<div class="category-header reveal" id="cat-modeling">
+  <div class="cat-tag"><span data-lang="ja">モデリング</span><span data-lang="en">MODELING</span></div>
+  <p class="cat-desc" data-lang="ja">関係を見つけ、予測する</p>
+  <p class="cat-desc" data-lang="en">Modeling — finding relationships and making predictions</p>
+</div>
+
+<!-- lesson:corr -->
+
+<!-- lesson:reg -->
+
+<!-- lesson:mreg -->
+
+<div class="category-preview reveal">
+  <div class="cat-preview-inner">
+    <h3 data-lang="ja" class="cat-preview-title">▼ ここまでの全体像</h3>
+    <h3 data-lang="en" class="cat-preview-title">▼ The Big Picture</h3>
+    <p data-lang="ja" class="cat-preview-desc">
+      標準正規から始まり、確率→分布→推測統計→回帰モデルと、入門統計学の主要トピックを一気通貫で体験した。<br>
+      すべてのページは<b>標準正規分布 N(0,1)</b> から派生している——
+      t 分布は「σ を知らない正規」、χ² は「正規の二乗和」、F は「χ² の比」、回帰の検定は t と F。
+      <b>各トピックの個別ページ</b>で数式や詳細な解説をさらに深掘りできる。
+    </p>
+    <p data-lang="en" class="cat-preview-desc">
+      From the standard normal through probability, distributions, inference, and regression — the core scope of introductory statistics, end to end.<br>
+      Every page is a descendant of <b>N(0,1)</b>:
+      t = "normal with unknown σ," χ² = "sum of squared normals," F = "ratio of χ²'s," regression tests use t and F.
+      Dive deeper into <b>each topic's dedicated page</b> for formulas and detailed explanations.
+    </p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="foot-head">// TECH STACK</div>
+      <div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br>
+        <span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">// BUILT WITH</div>
+      <div class="built">
+        Crafted with Claude<br>
+        <span class="foot-dim">Anthropic · 2026</span>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">// LICENSE</div>
+      <div class="built">
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" class="ln-cyan">CC BY-NC 4.0 ↗</a><br>
+        <a href="https://github.com/sasai-lab/statplay-opensource" target="_blank" rel="noopener" class="ln-cyan-sm">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br>
+      <span class="foot-dim-strong">
+        <span data-lang="ja">笹井研究所の教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
+        <span data-lang="en">You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+      </span>
+    </div>
+    <div data-lang="ja">StatPlay · <span class="mg" id="app-version"></span> &middot; <a href="/privacy.html">プライバシーポリシー</a></div>
+    <div data-lang="en">StatPlay · <span class="mg" id="app-version-en"></span> &middot; <a href="/en/privacy.html">Privacy Policy</a></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

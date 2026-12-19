@@ -1,0 +1,210 @@
+<section class="reveal" id="anova">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/anova.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHubHtml|descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{mcSimGuideHeading}}</b>
+      <ol>
+        <li>{{mcSimGuideStepHtml}}</li>
+        <li>{{mcSimGuideStep2Html}}</li>
+        <li>{{mcSimGuideStep3Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head cy-head--compact">{{cyHead}}</h3>
+      <div class="drag-hint drag-hint--tight">
+        <span>{{dragHint}}</span>
+      </div>
+      <div class="controls controls--tight">
+        <button class="btn" id="mcRun"><span>{{mcRun}}</span></button>
+        <button class="btn" id="mcRun1000"><span>{{mcRun1000}}</span></button>
+        <button class="btn magenta" id="mcReset"><span>{{mcReset}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-block" height="260" id="mcSimCanvas" aria-label="{{mcSimCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{mcSimPanelInfo}}</span>
+          <strong id="mcTotal">0</strong>
+        </div>
+        <div>
+          <span>{{mcSimPanelInfo2}}</span>
+          <strong id="mcFP">0</strong>
+        </div>
+        <div>
+          <span>{{mcSimPanelInfo3}}</span>
+          <strong id="mcRate">0.0%</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="{{mcSimCanvasShareTitle}}"><span>{{mcSimCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <p class="sim-warning">{{simWarning}}</p>
+      <b>{{anovaGuideHeading}}</b>
+      <ol>
+        <li>{{anovaGuideStepHtml}}</li>
+        <li>{{anovaGuideStep2Html}}</li>
+        <li>{{anovaGuideStep3Html}}</li>
+        <li>{{anovaGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head cy-head--compact">{{cyHead2}}</h3>
+      <div class="controls controls--tight">
+        <div class="ctrl">
+          <label><span>{{anovaEffectLabel}}</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
+          <input id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5" aria-label="{{anovaEffectLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{anovaWithinLabel}}</span> = <span class="val" id="anovaWithinVal">1.5</span></label>
+          <input id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5" aria-label="{{anovaWithinLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{anovaNkLabel}}</span> = <span class="val" id="anovaNkVal">20</span></label>
+          <input id="anovaNk" max="80" min="5" step="1" type="range" value="20" aria-label="{{anovaNkLabel2}}"/>
+        </div>
+        <button class="btn" id="anovaGen"><span>{{anovaGen}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-block" height="320" id="anovaCanvas" aria-label="{{anovaCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>F</span>
+          <strong id="anovaF">—</strong>
+        </div>
+        <div>
+          <span>{{anovaPanelInfo}}</span>
+          <strong id="anovaDfB">—</strong>
+        </div>
+        <div>
+          <span>{{anovaPanelInfo2}}</span>
+          <strong id="anovaDfW">—</strong>
+        </div>
+        <div>
+          <span>p</span>
+          <strong id="anovaP">—</strong>
+        </div>
+        <div>
+          <span>{{anovaPanelInfo3}}</span>
+          <strong id="anovaSSB">—</strong>
+        </div>
+        <div>
+          <span>{{anovaPanelInfo4}}</span>
+          <strong id="anovaSSW">—</strong>
+        </div>
+        <div>
+          <span>η²</span>
+          <strong id="anovaEta2">—</strong>
+        </div>
+        <div>
+          <span>{{anovaPanelInfo5}}</span>
+          <strong id="anovaResult">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="anovaCanvas" data-title="{{title}}"><span>{{mcSimCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/anova.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="{{tableScrollLabel}}">
+      <table class="anova-tbl" id="anovaTable">
+        <thead>
+          <tr>
+            <th>
+              <span>{{anovaTableRowHeading}}</span>
+            </th>
+            <th>SS</th>
+            <th>df</th>
+            <th>MS</th>
+            <th>F</th>
+            <th>p</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span>{{anovaTableRowCell}}</span></td>
+            <td data-cell="ssb">—</td>
+            <td data-cell="dfb">—</td>
+            <td data-cell="msb">—</td>
+            <td data-cell="f">—</td>
+            <td data-cell="p">—</td>
+          </tr>
+          <tr>
+            <td><span>{{anovaTableRowCell2}}</span></td>
+            <td data-cell="ssw">—</td>
+            <td data-cell="dfw">—</td>
+            <td data-cell="msw">—</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr class="total">
+            <td><span>{{totalCell}}</span></td>
+            <td data-cell="sst">—</td>
+            <td data-cell="dft">—</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+    <p>{{detailSectionText3Html}}</p>
+    <div class="formula" data-tex="F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}"></div>
+    <p>{{detailSectionText4Html}}</p>
+    <p>{{detailSectionText}}<br/><template data-only="en"> {{detailSectionText2}} </template> <a class="ln-cyan" href="../tables/index.html?dist=f">{{lnCyan}}</a>{{detailSectionText3}}</p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading3}}</h3>
+    <p>{{detailSectionText4}}</p>
+    <p>{{detailSectionText5Html}}</p>
+    <p>{{detailSectionText6Html}}</p>
+    <p>{{detailSectionText7Html}}</p>
+    <p>{{detailSectionText8Html}}</p>
+    <p>{{detailSectionText9Html}}</p>
+    <p>{{detailSectionText10Html}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemTextHtml}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2Html}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3Html}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#corr">{{storyNextLink}}</a></div>
+</section>

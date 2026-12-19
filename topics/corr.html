@@ -40,6 +40,10 @@
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/">
 <link rel="stylesheet" href="../css/stat_cyber.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="../js/katex-render.js"></script>
 
 <script type="application/ld+json">
 {
@@ -52,7 +56,12 @@
       "inLanguage": "ja",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
-      "teaches": ["相関係数", "共分散", "R²", "アンスコムの例"],
+      "teaches": [
+        "相関係数",
+        "共分散",
+        "R²",
+        "アンスコムの例"
+      ],
       "isPartOf": {
         "@type": "WebSite",
         "name": "StatPlay",
@@ -60,17 +69,17 @@
       },
       "url": "https://statplay.sasailab.com/topics/corr.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計学初学者全般"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -97,11 +106,6 @@
   ]
 }
 </script>
-
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="../js/katex-render.js"></script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/topics/corr.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/topics/corr.html">
 </head>
@@ -110,46 +114,24 @@
 <a href="#main-content" class="skip-to-main">メインコンテンツへスキップ</a>
 
 <nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
-  <a class="logo" href="/ja.html" aria-label="StatPlay ホーム">StatPlay</a>
+  <a class="logo" href="/" aria-label="StatPlay ホーム">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/ja.html#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/ja.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/ja.html#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/ja.html#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html">大数の法則</a><a href="ci.html">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling" aria-current="location">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/ja.html#cat-modeling">一覧へ</a><a href="corr.html" aria-current="page">相関係数</a><a href="reg.html">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html">大数の法則</a><a href="ci.html">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling" aria-current="location">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/#cat-modeling">一覧へ</a><a href="corr.html" aria-current="page">相関係数</a><a href="reg.html">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
     <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
     <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/topics/corr.html" id="langToggle" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/topics/corr.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/topics/corr.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 
-
-
-
-
-
-
-
-
-
-
-
-
 <main id="main-content">
-  <h1 class="topic-h1"><a href="/ja.html" style="color:inherit;text-decoration:none">相関係数 — 散布図と r を体感する</a></h1>
+  <h1 class="topic-h1"><a href="/" style="color:inherit;text-decoration:none">相関係数 — 散布図と r を体感する</a></h1>
   <p class="topic-lead">アンスコムの4組は、まったく異なる散布図なのに r が同じ値になる。「相関係数だけでは見抜けない世界」が一目で見える例。</p>
-
-  <section class="reveal in" id="corr">
+  <section class="reveal in" data-messages='{"empty":"キャンバスをクリックで点を追加、または生成ボタン","seriesI":"直線的","seriesII":"曲線的","seriesIII":"外れ値 1つ","seriesIV":"1点が支配","summary":"4つとも: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x"}' id="corr">
 
 <div class="sec-tag">M.00 / CORRELATION</div>
 <h2 class="sec-title">相関係数 <span class="sec-sub">— 2変数の「つながり」を測る</span></h2>
-
 <div class="story-bridge">カイ二乗検定は「カテゴリ同士の関連」を数値化した。でも「身長と体重」「勉強時間とテストの点」のように<b>連続な数値どうし</b>の関係はどう測る？ → <span class="next">相関係数 r</span> が「一緒に動く度合い」を <b>−1 〜 +1</b> の1つの数字にまとめてくれる。</div>
-
-<p class="sec-desc">
-    2つの変数が「一緒に動くかどうか」を測るのが<b>相関係数 r</b>。
-    +1 なら完全な正の直線関係、−1 なら完全な負の直線関係、0 なら直線的な関係がない。
-    キャンバスを<b>クリック</b>すると点が追加され、r がリアルタイムで変わる。
-    黄色い破線が平均線で、4つの象限に分かれる——<b>緑の象限</b>に点が多いほど正の相関、<b>赤の象限</b>に多いほど負の相関。
-    この色分けが、公式 Σ(x−x̄)(y−ȳ) の「符号の綱引き」そのもの。
-  </p>
-
+<p class="sec-desc"> 2つの変数が「一緒に動くかどうか」を測るのが<b>相関係数 r</b>。 +1 なら完全な正の直線関係、−1 なら完全な負の直線関係、0 なら直線的な関係がない。 キャンバスを<b>クリック</b>すると点が追加され、r がリアルタイムで変わる。 黄色い破線が平均線で、4つの象限に分かれる——<b>緑の象限</b>に点が多いほど正の相関、<b>赤の象限</b>に多いほど負の相関。 この色分けが、公式 Σ(x−x̄)(y−ȳ) の「符号の綱引き」そのもの。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — 相関係数を体感する</b>
@@ -160,20 +142,14 @@
 <li><b>Step 4:</b> CLEAR して、<b>U字型</b>に手で点を配置 → r ≈ 0 なのに明らかに関係がある！<br/>→ r は「直線関係」しか捉えられない。Panel 2 へ。</li>
 </ol>
 </div>
-
-<!-- @panel:corr_main -->
 <div class="panel" data-autorun="corrGen">
 <div class="controls">
 <div class="ctrl">
-<label><span>目標 r</span>
-          = <span class="val" id="corrTargetR">0.80</span>
-</label>
+<label><span>目標 r</span> = <span class="val" id="corrTargetR">0.80</span></label>
 <input aria-label="Target r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
 </div>
 <div class="ctrl">
-<label><span>点の数 n</span>
-          = <span class="val" id="corrTargetN">50</span>
-</label>
+<label><span>点の数 n</span> = <span class="val" id="corrTargetN">50</span></label>
 <input aria-label="Points n" id="corrN" max="200" min="10" step="1" type="range" value="50"/>
 </div>
 <button class="btn" id="corrGen"><span>▶ 生成</span></button>
@@ -184,37 +160,30 @@
 <canvas aria-busy="true" aria-label="散布図と相関係数。クリックで点を追加し、相関係数rの変化を観察する" class="canvas-crosshair" height="320" id="corrCanvas"></canvas>
 <div class="info">
 <div>n<strong id="corrNval">0</strong></div>
-<div><span>相関係数 r</span><strong id="corrRval">—</strong><output id="corrChange"></output></div>
+<div>
+<span>相関係数 r</span>
+<strong id="corrRval">—</strong>
+<output id="corrChange"></output>
+</div>
 <div>R²<strong id="corrR2val">—</strong></div>
-<div><span>共分散 Cov</span><strong id="corrCov">—</strong></div>
+<div>
+<span>共分散 Cov</span>
+<strong id="corrCov">—</strong>
+</div>
 </div>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相関係数"><span>💾 画像保存</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-
-<!-- @panel:corr_detail_formula -->
 <div class="detail-section">
 <h3>// ここで使われる公式</h3>
 <div class="formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}"></div>
-<p><b>分子を分解——4象限の意味</b><br/>
-・(xᵢ − x̄)：各点の x が平均からどれだけズレているか<br/>
-・(yᵢ − ȳ)：各点の y が平均からどれだけズレているか<br/>
-・掛け算：同じ方向にズレていれば<b>正</b>（緑の象限）、逆方向なら<b>負</b>（赤の象限）<br/>
-・合計：正の寄与と負の寄与の<b>綱引き</b>。正が勝てば r &gt; 0、負が勝てば r &lt; 0</p>
-<p><b>分母の役割</b><br/>
-・x と y それぞれの標準偏差で割って −1 ≤ r ≤ 1 に正規化する<br/>
-・単位に依存しない（cm でも inch でも同じ r が出る）</p>
+<p><b>分子を分解——4象限の意味</b><br/> ・(xᵢ − x̄)：各点の x が平均からどれだけズレているか<br/> ・(yᵢ − ȳ)：各点の y が平均からどれだけズレているか<br/> ・掛け算：同じ方向にズレていれば<b>正</b>（緑の象限）、逆方向なら<b>負</b>（赤の象限）<br/> ・合計：正の寄与と負の寄与の<b>綱引き</b>。正が勝てば r &gt; 0、負が勝てば r &lt; 0</p>
+<p><b>分母の役割</b><br/> ・x と y それぞれの標準偏差で割って −1 ≤ r ≤ 1 に正規化する<br/> ・単位に依存しない（cm でも inch でも同じ r が出る）</p>
 <div class="formula" data-tex="R^2 = r^2"></div>
-<p><b>R² の意味</b><br/>
-・「y の変動のうち、x との直線関係で説明できる割合」<br/>
-・R² = 0.64 → y のばらつきの 64% が x で説明できる<br/>
-・残りの 36% は x 以外の要因やランダムなばらつき</p>
+<p><b>R² の意味</b><br/> ・「y の変動のうち、x との直線関係で説明できる割合」<br/> ・R² = 0.64 → y のばらつきの 64% が x で説明できる<br/> ・残りの 36% は x 以外の要因やランダムなばらつき</p>
 </div>
-
-<!-- /@panel -->
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — 数字の裏をのぞく</b>
@@ -225,8 +194,6 @@
 <li><b>Step 4:</b> 「再生」で何度でも見直せる。数字だけでは見えないものがある。</li>
 </ol>
 </div>
-
-<!-- @panel:corr_anscombe -->
 <div class="panel" data-autorun="anscombeReplay">
 <h3 class="cy-head cy-head--compact"><span>▶ r の落とし穴 — アンスコムの例</span></h3>
 <div class="controls controls--tight">
@@ -237,10 +204,8 @@
 <button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="アンスコムの例"><span>💾 画像保存</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
 
-<!-- @panel:corr_text -->
 <div class="detail-section">
 <h3>// アンスコムの例が教えていること</h3>
 <p>1973年、統計学者フランシス・アンスコムが「同じ要約統計量でもデータの姿は全く違いうる」ことを示すために作ったデータセット。</p>
@@ -252,7 +217,6 @@
 </ul>
 <p><b>教訓</b>：r や回帰式を計算する<b>前に</b>、必ず散布図を描く。これは統計分析の大原則。</p>
 </div>
-
 <div class="misconception-box">
 <h3>// よくある誤解</h3>
 <div class="misc-item">
@@ -268,7 +232,6 @@
 <p>アンスコムの例が示す通り、r が同じでもデータの構造は全く違いうる。「まず散布図を描く」が統計分析の大原則。</p>
 </div>
 </div>
-
 <div class="pattern-note">
 <h3>// よく出会う形</h3>
 <p>相関係数のまわりでは、いくつかの定型の形が繰り返し顔を出します。</p>
@@ -279,36 +242,33 @@
 <li><b>共分散と相関係数の関係</b>：r = Cov(X,Y) / (s<sub>x</sub>·s<sub>y</sub>)。共分散をそれぞれの標準偏差で割ると単位がなくなる、という形になっている</li>
 </ul>
 </div>
-
 <div class="related-topics">
 <h3>// 関連トピック</h3>
 <ul>
-<li><a href="./reg.html">単回帰分析</a> &mdash; 相関係数 r と回帰係数 β₁ を r = β₁(s_x/s_y) で結びつけて、同じ関係を別の角度から眺める</li>
-<li><a href="./dists.html#dists-t">三大検定分布</a> &mdash; 無相関の検定が t = r√(n−2)/√(1−r²) で t 分布に乗って、相関の検定の判定に進む</li>
-<li><a href="./mreg.html">重回帰分析</a> &mdash; 説明変数間の相関が、単回帰の β₁ と重回帰の β₁ をずらしていく、相関の理解が交絡の理解へ橋を渡す</li>
-<li><a href="./test.html">仮説検定</a> &mdash; 「r = 0 か」を仮説検定の枠組みに乗せて判定する、相関係数を検定の道具として使う場面</li>
-<li><a href="../columns/income_prediction.html">『年収と統計』コラム</a> &mdash; 相関と回帰を実データに乗せて、変数同士の絡みがモデルをどう動かすかを物語として読み解く</li>
-<li><a href="../columns/multivariate_analysis.html">『多変量解析でできること』コラム</a> &mdash; 同じアンケートから、予測したり、項目をまとめたりする様子を動く図で見てみます。</li>
+<li><a href="./reg.html">単回帰分析</a> — 相関係数 r と回帰係数 β₁ を r = β₁(s_x/s_y) で結びつけて、同じ関係を別の角度から眺める</li>
+<li><a href="./dists.html#dists-t">三大検定分布</a> — 無相関の検定が t = r√(n−2)/√(1−r²) で t 分布に乗って、相関の検定の判定に進む</li>
+<li><a href="./mreg.html">重回帰分析</a> — 説明変数間の相関が、単回帰の β₁ と重回帰の β₁ をずらしていく、相関の理解が交絡の理解へ橋を渡す</li>
+<li><a href="./test.html">仮説検定</a> — 「r = 0 か」を仮説検定の枠組みに乗せて判定する、相関係数を検定の道具として使う場面</li>
+<li><a href="../columns/income_prediction.html">『年収と統計』コラム</a> — 相関と回帰を実データに乗せて、変数同士の絡みがモデルをどう動かすかを物語として読み解く</li>
+<li><a href="../columns/multivariate_analysis.html">『多変量解析でできること』コラム</a> — 同じアンケートから、予測したり、項目をまとめたりする様子を動く図で見てみます。</li>
 </ul>
 </div>
-
 <div class="further-reading">
 <h3>// もっと読む</h3>
-<a href="../columns/income_prediction.html" class="fr-card">
-  <span class="fr-icon" aria-hidden="true">💰</span>
-  <span class="fr-body">
-    <span class="fr-title">あなたの年収は、統計でどこまで当てられるか</span>
-    <span class="fr-desc">年齢・性別・都道府県の3変数で年収の幅を読む、重回帰分析の物語版</span>
-  </span>
-  <span class="fr-arrow" aria-hidden="true">&rarr;</span>
+<a class="fr-card" href="../columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">あなたの年収は、統計でどこまで当てられるか</span>
+<span class="fr-desc">年齢・性別・都道府県の3変数で年収の幅を読む、重回帰分析の物語版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/ja.html#columns">&laquo; 全コラム一覧を見る</a></p>
+<p class="fr-more"><a href="/#columns">« 全コラム一覧を見る</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">次は —</span>関係を「予測」に変える <span class="story-arrow">▸</span> <a href="./reg.html">M1 単回帰分析</a></div>
-
 </section>
 </main>
+
 
 <footer>
 <div class="foot-grid">

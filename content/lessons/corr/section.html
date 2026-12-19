@@ -1,0 +1,123 @@
+<section class="reveal" id="corr">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/corr.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"> {{descriptionHtml}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{corrGuideHeading}}</b>
+      <ol>
+        <li>{{corrGuideStepHtml}}</li>
+        <li>{{corrGuideStep2Html}}</li>
+        <li>{{corrGuideStep3Html}}</li>
+        <li>{{corrGuideStepHubHtml|corrGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" data-autorun="corrGen">
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{corrRLabel}}</span> = <span class="val" id="corrTargetR">0.80</span></label>
+          <input id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80" aria-label="{{corrRLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{corrNLabel}}</span> = <span class="val" id="corrTargetN">50</span></label>
+          <input id="corrN" max="200" min="10" step="1" type="range" value="50" aria-label="{{corrNLabel2}}"/>
+        </div>
+        <button class="btn" id="corrGen"><span>{{corrGen}}</span></button>
+        <button class="btn magenta" id="corrClear"><span>{{corrClear}}</span></button>
+        <button class="btn" disabled="" id="corrUndo" type="button"><span>{{corrUndo}}</span></button>
+        <span class="click-hint"><span>{{clickHint}}</span></span>
+      </div>
+      <canvas aria-busy="true" class="canvas-crosshair" height="320" id="corrCanvas" aria-label="{{corrCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>n<strong id="corrNval">0</strong></div>
+        <div>
+          <span>{{corrPanelInfo}}</span>
+          <strong id="corrRval">—</strong>
+          <output id="corrChange"></output>
+        </div>
+        <div>R²<strong id="corrR2val">—</strong></div>
+        <div>
+          <span>{{corrPanelInfo2}}</span>
+          <strong id="corrCov">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="{{title}}"><span>{{corrCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div class="formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+    <div class="formula" data-tex="R^2 = r^2"></div>
+    <p>{{detailSectionText3Html}}</p>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{anscombeGuideHeading}}</b>
+      <ol>
+        <li>{{anscombeGuideStepHtml}}</li>
+        <li>{{anscombeGuideStep2Html}}</li>
+        <li>{{anscombeGuideStep3Html}}</li>
+        <li>{{anscombeGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" data-autorun="anscombeReplay">
+      <h3 class="cy-head cy-head--compact"><span>{{cyHead}}</span></h3>
+      <div class="controls controls--tight">
+        <button class="btn" id="anscombeReplay"><span>{{anscombeReplay}}</span></button>
+      </div>
+      <canvas aria-busy="true" class="canvas-block" height="360" id="anscombeCanvas" aria-label="{{anscombeCanvasLabel}}"></canvas>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="{{anscombeCanvasShareTitle}}"><span>{{corrCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/corr.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <p>{{detailSectionText}}</p>
+    <ul>
+      <li>{{detailSectionItemHtml}}</li>
+      <li>{{detailSectionItem2Html}}</li>
+      <li>{{detailSectionItem3Html}}</li>
+      <li>{{detailSectionItem4Html}}</li>
+    </ul>
+    <p>{{detailSectionText4Html}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading2}}</b>
+      <p>{{miscItemText2}}</p>
+    </div>
+    <div class="misc-item">
+      <b>{{miscItemHeading3}}</b>
+      <p>{{miscItemText3}}</p>
+    </div>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#reg">{{storyNextLink}}</a></div>
+</section>

@@ -1,0 +1,165 @@
+<section class="reveal" id="test">
+  <div data-view="hub" class="topic-deep-link">
+    <a href="topics/test.html">{{openLink}}</a>
+  </div>
+  <div class="sec-tag">{{tagHub|tag}}</div>
+  <h2 class="sec-title">{{title}} <span class="sec-sub">{{subtitle}}</span></h2>
+  <div class="story-bridge">{{introHtml}}</div>
+  <p class="sec-desc"><template data-only="en"> {{description}} </template> <b>{{descriptionHeading}}</b>{{description2}}<br/> {{description3}}<code>H₀</code><template data-only="ja zh-Hans zh-Hant">（</template><span data-only="ja zh-Hans zh-Hant" class="term-gloss" title="{{termGlossHint}}">{{termGloss}}</span>{{description4}} <b>{{descriptionHeading2}}</b> {{description5}} <b>{{descriptionHeading3}}</b>{{description6}} <b>{{descriptionHeading4}}</b>{{description7}}<br/> {{description8}}<b>{{descriptionHeading5}}</b>{{description9}} <b>{{descriptionHeading6}}</b>{{description10}} </p>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{testGuideHeading}}</b>
+      <ol>
+        <li>{{testGuideStepHubHtml|testGuideStepHtml}}</li>
+        <li>{{testGuideStepHub2Html|testGuideStep2Html}}</li>
+        <li>{{testGuideStepHub3Html|testGuideStep3Html}}</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 class="cy-head">{{cyHead}}</h3>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{tZLabel}}</span> = <span class="val" id="tZVal">1.96</span></label>
+          <input id="tZ" max="4" min="-4" step="0.01" type="range" value="1.96" aria-label="{{tZLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label>α = <span class="val" id="tAVal">0.05</span></label>
+          <input id="tA" max="0.2" min="0.001" step="0.001" type="range" value="0.05" aria-label="{{tALabel}}"/>
+        </div>
+        <div class="ctrl">
+          <label><span>{{tTypeLabel}}</span></label>
+          <select id="tType" aria-label="{{tTypeLabel2}}">
+            <option value="two">{{tTypeTwo}}</option>
+            <option value="right">{{tTypeRight}}</option>
+            <option value="left">{{tTypeLeft}}</option>
+          </select>
+        </div>
+      </div>
+      <canvas aria-busy="true" height="260" id="testCanvas" aria-label="{{testCanvasLabel}}"></canvas>
+      <p class="click-hint"><span>{{clickHint}}</span></p>
+      <div class="info">
+        <div>
+          <span>{{testPanelInfo}}</span>
+          <strong id="tZstat">—</strong>
+        </div>
+        <div>
+          <span>{{testPanelInfo2}}</span>
+          <strong id="tCrit">—</strong>
+        </div>
+        <div>
+          <span>{{testPanelInfo3}}</span>
+          <strong id="tPval">—</strong>
+        </div>
+        <div>
+          <span>{{testPanelInfo4}}</span>
+          <strong id="tDecision">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="{{testCanvasShareTitle}}"><span>{{testCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sim-layout">
+    <div class="guided-steps">
+      <b>{{testGuideHeading|errGuideHeading}}</b>
+      <ol>
+        <li>{{errGuideStepHubHtml|errGuideStepHtml}}</li>
+        <li>{{errGuideStepHub2Html|errGuideStep2Html}}</li>
+        <li>{{errGuideStepHub3Html|errGuideStep3Html}}</li>
+        <li data-view="hub">{{errGuideStep4Html}}</li>
+      </ol>
+    </div>
+    <div class="panel" id="test_err">
+      <h3 class="cy-head">{{cyHead2}}</h3>
+      <p class="sec-desc sec-desc--tight"> {{description11}}<b>{{descriptionHeading7}}</b>{{description12}}<br/> {{description13}} <a data-view="hub" class="ln-cyan" href="columns/error_types.html">{{lnCyan}}</a><a data-view="detail" class="ln-cyan" href="../columns/error_types.html">{{lnCyan}}</a>{{description14}} <br/><i class="tip-line">{{tipLine}}</i></p>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>{{eDLabel}}</span> = <span class="val" id="eDVal">2.0</span></label>
+          <input id="eD" max="5" min="0" step="0.1" type="range" value="2" aria-label="{{eDLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label>α = <span class="val" id="eAVal">0.050</span></label>
+          <input id="eA" max="0.3" min="0.001" step="0.001" type="range" value="0.05" aria-label="{{tALabel}}"/>
+        </div>
+      </div>
+      <canvas aria-busy="true" height="260" id="errCanvas" aria-label="{{errCanvasLabel}}"></canvas>
+      <div class="info">
+        <div>
+          <span>{{testErrInfo}}</span>
+          <strong id="eAlpha">—</strong>
+        </div>
+        <div>
+          <span>{{testPanelInfo2}}</span>
+          <strong id="eCrit">—</strong>
+        </div>
+        <div>
+          <span>{{testErrInfo2}}</span>
+          <strong id="eBeta">—</strong>
+        </div>
+        <div>
+          <span>{{testErrInfo3}}</span>
+          <strong id="ePower">—</strong>
+        </div>
+      </div>
+      <div class="share-row">
+        <button class="share-btn dl" data-kind="dl" data-share="errCanvas" data-title="{{errCanvasShareTitle}}"><span>{{testCanvasShare}}</span></button>
+      </div>
+    </div>
+  </div>
+  <div data-view="hub" class="learn-more-link">
+    <a href="topics/test.html">{{readLink}}</a>
+  </div>
+  <div data-view="detail" data-only="en" class="panel" style="padding:12px 18px;margin:16px 0;border-left:3px solid var(--cyan)"><a class="ln-cyan" href="../tables/index.html?dist=norm">{{lnCyan2}}</a> {{panel}} </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading}}</h3>
+    <div data-only="ja zh-Hans zh-Hant" class="formula" data-tex="z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}\,,\quad \text{p値} = P\!\left(|Z| \geq |z_{\text{obs}}|\;\middle|\;H_0\right)"></div>
+<div data-only="en" class="formula" data-tex="z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}\,,\quad \text{p-value} = P\!\left(|Z| \geq |z_{\text{obs}}|\;\middle|\;H_0\right)"></div>
+    <p>{{detailSectionTextHtml}}</p>
+    <p>{{detailSectionText2Html}}</p>
+    <p>{{detailSectionText3Html}}</p>
+    <p>{{detailSectionText4Html}}</p>
+  </div>
+  <div data-view="detail" class="detail-section">
+    <h3>{{detailSectionHeading2}}</h3>
+    <ol>
+      <li>{{detailSectionItemHtml}}</li>
+      <li>{{detailSectionItem2Html}}</li>
+      <li>{{detailSectionItem3Html}}</li>
+      <li>{{detailSectionItem4Html}}</li>
+      <li>{{detailSectionItem5Html}}</li>
+    </ol>
+    <h3>{{detailSectionHeading3}}</h3>
+    <ul>
+      <li>{{detailSectionItem}}</li>
+      <li>{{detailSectionItem2}}</li>
+      <li>{{detailSectionItem3}}</li>
+      <li>{{detailSectionItem4}}</li>
+    </ul>
+    <h3>{{detailSectionHeading4}}</h3>
+    <p>{{detailSectionText}}</p>
+    <h3>{{detailSectionHeading5}}</h3>
+    <p>{{detailSectionText2}} <a class="ln-cyan" href="../columns/error_types.html">{{lnCyan}}</a>{{detailSectionText3}}</p>
+  </div>
+  <div data-view="detail" class="misconception-box">
+    <h3>{{misconceptionBoxHeading}}</h3>
+    <div class="misc-item">
+      <b>{{miscItemHeading}}</b>
+      <p>{{miscItemText}}</p>
+    </div>
+    <p class="mt-10">{{mt10}} <a class="ln-cyan" href="../columns/error_types.html">{{lnCyan}}</a>{{mt102}}</p>
+  </div>
+  <div data-view="detail" class="pattern-note">
+    <h3>{{patternNoteHeading}}</h3>
+    <p>{{patternNoteText}}</p>
+    <ul>
+      <li>{{patternNoteItemHtml}}</li>
+      <li>{{patternNoteItem2Html}}</li>
+      <li>{{patternNoteItem3Html}}</li>
+      <li>{{patternNoteItem4Html}}</li>
+    </ul>
+    <p class="pattern-companion pattern-companion--mt">{{patternCompanion}}<a class="pattern-companion-link ln-cyan" href="../tables/index.html?dist=norm">{{patternCompanionLink}}</a>{{patternCompanion2}}</p>
+  </div>
+  <div data-related></div>
+  <div class="story-next"><span class="lbl">{{storyNextLbl}}</span>{{storyNext}} <span class="story-arrow">▸</span> <a href="#proptest">{{storyNextLink}}</a></div>
+</section>

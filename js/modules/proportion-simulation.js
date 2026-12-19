@@ -1,5 +1,4 @@
-import { localize } from './localize.js';
-import { $, canvasPoint, isEn, resizeCanvas, themeColors, withAlpha, zCritical } from '../utils.js';
+import { lessonText, $, canvasPoint, resizeCanvas, themeColors, withAlpha, zCritical } from '../utils.js';
 import { lessonAnimation, observeLessonView } from './lesson-animation.js';
 import { drawLessonField } from './lesson-drawing.js';
 
@@ -18,12 +17,11 @@ export function initProportionSimulation() {
 
   function refreshSelection() {
     const iv = intervals[selected];
-    const en = isEn();
     inspect.disabled = !iv;
     inspect.max = Math.max(1, intervals.length);
     inspect.value = selected + 1;
     $('ptCiInspectVal').textContent = iv ? (selected + 1) + ' / ' + intervals.length : '—';
-    const status = iv?.hit ? (en ? 'contains p' : localize('母比率を含む', "包含总体比例", "包含母體比例")) : (en ? 'misses p' : localize('母比率を含まない', "不包含总体比例", "不包含母體比例"));
+    const status = iv?.hit ? (lessonText('proptest', 'hit')) : (lessonText('proptest', 'miss'));
     const detail = iv ? '#' + (selected + 1) + '　' + iv.lo.toFixed(3) + ' – ' + iv.hi.toFixed(3) + '　' + status : '';
     const output = $('ptCiDetail');
     if (output.textContent !== detail) output.textContent = detail;
@@ -86,7 +84,7 @@ export function initProportionSimulation() {
     ctx.beginPath(); ctx.moveTo(x(p), top - 6); ctx.lineTo(x(p), h - bottom); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = tc.text; ctx.font = 'bold 13px system-ui';
-    ctx.fillText((isEn() ? 'True p = ' : localize('母比率 p = ', "总体比例 p = ", "母體比例 p = ")) + p.toFixed(2), 14, 20);
+    ctx.fillText((lessonText('proptest', 'trueP')) + p.toFixed(2), 14, 20);
     ctx.font = '11px monospace'; ctx.textAlign = 'center';
     for (const tick of [0, 0.5, 1]) ctx.fillText(String(tick), x(tick), h - 6);
     ctx.textAlign = 'left';

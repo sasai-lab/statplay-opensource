@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh-hant/topics/normal.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "統計學初學者整體"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/normal.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/normal.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,18 +117,12 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">常態分配與標準化 — 看看 μ 和 σ 各管什麼</a></h1>
 <p class="topic-lead">身高在165〜175釐米的男性佔百分比是多少？答案是約59.6%。只需調整μ和σ，就能讓「比例」以面積的形式清晰可見。</p>
-<section class="reveal in" id="normal">
+<section class="reveal in" data-messages="{}" id="normal">
+
 <div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
 <h2 class="sec-title">常態分配與標準化 <span class="sec-sub">— 調整平均數和離散程度</span></h2>
 <div class="story-bridge">標準常態分配的 μ=0、σ=1。現實資料的<b>平均數和離散程度則各不相同</b>。<span class="next">調一調 μ 和 σ</span> ，試著用常態分配描述資料。<b>再通過標準化</b>得到 Z，就能在任意常態分配和標準常態分配之間轉換。</div>
-<p class="sec-desc">
-    剛才那條標準常態曲線的 <b>一般形式</b>就是常態分配 <code>N(μ, σ²)</code>。
-    <code>μ</code> 決定中心的位置，<code>σ</code> 決定曲線的寬窄。拖曳滑桿，曲線會跟著變化。落在區間 <code>[a, b]</code> 內的機率就是即時顯示的粉色面積。<br/>
-<b>這片面積代表了落在區間內的比例。</b>
-    比如，假設成年男性的身高服從 <code>N(170, 36)</code>（平均數 170 cm，σ=6 cm），那麼
-    <b>身高在 165～175 cm 之間的有多少人？</b> → 標準化後算出兩個端點的 z 值，就能得到答案： <b>約 59.6%</b> 。偏差值、考試成績、測量誤差……只要可以用常態分配近似，<b>都能用同樣的方法算面積</b>，求出落在某個範圍內的比例。先在下圖中把 μ、σ 設在 0 和 1 附近試試。
-    <br/><i class="tip-line">提示：直接在圖上拖曳，離手指更近的 <code>a</code>/<code>b</code> 邊界會跟著移動。</i>
-</p>
+<p class="sec-desc"> 剛才那條標準常態曲線的 <b>一般形式</b>就是常態分配 <code>N(μ, σ²)</code>。 <code>μ</code> 決定中心的位置，<code>σ</code> 決定曲線的寬窄。拖曳滑桿，曲線會跟著變化。落在區間 <code>[a, b]</code> 內的機率就是即時顯示的粉色面積。<br/> <b>這片面積代表了落在區間內的比例。</b> 比如，假設成年男性的身高服從 <code>N(170, 36)</code>（平均數 170 cm，σ=6 cm），那麼 <b>身高在 165～175 cm 之間的有多少人？</b> → 標準化後算出兩個端點的 z 值，就能得到答案： <b>約 59.6%</b> 。偏差值、考試成績、測量誤差……只要可以用常態分配近似，<b>都能用同樣的方法算面積</b>，求出落在某個範圍內的比例。先在下圖中把 μ、σ 設在 0 和 1 附近試試。 <br/><i class="tip-line">提示：直接在圖上拖曳，離手指更近的 <code>a</code>/<code>b</code> 邊界會跟著移動。</i> </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
@@ -139,19 +133,22 @@
 <li><b>步驟 4：</b> 直接拖曳圖形，較近的邊界 a 或 b 會跟著移動。</li>
 </ol>
 </div>
-<!-- @panel:normal_main -->
 <div class="panel">
 <div class="controls">
-<div class="ctrl"><label><span>μ（平均）</span> = <span class="val" id="nMuVal">0</span></label>
+<div class="ctrl">
+<label><span>μ（平均）</span> = <span class="val" id="nMuVal">0</span></label>
 <input aria-label="μ（平均數）" id="nMu" max="4" min="-4" step="0.1" type="range" value="0"/>
 </div>
-<div class="ctrl"><label><span>σ（標準差）</span> = <span class="val" id="nSdVal">1</span></label>
+<div class="ctrl">
+<label><span>σ（標準差）</span> = <span class="val" id="nSdVal">1</span></label>
 <input aria-label="σ（標準差）" id="nSd" max="3" min="0.3" step="0.1" type="range" value="1"/>
 </div>
-<div class="ctrl"><label><span>區間 [a,b] : a</span> = <span class="val" id="nAVal">-1</span></label>
+<div class="ctrl">
+<label><span>區間 [a,b] : a</span> = <span class="val" id="nAVal">-1</span></label>
 <input aria-label="區間端點 a" id="nA" max="5" min="-5" step="0.1" type="range" value="-1"/>
 </div>
-<div class="ctrl"><label>b = <span class="val" id="nBVal">1</span></label>
+<div class="ctrl">
+<label>b = <span class="val" id="nBVal">1</span></label>
 <input aria-label="區間端點 b" id="nB" max="5" min="-5" step="0.1" type="range" value="1"/>
 </div>
 </div>
@@ -165,20 +162,14 @@
 <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="常態分配"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:normal_text -->
+
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mtext> </mtext><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)</annotation></semantics></math></div>
-<p><b>各部件的作用</b><br/>
-・(x − μ)²：距離平均數 μ 的平方 → 形成左右對稱的鐘形曲線<br/>
-・÷ 2σ²：σ值越大，指數的衰減越平緩 → 曲線越寬，山峰越低。<br/>
-・exp(…)：距離增加後會迅速趨近於零 → 表示「極端數值很少出現」<br/>
-・1/√(2πσ²)：根據σ值調整高度，使面積總和始終為1的常數。</p>
-<p><b>與標準常態的關係</b><br/>
-將μ=0，σ=1代入後，就得到φ(z) = e。<sup>−z²/2</sup>等於 √(2π)<br/>
-・也就是說，一般常態就是「將標準常態在水平方向上拉伸為σ倍，再進行μ的平行移動」的結果。</p>
+<p><b>各部件的作用</b><br/> ・(x − μ)²：距離平均數 μ 的平方 → 形成左右對稱的鐘形曲線<br/> ・÷ 2σ²：σ值越大，指數的衰減越平緩 → 曲線越寬，山峰越低。<br/> ・exp(…)：距離增加後會迅速趨近於零 → 表示「極端數值很少出現」<br/> ・1/√(2πσ²)：根據σ值調整高度，使面積總和始終為1的常數。</p>
+<p><b>與標準常態的關係</b><br/> 將μ=0，σ=1代入後，就得到φ(z) = e。<sup>−z²/2</sup>等於 √(2π)<br/> ・也就是說，一般常態就是「將標準常態在水平方向上拉伸為σ倍，再進行μ的平行移動」的結果。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
@@ -216,8 +207,7 @@
 <li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 作為常態分配的應用，將身高和TOEIC分數用z值進行相同處理後進行比較。</li>
 <li><a href="/zh-hant/columns/deviation.html">『偏差值是什麼？』專欄</a> — 用 z 來表示10點差的含義，將偏差值轉化為常態分配的近似形態</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/standardization.html">
 <span aria-hidden="true" class="fr-icon">🌍</span>
@@ -237,8 +227,6 @@
 </a>
 <p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
 </div>
-<!-- /@panel -->
-<!-- ═══ コラム ═══ -->
 <div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,230,0,.2);background:rgba(255,230,0,.03)">
 <h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--yellow);margin:0 0 8px;letter-spacing:1px">// 專欄</h3>
 <p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">偏差值實際上是一種利用常態分配和標準化手段來快速瞭解「處於什麼比例位置」的機制。這裡所學的知識就能真正發揮作用。</p>

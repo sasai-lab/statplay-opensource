@@ -37,6 +37,10 @@
 <link href="/icons/icon-192.png" rel="icon" type="image/png"/>
 <meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
 <link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -59,17 +63,17 @@
       },
       "url": "https://statplay.sasailab.com/zh/topics/ci.html",
       "image": "https://statplay.sasailab.com/stat_cyber_og.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Sasai Lab"
-      },
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student",
         "audienceType": "统计学初学者整体"
-      }
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     {
       "@type": "BreadcrumbList",
@@ -95,10 +99,6 @@
     }
   ]
 }</script>
-
-
-
-
 <link href="https://statplay.sasailab.com/zh/topics/ci.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.sasailab.com/zh-hant/topics/ci.html" hreflang="zh-Hant" rel="alternate"/>
 </head>
@@ -117,15 +117,13 @@
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">置信区间的覆盖率 — 95% 到底指什么？</a></h1>
 <p class="topic-lead">95% 描述的是反复抽样时的长期覆盖率。生成 300 个区间，看看有多少个碰到了总体均值。</p>
-<section class="reveal in" id="ci">
+<section class="reveal in" data-messages='{"position":"区间 {index} / {count}","empty":"尚未生成区间","hit":"区间 {index}　[{low}, {high}]　包含总体均值 0。","miss":"区间 {index}　[{low}, {high}]　总体均值 0 在区间外。","summary":"包含总体均值 0 的区间有 {hits} 个，未包含的有 {misses} 个。","comparing":"样本均值的位置不变。","comparison":"同一批样本中覆盖总体均值的区间数　80% → 95%　{pair}","title":"{confidence}% 置信区间","caps":"虚线标出 80% 区间的两端","size":"样本量 n = {n}","ratio":"覆盖总体均值的区间数 / 总区间数","population":"总体均值 μ = 0","mean":"样本均值 {mean}","tinyGap":"小于 0.001","contains":"包含总体均值","distance":"距总体均值还差 {gap}","missCount":"未覆盖  {count}"}' id="ci">
+
+
 <div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
 <h2 class="sec-title">置信区间 <span class="sec-sub">— 95% 到底指什么？</span></h2>
 <div class="story-bridge">从均值为 0 的正态总体中独立抽样。根据大数定律，抽得越多，样本均值越接近 0。可要是手头只有 30 个数，能把总体均值估计到多窄的范围？试着以样本均值为中心，构造一个<span class="next">置信区间</span>看看。</div>
-<p class="sec-desc">
-<b>95% 置信区间</b>里的 95%，是个<b>很容易被误解</b>的数字。<br/>
-    “总体均值有 95% 的概率落在这个区间里。” <b>这句话错在哪儿？</b>一旦区间算出来，它要么包含总体均值，要么不包含。95% 说的是同样的抽样和计算过程重复很多次，长期来看约有 95% 的区间能覆盖总体均值。<br/>
-    动手生成 300 个区间。粉色的线就是没能覆盖总体均值的区间。每次重做，它们的比例会 <b>在 5% 上下波动</b>。不妨多试几次。
-  </p>
+<p class="sec-desc"><b>95% 置信区间</b>里的 95%，是个<b>很容易被误解</b>的数字。<br/> “总体均值有 95% 的概率落在这个区间里。” <b>这句话错在哪儿？</b>一旦区间算出来，它要么包含总体均值，要么不包含。95% 说的是同样的抽样和计算过程重复很多次，长期来看约有 95% 的区间能覆盖总体均值。<br/> 动手生成 300 个区间。粉色的线就是没能覆盖总体均值的区间。每次重做，它们的比例会 <b>在 5% 上下波动</b>。不妨多试几次。</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试</b>
@@ -135,7 +133,6 @@
 <li>生成 300 个区间，查看覆盖率。再改变置信水平或样本量，看看结果有什么变化。</li>
 </ol>
 </div>
-<!-- @panel:ci_main -->
 <div class="panel lesson-panel ci-panel">
 <div class="controls">
 <div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
@@ -163,37 +160,23 @@
 <button class="share-btn dl" data-kind="dl" data-share="ciCanvas" data-title="置信区间"><span>💾 保存图片</span></button>
 </div>
 </div>
-<!-- /@panel -->
 </div>
-<!-- @panel:ci_text -->
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>±</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}</annotation></semantics></math></div>
-<p><b>各部件的作用</b><br/>
-・x̄（样本均值）：区间的中心值。即“本次调查结果中最可信的数值”。<br/>
-・z<sub>α/2</sub>：与置信水平相关的“宽度倍率”。95%时为1.96，99%时为2.576<br/>
-・σ/√n（标准误）：估计值的波动幅度。σ越大，波动越明显；n越大，波动则越小。</p>
-<p><b>置信区间是怎样构造的？</b><br/>
-· 以样本均值为中心，向左右各延伸“临界值 × 标准误”的距离。<br/>
-· 其余条件不变时，样本量 n 增加到 4 倍，√n 就增大到 2 倍，区间宽度减半。<br/>
-· 提高置信水平，临界值 z<sub>α/2</sub> 也会增大。区间更宽，长期覆盖率也更高。</p>
-<p><b>如果不知道 σ 呢？</b><br/>
-上面的公式假设知道总体标准差 σ。可现实中通常只知道样本标准差 s。对于来自正态总体的独立样本，可用 s 代替 σ，再用 <b>t 分布</b>的临界值代替 z。样本量越大，t 分布越接近标准正态分布，两个临界值的差距也越小。详情可在<a class="ln-cyan" href="/zh/topics/dists.html#dists-t">t 分布一节</a>查看。</p>
+<p><b>各部件的作用</b><br/> ・x̄（样本均值）：区间的中心值。即“本次调查结果中最可信的数值”。<br/> ・z<sub>α/2</sub>：与置信水平相关的“宽度倍率”。95%时为1.96，99%时为2.576<br/> ・σ/√n（标准误）：估计值的波动幅度。σ越大，波动越明显；n越大，波动则越小。</p>
+<p><b>置信区间是怎样构造的？</b><br/> · 以样本均值为中心，向左右各延伸“临界值 × 标准误”的距离。<br/> · 其余条件不变时，样本量 n 增加到 4 倍，√n 就增大到 2 倍，区间宽度减半。<br/> · 提高置信水平，临界值 z<sub>α/2</sub> 也会增大。区间更宽，长期覆盖率也更高。</p>
+<p><b>如果不知道 σ 呢？</b><br/> 上面的公式假设知道总体标准差 σ。可现实中通常只知道样本标准差 s。对于来自正态总体的独立样本，可用 s 代替 σ，再用 <b>t 分布</b>的临界值代替 z。样本量越大，t 分布越接近标准正态分布，两个临界值的差距也越小。详情可在<a class="ln-cyan" href="/zh/topics/dists.html#dists-t">t 分布一节</a>查看。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常见的误解</h3>
-<div class="misc-item">
-<b>❌“总体均值有 95% 的概率落在这个已算出的区间里。”</b>
-<p>总体均值 μ 是固定的。算出的区间要么包含 μ，要么不包含。95% 描述的是反复抽样并用同一方法构造区间时的长期覆盖率。</p>
-</div>
-<div class="misc-item">
-<b>❌“区间越窄就越准确。”</b>
-<p>窄区间看起来更精确，却未必包含真值。降低置信水平就能让区间变窄，代价是漏掉真值的机会也变大了。</p>
-</div>
-<div class="misc-item">
-<b>❌“只有均值才有置信区间。”</b>
-<p>总体比例、方差、回归系数和两个均值之差都可以构造置信区间。很多常见区间采用“估计值 ± 临界值 × 标准误”的形式，也有不对称的区间。</p>
-</div>
+<div class="misc-item"><b>❌“总体均值有 95% 的概率落在这个已算出的区间里。”</b>
+<p>总体均值 μ 是固定的。算出的区间要么包含 μ，要么不包含。95% 描述的是反复抽样并用同一方法构造区间时的长期覆盖率。</p></div>
+<div class="misc-item"><b>❌“区间越窄就越准确。”</b>
+<p>窄区间看起来更精确，却未必包含真值。降低置信水平就能让区间变窄，代价是漏掉真值的机会也变大了。</p></div>
+<div class="misc-item"><b>❌“只有均值才有置信区间。”</b>
+<p>总体比例、方差、回归系数和两个均值之差都可以构造置信区间。很多常见区间采用“估计值 ± 临界值 × 标准误”的形式，也有不对称的区间。</p></div>
 </div>
 <div class="pattern-note">
 <h3>// 常见题型</h3>
@@ -220,8 +203,7 @@
 <li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 可以通过实际数据感受出回归预测区间与置信区间之间的差异，正是CI的双重结构在实际工作中发挥着作用</li>
 <li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 在专栏中，将“中心 ± 1.96 × SE”中的SE与标准差区分开，可以确认置信区间的范围来自SE这一领域。</li>
 </ul>
-</div>
-<div class="further-reading">
+</div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/error_types.html">
 <span aria-hidden="true" class="fr-icon">⚠️</span>
@@ -233,7 +215,6 @@
 </a>
 <p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
 </div>
-<!-- /@panel -->
 <div class="story-next"><span class="lbl">下一节 —</span>从区间到判断 <span class="story-arrow">▸</span> <a href="/zh/topics/test.html">I4 假设检验</a></div>
 </section>
 </main>

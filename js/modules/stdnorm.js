@@ -1,6 +1,5 @@
-import { localize } from './localize.js';
 // StatPlay — module: 0) STANDARD NORMAL — intro
-import { $, normCDF, normPDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap, isEn } from '../utils.js';
+import { lessonText, $, normCDF, normPDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap } from '../utils.js';
 
 export function initStdnorm(){
   if(!document.getElementById('snCanvas')) return;
@@ -50,7 +49,7 @@ export function initStdnorm(){
     ctx.fillText(`−${k.toFixed(1)}σ`,xToPx(-k)-40,26);
     // title
     ctx.fillStyle=tc.cyan;ctx.font='bold 13px "Courier New"';
-    ctx.fillText(isEn()?'N(0,1)  Standard Normal':localize('N(0,1)  標準正規分布', "N(0,1)  标准正态分布", "N(0,1)  標準常態分配"),10,18);
+    ctx.fillText(lessonText('stdnorm', 'standardNormal'),10,18);
     // compute
     const inside=normCDF(k)-normCDF(-k);
     // annotation: probability percentage on shaded region
@@ -135,7 +134,7 @@ export function initStdnorm(){
     // title
     ctx.fillStyle=color;ctx.font='bold 13px "Courier New"';
     const t100=Math.round(tt*100);
-    ctx.fillText((isEn()?`Standardization: ${t100}%  →  N(${bMu.toFixed(2)}, ${bSd.toFixed(2)}²)`:`${localize("標準化進度: ", "标准化进度 ", "標準化進度 ")}${t100}%  →  N(${bMu.toFixed(2)}, ${bSd.toFixed(2)}²)`),10,18);
+    ctx.fillText((lessonText('stdnorm', 'progress', { t100, mean: bMu.toFixed(2), sd: bSd.toFixed(2) })),10,18);
     $('snNewMu').textContent=bMu.toFixed(3);
     $('snNewSd').textContent=bSd.toFixed(3);
   }
