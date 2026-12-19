@@ -1,3 +1,5 @@
+import { localize } from './localize.js';
+import { buildGraphURL } from './share.js';
 /*!
  * StatPlay — income prediction column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
@@ -104,7 +106,7 @@ function initPredictor() {
   if (up.has('incomeEdu') && eduSelect) eduSelect.value = up.get('incomeEdu');
   if (up.has('incomeComp') && compSelect) compSelect.value = up.get('incomeComp');
   if (up.has('gender')) {
-    currentGender = up.get('gender');
+    currentGender = Object.hasOwn(GENDER_EFFECT, up.get('gender')) ? up.get('gender') : 'male';
     genderBtns.forEach(b => b.classList.toggle('active', b.dataset.gender === currentGender));
   }
 
@@ -135,8 +137,8 @@ function initPredictor() {
 
     vAge.textContent = age;
     vMean.textContent = Math.round(result.mean);
-    vRange.textContent = Math.round(Math.max(0, result.predLower)) + L('万円 〜 ', '×10k¥ – ') + Math.round(result.predUpper) + L('万円', '×10k¥');
-    if (vConfRange) vConfRange.textContent = Math.round(result.confLower) + L('万円 〜 ', '×10k¥ – ') + Math.round(result.confUpper) + L('万円', '×10k¥');
+    vRange.textContent = Math.round(Math.max(0, result.predLower)) + L(localize('万円 〜 ', "万日元至 ", "萬日圓至 "), '×10k¥ – ') + Math.round(result.predUpper) + L(localize('万円', "万日元", "萬日圓"), '×10k¥');
+    if (vConfRange) vConfRange.textContent = Math.round(result.confLower) + L(localize('万円 〜 ', "万日元至 ", "萬日圓至 "), '×10k¥ – ') + Math.round(result.confUpper) + L(localize('万円', "万日元", "萬日圓"), '×10k¥');
     canvas.setAttribute('aria-valuenow', age);
 
     if (animAge === null) animAge = targetAge;
@@ -195,7 +197,7 @@ function initPredictor() {
       if (y > 0) { ctx.save(); ctx.globalAlpha = 0.06; ctx.beginPath(); ctx.moveTo(pad.l, yp); ctx.lineTo(pad.l + pw, yp); ctx.stroke(); ctx.restore(); }
     }
     ctx.textAlign = 'left';
-    ctx.fillText(L('(万円)', '(×10k¥)'), pad.l - 4, pad.t - 5);
+    ctx.fillText(L(localize('(万円)', "（万日元）", "（萬日圓）"), '(×10k¥)'), pad.l - 4, pad.t - 5);
 
     // x ticks (age) — skip ticks near cursor
     ctx.textAlign = 'center';
@@ -208,7 +210,7 @@ function initPredictor() {
       ctx.fillText(a, x, baseY + 13);
     }
     ctx.fillStyle = tc.dim;
-    ctx.fillText(L('年齢（歳）', 'Age'), pad.l + pw / 2, baseY + 27);
+    ctx.fillText(L(localize('年齢（歳）', "年龄（岁）", "年齡（歲）"), 'Age'), pad.l + pw / 2, baseY + 27);
 
     // compute band data
     const predTop = [], predBot = [], confTop = [], confBot = [], meanPts = [];
@@ -265,25 +267,25 @@ function initPredictor() {
     ctx.fillStyle = tc.yellow;
     ctx.font = 'bold 12px "Courier New",monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(Math.round(curMean) + L('万円', '×10k¥'), cx, toY(curMean) - 10);
+    ctx.fillText(Math.round(curMean) + L(localize('万円', "万日元", "萬日圓"), '×10k¥'), cx, toY(curMean) - 10);
 
     // age label (highlighted)
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New",monospace';
-    ctx.fillText(Math.round(curAge) + L('歳', ''), cx, baseY + 13);
+    ctx.fillText(Math.round(curAge) + L(localize('歳', "岁", "歲"), ''), cx, baseY + 13);
 
     // legend
     ctx.font = '10px "Courier New",monospace'; ctx.textAlign = 'left';
     const ly = pad.t + 5;
     ctx.fillStyle = tc.cyan; ctx.globalAlpha = 0.4;
     ctx.fillRect(pad.l + 5, ly, 10, 6); ctx.globalAlpha = 1;
-    ctx.fillText(L('95% 予測区間', '95% Prediction'), pad.l + 19, ly + 6);
+    ctx.fillText(L(localize('95% 予測区間', "95% 预测区间", "95% 預測區間"), '95% Prediction'), pad.l + 19, ly + 6);
     ctx.fillStyle = tc.yellow; ctx.globalAlpha = 0.6;
     ctx.fillRect(pad.l + 5, ly + 11, 10, 6); ctx.globalAlpha = 1;
-    ctx.fillText(L('95% 信頼区間', '95% Confidence'), pad.l + 19, ly + 17);
+    ctx.fillText(L(localize('95% 信頼区間', "95% 置信区间", "95% 信賴區間"), '95% Confidence'), pad.l + 19, ly + 17);
 
     ctx.fillStyle = tc.dim; ctx.textAlign = 'right';
-    ctx.fillText(L('← ドラッグで年齢操作 →', '← drag to change age →'), pad.l + pw - 2, ly + 6);
+    ctx.fillText(L(localize('← ドラッグで年齢操作 →', "← 拖动调整年龄 →", "← 拖曳調整年齡 →"), '← drag to change age →'), pad.l + pw - 2, ly + 6);
   }
 
   /* ── Drag → age ── */
@@ -320,7 +322,7 @@ function initPredictor() {
   canvas.setAttribute('aria-valuemin', '22');
   canvas.setAttribute('aria-valuemax', '65');
   canvas.setAttribute('aria-valuenow', ageSlider.value);
-  canvas.setAttribute('aria-label', L('年齢スライダー（左右キーで操作）', 'Age slider (use arrow keys)'));
+  canvas.setAttribute('aria-label', L(localize('年齢スライダー（左右キーで操作）', "年龄滑块（用左右方向键调整）", "年齡滑桿（用左右方向鍵調整）"), 'Age slider (use arrow keys)'));
 
   canvas.addEventListener('keydown', e => {
     let age = +ageSlider.value;
@@ -356,22 +358,6 @@ function toast(msg) {
 }
 
 /* ── Share ── */
-function buildGraphURL(srcId) {
-  const src = document.getElementById(srcId);
-  if (!src) return location.href;
-  const section = src.closest('.col-section');
-  const params = new URLSearchParams();
-  if (section) {
-    section.querySelectorAll('input[type="range"], select').forEach(el => { if (el.id) params.set(el.id, el.value); });
-    const ag = section.querySelector('.gender-btn.active');
-    if (ag) params.set('gender', ag.dataset.gender);
-  }
-  const base = location.origin + location.pathname;
-  const q = params.toString();
-  const anchor = section && section.id ? '#' + section.id : '';
-  return base + (q ? '?' + q : '') + anchor;
-}
-
 async function copyToClipboard(text) {
   try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (_) {}
   try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok; } catch (_) { return false; }
@@ -402,7 +388,7 @@ function buildImage(srcId, title) {
   ctx.fillStyle = tg; ctx.shadowBlur = 14; ctx.shadowColor = '#00f3ff';
   ctx.fillText(title, 20, 36); ctx.shadowBlur = 0;
   ctx.font = '12px "Courier New",monospace'; ctx.fillStyle = '#7a8aa6';
-  ctx.fillText(L('StatPlay - 統計をさわって学ぶ', 'StatPlay - Interactive Statistics'), 20, 62);
+  ctx.fillText(L(localize('StatPlay - 統計をさわって学ぶ', "StatPlay - 动手学统计", "StatPlay - 動手學統計"), 'StatPlay - Interactive Statistics'), 20, 62);
   ctx.strokeStyle = 'rgba(0,243,255,.3)'; ctx.lineWidth = 1;
   ctx.strokeRect(20, headerH, srcLW, srcLH);
   ctx.drawImage(src, 0, 0, src.width, src.height, 20, headerH, srcLW, srcLH);
@@ -415,28 +401,28 @@ async function doShare(kind, srcId, title) {
   if (kind === 'url') {
     const url = buildGraphURL(srcId);
     const ok = await copyToClipboard(url);
-    toast(ok ? L('URL をコピーしました', 'Link copied') : L('コピー失敗', 'Copy failed'));
+    toast(ok ? L(localize('URL をコピーしました', "已复制链接", "已複製連結"), 'Link copied') : L(localize('コピー失敗', "复制失败", "複製失敗"), 'Copy failed'));
     return;
   }
   if (kind === 'x') {
-    const text = isEn() ? title + ' — interactive statistics viz at StatPlay' : title + ' - StatPlay で可視化したよ';
-    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(location.href) + '&hashtags=StatPlay', '_blank', 'noopener,noreferrer');
-    toast(L('Xを開いています…', 'Opening X…'));
+    const text = isEn() ? title + ' — interactive statistics viz at StatPlay' : title + localize(' - StatPlay で可視化したよ', " - 用 StatPlay 绘制", " - 用 StatPlay 繪製");
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(buildGraphURL(srcId)) + '&hashtags=StatPlay', '_blank', 'noopener,noreferrer');
+    toast(L(localize('Xを開いています…', "正在打开 X…", "正在開啟 X…"), 'Opening X…'));
     return;
   }
   if (kind === 'native') {
-    try { if (navigator.share) { await navigator.share({ title, text: title + ' #StatPlay', url: location.href }); toast(L('シェアしました', 'Shared')); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.share) { await navigator.share({ title, text: title + ' #StatPlay', url: buildGraphURL(srcId) }); toast(L(localize('シェアしました', "已分享", "已分享"), 'Shared')); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     doShare('x', srcId, title);
     return;
   }
   if (kind === 'dl') {
     let c;
-    try { c = buildImage(srcId, title); } catch (_) { toast(L('画像の生成に失敗', 'Failed to build image')); return; }
-    if (!c) { toast(L('対象が見つかりません', 'Target not found')); return; }
+    try { c = buildImage(srcId, title); } catch (_) { toast(L(localize('画像の生成に失敗', "生成图片失败", "產生圖片失敗"), 'Failed to build image')); return; }
+    if (!c) { toast(L(localize('対象が見つかりません', "找不到目标", "找不到目標"), 'Target not found')); return; }
     c.toBlob(blob => {
-      if (!blob) { toast(L('画像化に失敗しました', 'Failed to render image')); return; }
+      if (!blob) { toast(L(localize('画像化に失敗しました', "无法生成图片", "無法產生圖片"), 'Failed to render image')); return; }
       downloadBlob(blob, 'statplay_income.png');
-      toast(L('画像を保存しました', 'Saved image'));
+      toast(L(localize('画像を保存しました', "已保存图片", "已儲存圖片"), 'Saved image'));
     }, 'image/png');
   }
 }

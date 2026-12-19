@@ -1,7 +1,9 @@
+import { localize } from '../../../js/modules/localize.js';
 import {
   resizeCanvas, themeColors, withAlpha, throttledDraw, debouncedResize
 } from '../../../js/utils.js';
 import { betaPdf } from '../math/beta.js';
+import { text } from '../i18n.js';
 
 const jpFont = '"Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif';
 
@@ -114,9 +116,9 @@ function drawFrame(canvas, progress) {
   const markerProgress = Math.max(0, Math.min(1, (p - 0.62) / 0.22));
   if (markerProgress > 0) {
     [
-      { x: 0.5, label: '出発点', color: tc.cyan, offset: 0 },
-      { x: 0.7, label: '観測', color: tc.magenta, offset: 20 },
-      { x: 0.6, label: '更新後', color: tc.yellow, offset: 40 }
+      { x: 0.5, label: text(localize('出発点', "起点", "起點"), 'Prior'), color: tc.cyan, offset: 0 },
+      { x: 0.7, label: text(localize('観測', "观测", "觀測"), 'Data'), color: tc.magenta, offset: 20 },
+      { x: 0.6, label: text(localize('更新後', "更新后", "更新後"), 'Posterior'), color: tc.yellow, offset: 40 }
     ].forEach((line) => {
       const x = bounds.left + line.x * bounds.width;
       ctx.save();

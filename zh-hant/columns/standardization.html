@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="標準化是指通過從數值中減去平均數後除以標準差，從而將不同單位的數值進行同等比較的方法。會將身高和考試分數轉換為z分數來加以驗證。" name="description"/>
+<meta content="標準化，所謂標準化，指的是Z變換、Z分數、常態分配、統計、偏差值以及σ。" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>什麼是標準化？用 z 分數比較不同單位的資料 </title>
+<link href="https://statplay.sasailab.com/zh-hant/columns/standardization.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/columns/standardization.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/columns/standardization.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/columns/standardization.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="什麼是標準化？用 z 分數比較不同單位的資料" property="og:title"/>
+<meta content="標準化是指通過從數值中減去平均數後除以標準差，從而將不同單位的數值進行同等比較的方法。會將身高和考試分數轉換為z分數來加以驗證。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/columns/standardization.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay —— 標準化是什麼？" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="什麼是標準化？用 z 分數比較不同單位的資料" name="twitter:title"/>
+<meta content="標準化是指通過從數值中減去平均數後除以標準差，從而將不同單位的數值進行同等比較的方法。會將身高和考試分數轉換為z分數來加以驗證。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<style>
+body.column-page section { padding-top: 0; }
+body.column-page .col-breadcrumb {
+  max-width: 800px; margin: 48px auto 4px; padding: 0 24px;
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+body.column-page .col-breadcrumb a { color: var(--cyan); text-decoration: none; }
+body.column-page .col-breadcrumb a:hover { text-decoration: underline; }
+body.column-page .col-breadcrumb .sep { margin: 0 8px; opacity: .5; }
+body.column-page main { padding-top: 4px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* ── Cinematic hero ── */
+.hero-cinema {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; z-index: 2;
+}
+#heroCanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  max-width: 720px; padding: 0 24px;
+  text-shadow: 0 0 30px var(--bg), 0 0 60px var(--bg);
+}
+body.theme-light .hero-content {
+  text-shadow: 0 0 30px rgba(240,243,250,.9), 0 0 60px rgba(240,243,250,.8);
+}
+.hero-content h1 {
+  font-family: 'Courier New', monospace; font-size: clamp(26px, 5.5vw, 42px);
+  line-height: 1.35; color: var(--text); margin-bottom: 20px;
+  opacity: 0; transform: translateY(20px);
+}
+.hero-content h1.hero-in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.hero-content h1 em {
+  font-style: normal; color: var(--yellow);
+  text-shadow: 0 0 24px rgba(255,230,0,.5);
+}
+.hero-content .hook-sub {
+  color: var(--dim); font-size: 15px; line-height: 1.7;
+  opacity: 0;
+}
+.hero-content .hook-sub.hero-in {
+  opacity: 1; transition: opacity .8s ease .6s;
+}
+.hero-content .hook-sub strong { color: var(--magenta); }
+.hero-impact {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(48px, 12vw, 96px); font-weight: 900;
+  color: var(--yellow); letter-spacing: -2px;
+  text-shadow: 0 0 40px rgba(255,230,0,.6), 0 0 80px rgba(255,230,0,.3);
+  opacity: 0; transform: scale(2);
+  margin-bottom: 20px;
+}
+.hero-impact.hero-in {
+  opacity: 1; transform: scale(1);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.17,.67,.3,1.3);
+}
+body.theme-light .hero-impact {
+  text-shadow: 0 0 20px rgba(180,140,0,.3);
+}
+.hero-scroll {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: none; border: none; cursor: pointer;
+  font-family: 'Courier New', monospace; font-size: 10px; color: var(--dim);
+  letter-spacing: 3px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  opacity: 0; animation: fadeIn 1s ease 2s forwards;
+}
+.hero-scroll .chevron {
+  width: 12px; height: 12px; border-right: 1.5px solid var(--dim);
+  border-bottom: 1.5px solid var(--dim); transform: rotate(45deg);
+  animation: bounce 1.5s ease infinite;
+}
+@keyframes fadeIn { to { opacity: .5; } }
+@keyframes bounce { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(4px); } }
+
+/* ── Article meta ── */
+.article-meta {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  margin-top: 20px;
+  font-family: 'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+.article-meta span::before {
+  content: ''; display: inline-block;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--cyan); margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ── Scroll reveal ── */
+.col-section {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.col-section.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* ── Section divider ── */
+.col-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 56px 0 48px; position: relative; z-index: 2;
+}
+.col-divider::before, .col-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,243,255,.2), transparent);
+}
+.col-divider .divider-num {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--cyan);
+  letter-spacing: 2px; white-space: nowrap; opacity: .6;
+}
+
+/* ── Formula box ── */
+.col-formula {
+  font-family: 'Courier New', monospace; font-size: clamp(16px, 3.5vw, 22px);
+  text-align: center; padding: 24px 16px; margin: 20px 0;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  color: var(--cyan); line-height: 1.6;
+}
+
+/* ── Takeaway box ── */
+.takeaway {
+  position: relative; z-index: 2;
+  border: 1px solid rgba(255,230,0,.2);
+  background: rgba(255,230,0,.03);
+  padding: 24px 28px; margin: 48px 0 32px;
+}
+.takeaway h3 {
+  font-family: 'Courier New', monospace; font-size: 14px;
+  color: var(--yellow); margin-bottom: 12px; letter-spacing: 1px;
+}
+.takeaway ul {
+  list-style: none; padding: 0;
+}
+.takeaway li {
+  color: var(--text); font-size: 14px; line-height: 1.8;
+  padding-left: 16px; position: relative; margin-bottom: 6px;
+}
+.takeaway li::before {
+  content: '▸'; position: absolute; left: 0; color: var(--yellow);
+}
+
+/* ── Translator demo ── */
+.translator-demo {
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  padding: 24px; margin: 24px 0;
+}
+.translator-row {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 16px;
+}
+.translator-box {
+  text-align: center; padding: 12px 20px; min-width: 120px;
+  border: 1px solid rgba(0,243,255,.1);
+  font-family: 'Courier New', monospace;
+}
+.translator-label {
+  display: block; font-size: 11px; color: var(--dim); margin-bottom: 4px;
+}
+.translator-val {
+  font-size: 22px; font-weight: bold;
+}
+.translator-unit {
+  font-size: 12px; color: var(--dim); margin-left: 2px;
+}
+.translator-arrow {
+  font-size: 20px; color: var(--cyan); font-family: 'Courier New', monospace;
+}
+.translator-result {
+  text-align: center; padding: 16px;
+  border-top: 1px dashed rgba(0,243,255,.15); margin-top: 8px;
+  font-family: 'Courier New', monospace; font-size: 14px; color: var(--dim);
+}
+.translator-result strong {
+  font-size: 28px; color: var(--yellow); margin: 0 4px;
+}
+
+/* ── Comparison table ── */
+.compare-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+.compare-table th {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--dim);
+  padding: 8px; text-align: center; border-bottom: 1px solid rgba(0,243,255,.2);
+}
+.compare-table td {
+  padding: 8px; font-size: 13px; font-family: 'Courier New', monospace;
+  text-align: center; border-bottom: 1px solid rgba(0,243,255,.06);
+}
+.compare-table tr:hover { background: rgba(0,243,255,.04); }
+
+/* ── Quiz ── */
+.quiz-item { margin-bottom: 24px; }
+.quiz-q {
+  font-size: 15px; font-weight: bold; color: var(--text); margin-bottom: 10px;
+}
+.quiz-choices {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.quiz-choice {
+  padding: 8px 20px; border: 1px solid rgba(0,243,255,.3);
+  background: transparent; color: var(--cyan); cursor: pointer;
+  font-family: 'Courier New', monospace; font-size: 13px;
+  transition: .2s;
+}
+.quiz-choice:hover { background: rgba(0,243,255,.08); }
+.quiz-choice.correct { border-color: var(--cyan); background: rgba(0,243,255,.15); color: var(--text); }
+.quiz-choice.wrong { border-color: var(--magenta); background: rgba(255,0,170,.1); color: var(--magenta); }
+.quiz-explain {
+  display: none; font-size: 13px; color: var(--dim); line-height: 1.7;
+  padding: 10px 14px; border-left: 2px solid var(--cyan); margin-top: 8px;
+}
+
+/* ── FAQ ── */
+.faq-item { margin-bottom: 12px; }
+.faq-q {
+  display: block; width: 100%; text-align: left; padding: 12px 16px;
+  background: rgba(0,243,255,.03); border: 1px solid rgba(0,243,255,.1);
+  color: var(--text); font-size: 14px; cursor: pointer;
+  font-family: 'Courier New', monospace; transition: .2s;
+}
+.faq-q:hover { background: rgba(0,243,255,.06); }
+.faq-q::before { content: '▸ '; color: var(--cyan); }
+.faq-q.open::before { content: '▾ '; }
+.faq-a {
+  display: none; padding: 12px 16px; font-size: 14px;
+  line-height: 1.8; color: var(--text);
+  border: 1px solid rgba(0,243,255,.06); border-top: none;
+}
+.faq-a p:last-child { margin-bottom: 0; }
+
+/* ── Enhanced CTA ── */
+.col-cta { text-align: center; padding: 32px 0 48px; padding-bottom: 16px; }
+.cta-headline {
+  font-family: 'Courier New', monospace; font-size: 18px;
+  color: var(--text); margin-bottom: 8px;
+}
+.cta-sub { color: var(--dim); font-size: 14px; margin-bottom: 0; }
+.col-cta .cta-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+.col-cta .cta-links a {
+  padding: 10px 20px; border: 1px solid rgba(0,243,255,.3);
+  color: var(--cyan); text-decoration: none;
+  font-family: 'Courier New', monospace; font-size: 13px; transition: .2s;
+}
+.col-cta .cta-links a:hover { background: rgba(0,243,255,.08); }
+.share-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  width: 0%; transition: width .1s linear;
+  box-shadow: 0 0 8px var(--cyan);
+}
+body.theme-light .progress-bar { box-shadow: none; }
+
+/* ── Graph share bar ── */
+.graph-share-bar {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin-top: 16px; padding: 12px 0;
+}
+
+/* Light theme adjustments */
+body.theme-light .hero-content h1 em { text-shadow: none; }
+body.theme-light .hero-impact { text-shadow: 0 0 20px rgba(180,140,0,.3); }
+body.theme-light .takeaway { border-color: rgba(140,100,0,.2); background: rgba(255,230,0,.05); }
+body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "什麼是標準化？用 z 分數比較不同單位的資料",
+      "description": "標準化是指通過從數值中減去平均數後除以標準差，從而將不同單位的數值進行同等比較的方法。會將身高和考試分數轉換為z分數來加以驗證。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/columns/standardization.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "標準化是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準化是指從資料中減去平均數後，再除以標準差的操作，即 Z=(X-μ)/σ。這是一種將單位或度量不同的資料，轉化為「距離平均數多少標準差」這一共同標準的過程。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "標準化與偏差值有什麼區別？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Z分數採用平均0、標準差1的刻度；偏差值則採用平均50、標準差10的刻度。由於偏差值 = 50 + 10 × Z，因此偏差值就是經過標準化後的刻度轉換結果。本質上就是相同的操作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼標準化後就能進行比較呢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準化會消除原始單位，將其轉化為以標準差為單位的衡量標準。身高和TOEIC這樣的數值也可以通過這一標準來比較它們與平均數的差距。要比較不同事物的發生機率，還需要了解各自的分配形態。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "標準化在哪些領域被使用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用於假設檢定（z檢定、t檢定）、機器學習預處理、偏差值計算、不同指標間的比較等統計學的各種場景。它是常態分配機率計算中不可或缺的基本操作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "即使進行標準化，分配形態也不變嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準化是通過減去平均數再除以標準差來進行的轉換，因此分配的形狀得以保留。非常態分配仍保持非常態分配的形態，而常態分配則變為標準常態分配。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "標準化和歸一化有什麼區別？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "此頁面的標準化指標為 (X−μ)/σ。規範化操作根據上下文可能表現為0–1的轉換，或者將向量長度調整為1的操作等。請不要僅依據名稱來決定，請確認公式和目的。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "專欄",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "什麼是標準化？"
+        }
+      ]
+    }
+  ]
+}</script>
+<script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.sasailab.com/zh/columns/standardization.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/columns/standardization.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<div class="progress-bar" id="progressBar"></div>
+<nav aria-label="StatPlay 導覽" class="site-nav column-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a aria-current="page" href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/standardization.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/standardization.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><a data-site-lang="zh" href="/zh/columns/standardization.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<!-- ═══ 1. CINEMATIC HERO ═══ -->
+<div class="hero-cinema" id="heroCinema">
+<canvas aria-hidden="true" id="heroCanvas"></canvas>
+<div class="hero-content">
+<div class="hero-impact" id="heroImpact">Z</div>
+<h1 id="heroTitle">什麼是標準化？<br/> StatPlay<em>哪一個離平均水平更遠？</em></h1>
+<p class="hook-sub" id="heroSub">
+      雖然單位和平均數都差異很大，卻可以進行比較。<br/>
+      那個魔法的名字是，<strong>再通過標準化</strong>。
+    </p>
+<div class="article-meta" id="heroMeta" style="opacity:0">
+<span>3分鐘就能讀完</span>
+<span>互動式解析</span>
+<span>Sasai Lab</span>
+</div>
+</div>
+<button aria-label="對內容進行滾動瀏覽" class="hero-scroll" id="heroScroll" type="button">
+<span>向下滾動</span>
+<div class="chevron"></div>
+</button>
+</div>
+<div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">什麼是標準化？</span></div>
+<main>
+<!-- ═══ INTRO ═══ -->
+<div class="col-section">
+<p>
+    「身高182釐米」和「TOEIC 860分」——哪個更偏離「正常」水平呢？<br/>
+    本來比較 cm 和點並沒有什麼意義。<br/>
+    不過在統計學中，<b style="color:var(--cyan)">將所有數值都放在同一規則下進行翻譯的機器</b>有。<br/>
+    這就是「標準化」。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">01</span></div>
+<!-- ═══ THE PROBLEM ═══ -->
+<div class="col-section">
+<h2>// 單位不同，怎麼比較？</h2>
+<p>
+    例如，假設有這樣兩個數字排在一起。
+  </p>
+<p style="padding:16px; border-left:2px solid var(--cyan); color:var(--dim); font-style:italic; margin:20px 0;">
+    「身高 182釐米」<br/>
+    「TOEIC 860 分」
+  </p>
+<p>
+    兩者都「很棒」，這一點大概能理解。<br/>
+    可達到這兩個分數的<b style="color:var(--yellow)">「距離每個平均數多少個標準差」</b>這樣是無法回答的。<br/>
+    因為——
+  </p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li>身高的單位是 <b style="color:var(--text)">cm</b>、TOEIC的評分單位是 <b style="color:var(--text)">分</b></li>
+<li>身高平均數約為 <b style="color:var(--text)">171cm</b>（成年男性）、TOEIC平均分約為 <b style="color:var(--text)">610點</b></li>
+<li>身高離散程度 <b style="color:var(--text)">小</b>、TOEIC的離散程度 <b style="color:var(--text)">大</b></li>
+</ul>
+<p>
+    單位、平均數以及離散程度都各不相同。<b style="color:var(--cyan)">蘋果和橙子</b>是的。<br/>
+    將這種「比較不可能」的情況轉化為「比較可能」的，就是標準化的工作。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">02</span></div>
+<!-- ═══ THE FORMULA ═══ -->
+<div class="col-section">
+<h2>// 這臺「翻譯器」到底是什麼？</h2>
+<p>標準化公式就只有這些了。</p>
+<div class="col-formula">Z = (X − μ) ÷ σ</div>
+<p>
+    它的操作只有兩個步驟。
+  </p>
+<p style="margin:16px 0;">
+<b style="color:var(--cyan)">步驟1：減去平均數</b><br/>
+<span style="color:var(--dim)">
+      用(X − μ)來表示「與平均數的偏離程度」。<br/>
+      這樣就好了<b style="color:var(--text)">基準點都歸零了</b>。
+    </span>
+</p>
+<p style="margin:16px 0;">
+<b style="color:var(--magenta)">步驟2：除以標準差</b><br/>
+<span style="color:var(--dim)">
+      通過除以σ，可以得到「釐米」、「點」、「圓」等<b style="color:var(--text)">單位消失了</b>。<br/>
+      剩下的就是「σ 多少個份」<b style="color:var(--text)">無維度數字</b>僅此而已。
+    </span>
+</p>
+<p>
+    通過這2個步驟，任何資料都能被處理。<b style="color:var(--yellow)">「平均0・標準差1」的共同語言</b>被翻譯為。<br/>
+    翻譯後的數值 <b style="color:var(--cyan)">Z 分數</b>稱為（<a href="/zh-hant/topics/stdnorm.html">移動 N(0,1) 的圖表來確認一下</a>）。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">03</span></div>
+<!-- ═══ TRANSLATOR DEMO ═══ -->
+<div class="col-section" id="translatorSection">
+<h2>// 試著換算一下</h2>
+<p>試著將剛才的「身高182釐米」和「TOEIC 860分」進行標準化處理。</p>
+<div class="translator-demo">
+<p style="font-family:'Courier New',monospace; font-size:12px; color:var(--dim); margin-bottom:16px; text-align:center;">▼ 身高（成年男性）</p>
+<div class="translator-row">
+<div class="translator-box">
+<span class="translator-label">值 X</span>
+<span class="translator-val" style="color:var(--text)">182</span><span class="translator-unit">cm</span>
+</div>
+<span class="translator-arrow">−</span>
+<div class="translator-box">
+<span class="translator-label">平均 μ</span>
+<span class="translator-val" style="color:var(--text)">171</span><span class="translator-unit">cm</span>
+</div>
+<span class="translator-arrow">÷</span>
+<div class="translator-box">
+<span class="translator-label">標準差 σ</span>
+<span class="translator-val" style="color:var(--text)">6</span><span class="translator-unit">cm</span>
+</div>
+<span class="translator-arrow">=</span>
+<div class="translator-box" style="border-color:rgba(255,230,0,.3)">
+<span class="translator-label">Z 分數</span>
+<span class="translator-val" style="color:var(--yellow)">+1.83</span>
+</div>
+</div>
+<p style="font-family:'Courier New',monospace; font-size:12px; color:var(--dim); margin:16px 0; text-align:center;">▼ TOEIC</p>
+<div class="translator-row">
+<div class="translator-box">
+<span class="translator-label">值 X</span>
+<span class="translator-val" style="color:var(--text)">860</span><span class="translator-unit">分</span>
+</div>
+<span class="translator-arrow">−</span>
+<div class="translator-box">
+<span class="translator-label">平均 μ</span>
+<span class="translator-val" style="color:var(--text)">610</span><span class="translator-unit">分</span>
+</div>
+<span class="translator-arrow">÷</span>
+<div class="translator-box">
+<span class="translator-label">標準差 σ</span>
+<span class="translator-val" style="color:var(--text)">170</span><span class="translator-unit">分</span>
+</div>
+<span class="translator-arrow">=</span>
+<div class="translator-box" style="border-color:rgba(255,230,0,.3)">
+<span class="translator-label">Z 分數</span>
+<span class="translator-val" style="color:var(--yellow)">+1.47</span>
+</div>
+</div>
+<div class="translator-result">
+      身高182釐米，屬於平均水平<strong>1.83σ</strong>上。<br/>
+      TOEIC 860分，處於平均水平<strong>1.47σ</strong>上。<br/>
+<span style="color:var(--magenta); margin-top:8px; display:inline-block;">
+        → 在這個例子中，身高為182釐米的人，距離平均數的標準差倍數還非常遠。
+      </span>
+</div>
+</div>
+<p>
+    cm和分數都消失了。剩下的只有「σ多少個份」。<br/>
+    這就是標準化的力量——<b style="color:var(--cyan)">把蘋果和橙子放在同一個天平上</b>。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">04</span></div>
+<!-- ═══ WHY IT'S DEEP ═══ -->
+<div class="col-section">
+<h2>// 為什麼這「有趣」呢？</h2>
+<p>
+    標準化的有趣之處在於，它並非簡單的計算技巧。<br/>
+    請仔細思考一下。
+  </p>
+<p style="padding:16px; border-left:2px solid var(--yellow); margin:20px 0; line-height:1.8;">
+<b style="color:var(--yellow)">「通常」指的是什麼？</b><br/>
+<span style="color:var(--dim)">
+      標準化是將平均數設定為基準零點，以標準差來衡量與這個平均數的差距。<br/>
+      不過<b style="color:var(--text)">要用機率來描述珍奇性，分配形態也是必要的</b>是的。
+    </span>
+</p>
+<p style="padding:16px; border-left:2px solid var(--magenta); margin:20px 0; line-height:1.8;">
+<b style="color:var(--magenta)">單位消失了，也就是……</b><br/>
+<span style="color:var(--dim)">
+      將cm除以σ後，cm就會被約分為零而消失。<br/>
+      留下的是<b style="color:var(--text)">純粹的比例</b>物理學中的「無量綱量」。<br/>
+      標準化，是從資料中進行的<b style="color:var(--text)">僅提取「含義」的蒸餾器</b>是的。
+    </span>
+</p>
+<p style="padding:16px; border-left:2px solid var(--cyan); margin:20px 0; line-height:1.8;">
+<b style="color:var(--cyan)">成為統計學中的「共同語言」</b><br/>
+<span style="color:var(--dim)">
+      z檢定、t檢定、偏差值、信賴區間——<br/>
+      統計學中大多數重要的工具，<b style="color:var(--text)">在內側使用標準化。</b>。<br/>
+      只要理解標準化，就會意識到它們「都在做同樣的事情」。
+    </span>
+</p>
+</div>
+<div class="col-divider"><span class="divider-num">05</span></div>
+<!-- ═══ DEVIATION VALUE CONNECTION ═══ -->
+<div class="col-section">
+<h2>// 偏差值的含義，再次說明</h2>
+<p>
+    順便說一下，每個日本人都熟悉的「偏差值」。<br/>
+    那個的真實身分是，<b style="color:var(--yellow)">只是對妝容進行了標準化處理</b>是的。
+  </p>
+<div class="col-formula">偏差值 = 50 + 10 × Z</div>
+<p>
+    將標準化值（Z分數）乘以10後加上50。就如此而已。<br/>
+    為什麼要進行這樣的轉換呢——
+  </p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li>Z分數像是「-1.5」「+0.8」<b style="color:var(--text)">也有負數小數。</b></li>
+<li>如果是偏差值，比如「45」「58」那樣<b style="color:var(--text)">以整數形式直觀呈現</b></li>
+<li>平均數為50，所以<b style="color:var(--text)">可以通過「50以上還是以下」來立即判斷。</b></li>
+</ul>
+<p>
+    也就是說，偏差值就是標準化後的數值。<b style="color:var(--cyan)">使用者友好版</b>。<br/>
+    本質相同。只是用來衡量「比平均數高或低多少σ」。
+  </p>
+<table class="compare-table">
+<thead>
+<tr>
+<th></th>
+<th style="color:var(--cyan)">Z 分數</th>
+<th style="color:var(--magenta)">偏差值</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="color:var(--dim)">平均數</td><td>0</td><td>50</td></tr>
+<tr><td style="color:var(--dim)">+1σ</td><td style="color:var(--cyan)">+1.0</td><td style="color:var(--magenta)">60</td></tr>
+<tr><td style="color:var(--dim)">+2σ</td><td style="color:var(--cyan)">+2.0</td><td style="color:var(--magenta)">70</td></tr>
+<tr><td style="color:var(--dim)">-1σ</td><td style="color:var(--cyan)">-1.0</td><td style="color:var(--magenta)">40</td></tr>
+<tr><td style="color:var(--dim)">-2σ</td><td style="color:var(--cyan)">-2.0</td><td style="color:var(--magenta)">30</td></tr>
+</tbody>
+</table>
+<figure style="margin:32px 0 16px; padding:20px 24px; border:1px solid rgba(255,0,170,.2); border-left:3px solid var(--magenta); background:rgba(255,0,170,.04);">
+<div style="font-family:'Courier New',monospace; font-size:11px; color:var(--magenta); letter-spacing:1px; margin-bottom:12px;">// 引文 — 來自姐妹專欄</div>
+<blockquote style="margin:0; padding:0; color:var(--text); line-height:1.85;">
+<p style="margin:0 0 10px; font-size:17px;">
+        「偏差值60和偏差值70，差距僅為10。但假設了常態分配。」<b style="color:var(--magenta)">人數比例</b>錯誤。」
+      </p>
+<p style="margin:10px 0 0; font-size:13px; color:var(--dim);">
+        偏差值60屬於上游水平<b style="color:var(--text)">15.87%</b>（約6人中有1人）偏差值達到70的人屬於優秀群體<b style="color:var(--text)">2.28%</b>（以40人的班級中排名第一）。
+      </p>
+</blockquote>
+<figcaption style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,0,170,.15); font-family:'Courier New',monospace; font-size:12px; text-align:right;">
+<a href="/zh-hant/columns/deviation.html" style="color:var(--cyan); text-decoration:none;">→ 姐妹專欄「偏差值是什麼？——3秒內就能看到『排名前○%』」的閱讀內容</a>
+</figcaption>
+</figure>
+<p style="margin-top:16px;">
+    從Z分數來看，這是 <b style="color:var(--cyan)">+1σ 到 +2σ</b> 只前進了那麼一點。<br/>
+    若假設為常態分配，則Z的刻度可以與上側比例相對應。如果分配形態不同，僅通過Z無法確定發生機率。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">06</span></div>
+<!-- ═══ QUIZ ═══ -->
+<div class="col-section">
+<h2>// 3道選擇題 — 確認對目前內容的理解</h2>
+<div class="quiz-item">
+<p class="quiz-q">Q1. 如果進行標準化，原始單位（釐米、點、圓）會變成什麼？</p>
+<div class="quiz-choices">
+<button class="quiz-choice" data-correct="false">保持不變</button>
+<button class="quiz-choice" data-correct="true">消失，成為無量綱的數</button>
+</div>
+<div class="quiz-explain">標準差的單位與原始資料相同（如果是cm，則還是cm）。在運算過程中會進行單位換算，Z分數則成為一種無次元的比例，表示「標準差是σ的若干倍」。</div>
+</div>
+<div class="quiz-item">
+<p class="quiz-q">Q2. Z = -0.5 是「高於平均數」？還是「低於平均數」？</p>
+<div class="quiz-choices">
+<button class="quiz-choice" data-correct="false">高於平均水平</button>
+<button class="quiz-choice" data-correct="true">低於平均水平</button>
+</div>
+<div class="quiz-explain">如果Z為負，則低於平均數。Z = -0.5表示「低於平均數減去標準差的一半」。</div>
+</div>
+<div class="quiz-item">
+<p class="quiz-q">Q3. 偏差值60在Z評分中相當於多少？</p>
+<div class="quiz-choices">
+<button class="quiz-choice" data-correct="false">Z = 0.6</button>
+<button class="quiz-choice" data-correct="true">Z = 1.0</button>
+<button class="quiz-choice" data-correct="false">Z = 6.0</button>
+</div>
+<div class="quiz-explain">由於偏差值 = 50 + 10 × Z，因此60 = 50 + 10 × Z → Z = 1.0。偏差值為60，即「比平均數高或低了恰好一個標準差」。</div>
+</div>
+</div>
+<!-- ═══ TAKEAWAY ═══ -->
+<div class="takeaway">
+<h3>// 要點</h3>
+<ul>
+<li>標準化值 Z=(X−μ)/σ，<b style="color:var(--cyan)">將所有資料轉換為「σ多少個」的形式</b></li>
+<li>減去平均數使基準值歸零，再除以σ即可消除單位——<b style="color:var(--yellow)">僅需2個步驟</b></li>
+<li>偏差值只是經過50+10×Z標準化處理後的結果。<b style="color:var(--magenta)">本質相同</b></li>
+<li>z檢定、t檢定、信賴區間——統計學的主要工具<b style="color:var(--cyan)">全部，在背後使用了標準化。</b></li>
+</ul>
+</div>
+<div class="col-divider"><span class="divider-num">常見問題</span></div>
+<!-- ═══ FAQ ═══ -->
+<div class="col-section">
+<h2>// 常見問題</h2>
+<div class="faq-item">
+<button class="faq-q" type="button">標準化是什麼？</button>
+<div class="faq-a">
+<p><b>Z = (X − μ) ÷ σ</b>即從資料中減去平均數後，再除以標準差的換算操作。它將單位或度量標準不同的資料，轉化為「與平均數的差距是標準差的多少個單位」這一統一標準。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">標準化與偏差值有什麼區別？</button>
+<div class="faq-a">
+<p>Z分數<b style="color:var(--cyan)">平均數為0，標準差為1</b>那個刻度。偏差值<b style="color:var(--magenta)">平均50・標準差10</b>該尺度。偏差值 = 50 + 10 × Z，因此偏差值就是經過標準化後的尺度轉換結果。本質上就是進行相同的操作。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">為什麼標準化後就能進行比較呢？</button>
+<div class="faq-a">
+<p>標準化消除了「釐米」、「圓」、「點」等原始單位，一切都…<b style="color:var(--cyan)">「比平均數高σ多少個單位」這種無維度的通用語言</b>進行轉換。身高和TOEIC等不同的數值，也可以通過這一標準來比較與平均數的差距。對於不同情況的比較而言，各自的分配形態也是必要的。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">標準化在哪些領域被使用？</button>
+<div class="faq-a">
+<p><b>假設檢定</b>（z檢定・t檢定），<b>機器學習預處理</b>（特徵量縮放），<b>偏差值</b>的計算，<b>不同指標之間的比較</b>在統計學的各個領域都會被使用。這是常態分配機率計算中必然出現的基本操作。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">即使進行標準化，分配形態也不變嗎？</button>
+<div class="faq-a">
+<p>沒有變化。標準化僅涉及「平移（減去平均數）」和「縮放（除以σ）」兩種操作。<b style="color:var(--yellow)">分配形態保持不變</b>即使對歪斜分配進行標準化，它仍然保持歪斜狀態。對常態分配進行標準化後，就得到標準常態分配 N(0,1)。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">標準化和歸一化有什麼區別？</button>
+<div class="faq-a">
+<p>此頁面的標準化 <b>(X−μ)/σ</b>規範化根據上下文可能表現為從0到1的轉換，或者將向量長度調整為1的操作。不要僅依據名稱來決定，應確認公式和目的。</p>
+</div>
+</div>
+</div>
+<!-- ═══ CTA ═══ -->
+<div class="col-cta">
+<p class="cta-headline">標準化是統計學中的「羅塞塔石」。</p>
+<p class="cta-sub">
+    使用這種通用語言，體驗一下常態分配的機率計算和假設檢定是如何進行的。<br/>
+    通過StatPlay的互動式教材，可以探索公式的更深層內容。
+  </p>
+</div>
+<aside id="col-relations">
+<div class="col-topic-cta">
+<h3>// 動手試試</h3>
+<a class="col-card-topic-cta" href="/zh-hant/topics/stdnorm.html">
+<span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
+<span class="col-card-topic-cta__body">
+<span class="col-card-topic-cta__title">觀察當z = (X−μ)/σ超過單位值的時刻</span>
+<span class="col-card-topic-cta__desc">當z = (X − μ)/σ超過單位範圍出現重疊時，可以通過在N(0,1)分配上移動滑桿來驗證。</span>
+</span>
+<span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
+</a>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<ul>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 當 z = (X−μ)/σ 趨近於「普通分配」時，通過 N(0,1) 的推導來描述其變化過程。</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 常態分配 N(μ, σ²)與z尺度之間的互動過程，就在此處開始。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 在中央極限定理適用時，把樣本平均數標準化，就能用標準常態分配來近似計算機率。</li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 在大數法則實驗中，當進行多次觀測時，樣本平均數會趨近於母體平均數。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將檢定的臨界值在標準常態範圍內進行測量的情況，作為標準化的最直觀應用來探討</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> ——使用同一翻譯工具，從標準常態分配中提取「中心 ± 1.96 × SE」的倍率，以此確定信賴區間的寬度。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/deviation.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">什麼是偏差值？——3秒內就能看到「處於什麼比例水平」。</span>
+<span class="fr-desc">關於追蹤「z分數」作為日本特有的「偏差值」如何融入日常生活的專欄</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh-hant/columns/se_vs_sd.html">
+<span aria-hidden="true" class="fr-icon">🎯</span>
+<span class="fr-body">
+<span class="fr-title">標準差與標準誤的區別——通過一張圖區分SD和SE</span>
+<span class="fr-desc">如果 z = (X−μ)/σ 是超過單位的橫向轉換因子，那麼 SE 則是從個體到平均數的縱向轉換因子，屬於成對的姐妹式專欄。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh-hant/columns/multivariate_analysis.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">多變量分析能做什麼？</span>
+<span class="fr-desc">使用多個指標進行的分析，可以通過同一問卷的圖表來查看。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+</aside>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // Scroll button
+  const scrollBtn = document.getElementById('heroScroll');
+  scrollBtn?.addEventListener('click', () => {
+    const main = document.querySelector('main');
+    if (main) main.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.col-section, .takeaway').forEach(el => obs.observe(el));
+
+  // Cinematic hero animation
+  const hc = document.getElementById('heroCanvas');
+  if (hc) {
+    const TAU = Math.PI * 2;
+    const pdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(TAU);
+    const dpr = window.devicePixelRatio || 1;
+    let w, h, ctx;
+    const lt = () => document.body.classList.contains('theme-light');
+
+    function sizeCanvas() {
+      const rect = hc.parentElement.getBoundingClientRect();
+      hc.width = rect.width * dpr;
+      hc.height = rect.height * dpr;
+      w = rect.width; h = rect.height;
+      ctx = hc.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const toX = z => w / 2 + (z / 4.2) * (w * 0.42);
+    const toY = v => h * 0.88 - v / 0.42 * (h * 0.30);
+
+    let animStart = null;
+    function drawFrame(ts) {
+      if (!animStart) animStart = ts;
+      const progress = Math.min(1, (ts - animStart) / 3000);
+      ctx.clearRect(0, 0, w, h);
+
+      // grid
+      const gridA = lt() ? 0.06 : 0.04;
+      ctx.strokeStyle = lt() ? `rgba(0,60,90,${gridA})` : `rgba(0,243,255,${gridA})`;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // bell curve draw-on
+      const curveP = Math.min(1, progress / 0.4);
+      if (curveP > 0) {
+        const steps = Math.floor(400 * curveP);
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const z = -4 + (8 * i / 400);
+          const x = toX(z), y = toY(pdf(z));
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        const cyanColor = lt() ? 'rgba(0,120,160,' : 'rgba(0,243,255,';
+        ctx.strokeStyle = cyanColor + (0.6 * curveP) + ')';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // z-line markers
+      const markP = Math.max(0, Math.min(1, (progress - 0.5) / 0.2));
+      if (markP > 0) {
+        [1, -1, 2, -2].forEach((z, i) => {
+          const x = toX(z);
+          const alpha = markP * (i < 2 ? 1 : 0.5);
+          ctx.strokeStyle = lt() ? `rgba(180,140,0,${alpha * 0.4})` : `rgba(255,230,0,${alpha * 0.4})`;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x, toY(pdf(z)));
+          ctx.lineTo(x, toY(0));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = lt() ? `rgba(0,80,100,${alpha})` : `rgba(0,243,255,${alpha})`;
+          ctx.font = '11px Courier New';
+          ctx.textAlign = 'center';
+          ctx.fillText(z > 0 ? `+${z}σ` : `${z}σ`, x, toY(0) + 16);
+        });
+        // zero line
+        const x0 = toX(0);
+        ctx.fillStyle = lt() ? `rgba(0,80,100,${markP})` : `rgba(0,243,255,${markP})`;
+        ctx.font = '11px Courier New';
+        ctx.textAlign = 'center';
+        ctx.fillText('μ (=0)', x0, toY(0) + 16);
+      }
+
+      // hero text animation
+      const titleP = Math.max(0, Math.min(1, (progress - 0.3) / 0.15));
+      const impactP = Math.max(0, Math.min(1, (progress - 0.15) / 0.15));
+      const subP = Math.max(0, Math.min(1, (progress - 0.45) / 0.2));
+      const metaP = Math.max(0, Math.min(1, (progress - 0.7) / 0.15));
+
+      const impact = document.getElementById('heroImpact');
+      const title = document.getElementById('heroTitle');
+      const sub = document.getElementById('heroSub');
+      const meta = document.getElementById('heroMeta');
+
+      if (impactP > 0) {
+        impact.style.opacity = impactP;
+        impact.style.transform = `scale(${2 - impactP})`;
+      }
+      if (titleP > 0) { title.style.opacity = titleP; title.style.transform = `translateY(${20 * (1 - titleP)}px)`; }
+      if (subP > 0) sub.style.opacity = subP;
+      if (metaP > 0) meta.style.opacity = metaP;
+
+      if (progress < 1) requestAnimationFrame(drawFrame);
+    }
+
+    sizeCanvas();
+    requestAnimationFrame(drawFrame);
+    window.addEventListener('resize', () => { sizeCanvas(); animStart = null; requestAnimationFrame(drawFrame); });
+  }
+
+  // Quiz logic
+  document.querySelectorAll('.quiz-choice').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.quiz-item');
+      if (item.dataset.answered) return;
+      item.dataset.answered = '1';
+      const correct = btn.dataset.correct === 'true';
+      btn.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) {
+        item.querySelector('[data-correct="true"]').classList.add('correct');
+      }
+      item.querySelector('.quiz-explain').style.display = 'block';
+    });
+  });
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const a = q.nextElementSibling;
+      const isOpen = q.classList.toggle('open');
+      a.style.display = isOpen ? 'block' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

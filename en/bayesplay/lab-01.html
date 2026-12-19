@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Add successes and failures one at a time to compare the prior, likelihood, posterior, and remaining uncertainty." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay Lab 01 — Updating a Success Rate</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.sasailab.com/en/bayesplay/lab-01.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/bayesplay/lab-01.html">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/bayesplay/lab-01.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/bayesplay/lab-01.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BayesPlay Lab 01 — Updating a Success Rate">
+<meta property="og:description" content="Add successes and failures one at a time to compare the prior, likelihood, posterior, and remaining uncertainty.">
+<meta property="og:url" content="https://statplay.sasailab.com/en/bayesplay/lab-01.html">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BayesPlay Lab 01 — Updating a Success Rate">
+<meta name="twitter:description" content="Add successes and failures one at a time to compare the prior, likelihood, posterior, and remaining uncertainty.">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "BayesPlay Lab 01 — Updating a Success Rate", "description": "Add successes and failures one at a time to compare the prior, likelihood, posterior, and remaining uncertainty.", "url": "https://statplay.sasailab.com/en/bayesplay/lab-01.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "BayesPlay", "item": "https://statplay.sasailab.com/en/bayesplay/"}, {"@type": "ListItem", "position": 3, "name": "BayesPlay Lab 01 — Updating a Success Rate", "item": "https://statplay.sasailab.com/en/bayesplay/lab-01.html"}]}]}</script>
+<!-- experience-meta:end -->
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/bayesplay/lab-01.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-01.html">
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">Skip to content</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="index.html" class="site-experience" aria-current="location">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/bayesplay/lab-01.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/bayesplay/lab-01.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/bayesplay/lab-01.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+<!-- bayes-local:start --><div class="bp-local-nav" role="navigation" aria-label="BayesPlay labs"><a href="index.html">BayesPlay</a><a href="lab-01.html" aria-current="page">01 Updating</a><a href="lab-02.html">02 Prediction</a><a href="lab-03.html">03 Evidence strength</a><a href="lab-04.html">04 Means</a><a href="lab-05.html">05 Counts</a><a href="lab-06.html">06 Shrinkage</a><a href="lab-07.html">07 Partial pooling</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-01" class="lab-page-header reveal in">
+<div class="sec-tag">LAB 01 / PRIOR + DATA -&gt; POSTERIOR</div>
+<h1 class="sec-title" id="page-title-01">Revising an unknown success rate, one observation at a time</h1>
+<p>Add successes and failures one at a time. Which way does the curve for the unknown success rate move, and how does its width change?</p>
+<a class="bp-breadcrumb" href="/en/bayesplay/#lab-index">← Seven labs / LAB 01</a>
+</section>
+<details class="bp-reading">
+<summary>About the prior, likelihood, and posterior</summary>
+<section aria-labelledby="column-note-01" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-01">Combine a starting distribution with observations</h2>
+<div class="column-note-prose">
+<p>The prior distribution expresses which success rates seem plausible before observing the data. The likelihood expresses how well each possible success rate explains what was observed.</p>
+<p>Multiply the two and normalize the area to one to obtain the posterior distribution. Its mean gives one summary, while its width shows how much uncertainty remains.</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="lab-title" class="lab-workspace reveal in" id="beta-binomial">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="lab-title">Add successes and failures to update the distribution</h2></div>
+<div class="lab-stage">
+<div aria-label="Bayesian update sequence" class="update-guide" id="updateGuide">
+<div aria-label="Update stage to display" class="process-steps" role="group">
+<button aria-pressed="true" class="process-step is-active" data-update-step="prior" type="button">
+<span>1</span>
+<strong>Prior</strong>
+</button>
+<button aria-pressed="false" class="process-step" data-update-step="evidence" type="button">
+<span>2</span>
+<strong>Add data</strong>
+</button>
+<button aria-pressed="false" class="process-step" data-update-step="posterior" type="button">
+<span>3</span>
+<strong>Posterior</strong>
+</button>
+</div>
+<div aria-live="polite" class="process-narrative" id="processNarrative">
+            A prior strength of 10 corresponds to hypothetical weights of five successes and five failures. These are not actual observations.
+          </div>
+<p class="process-detail" hidden="" id="processDetail"></p>
+</div>
+<div aria-label="Beta-Binomial visualization panel" class="viz-panel">
+<canvas aria-busy="true" aria-describedby="processNarrative processDetail credibleInterval" aria-label="Overlaid prior, likelihood, and posterior curves" class="posterior-canvas" id="posteriorCanvas" role="img"></canvas>
+<div aria-label="Graph legend" class="legend-row">
+<span><i class="legend-swatch legend-prior"></i>Prior distribution</span>
+<span><i class="legend-swatch legend-likelihood"></i>Likelihood (relative scale)</span>
+<span><i class="legend-swatch legend-posterior"></i>Posterior distribution</span>
+<span><i class="legend-band"></i>95% credible interval</span><span>Dotted line: previous posterior (appears when data change)</span>
+</div>
+<p class="canvas-note">The horizontal axis p is the unknown success rate; the vertical axis is probability density. The dashed likelihood is rescaled only for comparing shapes.</p>
+<p><a class="bp-text-link" href="/en/bayesplay/lab-02.html" id="continuePrediction">See predictions under these observations →</a></p>
+<div aria-live="polite" class="bp-intervals" id="intervalComparison"></div>
+<p class="canvas-note" hidden="" id="densityScaleNote">Density is high near the boundary, so the plot clips it at the vertical limit. Do not use this display to compare areas under the curves.</p>
+</div>
+<div aria-label="Posterior summary" class="result-readout" id="resultReadout">
+<span>
+<span>Posterior mean</span>
+<strong id="posteriorMean">-</strong>
+</span>
+<span>
+<span>95% credible interval</span>
+<strong id="credibleInterval">-</strong>
+</span>
+<span>
+<span>Prediction for the next trial</span>
+<strong id="nextSuccess">-</strong>
+</span>
+<span>
+<span>Prior strength</span>
+<strong id="priorWeight">-</strong>
+</span>
+</div>
+<div aria-label="Update formula" class="update-equation">
+<div class="equation-part equation-part--prior">
+<span class="flow-label">Prior distribution</span>
+<strong id="flowPrior">Hypothetical success weight 5 / failure weight 5</strong>
+</div>
+<div class="flow-operator flow-operator--plus">×</div>
+<div class="equation-part equation-part--data">
+<span class="flow-label">Likelihood (relative scale)</span>
+<strong class="is-pending" id="flowEvidence">Weight by the data</strong>
+</div>
+<div class="flow-operator flow-operator--equals">→</div>
+<div class="equation-part equation-part--posterior">
+<span class="flow-label">Posterior distribution</span>
+<strong class="is-pending" id="flowPosterior">Appears after updating</strong>
+</div>
+</div>
+<div aria-label="Observed data" class="observation-line">
+<span>Data <strong id="observedRatio">-</strong></span>
+<span aria-label="Summary of observed successes and failures" class="trial-summary" id="trialDots"></span>
+</div>
+</div>
+<aside aria-label="Controls" class="control-panel">
+<div class="control-panel__intro">
+<h2>Change the conditions</h2>
+<p>Change the prior mean and strength, then compare the curve's position and width.</p>
+</div>
+<div class="control-group">
+<h3>Prior distribution</h3>
+<label class="control">
+<span>Prior mean <output for="priorMean" id="priorMeanValue">0.50</output></span>
+<input id="priorMean" max="0.95" min="0.05" step="0.01" type="range" value="0.50"/>
+</label>
+<label class="control">
+<span>Prior strength <output for="priorStrength" id="priorStrengthValue">10</output></span>
+<input id="priorStrength" max="120" min="2" step="1" type="range" value="10"/>
+</label>
+</div>
+<div class="control-group">
+<h3>Data</h3>
+<label class="control">
+<span>Successes <output for="successes" id="successesValue">7</output></span>
+<input id="successes" max="80" min="0" step="1" type="range" value="7"/>
+</label>
+<label class="control">
+<span>Failures <output for="failures" id="failuresValue">3</output></span>
+<input id="failures" max="80" min="0" step="1" type="range" value="3"/>
+</label>
+<div class="button-row">
+<button class="command-btn" id="addSuccess" type="button">+ Success</button>
+<button class="command-btn" id="addFailure" type="button">+ Failure</button>
+<button class="command-btn command-btn--ghost" id="resetData" type="button">Reset</button>
+</div>
+</div>
+<div class="control-group">
+<h3>Display</h3>
+<label class="toggle-row">
+<input checked="" id="showLikelihood" type="checkbox"/>
+<span>Show likelihood (from Step 2)</span>
+</label>
+<label class="toggle-row">
+<input checked="" id="showCredible" type="checkbox"/>
+<span>Show credible interval (Step 3)</span>
+</label>
+</div>
+</aside>
+</section>
+<section aria-labelledby="learn-after-01" class="learning-section learning-section--after reveal in">
+<h2 class="sec-title" id="learn-after-01">Does the interval always narrow as data accumulate?</h2>
+<div class="column-note-prose">
+<p>When the prior and data disagree strongly, adding a success or failure can temporarily widen the 95% credible interval. Compare the before and after widths using the two horizontal bars.</p>
+</div>
+</section>
+<section aria-labelledby="statplay-related-title" class="learning-section reveal in">
+<div class="related-topics">
+<h3 id="statplay-related-title">// RELATED IDEAS IN STATPLAY</h3>
+<ul>
+<li><a href="/en/topics/bayes.html">Bayes' theorem in StatPlay</a> — Use a testing example to examine the relationship between prior and posterior probabilities.</li>
+<li><a href="/en/">StatPlay home</a> — Explore other statistical visualizations.</li>
+</ul>
+</div>
+</section>
+<nav aria-label="Lab navigation" class="lab-page-nav"><a href="/en/bayesplay/">← BayesPlay</a><a href="/en/bayesplay/">Back to labs</a><a href="/en/bayesplay/lab-03.html">Lab 03 →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

@@ -12,7 +12,11 @@ export function rng_normal(mu=0,sd=1){ // Box-Muller
 }
 export function rng_exp(lam=1){return -Math.log(1-Math.random())/lam;}
 export function rng_uniform(){return Math.random();}
-export function rng_bimodal(){return Math.random()<0.5 ? rng_normal(0.25,0.08):rng_normal(0.75,0.08);}
+export const bimodalPopulation = { lower: 0.25, upper: 0.75, sd: 0.08 };
+export function rng_bimodal(){
+  const {lower, upper, sd} = bimodalPopulation;
+  return rng_normal(Math.random() < 0.5 ? lower : upper, sd);
+}
 
 // erf approx (Abramowitz & Stegun)
 export function erf(x){
@@ -98,6 +102,15 @@ export function themeColors(){
   return _tc;
 }
 
+// Pointer positions use the same CSS pixels as resizeCanvas, including on Retina.
+export function canvasPoint(canvas, clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (clientX - rect.left) * canvas.offsetWidth / rect.width - canvas.clientLeft,
+    y: (clientY - rect.top) * canvas.offsetHeight / rect.height - canvas.clientTop
+  };
+}
+
 export function resizeCanvas(c){
   if(!c||typeof c.getContext!=='function') return {ctx:null,w:0,h:0};
   const raw=window.devicePixelRatio||1;
@@ -164,7 +177,8 @@ export function debouncedResize(fn,ms=120){
 // for no benefit; capturing also makes the language-dependence visible at
 // a glance when the function is reviewed.
 export function getLang(){
-  return (typeof window !== 'undefined' && window.__LANG === 'en') ? 'en' : 'ja';
+  if (typeof window === 'undefined') return 'ja';
+  return ['en', 'zh', 'zh-hant'].includes(window.__LANG) ? window.__LANG : 'ja';
 }
 export function isEn(){ return getLang() === 'en'; }
 

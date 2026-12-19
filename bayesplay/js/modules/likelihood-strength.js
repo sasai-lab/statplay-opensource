@@ -1,8 +1,10 @@
+import { localize } from '../../../js/modules/localize.js';
 import {
   $, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize, throttledDraw
 } from '../../../js/utils.js';
 import { likelihoodShape, likelihoodHalfWidth } from '../math/beta.js';
 import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.js';
+import { text } from '../i18n.js';
 
 const els = {};
 const state = {
@@ -35,10 +37,11 @@ function syncOutputs() {
   els.lsLargeNValue.textContent = String(state.largeN);
   els.lsSmallCase.textContent = `${successes(state.smallN)} / ${state.smallN}`;
   els.lsLargeCase.textContent = `${successes(state.largeN)} / ${state.largeN}`;
-  els.lsWidthRatio.textContent = `${(likelihoodHalfWidth(successes(state.smallN), state.smallN - successes(state.smallN)) / likelihoodHalfWidth(successes(state.largeN), state.largeN - successes(state.largeN))).toFixed(1)}倍`;
+  els.lsWidthRatio.textContent = `${(likelihoodHalfWidth(successes(state.smallN), state.smallN - successes(state.smallN)) / likelihoodHalfWidth(successes(state.largeN), state.largeN - successes(state.largeN))).toFixed(1)}${text(localize('倍', "倍", "倍"), '×')}`;
   if (els.lsGuideText) {
-    els.lsGuideText.textContent =
-      `ケースAは ${successes(state.smallN)}/${state.smallN}（${pct(successes(state.smallN) / state.smallN)}）、ケースBは ${successes(state.largeN)}/${state.largeN}（${pct(successes(state.largeN) / state.largeN)}）。`;
+    els.lsGuideText.textContent = text(
+      `${localize("ケースAは ", "情形 A 为 ", "情形 A 為 ")}${successes(state.smallN)}/${state.smallN}（${pct(successes(state.smallN) / state.smallN)}${localize("）、ケースBは ", "），情形 B 为 ", "），情形 B 為 ")}${successes(state.largeN)}/${state.largeN}（${pct(successes(state.largeN) / state.largeN)}）。`,
+      `Case A is ${successes(state.smallN)}/${state.smallN} (${pct(successes(state.smallN) / state.smallN)}); Case B is ${successes(state.largeN)}/${state.largeN} (${pct(successes(state.largeN) / state.largeN)}).`);
   }
 }
 
@@ -98,14 +101,14 @@ function draw(viewState = visualState) {
   if (!mobile) {
     ctx.fillStyle = tc.text;
     ctx.font = `bold 13px ${jpFont}`;
-    ctx.fillText('近い割合で観測数を比較', left, top + 2);
+    ctx.fillText(text(localize('近い割合で観測数を比較', "比例相近时比较观测次数", "比例相近時比較觀測次數"), 'Compare sample sizes at similar rates'), left, top + 2);
     ctx.fillStyle = tc.dim;
     ctx.font = `10px ${jpFont}`;
-    ctx.fillText('指定割合', Math.min(xRate + 5, right - 54), top + 18);
+    ctx.fillText(text(localize('指定割合', "指定比例", "指定比例"), 'Target rate'), Math.min(xRate + 5, right - 54), top + 18);
   }
   ctx.fillStyle = tc.dim;
   ctx.font = `${mobile ? 10 : 12}px ${jpFont}`;
-  ctx.fillText('成功率', right - 42, bottom - 8);
+  ctx.fillText(text(localize('成功率', "成功率", "成功率"), 'Success rate'), right - (mobile ? 64 : 80), bottom - 8);
   ctx.fillText('0', left, bottom + 14);
   ctx.textAlign = 'right';
   ctx.fillText('1', right, bottom + 14);

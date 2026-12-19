@@ -1,3 +1,4 @@
+import { localize } from '../../../js/modules/localize.js';
 import { drawGroupPlot, renderGroupTable } from '../ui/group-plot.js';
 import {
   $, debouncedResize, throttledDraw
@@ -6,6 +7,7 @@ import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.
 import {
   clampRate, poolingStrengthFromSpread, weightedRate, withPooledMeans
 } from '../math/pooling.js';
+import { text } from '../i18n.js';
 
 const els = {};
 const state = {
@@ -68,11 +70,13 @@ function syncOutputs() {
   const summary = hierarchicalSummary();
   renderGroupTable(summary.groups, summary.globalMean, summary.poolingStrength);
   els.hbGlobalMean.textContent = pct(summary.globalMean, 1);
-  els.hbPoolingStrength.textContent = `${Math.round(summary.poolingStrength)}件分`;
+  els.hbPoolingStrength.textContent = text(`${Math.round(summary.poolingStrength)}${localize("件分", "条观测", "筆觀測")}`,
+    `${Math.round(summary.poolingStrength)} trials`);
   els.hbSmallGroupPull.textContent = `${(summary.smallGroupPull * 100).toFixed(1)}pt`;
   if (els.hbGuideText) {
-    els.hbGuideText.textContent =
-      `全体の中心は ${pct(summary.globalMean, 1)}。グループ間の違いが ${fixed(state.spread, 2)} のとき、共有の強さは約 ${Math.round(summary.poolingStrength)} 件分として読める。`;
+    els.hbGuideText.textContent = text(
+      `${localize("全体の中心は ", "总体中心为 ", "整體中心為 ")}${pct(summary.globalMean, 1)}${localize("。グループ間の違いが ", "。组间差异为 ", "。組間差異為 ")}${fixed(state.spread, 2)}${localize(" のとき、共有の強さは約 ", " 时，共享信息的强度约相当于 ", " 時，共享資訊的強度約相當於 ")}${Math.round(summary.poolingStrength)}${localize(" 件分として読める。", " 条观测。", " 筆觀測。")}`,
+      `The shared center is ${pct(summary.globalMean, 1)}. At between-group spread ${fixed(state.spread, 2)}, sharing strength is equivalent to about ${Math.round(summary.poolingStrength)} trials in this illustration.`);
   }
 }
 

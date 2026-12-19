@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: chitest shared helpers (split from chitest.js)
 import { $, chi2PDF, neonLine, neonFill, withAlpha, makeAxisMap } from '../utils.js';
 
@@ -47,7 +48,7 @@ export function drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, re
   const rp = { x: midX + 10, y: 20, w: w - midX - 20, h: h - 50 };
 
   ctx.fillStyle = tc.text; ctx.font = 'bold 11px "Courier New"';
-  ctx.fillText('χ² ' + (isEn() ? '(df=' + df + ')' : '分布 (df=' + df + ')'), rp.x, 14);
+  ctx.fillText('χ² ' + (isEn() ? '(df=' + df + ')' : localize('分布 (df=', "分布（df=", "分配（df=") + df + ')'), rp.x, 14);
 
   const xMax = Math.max(df * 3 + 2, critVal * 1.8, chiSq * 1.5, 8);
 
@@ -89,7 +90,7 @@ export function drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, re
   ctx.fillStyle = tc.magenta;
   ctx.fillText('α=' + alpha.toFixed(2), xToPx(critVal) + 3, rp.y + 24);
   ctx.fillStyle = withAlpha(tc.magenta, .8); ctx.font = 'bold 9px "Courier New"';
-  const rejText = isEn() ? 'Reject H₀' : '棄却域';
+  const rejText = isEn() ? 'Reject H₀' : localize('棄却域', "拒绝域", "拒絕域");
   ctx.fillText(rejText, Math.min(xToPx(critVal) + 40, rp.x + rp.w - 60), rp.y + 38);
 
   const statColor = reject ? tc.magenta : tc.green;
@@ -132,7 +133,7 @@ export function updateInfo(chiSq, df, pval, reject, alpha, isEn, prefix){
   if(elResult){
     elResult.textContent = isEn()
       ? (reject ? 'Reject H₀' : 'Fail to reject H₀')
-      : (reject ? 'H₀ 棄却' : 'H₀ 採択');
+      : (reject ? localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀") : localize('H₀ 採択', "不拒绝 H₀", "不拒絕 H₀"));
     elResult.style.color = reject ? 'var(--magenta)' : 'var(--cyan)';
   }
 }

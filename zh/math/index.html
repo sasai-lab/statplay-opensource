@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MathPlay — 动手学统计背后的数学</title>
+<meta content="在同一张曲面上观察两个方向的斜率，弄懂偏导数与统计学的关系。" name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/css/math-lab.css" rel="stylesheet"/>
+<script src="/js/modules/site-shell.js" type="module"></script>
+<script src="/js/modules/mathplay-preview.js" type="module"></script>
+<!-- experience-meta:start -->
+<link href="https://statplay.sasailab.com/zh/math/" rel="canonical"/>
+<link href="https://statplay.sasailab.com/math/" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/math/" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/math/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="MathPlay — 动手学统计背后的数学" property="og:title"/>
+<meta content="在同一张曲面上观察两个方向的斜率，弄懂偏导数与统计学的关系。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/math/" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="MathPlay — 动手学统计背后的数学" name="twitter:title"/>
+<meta content="在同一张曲面上观察两个方向的斜率，弄懂偏导数与统计学的关系。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "MathPlay — 动手学统计背后的数学",
+      "description": "在同一张曲面上观察两个方向的斜率，弄懂偏导数与统计学的关系。",
+      "url": "https://statplay.sasailab.com/zh/math/",
+      "inLanguage": "zh-Hans",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Interactive visualization",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MathPlay",
+          "item": "https://statplay.sasailab.com/zh/math/"
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- experience-meta:end -->
+<link href="https://statplay.sasailab.com/zh/math/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/math/" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page mathplay-home-page mathplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="/zh/math/#main-content"> StatPlay</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a aria-current="page" class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/math/" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/math/" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/math/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<!-- math-local:start --><div aria-label="MathPlay 实验" class="mp-local-nav" role="navigation"><a aria-current="page" href="/zh/math/">MathPlay</a><a href="/zh/math/partial-derivative.html">01 偏导数</a></div><!-- math-local:end -->
+<main class="mp-home" id="main-content">
+<section aria-labelledby="mp-title" class="mp-hero">
+<div class="mp-intro">
+<p class="mp-eyebrow">SASAI LAB / 互动数学</p>
+<h1 id="mp-title">MATH<span>播放</span></h1>
+<p class="mp-tagline">在看公式之前，<br/>先让图动起来。</p>
+<p class="mp-lead">读到“求偏导数，令其等于 0”时，你知道这一步在图上找的是什么吗？</p>
+<div class="mp-actions">
+<a class="mp-primary" href="/zh/math/partial-derivative.html">01 试试偏导数 <span aria-hidden="true">→</span></a>
+<a class="mp-text-link" href="/zh/math/#lab-index">查看实验 ↓</a>
+</div>
+<p class="mp-sister-note"><a href="/zh/">StatPlay</a> 动手看懂图形，再回到教材中的公式。</p>
+</div>
+<div aria-labelledby="mp-demo-title" class="mp-demo">
+<div class="mp-demo-head"><span class="mp-eyebrow">动手试试 / 拖动曲面上的点</span><span class="mp-live">动手试试</span></div>
+<h2 id="mp-demo-title">同一个点，为什么有两个斜率？</h2>
+<p>该曲面的高度由 f(x, y) = x² + xy + y²决定。通过颜色区分了仅随x变化的坡道，以及仅随y变化的坡道。</p>
+<canvas aria-busy="true" aria-describedby="mp-demo-summary" aria-label="曲面上的点 P 及沿 x、y 方向的两条切线" id="mathplayPreview" role="img"></canvas>
+<div class="mp-controls">
+<label for="mp-x">点 P 的 x 坐标 <input id="mp-x" max="1.5" min="-1.5" step="0.05" type="range" value="1"/><output for="mp-x" id="mp-x-value">1.00</output></label>
+<label for="mp-y">点 P 的 y 坐标 <input id="mp-y" max="1.5" min="-1.5" step="0.05" type="range" value="-1"/><output for="mp-y" id="mp-y-value">−1.00</output></label>
+</div>
+<p aria-live="polite" class="mp-readout" id="mp-demo-summary"><span id="mp-demo-summary-lead">点 P(1.00, −1.00) 在 x 方向上的倾斜度 </span><strong class="mp-x" id="mp-fx">+1.00</strong>沿 y 方向的斜率 <strong class="mp-y" id="mp-fy">−1.00</strong>。</p>
+<p class="mp-demo-note">如果只移动其中一方，另一方也会随之改变。为什么会这样，可以通过实验室的切入点来探究。</p>
+</div>
+</section>
+<section aria-labelledby="mp-labs-title" class="mp-labs" id="lab-index">
+<div class="mp-section-head">
+<p class="mp-eyebrow">EXPLORE / MATH LAB 01</p>
+<h2 id="mp-labs-title">从偏导数到回归直线。</h2>
+<p>从一个实验开始。在同一个曲面上，一步步看看教材中的公式对应什么图形。</p>
+</div>
+<a class="mp-lab-card" href="/zh/math/partial-derivative.html">
+<span class="mp-card-top"><span>实验 01</span><span>偏导数・梯度・最小二乘法</span><span aria-hidden="true">↗</span></span>
+<strong>“求偏导数并令其等于0”是在找哪里？</strong>
+<span>从一条切线到两条斜坡。最后会看到，残差的平方和达到最小点，两个偏导数同时为零。</span>
+<span class="mp-card-model">偏导数 × 最小二乘法</span>
+</a>
+<div class="mp-connections">
+<h3>// 在StatPlay中相关的主题</h3>
+<p><a href="/zh/topics/reg.html">一元线性回归</a>那么，可以根据数据移动直线。<a href="/zh/topics/mreg.html">多元线性回归</a>那么，可以观察当其他变量保持一致时，系数的变化情况。</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</br></div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,8 +1,10 @@
+import { localize } from './localize.js';
 // StatPlay — module: Birthday Paradox interactive column
 import { TAU, themeColors, resizeCanvas, throttledDraw, debouncedResize } from '../utils.js';
 import { initShare } from './share.js';
+import { initUrlParams } from './urlParams.js';
 
-const ja = () => document.documentElement.lang === 'ja';
+const ja = () => document.documentElement.lang !== 'en';
 const lt = () => document.body.classList.contains('theme-light');
 
 
@@ -89,12 +91,12 @@ export function initBirthday() {
         const diff = Math.abs(guess - 23);
         if (diff <= 3) {
           msgEl.innerHTML = ja()
-            ? '<b style="color:var(--green)">すごい！ほぼ正解。</b>正解は <b style="color:var(--cyan)">23人</b>。'
+            ? localize('<b style="color:var(--green)">すごい！ほぼ正解。</b>正解は <b style="color:var(--cyan)">23人</b>。', "<b style=\"color:var(--green)\">猜得很准！</b>答案是 <b style=\"color:var(--cyan)\">23 人</b>。", "<b style=\"color:var(--green)\">猜得很準！</b>答案是 <b style=\"color:var(--cyan)\">23 人</b>。")
             : '<b style="color:var(--green)">Impressive!</b> The answer is <b style="color:var(--cyan)">23</b>.';
         } else {
           msgEl.innerHTML = ja()
-            ? 'あなたの予想：<b style="color:var(--cyan)">' + guess + '人</b>。正解は <b style="color:var(--cyan)">23人</b>。' +
-              (guess > 23 ? 'ほとんどの人が多く見積もる。それが「パラドックス」の正体だ。' : '少なく見積もるのは珍しい！')
+            ? localize('あなたの予想：<b style="color:var(--cyan)">', "你猜的是 <b style=\"color:var(--cyan)\">", "你猜的是 <b style=\"color:var(--cyan)\">") + guess + localize('人</b>。正解は <b style="color:var(--cyan)">23人</b>。', " 人</b>。答案是 <b style=\"color:var(--cyan)\">23 人</b>。", " 人</b>。答案是 <b style=\"color:var(--cyan)\">23 人</b>。") +
+              (guess > 23 ? localize('ほとんどの人が多く見積もる。それが「パラドックス」の正体だ。', "大多数人都会猜得太多。这正是“悖论”有趣的地方。", "大多數人都會猜得太多。這正是“悖論”有趣的地方。") : localize('少なく見積もるのは珍しい！', "很少有人会猜得这么少！", "很少有人會猜得這麼少！"))
             : 'Your guess: <b style="color:var(--cyan)">' + guess + '</b>. Answer: <b style="color:var(--cyan)">23</b>. ' +
               (guess > 23 ? 'Most people overestimate. That\'s the "paradox."' : 'Underestimating is rare!');
         }
@@ -159,7 +161,7 @@ export function initBirthday() {
           matched = true;
           if (autoId) { clearInterval(autoId); autoId = null; }
           statusEl.textContent = ja()
-            ? `${birthdays.length}人目で一致！`
+            ? `${birthdays.length}${localize("人目で一致！", " 人时生日相同！", " 人時生日相同！")}`
             : `Match at person ${birthdays.length}!`;
           statusEl.style.color = 'var(--magenta)';
         }
@@ -170,7 +172,7 @@ export function initBirthday() {
         matched = false;
         if (autoId) { clearInterval(autoId); autoId = null; }
         countEl.textContent = '0';
-        statusEl.textContent = ja() ? 'スクロールで自動スタート' : 'Auto-starts on scroll';
+        statusEl.textContent = ja() ? localize('スクロールで自動スタート', "滚动到此处自动开始", "滾動到此處自動開始") : 'Auto-starts on scroll';
         statusEl.style.color = 'var(--dim)';
         drawCal();
       }
@@ -206,7 +208,7 @@ export function initBirthday() {
     const pairCountEl = document.getElementById('pairCount');
     if (canvas && slider) {
       const CANVAS_H = 400;
-      let autoAnimated = false;
+      let autoAnimated = new URLSearchParams(location.search).has(slider.id);
 
       function draw() {
         const { ctx, w, h } = setupCanvas(canvas, CANVAS_H);
@@ -297,7 +299,7 @@ export function initBirthday() {
       const MAX_N = 50;
       const CANVAS_H = 380;
       const pad = { l: 50, r: 20, t: 20, b: 40 };
-      let autoAnimated = false;
+      let autoAnimated = new URLSearchParams(location.search).has(slider.id);
 
       function draw() {
         const { ctx, w, h } = setupCanvas(canvas, CANVAS_H);
@@ -309,9 +311,9 @@ export function initBirthday() {
         probEl.textContent = (prob * 100).toFixed(2);
 
         if (prob > 0.995) {
-          oddsEl.textContent = ja() ? 'ほぼ確実' : 'Nearly certain';
+          oddsEl.textContent = ja() ? localize('ほぼ確実', "几乎必然", "幾乎必然") : 'Nearly certain';
         } else if (prob < 0.005) {
-          oddsEl.textContent = ja() ? 'ほぼ0' : '≈ 0';
+          oddsEl.textContent = ja() ? localize('ほぼ0', "接近 0", "接近 0") : '≈ 0';
         } else {
           oddsEl.textContent = (prob * 100).toFixed(1) + '%';
         }
@@ -336,7 +338,7 @@ export function initBirthday() {
           ctx.textAlign = 'center';
           ctx.fillText(x, px, h - pad.b + 16);
         }
-        ctx.fillText(ja() ? '人数 n' : 'People n', pad.l + gw / 2, h - 4);
+        ctx.fillText(ja() ? localize('人数 n', "人数 n", "人數 n") : 'People n', pad.l + gw / 2, h - 4);
 
         // fill area
         ctx.save();
@@ -492,7 +494,7 @@ export function initBirthday() {
         for (let x = 5; x <= 70; x += 5) {
           ctx.fillText(x, hp.l + (x - 1) * barW + barW / 2, h - hp.b + 14);
         }
-        ctx.fillText(ja() ? '初めて被った人数' : 'First match at n', hp.l + gw / 2, h - 2);
+        ctx.fillText(ja() ? localize('初めて被った人数', "首次出现相同生日时的人数", "首次出現相同生日時的人數") : 'First match at n', hp.l + gw / 2, h - 2);
       }
 
       function runSim() {
@@ -557,6 +559,7 @@ export function initBirthday() {
 }
 
 initBirthday();
+initUrlParams();
 // Wire share buttons (💾 / 🔗 / 𝕏 / 📤) through the canonical share.js
 // pipeline so all column / topic pages share one implementation. Image
 // download produces a framed PNG with date watermark; URL-copy captures

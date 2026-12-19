@@ -202,23 +202,11 @@
 
 
 
-<div class="story-bridge">Normal distribution basics down. Now for <b>statistical inference</b>. What shape does the <i>average</i> of many samples take? Here comes <span class="next">the Central Limit Theorem</span>: whatever you start with — dice, Poisson, anything — the <b>average</b> is pulled toward that same normal curve.</div>
+<div class="story-bridge">Take five draws from a right-skewed population. Where will their mean land?</div>
 
 
 
-<p class="sec-desc">
-
-<b>A fact worth pausing on</b> — no matter how skewed the base distribution is,
-
-    if you take <code>n</code> samples and average, then repeat, the <b>distribution of those averages</b>
-
-    converges on its own to <b>a bell (normal)</b>.<br/>
-
-    The lab below shows <b>left = the raw skewed source</b> side-by-side with <b>right = the sample-mean distribution</b>,
-
-    so you can watch the bell emerge. Crank <code>n</code> up and the bell tightens (<span class="term-gloss" title="Standard Error: how much the sample mean varies. Population σ divided by √sample size">SE</span> = σ/√n).
-
-  </p>
+<p class="sec-desc">Follow one group of purple draws into a single cyan mean, then watch the means build a distribution. For independent draws from these populations, larger groups give sample means a smaller standard error, σ/√n.</p>
 
 
 
@@ -267,16 +255,16 @@
 <h3>// Formula used here</h3>
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"></div>
 <p><b>What this says in plain English</b><br/>
-• "Take the average of n test scores, subtract the true mean, divide by the standard error — and no matter what the original scores' distribution looks like, as n grows, this ratio follows a standard normal distribution"</p>
+• "Take the average of n test scores, subtract the true mean, divide by the standard error — and for independent draws from the same distribution with finite positive variance, as n grows, this ratio follows a standard normal distribution"</p>
 <p><b>Each part</b><br/>
 • X̄ₙ − μ: the gap between the sample mean and the true mean — raw units make this hard to interpret<br/>
 • ÷ σ/√n: standardize the gap by the standard error (SE) → converts to "how many SEs off"<br/>
 • →d N(0,1): as n → ∞, this quantity's distribution converges to the standard normal</p>
 <p><b>Why this unlocks confidence intervals and hypothesis tests</b><br/>
 • Thanks to the Central Limit Theorem, we can say "X̄ is approximately N(μ, σ²/n)"<br/>
-• The confidence interval X̄ ± 1.96·σ/√n works because the Central Limit Theorem guarantees ±1.96σ covers 95%<br/>
+• For independent observations, SE = σ/√n. With a normal population and known σ, X̄ ± 1.96 SE covers μ about 95% of the time. For other populations this uses a normal approximation<br/>
 • The test statistic z = (X̄−μ₀)/(σ/√n) can be judged against the N(0,1) table — again, thanks to the Central Limit Theorem<br/>
-• In short, the Central Limit Theorem is "the reason normal-distribution tools work on everything"</p>
+• In short, the Central Limit Theorem is "why a normal approximation can describe sample means"</p>
 </div>
 
 <div class="detail-section">
@@ -392,7 +380,7 @@
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
 
-<span>All code, design, and content of this site are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use is prohibited.</span>
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
 </span>
 </div>
 

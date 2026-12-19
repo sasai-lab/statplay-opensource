@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="自由绘制散点图，感受相关系数 r 在 -1 到 +1 之间的变化。通过四个象限的颜色划分，就能理解公式的含义。以 Anscombe的例子为例，就能体会到“仅凭数字是无法理解的”这一道理。" name="description"/>
+<meta content="相关系数、皮尔逊、散点图、协方差、安斯康姆、R²" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>相关系数 — 从散点图看懂 r — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/corr.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/corr.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/corr.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/corr.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="相关系数 — 从散点图看懂 r" property="og:title"/>
+<meta content="自由绘制散点图，感受相关系数 r 在 -1 到 +1 之间的变化。通过四个象限的颜色划分，就能理解公式的含义。以 Anscombe的例子为例，就能体会到“仅凭数字是无法理解的”这一道理。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/corr.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 相关系数" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="相关系数 — 从散点图看懂 r" name="twitter:title"/>
+<meta content="自由绘制散点图，感受相关系数 r 在 -1 到 +1 之间的变化。通过四个象限的颜色划分，就能理解公式的含义。以 Anscombe的例子为例，就能体会到“仅凭数字是无法理解的”这一道理。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 相关系数" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "相关系数 — 从散点图看懂 r",
+      "description": "自由绘制散点图，感受相关系数 r 在 -1 到 +1 之间的变化。通过四个象限的颜色划分，就能理解公式的含义。以 Anscombe的例子为例，就能体会到“仅凭数字是无法理解的”这一道理。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "相关系数",
+        "共方差",
+        "R²",
+        "安斯库姆四重奏"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/corr.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-modeling"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "相关系数"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/corr.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/corr.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a aria-current="page" href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/corr.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/corr.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/corr.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">相关系数 — 从散点图看懂 r</a></h1>
+<p class="topic-lead">安斯科姆的4组数据虽然呈现完全不同的散点图，但相关系数却相同。这就是“仅凭相关系数无法看清的世界”能够一目了然的例子。</p>
+<section class="reveal in" id="corr">
+<div class="sec-tag">M.00 / CORRELATION</div>
+<h2 class="sec-title">相关系数 <span class="sec-sub">— 测量两个变量的“关联”程度</span></h2>
+<div class="story-bridge">卡方检验能分析两个分类变量之间的关系。身高与体重、学习时间与考试成绩都是<b>连续变量</b>，它们之间的线性关系又该怎样衡量？ <span class="next">相关系数 r</span> 把这种关系的方向和强弱浓缩成 <b>−1 〜 +1</b> 之间的一个数。</div>
+<p class="sec-desc">
+    衡量两个变量如何一起变化，可以看<b>相关系数 r</b>+1时，存在完全的正向直线关系；-1时，存在完全的负向直线关系；0时，则不存在直线关系。画布<b>点击</b>于是点数会增加，r值会实时变化。黄色的虚线就是平均线，会分成四个象限——<b>绿色象限</b>点数越多，正相关性越强。<b>赤色象限</b>相关性越强，负值就越大。这种颜色分类，实际上就是公式 Σ(x−x̄)(y−ȳ) 中的“符号调整”过程。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 体验相关系数</b>
+<ol>
+<li><b>步骤 1：</b> 当r = 0.80时，会生成向右上方向的带形图案。<b>绿色象限</b>分数集中在某一点上。</li>
+<li><b>步骤 2：</b> 将r改为−0.60，然后选择“生成”→ 右下倾斜。<b>赤色象限</b>得分较多。</li>
+<li><b>步骤 3：</b> 当r=0.00时，数据“生成”后几乎均匀分布在四象限中。不是带状分布，而是“云状”分布。</li>
+<li><b>步骤 4：</b> 清理干净，<b>U型</b>用手放置点 → r ≈ 0，显然存在关联！<br/>→ r只能理解“线性关系”。请前往第2个面板。</li>
+</ol>
+</div>
+<!-- @panel:corr_main -->
+<div class="panel" data-autorun="corrGen">
+<div class="controls">
+<div class="ctrl">
+<label><span>目标 r</span>
+          = <span class="val" id="corrTargetR">0.80</span>
+</label>
+<input aria-label="目标相关系数 r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
+</div>
+<div class="ctrl">
+<label><span>点数 n</span>
+          = <span class="val" id="corrTargetN">50</span>
+</label>
+<input aria-label="点数 n" id="corrN" max="200" min="10" step="1" type="range" value="50"/>
+</div>
+<button class="btn" id="corrGen"><span>▶ 生成</span></button>
+<button class="btn magenta" id="corrClear"><span>↺ 重置</span></button>
+<button class="btn" disabled="" id="corrUndo" type="button"><span>撤销上一个点</span></button>
+<span class="click-hint"><span>↑ 点击画布即可添加点。</span></span>
+</div>
+<canvas aria-busy="true" aria-label="散点图与相关系数。点击即可添加点，观察相关系数r的变化。" class="canvas-crosshair" height="320" id="corrCanvas"></canvas>
+<div class="info">
+<div>n<strong id="corrNval">0</strong></div>
+<div><span>相关系数 r</span><strong id="corrRval">—</strong><output id="corrChange"></output></div>
+<div>R²<strong id="corrR2val">—</strong></div>
+<div><span>共方差 Cov</span><strong id="corrCov">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相关系数"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:corr_detail_formula -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><msqrt><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}</annotation></semantics></math></div>
+<p><b>分子分解——四象限的含义</b><br/>
+・(xᵢ − x̄)：各点的x值与平均值相差多少。<br/>
+・(yᵢ − ȳ)：各点的 y 值与平均值的偏差程度<br/>
+・相乘：如果向同一方向偏移，则……<b>正</b>（绿色象限），若反向则<b>负</b>（红色象限）<br/>
+・总计：正贡献与负贡献<b>拔河</b>如果为正，则 r &gt; 0；如果为负，则 r &lt; 0。</p>
+<p><b>分母的作用</b><br/>
+・将 x 和 y 的标准差分别除以该值，然后进行归一化，使得 -1 ≤ r ≤ 1。<br/>
+・不依赖于单位（无论是厘米还是英寸，都会产生相同的r）</p>
+<div class="formula" data-tex="R^2 = r^2"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2 = r^2</annotation></semantics></math></div>
+<p><b>R² 的含义</b><br/>
+・“y的变化中，可以用与x的线性关系来解释的比例”<br/>
+・R² = 0.64 → y的离散程度的64%可以通过x来解释<br/>
+・剩余的36%则由其他因素或随机离散程度导致</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 揭示数字背后的真相</b>
+<ol>
+<li><b>步骤 1：</b> 观看动画。点按顺序出现，但模式却完全不同……</li>
+<li><b>步骤 2：</b> 确认各情节的 r ≈ 0.816。几乎都一致！</li>
+<li><b>步骤 3：</b> 出现回归直线 → 直线部分也大致相同。但 II 是曲线，III 是异常值，IV 则由一个点主导。</li>
+<li><b>步骤 4：</b> 可以在“再生”中反复查看。有些内容仅用数字无法显示出来。</li>
+</ol>
+</div>
+<!-- @panel:corr_anscombe -->
+<div class="panel" data-autorun="anscombeReplay">
+<h3 class="cy-head cy-head--compact"><span>▶ r 的陷阱 — 安斯库姆四重奏</span></h3>
+<div class="controls controls--tight">
+<button class="btn" id="anscombeReplay"><span>▶ 播放</span></button>
+</div>
+<canvas aria-busy="true" aria-label="安斯科姆的4个例子。表明即使相关系数相同，模式也截然不同。" class="canvas-block" height="360" id="anscombeCanvas"></canvas>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="安斯库姆四重奏"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:corr_text -->
+<div class="detail-section">
+<h3>// 安斯库姆四重奏说明什么？</h3>
+<p>1973年，统计学家弗朗西斯·安斯科姆创建了这个数据集，旨在证明“相同的汇总统计指标，其数据形态可能截然不同”。</p>
+<ul>
+<li><b>I</b>理想的直线关系。r 能够正常地发挥作用。</li>
+<li><b>II</b>：一种二次函数式的关系。由于只能看到“作为直线的关联”，因此无法把握曲线特征。</li>
+<li><b>III</b>一个异常值导致了 r 的下降。对这种异常值来说，系统非常脆弱。</li>
+<li><b>IV</b>x仅偏离1点，而这一1点就构成了r的“构成”。杠杆率很高。</li>
+</ul>
+<p><b>教训</b>：计算 r 或回归方程<b>之前</b>必须绘制散点图。这是统计分析的基本原则。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“相关性高 = 存在因果关系”</b>
+<p>冰块的销量与溺水事故之间存在较强的正相关关系。不过，冰块并非导致人们溺水的原因。共同的因素——“气温”——才是驱动这两种现象的要素（混杂因素）。这种相关性只能说“两者相互关联”，而不能说“原因导致结果”。</p>
+</div>
+<div class="misc-item">
+<b>❌“r = 0时则无关紧要”</b>
+<p>U型数据即使在r ≈ 0的情况下也存在较强的关联。r仅仅用于衡量“线性关联的强度”，而非线性关系则被忽视了。在第四步中已经有过相关体验。</p>
+</div>
+<div class="misc-item">
+<b>❌“只要看到 r 的值就足够了”</b>
+<p>正如安斯康姆的例子所表明的，即使 r 相同，数据的结构也可能截然不同。“首先绘制散点图”是统计分析的基本原则。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在相关系数方面，一些固定的模式会反复出现。</p>
+<ul>
+<li><b>r的组装形式</b>：Σ(xᵢ−x̄)(yᵢ−ȳ) / √{Σ(xᵢ−x̄)² · Σ(yᵢ−ȳ)²}。这种表达方式“以各变量的几何平均值来除以共变量”，与上面的散点图的斜率相呼应而变动。</li>
+<li><b>r与R²的对应关系</b>当R² = 0.49时，r = ±0.7。符号与散点图的斜率方向一致。</li>
+<li><b>无相关性的检验形式</b>：t = r√(n−2) / √(1−r²)，df = n−2。符合“r 越大、n 越大，t 也越大的”这一规律。</li>
+<li><b>协方差与相关系数的关系</b>：r = Cov(X,Y) / (s<sub>x</sub>·s<sub>y</sub>）。将各协方差除以相应的标准差后，就会出现没有单位的情况。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/reg.html">一元线性回归</a> — 将相关系数 r 与回归系数 β₁ 联系为 r = β₁(s_x/s_y)，从另一个角度来看同一关系。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 无相关性的检验以 t = r√(n−2)/√(1−r²)的形式落在 t 分布上，进而可以进行相关性的检验判定。</li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 解释变量之间的相关性，与一元回归的β₁和多元回归的β₁产生差异，对相关性的理解便成为理解混淆的桥梁。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 将“r = 0”纳入假设检验的框架中进行判断，以相关系数为检验工具来使用。</li>
+<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 将相关性和回归模型应用于实际数据，从数据分析中解读变量之间的关联如何影响模型运行。</li>
+<li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能实现的事情》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">年收入预测 — 统计学能猜多准？</span>
+<span class="fr-desc">通过年龄、性别、都道府县这3个变量来反映年收入的差异，即多元线性回归分析的故事版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>将关系转化为“预测”。 <span class="story-arrow">▸</span> <a href="/zh/topics/reg.html">M1 一元线性回归分析</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/corr.html">相关系数</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a class="current" href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/anova.html" rel="prev">← 向前</a>
+<a href="/zh/topics/reg.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

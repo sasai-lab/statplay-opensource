@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="以自由度為參數展示不同形態的t分配、用於變異數檢定的χ²分配，以及變異數比的F分配，通過排列展示使其清晰可見。通過滑桿調整自由度，即可一次性瞭解這三種分配之間的關係與差異。" name="description"/>
+<meta content="t分配，卡方分配，F分配，自由度，三大檢定分配，推論統計" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>t、χ² 和 F 分配 — 三種檢定分配有什麼區別？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/dists.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/dists.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/dists.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/dists.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="t、χ² 和 F 分配 — 三種檢定分配有什麼區別？" property="og:title"/>
+<meta content="以自由度為參數展示不同形態的t分配、用於變異數檢定的χ²分配，以及變異數比的F分配，通過排列展示使其清晰可見。通過滑桿調整自由度，即可一次性瞭解這三種分配之間的關係與差異。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/dists.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — t分配・χ²分配・F分配" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="t、χ² 和 F 分配 — 三種檢定分配有什麼區別？" name="twitter:title"/>
+<meta content="以自由度為參數展示不同形態的t分配、用於變異數檢定的χ²分配，以及變異數比的F分配，通過排列展示使其清晰可見。通過滑桿調整自由度，即可一次性瞭解這三種分配之間的關係與差異。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — t分配・χ²分配・F分配" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "t、χ² 和 F 分配 — 三種檢定分配有什麼區別？",
+      "description": "以自由度為參數展示不同形態的t分配、用於變異數檢定的χ²分配，以及變異數比的F分配，通過排列展示使其清晰可見。通過滑桿調整自由度，即可一次性瞭解這三種分配之間的關係與差異。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "t 分配",
+        "χ² 分配",
+        "F 分配",
+        "自由度"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/dists.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "t分配・χ²分配・F分配"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/dists.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/dists.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a aria-current="page" href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/dists.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/dists.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/dists.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">t、χ² 和 F 分配 — 三種檢定分配有什麼區別？</a></h1>
+<p class="topic-lead">t表示平均數，χ²表示變異數，F表示變異數的比值。這些都源自標準常態分配，若改變自由度，就能看到相應的影像。</p>
+<section class="reveal in" id="dists">
+<div class="sec-tag">I.05 / t · χ² · F DISTRIBUTIONS</div>
+<h2 class="sec-title">三種常用的檢定分配 <span class="sec-sub">— t、χ² 和 F 分配是怎麼來的？</span></h2>
+<div class="story-bridge">前面檢定平均數時，假設已知母體標準差 σ。現實中，往往連 <b>σ 也得靠樣本估計</b>。從常態母體獨立抽樣時，用樣本標準差代替 σ，檢定統計量就從標準常態分配變成了<span class="next"> t 分配</span>。要檢定母體變異數，用 <b>χ²</b>；要比較兩個獨立常態母體的變異數，用 <b>F</b>。這三種分配都可以由 <span class="term-gloss" title="N(0,1)：平均數為0、標準差為1的標準常態分配。這是所有常態分配的基準。">N(0,1)</span> 構造出來。關鍵是看<b>哪些量未知</b>，以及要比較什麼。</div>
+<p class="sec-desc">
+<b>t、χ²、F</b> 都可以看作<b>從常態分配推匯出的分配</b>。從樣本中估計變異數時會引入額外的不確定性。這些分配能把它反映在計算中。<br/>
+    簡單地說，
+    <b>t</b>：在不知道母體變異數的情況下進行平均數的檢定（＝實際的平均數檢定幾乎總是如此）。
+    <b>χ²</b>：變異數本身的檢定、獨立性及適合度（分類性）。
+    <b>F</b>：變異數比檢定（變異數分析ANOVA、迴歸整體F檢定）。<br/>
+<span class="text-sub"><span class="term-gloss" title="自由度（df）表示在約束下仍能獨立變化的數值個數。這裡用樣本平均數估計母體平均數後，剩下 n−1 個自由度。自由度越小，t 分配的尾部越厚。">自由度</span> 當改變 df的值時，t在df→∞時趨近於N(0,1)，而χ²／F則隨著df增大而趨近於對稱的貝勒曲線。這背後實際上體現了中央極限定理的作用。</span>
+</p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — t分配</b>
+<ol>
+<li><b>步驟 1：</b> n=<b>3</b> → 自由度為 2。對比兩條曲線，看看 t 分配的尾部比常態分配厚多少。</li>
+<li><b>步驟 2：</b> n=<b>10</b> → 尾部仍比常態分配厚，但兩條曲線已相當接近。</li>
+<li><b>步驟 3：</b> n=<b>31</b> → 幾乎無法與 N(0,1) 區分開來。信賴區間的兩條邊界也幾乎重合。</li>
+</ol>
+<b>信賴區間的體驗</b>
+<ol start="4">
+<li><b>步驟 A：</b> n=5、保持95% → t分配的範圍更大（與常態分配相比顯得更為寬泛）。</li>
+<li><b>步驟 B：</b> 設為n=50 → 在任何信賴水準下都幾乎一致。大樣本的優勢。</li>
+<li><b>步驟 C：</b> 將信賴水準提升至99% → 差異會進一步擴大（小樣本現象更為明顯）。</li>
+</ol>
+</div>
+<!-- @panel:dists_t -->
+<div class="panel" id="dists-t">
+<h3 class="cy-head cy-head--compact">▶ t分配</h3>
+<div class="dist-card">
+<b class="cy">製作方法：</b> t = Z / √(χ²ₖ/k) ， Z~N(0,1)。 <br/>
+<b class="cy">恰好的時機：</b> 母體變異數未知的平均數檢定，迴歸係數的t值。<br/><span class="ctrl-note">例如：在調查30人的班級平均分是否與全國平均水平不同時。</span><br/>
+<b class="cy">特點：</b> t 分配的尾部比常態分配厚，出現極端值的機率更大。df 趨於無窮時，t 分配趨近於 N(0,1)。
+      </div>
+<div class="ctrl ctrl--mb-12"><label><span>樣本數 n = </span><span class="val" id="tNVal">5</span> <span class="ctrl-note">(df = <span id="tdVal">4</span>)</span></label>
+<input aria-label="樣本數 n" id="tN" max="100" min="3" type="range" value="5"/>
+</div>
+<div class="conf-bar">
+<span class="inline-dim"><span>信賴水準：</span></span>
+<label><input name="tConf" type="radio" value="0.10"/> 90%</label>
+<label><input checked="" name="tConf" type="radio" value="0.05"/> 95%</label>
+<label><input name="tConf" type="radio" value="0.01"/> 99%</label>
+</div>
+<div class="drag-hint"><span>↔ 通過左右拖曳圖表來更改 n 值</span></div>
+<canvas aria-busy="true" aria-label="t分配的機率密度函數。改變自由度後，可以觀察到其逐漸接近常態分配的趨勢。" class="canvas-block" height="360" id="tDistCanvas"></canvas>
+<canvas aria-busy="true" aria-label="信賴區間比較" class="canvas-strip" height="56" id="tCICanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>樣本數 n</span> <strong id="tInfoN">5</strong></div>
+<div><span>自由度 df</span> <strong id="tInfoDf">4</strong></div>
+<div><span>信賴水準</span> <strong id="tInfoConf">95%</strong></div>
+<div><span>t 臨界值</span> <strong class="ln-cyan" id="tInfoTCrit">±2.776</strong></div>
+<div><span>z 臨界值</span> <strong class="ln-magenta" id="tInfoZCrit">±1.960</strong></div>
+<div><span>t / z 比</span> <strong id="tInfoRatio">1.416</strong></div>
+</div>
+<p class="dist-caption"><span>當樣本數較少時，用常態分配計算出的信賴區間會過於狹窄。t分配則真實反映了這種不確定性。隨著樣本數n的增加，t分配會逐漸接近常態分配——這一點可以通過這兩個柱狀圖看出。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分配"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — χ²分配</b>
+<ol>
+<li><b>步驟 1：</b> 選「公平骰子」，多按幾次「擲骰子」。各點數出現的機率一樣，為什麼長條圖還是高低不齊？看看 χ² 統計量怎麼變。</li>
+<li><b>步驟 2：</b> 將選擇模式切換為「操縱」，進行嘗試 → 只有第1個值跳出，χ²進入拒絕域。</li>
+<li><b>步驟 3：</b> 增加試驗次數滑桿 → 樣本越多，即使是微小的偏差也能被檢測到（檢定力越高）。</li>
+</ol>
+<b>以分配形式感知</b>
+<ol start="4">
+<li><b>步驟 A：</b> df滑桿<b>1</b>變成那樣 → 向右劇烈扭曲。</li>
+<li><b>步驟 B：</b> df=<b>30</b> → 接近貝爾型。確認平均數為df。</li>
+<li><b>步驟 C：</b> 在觀察與常態近似（紫色虛線）的匹配程度的同時調整df值。</li>
+</ol>
+</div>
+<!-- @panel:dists_chi -->
+<div class="panel" id="dists-chi">
+<h3 class="cy-head cy-head--compact">▶ χ² 分配</h3>
+<div class="dist-card">
+<b class="mg">製作方法：</b> χ²ₖ = Z₁² + Z₂² + ... + Zₖ²（標準k次平方和）。<br/>
+<b class="mg">恰好的時機：</b> 變異數檢定、獨立性/適合度的卡方檢定。<br/><span class="ctrl-note">例如：檢查骰子出現的機率是否均勻，或問卷中「是/否」的回答是否存在偏差。</span><br/>
+<b class="mg">特點：</b> 非負，向右歪斜。平均數 = k，變異數 = 2k。自由度較大，符合正則性。
+      </div>
+<div class="controls controls--gap-8">
+<div class="ctrl"><label><span>投擲次數 n = </span><span class="val" id="chiRollsVal">60</span></label>
+<input aria-label="擲骰次數 n" id="chiRolls" max="300" min="12" type="range" value="60"/>
+</div>
+<div class="ctrl ctrl--narrow">
+<select aria-label="骰子型別" class="select-magenta" id="chiDieType">
+<option data-en="Fair die" data-ja="公平骰子" value="fair">公平骰子</option>
+<option data-en="Loaded (⚅ heavy)" data-ja="不公正的骰子（⚅ 更常出現）" value="loaded">不公正的骰子（⚅ 更常出現）</option>
+</select>
+</div>
+<button class="btn" id="diceRandom"><span>▶ 擲骰子</span></button>
+</div>
+<canvas aria-busy="true" aria-label="骰子點數分配" class="canvas-dice" height="140" id="diceBarCanvas"></canvas>
+<div class="ctrl ctrl--my-12"><label><span>自由度</span> (k) = <span class="val" id="chiVal">5</span></label>
+<input aria-label="自由度 df" id="chiDf" max="30" min="1" type="range" value="5"/>
+</div>
+<div class="drag-hint"><span>↔ 通過左右拖曳圖表來調整 df值</span></div>
+<canvas aria-busy="true" aria-label="卡方分配的機率密度函數。改變自由度，觀察曲線形狀的變化。" class="canvas-block" height="360" id="chiCanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>試驗次數 n</span> <strong id="chiInfoN">60</strong></div>
+<div><span>自由度 df</span> <strong id="chiInfoDf">5</strong></div>
+<div><span>骰子檢定（自由度5）χ²</span> <strong class="ln-magenta" id="chiInfoStat">—</strong></div>
+<div><span>χ² 臨界值</span> <strong id="chiInfoCrit">11.070</strong></div>
+<div><span>p值</span> <strong id="chiInfoP">—</strong></div>
+<div><span>判定</span> <strong id="chiInfoVerdict">—</strong></div>
+</div>
+<p class="dist-caption"><span>卡方分配是衡量「觀察與預期差異大小」的標尺。它用於判斷這種差異屬於偶然現象還是真正的偏差。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="chiCanvas" data-title="χ² 分配"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — F分配</b>
+<ol>
+<li><b>步驟 1：</b> 將A和B的SD設定為相同（例如：10和10）→ F≈1，不會被拒絕。</li>
+<li><b>步驟 2：</b> 僅將B的SD放大（例如：A=5, B=15）→F會變大並進入拒絕域。</li>
+<li><b>步驟 3：</b> 增加n值 → 即使相同的SD差異，p值也會降低（檢定力提升）。</li>
+</ol>
+<b>以分配形式感知</b>
+<ol start="4">
+<li><b>步驟 A：</b> n=<b>6</b> → 尾部很厚，極端值更容易出現。</li>
+<li><b>步驟 B：</b> n=<b>50</b> → 接近貝爾型結構。確認F=1的線。</li>
+<li><b>步驟 C：</b> 交替改變A和B的變異數，從而感受「變異數比」的含義。</li>
+</ol>
+</div>
+<!-- @panel:dists_f -->
+<div class="panel" id="dists-f">
+<h3 class="cy-head cy-head--compact">▶ F 分配</h3>
+<div class="dist-card">
+<b class="ye">製作方法：</b> F = (χ²ₘ/m) / (χ²ₙ/n)（兩個獨立χ²值的比值）。<br/>
+<b class="ye">恰好的時機：</b> 變異數分析、迴歸模型的整體F檢定。<br/><span class="ctrl-note">例如：在檢查3個班級的平均分是否存在差異時（單因素變異數分析）。</span><br/>
+<b class="ye">特點：</b> 非負・右偏。其形態由分子/分母的df值決定。
+      </div>
+<div class="ctrl ctrl--mb-4"><label><span>A組SD = </span><span class="val" id="fSdAVal">8</span></label>
+<input aria-label="A 組標準差" id="fSdA" max="20" min="1" type="range" value="8"/>
+</div>
+<div class="ctrl ctrl--mb-4"><label><span>B組SD = </span><span class="val" id="fSdBVal">15</span></label>
+<input aria-label="B 組標準差" id="fSdB" max="20" min="1" type="range" value="15"/>
+</div>
+<div class="ctrl ctrl--mb-12"><label><span>各組 n = </span><span class="val" id="fGroupNVal">20</span> <span class="ctrl-note">(df₁ = df₂ = <span id="fDfLabel">19</span>)</span></label>
+<input aria-label="每組樣本數 n" id="fGroupN" max="100" min="5" type="range" value="20"/>
+</div>
+<div class="drag-hint"><span>↔ 通過左右拖曳圖表來更改 n 值</span></div>
+<canvas aria-busy="true" aria-label="F 分配的機率密度函數。比較兩組資料的變異數比。" class="canvas-block" height="360" id="fCanvas"></canvas>
+<canvas aria-busy="true" aria-label="比較兩組資料的離散程度" class="canvas-strip" height="56" id="fGroupCanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>A組SD</span> <strong id="fInfoSdA">8</strong></div>
+<div><span>B組SD</span> <strong id="fInfoSdB">15</strong></div>
+<div>df₁, df₂ <strong id="fInfoDf">19, 19</strong></div>
+<div><span>F 統計量</span> <strong class="ln-yellow" id="fInfoF">3.516</strong></div>
+<div><span>F 臨界值</span> <strong id="fInfoFCrit">2.168</strong></div>
+<div><span>p值</span> <strong id="fInfoP">0.005</strong></div>
+</div>
+<p class="dist-caption"><span>F分配用於評估兩個組的「離散程度比例」。變異數分析（ANOVA）也利用這一F統計量來檢定不同組之間的差異。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="fCanvas" data-title="F 分配"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:dists_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="t_k = \frac{Z}{\sqrt{\chi^2_k / k}}\,,\quad \chi^2_k = \sum_{i=1}^{k} Z_i^2\,,\quad F_{m,n} = \frac{\chi^2_m / m}{\chi^2_n / n}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mfrac><mi>Z</mi><msqrt><mrow><msubsup><mi>χ</mi><mi>k</mi><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mi>k</mi></mrow></msqrt></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msubsup><mi>χ</mi><mi>k</mi><mn>2</mn></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msubsup><mi>Z</mi><mi>i</mi><mn>2</mn></msubsup><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>F</mi><mrow><mi>m</mi><mo separator="true">,</mo><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>χ</mi><mi>m</mi><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mi>m</mi></mrow><mrow><msubsup><mi>χ</mi><mi>n</mi><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">t_k = \frac{Z}{\sqrt{\chi^2_k / k}}\,,\quad \chi^2_k = \sum_{i=1}^{k} Z_i^2\,,\quad F_{m,n} = \frac{\chi^2_m / m}{\chi^2_n / n}</annotation></semantics></math></div>
+<p><b>全部都是 N(0,1) 的子女</b><br/>
+・Z、Z₁、Z₂、……均為標準常態分配。以這些為素材，可以構造出三種分配。</p>
+<p><b>χ²分配：將Z的平方相加起來 ← 「離散程度的總和」</b><br/>
+・Z₁² + Z₂² + ... + Zₖ² 滿足χ²(k)的規律。由於是平方和，其值始終為正，且呈向右歪斜的形態。<br/>
+・當 k 變大時，會趨近於左右對稱（即中央極限定理的結論！）</p>
+<p><b>t分配：用「估計的σ」除以Z ← 「不知道σ的常態分配」</b><br/>
+・t = Z / √(χ²/k)。分母中的 χ²/k 可以視為 σ² 的估計值。<br/>
+· k 較小時，估計 σ 的不確定性更大，t 分配的尾部就更厚。<br/>
+· 當 k 趨於無窮時，分母趨近於 1，t 分配也趨近於標準常態分配。</p>
+<p><b>F分配：兩個χ²的比值 ← 「兩個變異數的比值」</b><br/>
+・對「A組的變異數 ÷ B組的變異數」進行檢定<br/>
+・分子和分母的自由度不同，交換後就會得到不同的分配方式 ← 注意</p>
+</div>
+<div class="detail-section">
+<h3>// 自由度 (df) 到底是什麼？</h3>
+<p>這是從「自由度」這一名稱中難以直接理解其含義的術語代表。梳理後可以理解為「可以自由設定數值的資料數量」。</p>
+<p>例如：已知3次測試的平均分為60分。<br/>
+・第1名：70分（自由）<br/>
+・第二人：55分（自由）<br/>
+・第三人：？ → 60×3 − 70 − 55 = 55，自動確定（無限制）<br/>
+→ 雖然只有3個人，但最終能自由決定的人只有2個 → df = n−1 = 2</p>
+<p>自由度較低會如何：<br/>
+· 可用資訊少 → 估計不穩定 → 分配尾部變厚，出現極端值的機率更大。<br/>
+· 自由度為 1 的 t 分配尾部很厚。到 30 時，曲線已經和常態曲線很接近了。<br/>
+・在上面的模擬中，調整 df的值來確認一下。</p>
+<h3>// 什麼時候用哪種分配？</h3>
+<div aria-label="分配表格" class="table-scroll" role="region" tabindex="0">
+<table>
+<tr><th>想做的事情</th><th>你知道σ嗎？</th><th>使用分配</th></tr>
+<tr><td>平均檢定</td><td>知道（罕見）</td><td>z（標準常態）</td></tr>
+<tr><td>平均檢定</td><td>不知道（通常這邊）</td><td>t 分配</td></tr>
+<tr><td>變異數檢定（1群）</td><td>—</td><td>χ² 分配</td></tr>
+<tr><td>變異數比較（2組）</td><td>—</td><td>F 分配</td></tr>
+<tr><td>迴歸係數是否有顯著性？</td><td>—</td><td>t 分配</td></tr>
+<tr><td>整個迴歸模型是否有顯著性？</td><td>—</td><td>F 分配</td></tr>
+<tr><td>分類的契合度與獨立性</td><td>—</td><td>χ² 分配</td></tr>
+</table>
+</div>
+<p class="pattern-companion pattern-companion--mt">確定好使用的分配後<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html">互動式機率分配表</a>將臨界值與圖表一起確認出來</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「t分配與常態分配完全不同」</b>
+<p>從常態母體獨立抽樣時，如果用樣本標準差代替未知的 σ，標準化後的樣本平均數就服從 t 分配。它的尾部更厚，隨著自由度增加，逐漸趨近於 N(0,1)。</p>
+</div>
+<div class="misc-item">
+<b>❌「χ²分配的自由度 = n」</b>
+<p>大多數情況下為 n−1。每次估計平均數時，自由度就會減少1。適合度檢定為 k−1，獨立性檢定為 (r−1)(c−1)。</p>
+</div>
+<div class="misc-item">
+<b>❌「交換F分配的df₁和df₂後，結果仍然相同」</b>
+<p>F分配是非對稱的。如果混淆了分子的自由度與分母的自由度，臨界值就會發生變化，從而導致判斷結果也隨之改變。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>t・χ²・F這三個指標以相互關聯的形式經常出現。</p>
+<ul>
+<li><b>自由度滑動的場景</b>：在1樣本t檢定中，若n=20，則df = n−1 = 19。即「每次對平均數進行估計，自由度就減少1」這一規律就體現在這裡。</li>
+<li><b>t分配的極限形式</b>：當自由度增大時，t分配會與N(0,1)分配重合。在上述模擬中，當移動滑桿時，這種重合過程會以影像的形式呈現出來。</li>
+<li><b>χ²(n−1)的出現方式</b>「(n−1)S²/σ² 服從 χ²(n−1)」這一規律在變異數檢定和信賴區間中反覆出現</li>
+<li><b>三分配的聯絡</b>t² 的分配與 F(1, k) 相同。這三個分配並非相互獨立，而是源自同一個 N(0,1) 分配的家族。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將 t / z / F / χ² 檢定統計量，放在此處排列的分配上進行判定</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 當無法得知σ的值時，CI會從z變為t；t分配的尾部寬度直接決定了信賴區間的寬度。</li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 以F分配作為變異數分析的核心，從其中提取出F = MSB/MSW的臨界值</li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — χ²分配為卡方檢定提供了基礎，改變自由度時，分配形態與檢定方法也會隨之變化</li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 無相關性的檢定以 t = r√(n−2)/√(1−r²)的形式落在 t 分配上，而相關性的檢定則排列於這個家族的分支中</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 當自由度達到∞時，t分配會與標準常態分配重合，家庭的極限值就落在這裡。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 確認檢定中使用的正則近似與t、χ²、F分配的應用差異。</li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 迴歸係數的檢定滿足 t = β̂/SE(β̂)的條件，其值超過 t 分配的上限。家庭也會在迴歸領域露面。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 當中央極限定理將樣本平均數正常處理後，將σ替換為s的那一刻，落點就會變為t分配，家族入口點就落在了這裡。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 在通過多元線性迴歸的檢定中，從F分配中提取出多元線性迴歸整體檢定的臨界值F，以此來判斷整個模型的顯著性。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 在將 t/χ²/F 檢定統計量排列在拒絕域時，第一類和第二類的框架必然會開始運作</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> ——當σ未知時，會轉變為s/√n的形式，比例從z變為t的過程也變得清晰起來。因此，t / χ² / F這一家族之所以佔據重要地位，原因也就顯而易見了。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一種和第二種錯誤以及檢定力，並非分開處理，而是可以在同一個2×2矩陣中同時解決。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>將「偏差」數值化後進行檢定 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/chitest.html">I7 卡方檢定</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/dists.html">三種常用的檢定分配</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a class="current" href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/proptest.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/chitest.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: CORRELATION & SCATTER PLOTS
 import { $, TAU, rng_normal, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize, isEn } from '../utils.js';
 
@@ -8,6 +9,7 @@ export function initCorr(){
   if(!document.getElementById('corrCanvas')) return;
   const canvas=$('corrCanvas');
   canvas.style.cursor='crosshair';
+  canvas.style.touchAction='none';
 
   const pts=[];
 
@@ -24,16 +26,26 @@ export function initCorr(){
   }
   function inBounds(c){return c&&c.nx>=0&&c.nx<=1&&c.ny>=0&&c.ny<=1;}
 
-  let dragging=false;
+  let dragging=false, frame=0;
+  const edits=[];
+  const undo=$('corrUndo');
+  undo.onclick=()=>{
+    const edit=edits.pop();
+    if(edit) pts.length=edit.start;
+    draw();
+  };
 
   canvas.addEventListener('pointerdown',e=>{
+    if(dragging || !e.isPrimary) return;
+    const c=canvasCoord(e);
+    if(!inBounds(c)) return;
     canvas.setPointerCapture(e.pointerId);
     dragging=true;
-    const c=canvasCoord(e);
-    if(inBounds(c)){pts.push({nx:c.nx,ny:c.ny,t:0});animate();}
+    edits.push({start:pts.length, before:$('corrRval').textContent});
+    pts.push({nx:c.nx,ny:c.ny,t:0});animate();
   });
   canvas.addEventListener('pointermove',e=>{
-    if(!dragging) return;
+    if(!dragging || !e.isPrimary) return;
     const c=canvasCoord(e);
     if(inBounds(c)){pts.push({nx:c.nx,ny:c.ny,t:0});animate();}
   });
@@ -42,7 +54,7 @@ export function initCorr(){
 
   // --- Generate correlated data (Cholesky) ---
   btnGen.onclick=()=>{
-    pts.length=0;
+    edits.length=0; pts.length=0;
     const targetR=parseFloat(slR.value);
     const n=parseInt(slN.value,10);
     const xs=[],ys=[];
@@ -63,7 +75,7 @@ export function initCorr(){
     animate();
   };
 
-  btnClear.onclick=()=>{pts.length=0;draw();};
+  btnClear.onclick=()=>{edits.length=0;pts.length=0;draw();};
 
   if(slR) slR.addEventListener('input',()=>{
     const el=$('corrTargetR');
@@ -74,21 +86,16 @@ export function initCorr(){
     if(el) el.textContent=slN.value;
   });
 
-  // URL param restore: re-generate after urlParams.js applies saved slider values
-  const params=new URLSearchParams(location.search);
-  if(params.has('corrR')||params.has('corrN')){
-    setTimeout(()=>{
-      if(slR){const el=$('corrTargetR');if(el)el.textContent=parseFloat(slR.value).toFixed(2);}
-      if(slN){const el=$('corrTargetN');if(el)el.textContent=slN.value;}
-      btnGen.click();
-    },100);
+  function animate(){
+    if(frame) return;
+    function tick(){
+      frame=0;
+      pts.forEach(p=>{p.t=window.__REDUCED_MOTION?1:Math.min(1,p.t+0.08);});
+      draw();
+      if(pts.some(p=>p.t<1)) frame=requestAnimationFrame(tick);
+    }
+    tick();
   }
-
-  function animate(){let f=0;(function loop(){f++;
-    pts.forEach(p=>{p.t=Math.min(1,p.t+0.08);});
-    draw();
-    if(pts.some(p=>p.t<1)&&f<60) requestAnimationFrame(loop);
-  })();}
 
   window.addEventListener('resize',debouncedResize(draw));
 
@@ -102,7 +109,7 @@ export function initCorr(){
     if(pts.length===0){
       ctx.fillStyle=tc.dim;ctx.font='14px "Courier New"';
       ctx.fillText(en?'Click canvas to add points, or press Generate'
-                     :'キャンバスをクリックで点を追加、または生成ボタン',20,30);
+                     :localize('キャンバスをクリックで点を追加、または生成ボタン', "点击画布添加点，或点击“生成”", "點選畫布新增點，或點選“產生”"),20,30);
       updateStats(0,0,0,0);
       return;
     }
@@ -119,8 +126,8 @@ export function initCorr(){
     const mx=sx/n, my=sy/n;
     const varX=sxx/n-mx*mx, varY=syy/n-my*my;
     const covXY=sxy/n-mx*my;
-    const den=Math.sqrt(varX*varY);
-    const r=den===0?0:covXY/den;
+    const den=Math.sqrt(Math.max(0,varX)*Math.max(0,varY));
+    const r=n>1 && varX>Number.EPSILON && varY>Number.EPSILON ? Math.max(-1,Math.min(1,covXY/den)) : NaN;
     const R2=r*r;
 
     // mean pixel positions
@@ -185,11 +192,11 @@ export function initCorr(){
     ctx.fillText('−'+qUL, pad, pad+14);
     ctx.fillText('−'+qLR, pmx+pad, pmy+pad+14);
 
-    // r & R² on canvas
-    ctx.fillStyle=tc.cyan;ctx.font='bold 14px "Courier New"';
-    ctx.fillText('r = '+r.toFixed(3), w-120, 20);
-    ctx.fillStyle=withAlpha(tc.yellow,0.9);ctx.font='bold 12px "Courier New"';
-    ctx.fillText('R² = '+R2.toFixed(3), w-120, 36);
+    if(edits.length){
+      const last=render[render.length-1];
+      ctx.strokeStyle=tc.yellow;ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(last.rx,last.ry,8+5*(1-last.t),0,TAU);ctx.stroke();
+    }
 
     // axis labels near mean lines
     ctx.fillStyle=withAlpha(tc.text,0.4);ctx.font='10px "Courier New"';
@@ -201,13 +208,19 @@ export function initCorr(){
 
   function updateStats(r,R2,n,cov){
     const rEl=$('corrRval'),r2El=$('corrR2val'),nEl=$('corrNval'),covEl=$('corrCov');
-    if(rEl)  rEl.textContent=n>0?r.toFixed(4):'—';
-    if(r2El) r2El.textContent=n>0?R2.toFixed(4):'—';
+    const value=n>1 && Number.isFinite(r)?r.toFixed(4):'—';
+    if(rEl) rEl.textContent=value;
+    undo.disabled=!edits.length;
+    $('corrChange').textContent=edits.length?edits.at(-1).before+' → '+value:'';
+    if(r2El) r2El.textContent=n>1 && Number.isFinite(R2)?R2.toFixed(4):'—';
     if(nEl)  nEl.textContent=n;
     if(covEl) covEl.textContent=n>0?cov.toFixed(4):'—';
   }
 
-  draw();
+  // A shared scatterplot has an explicit request for a sample, even with autoplay off.
+  const query=new URLSearchParams(location.search);
+  if(query.has('corrR') || query.has('corrN')) btnGen.click();
+  else draw();
 }
 
 /* ============================================================
@@ -219,13 +232,13 @@ export function initCorrAnscombe(){
 
   const SETS=[
     {x:[10,8,13,9,11,14,6,4,12,7,5],y:[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68],
-     label:'I',ja:'直線的',en:'Linear'},
+     label:'I',ja:localize('直線的', "线性关系", "線性關係"),en:'Linear'},
     {x:[10,8,13,9,11,14,6,4,12,7,5],y:[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74],
-     label:'II',ja:'曲線的',en:'Curvilinear'},
+     label:'II',ja:localize('曲線的', "曲线关系", "曲線關係"),en:'Curvilinear'},
     {x:[10,8,13,9,11,14,6,4,12,7,5],y:[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73],
-     label:'III',ja:'外れ値 1つ',en:'One outlier'},
+     label:'III',ja:localize('外れ値 1つ', "一个离群点", "一個離群點"),en:'One outlier'},
     {x:[8,8,8,8,8,8,8,19,8,8,8],y:[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89],
-     label:'IV',ja:'1点が支配',en:'High leverage'}
+     label:'IV',ja:localize('1点が支配', "一个点决定走势", "一個點決定走勢"),en:'High leverage'}
   ];
 
   // precompute regression stats
@@ -351,7 +364,7 @@ export function initCorrAnscombe(){
       ctx.fillStyle=withAlpha(tc.yellow,0.45*Math.min(...rFade));ctx.font='10px "Courier New"';
       ctx.fillText(en
         ?'All four: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x'
-        :'4つとも: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x'
+        :localize('4つとも: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x', "四组均有 x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x", "四組均有 x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x")
       ,P.l+4,h-6);
     }
   }

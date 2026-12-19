@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 /* Small MathPlay entrance preview. The full lesson owns the detailed 3D controls. */
 import { surface, partialX, partialY, fmt } from './partial-derivative-model.js';
 import { resizeCanvas, themeColors } from '../utils.js';
@@ -67,7 +68,7 @@ if (canvas) {
     document.getElementById('mp-fy').textContent = signed(partialY(x, y));
     document.getElementById('mp-demo-summary-lead').textContent = english
       ? `At P (${fmt(x)}, ${fmt(y)}), the x-slope is `
-      : `点 P (${fmt(x)}, ${fmt(y)}) では、x 方向の傾き `;
+      : `${localize("点 P (", "点 P (", "點 P (")}${fmt(x)}, ${fmt(y)}${localize(") では、x 方向の傾き ", ") 处沿 x 方向的斜率为 ", ") 處沿 x 方向的斜率為 ")}`;
   }
 
   xInput.addEventListener('input', draw);

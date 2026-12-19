@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通过滑块操作，直观理解双侧/单侧检验、显著性水平α、拒绝域以及p值的概念。还能通过图表快速理解z检验的基本结构。" name="description"/>
+<meta content="假设检验、p值、显著性水平、拒绝域、双尾检验、单尾检验、z检验" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>假设检验 — p值、α、拒绝域的可视化 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/test.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/test.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/test.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/test.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="假设检验 — p值、α、拒绝域的可视化" property="og:title"/>
+<meta content="通过滑块操作，直观理解双侧/单侧检验、显著性水平α、拒绝域以及p值的概念。还能通过图表快速理解z检验的基本结构。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/test.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 假设检验" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="假设检验 — p值、α、拒绝域的可视化" name="twitter:title"/>
+<meta content="通过滑块操作，直观理解双侧/单侧检验、显著性水平α、拒绝域以及p值的概念。还能通过图表快速理解z检验的基本结构。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 假设检验" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "假设检验 — p值、α、拒绝域的可视化",
+      "description": "通过滑块操作，直观理解双侧/单侧检验、显著性水平α、拒绝域以及p值的概念。还能通过图表快速理解z检验的基本结构。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "假设检验",
+        "p值与显著性水平",
+        "拒绝域"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/test.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "假设检验"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/test.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/test.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a aria-current="page" href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/test.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/test.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/test.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">假设检验 — p值、α、拒绝域的可视化</a></h1>
+<p class="topic-lead">检验决定了审判的架构。H₀代表“无罪推定”，拒绝域则代表“有罪判决线”。判决结果取决于z值处于哪一方。</p>
+<section class="reveal in" id="test">
+<div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
+<h2 class="sec-title">假设检验 <span class="sec-sub">— 拒绝还是不拒绝？</span></h2>
+<div class="story-bridge">置信区间用一段范围表示估计的不确定性，<span class="next">假设检验</span>则帮助判断，是否有足够证据拒绝一个假设。<b>如果原假设成立</b>，看到这么极端或更极端的数据有多大可能？概率足够小，就拒绝原假设。同一组数据，<b>问法变了</b>。</div>
+<p class="sec-desc">
+<b>把检验想象成一场庭审</b>，就容易理解了。<br/>
+    「<code>H₀</code>（<span class="term-gloss" title="原假设：即“无效果”“无差异”这种较为简单的假设。首先假设这一假设成立，然后进行检验。">原假设</span>）是“这种药没有效果”（相当于无罪推定）。根据数据算出 <b>检验统计量 z</b> ，如果它落在
+    <b>事先划定的拒绝域</b> ，就相当于判定有罪，也就是 <b>拒绝 H₀</b> 。<br/>
+    分两幅图来看。<b>① z 值与拒绝域的位置（双侧、右侧、左侧）</b>、
+    <b>② 冤罪(α)与疏漏(β)的权衡关系</b>。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> ① 当 z=1.96，α=0.05，双侧检验时，属于拒绝域的边界。p值≈0.05。这就是一个分水岭。<br/><span class="inline-dim">α（显著性水平）＝“若超出此范围则视为非偶然”的基准线。α决定了拒绝域的宽度。</span></li>
+<li><b>步骤 2：</b> 把 z 调到 <b>2.5</b> 进入拒绝域后，p值会变小，属于“有力的证据”。</li>
+<li><b>步骤 3：</b> 将检验类型切换至“右侧” → 即使z=1.96，拒绝域也集中在一侧，p值也减半。</li>
+</ol>
+</div>
+<!-- @panel:test_main -->
+<div class="panel">
+<h3 class="cy-head">▶ ① 基础：z值与拒绝域</h3>
+<div class="controls">
+<div class="ctrl"><label><span>观测 z</span> = <span class="val" id="tZVal">1.96</span></label>
+<input aria-label="观测到的 z 值" id="tZ" max="4" min="-4" step="0.01" type="range" value="1.96"/>
+</div>
+<div class="ctrl"><label>α = <span class="val" id="tAVal">0.05</span></label>
+<input aria-label="显著性水平 α" id="tA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl"><label><span>检验类型</span></label>
+<select aria-label="检验类型" id="tType">
+<option data-en="Two-sided" data-ja="双侧" value="two">双侧</option>
+<option data-en="Right" data-ja="右侧" value="right">右侧</option>
+<option data-en="Left" data-ja="左侧" value="left">左侧</option>
+</select>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="假设检验的可视化。可以交互式地查看检验统计量与拒绝域之间的关系。" height="260" id="testCanvas"></canvas>
+<p class="click-hint"><span>斜线表示拒绝域，涂色表示p值。可以在图上方移动观测值。</span></p>
+<div class="info">
+<div><span>检验统计量 z</span><strong id="tZstat">—</strong></div>
+<div><span>临界值</span><strong id="tCrit">—</strong></div>
+<div><span>p值</span><strong id="tPval">—</strong></div>
+<div><span>判定</span><strong id="tDecision">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="假设检验"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — α・β・检验功效</b>
+<ol>
+<li><b>步骤 1：</b> 效应量δ <b>0</b> H₁ 与 H₀ 重合。检验功效并非为零，其数值与 α 相同。即使没有差异，也会以一定的比例进行拒绝。</li>
+<li><b>步骤 2：</b> 把 δ 调到 <b>2→3</b> 幻灯片内容 → 紫色曲线(H₁)向右偏移，检验功效提升。</li>
+<li><b>步骤 3：</b> 把 α 调到 <b>0.01</b> 下降 → 冤案数量减少，但被忽视的情况却增加。这便是权衡的代价。</li>
+</ol>
+</div>
+<!-- @panel:test_err -->
+<div class="panel" id="test_err">
+<h3 class="cy-head">▶ ② 两类错误与检验功效</h3>
+<p class="sec-desc sec-desc--tight">
+      这里存在α（第一类错误）/β（第二类错误）/检验功效的权衡关系<b>可以触摸并感知的场域</b>。<br/>
+      如果感兴趣就回来吧，没问题。对概念的深入梳理（2×2矩阵中α和β为何是“另一个世界”的概率等）也是可以的。 <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>就在这里汇总了。
+      <br/><i class="tip-line">提示：在图表上左右拖动，可以直接移动临界值（α的边界）。</i>
+</p>
+<div class="controls">
+<div class="ctrl"><label><span>效应量 δ</span> = <span class="val" id="eDVal">2.0</span></label>
+<input aria-label="效应量 δ" id="eD" max="5" min="0" step="0.1" type="range" value="2"/>
+</div>
+<div class="ctrl"><label>α = <span class="val" id="eAVal">0.050</span></label>
+<input aria-label="显著性水平 α" id="eA" max="0.3" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="第一类错误、第二类错误与检验功效的关系" height="260" id="errCanvas"></canvas>
+<div class="info">
+<div><span>α（第一种错误）</span><strong id="eAlpha">—</strong></div>
+<div><span>临界值</span><strong id="eCrit">—</strong></div>
+<div><span>β（第二种错误）</span><strong id="eBeta">—</strong></div>
+<div><span>检验功效 1−β</span><strong id="ePower">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="errCanvas" data-title="α、β 与检验功效"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:test_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}\,,\quad \text{p值} = P\!\left(|Z| \geq |z_{\text{obs}}|\;\middle|\;H_0\right)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mtext>p值</mtext><mo>=</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><mi>Z</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi mathvariant="normal">∣</mi><msub><mi>z</mi><mtext>obs</mtext></msub><mi mathvariant="normal">∣</mi><mtext>  </mtext><mo fence="true" lspace="0.05em" rspace="0.05em">|</mo><mtext>  </mtext><msub><mi>H</mi><mn>0</mn></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}\,,\quad \text{p值} = P\!\left(|Z| \geq |z_{\text{obs}}|\;\middle|\;H_0\right)</annotation></semantics></math></div>
+<p><b>用日语表达左边的公式</b><br/>
+・“如果这种药物实际上没有效果（H₀: μ=μ₀），那么当前数据平均值与μ₀的偏差，相当于多少个标准误？”</p>
+<p><b>各部件的作用</b><br/>
+・X̄ − μ₀：实验结果与“无效应”的偏差程度 ← 这个偏差越大，就越值得怀疑<br/>
+・÷ σ/√n：“这种偏差是标准误的几个倍？”← 如果是标准误1倍的话很常见，如果是3倍的话则极为罕见</p>
+<p><b>右侧公式：p值（双侧检验）</b><br/>
+· 如果 H₀ 成立，出现至少像这次的 |z| 这么极端的结果，概率有多大？这就是双侧 p 值。<br/>
+・p值 ≤ α（显著性水平）→ 拒绝。无法将这种极端结果视为偶然现象。<br/>
+・p值 &gt; α → 无法拒绝。“即使是偶然发生，也属于可能的范围”</p>
+<p><b>⚠️ 样本值 ≠ “H₀正确的概率”</b><br/>
+・p值是在“假设H₀是正确的”情况下计算得出的。无法确定H₀的真假。<br/>
+・这里是容易出错的地方</p>
+</div>
+<div class="detail-section">
+<h3>// 检验的5个步骤——每次都按这个顺序来思考</h3>
+<ol>
+<li><b>提出假设</b>：H₀：“没有差异” vs H₁：“有差异”</li>
+<li><b>确定显著性水平 α</b>：实验前确定的数量（例如：0.05）</li>
+<li><b>计算检验统计量</b>：z, t, χ² 等。将“数据与 H₀ 的偏差程度”合并为一个数字。</li>
+<li><b>计算p值</b>：用统计量减去概率</li>
+<li><b>判定</b>：若 p ≤ α，则拒绝。若 p &gt; α，则无法拒绝。</li>
+</ol>
+<h3>// 再想想庭审的例子</h3>
+<ul>
+<li>H₀ =“被告无罪”，H₁ =“被告有罪”</li>
+<li>H₀ 拒绝 = 有罪判决：“明明无罪，却出现这样的证据，实在太不自然了”</li>
+<li>无法拒绝 = 证据不足：“证明无罪”而非“缺乏证明有罪的证据”</li>
+<li>因此，不要说“选择H₀”，而要说“无法拒绝H₀”。</li>
+</ul>
+<h3>// 与置信区间的对应</h3>
+<p>当μ₀落在95%置信区间内时，即α=0.05时，无法拒绝H₀。这种计算方式与以“宽度”或“是/否”来进行分析的方式有所不同，但最终结论必然一致。</p>
+<h3>// α与β的权衡关系</h3>
+<p>α・β・检验功效的整理 <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>中有更详细的说明。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“p值较小 = 效果显著”</b>
+<p>p值反映的是“数据是否罕见”，而非“效果的大小”。如果样本量n为100万，即使差异很小，也可能会使p&lt;0.001。效果的大小则需要单独进行验证。</p>
+</div>
+<p class="mt-10">与检验功效相关的误解（如“没有差异=无差异”“降低α值越好”等） <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>在FAQ中进行了整理汇总。</p>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在假设检验方面，p值与α值的比较、双侧/单侧选择的确定方式，以及两种错误类型的梳理，这些重复出现的要点始终存在。</p>
+<ul>
+<li><b>p值与α值的比较形式</b>：当p=0.03，α=0.01时，0.03大于0.01，因此属于无法被拒绝的一侧。这种“所观测到的p值是否低于α”的判定方式，在每次检验中都会出现。</li>
+<li><b>区分两侧和单侧使用</b>“想要看平均值是否上升”的情况只出现在单侧，而“想要看是否会在上下两侧发生变化”的情况则出现在双侧，因此问题的方向也有所不同。</li>
+<li><b>错误以2×2的形式呈现</b>：H₀ 成立时却拒绝它，犯的是第一类错误。H₀ 不成立时却没能拒绝它，犯的是第二类错误。任何假设检验都可以用这张 2×2 表来理解。</li>
+<li><b>检验功效的定位</b>：1 − β =“在确实存在差异时，能够被准确检测到的概率”。作为第二种情况的对应形式，这种形态总是会出现。</li>
+</ul>
+<p class="pattern-companion pattern-companion--mt">临界值的确认<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=norm">交互式概率分布表</a>因此，可以将z值与t值与图表同步起来进行查看。</p>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/ci.html">置信区间</a> ——检验和CI是同一判断，通过不同的图像呈现出来，最终结论必然一致。</li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 从检验的统计量中读取 t/χ²/F的临界值，从而确定判断的界限</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 总体比例的检验中，SE的含义会从p̂变为p₀，从而呈现出检验特有的结构。</li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> — 通过3个以上群体的平均比较，不再重复使用t值，而是将结果统一为F值，这就是检验自然扩展的情况。</li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a> — 在分类数据中，检验统计量转变为卡方值，从而进入家庭的另一个分支。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 检验的临界值与拒绝域均位于标准正域之上，这就是该检验的故乡。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 关于错误率的2×2、检验功效以及α与β的权衡关系，将相关内容排列成一篇专栏来解读。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> ——关于将产生检验临界值的标准正态文本，作为“统一单位的翻译器”的专栏，以及检验倍率的来源</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 在屏幕上可以确认，检验统计量（x̄−μ₀)/SE 的分母所使用的 SE 组件与 CI 的 SE 组件相同。这便是重新构建检验核心的要点所在，属于一个专栏。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一种和第二种错误以及检验功效，并非分开处理，而是可以在同一个2×2矩阵中同时解决。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>从平均值到比例 <span class="story-arrow">▸</span> <a href="/zh/topics/proptest.html">I5 总体比例的检验与估计</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/test.html">假设检验</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a class="current" href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/ci.html" rel="prev">← 向前</a>
+<a href="/zh/topics/proptest.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

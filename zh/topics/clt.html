@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="从偏态分布中反复抽样，为什么样本均值的分布会越来越像正态分布？改变样本量 n，看看中心极限定理怎样起作用。" name="description"/>
+<meta content="中心极限定理，样本均值，正态分布的收敛性，推断统计，样本量" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>动手理解中心极限定理 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/clt.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/clt.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/clt.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/clt.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="动手理解中心极限定理" property="og:title"/>
+<meta content="从偏态分布中反复抽样，为什么样本均值的分布会越来越像正态分布？改变样本量 n，看看中心极限定理怎样起作用。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/clt.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay——通过直观理解中心极限定理来把握其概念" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="动手理解中心极限定理" name="twitter:title"/>
+<meta content="从偏态分布中反复抽样，为什么样本均值的分布会越来越像正态分布？改变样本量 n，看看中心极限定理怎样起作用。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay——通过直观理解中心极限定理来把握其概念" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "动手理解中心极限定理",
+      "description": "从偏态分布中反复抽样，为什么样本均值的分布会越来越像正态分布？改变样本量 n，看看中心极限定理怎样起作用。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "中心极限定理",
+        "样本均值的分布",
+        "向正态分布的收敛"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/clt.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "动手理解中心极限定理"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/clt.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/clt.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a aria-current="page" href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/clt.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/clt.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/clt.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">动手理解中心极限定理</a></h1>
+<p class="topic-lead">无论原始分布有多么扭曲，其平均值仍会呈现贝尔形态。这是在其他主题背后反复出现的核心机制。</p>
+<section class="reveal in" id="clt">
+<div class="sec-tag">I.01 / CENTRAL LIMIT THEOREM</div>
+<h2 class="sec-title">中心极限定理 <span class="sec-sub">— 样本均值为什么会接近正态分布？</span></h2>
+<div class="story-bridge">从一个右尾很长的分布里随机抽 5 个数。猜猜它们的平均值会落在哪里？</div>
+<p class="sec-desc">紫色的点是这次抽到的数。浅蓝色的点是它们的平均值，它会给下方的直方图添上一笔。每次都从同一分布独立抽样，每组的样本量 <code>n</code> 越大，样本均值的标准误 σ/√n 就越小。</p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>点击“抽取 5 个数求平均”，跟着浅蓝色的点，看看它落进了哪根柱子。</li>
+<li>每次抽取相同个数，重复 3,000 次，看看各组的均值集中在哪里。</li>
+<li>比较每次取 5 个和 30 个的结果。柱子和虚线，哪一个更集中？</li>
+</ol>
+</div>
+<!-- @panel:clt_main -->
+<div class="panel lesson-panel">
+<div class="controls">
+<div class="ctrl"><label><span>原分布</span></label>
+<select aria-label="原始分布" id="cltDist">
+<option data-en="Exponential λ=1 (heavy right-skew)" data-ja="指数分布 λ=1（明显右偏）" selected="" value="exp">指数分布 λ=1（明显右偏）</option>
+<option data-en="Uniform [0,1] (flat)" data-ja="均匀分布 [0,1]（平坦）" value="uniform">均匀分布 [0,1]（平坦）</option>
+<option data-en="Bimodal (two peaks)" data-ja="双峰分布（两个峰）" value="bimodal">双峰分布（两个峰）</option>
+</select>
+</div>
+<div class="ctrl"><label><span>每次抽取的个数 n</span> = <span class="val" id="cltNVal">5</span></label>
+<input aria-label="每次抽样的样本量 n" id="cltN" max="50" min="1" type="range" value="5"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="抽样值与样本均值的直方图" height="300" id="cltCanvas"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="cltOne" type="button"><span>抽取 5 个数求平均</span></button>
+<button class="btn" id="cltRun"><span>▶ 重复 3,000 次</span></button>
+<button class="btn" id="cltCompare" type="button"><span>比较 n = 5 和 n = 30</span></button>
+<button class="btn magenta" id="cltClear"><span>↺ 重置</span></button>
+</div>
+<p class="lesson-result" id="cltStory" role="status"></p>
+<div class="info">
+<div><span>试验次数</span><strong id="cltCount">0</strong></div>
+<div><span>样本均值的均值</span><strong id="cltMean">—</strong></div>
+<div><span>样本均值的标准差</span><strong id="cltSD">—</strong></div>
+<div><span>理论SE = σ/√n</span><strong id="cltSE">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="cltCanvas" data-title="中心极限定理"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:clt_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mover><mo minsize="3.0em" stretchy="true">→</mo><mpadded lspace="0.3em" width="+0.6em"><mi>d</mi></mpadded></mover><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)</annotation></semantics></math></div>
+<p><b>这个公式所表达的内容（用日语直译）</b><br/>
+・“n份测试的平均分，除以标准误，即可得到与真实平均值的差值”<b>点数相互独立且遵循相同的分布，其方差为有限且为正。</b>如果 n 很大，则遵循标准正态分布。</p>
+<p><b>各部件的作用</b><br/>
+・X̄ₙ − μ：样本均值与真实均值的差异 ← 原始数值会受到单位或量纲的影响<br/>
+・÷ σ/√n：以标准误（SE）对偏差进行“标准化” → 转换为“偏离标准误的多少倍”<br/>
+・→d N(0,1)：当n→∞时，该值的分布趋近于标准正态分布</p>
+<p><b>为什么用这个就能得到置信区间和检验结果呢？</b><br/>
+・得益于中心极限定理，可以断言“X̄ 大致服从 N(μ, σ²/n)”<br/>
+・在独立的样本中，SE = σ/√n。如果已知正态总体的σ值，那么X̄ ± 1.96 SE所包含的比例约为95%。对于其他分布，则可以使用正态近似。<br/>
+・由于存在中心极限定理，检验的 z = (X̄−μ₀)/(σ/√n) 也可以通过 N(0,1) 分布表来进行判断<br/>
+・也就是说，中心极限定理证明了“为何可以对样本均值进行正态近似”</p>
+</div>
+<div class="detail-section">
+<h3>// 为什么取平均后，分布会越来越像正态分布？</h3>
+<p>从直觉上来说——当计算平均值时，那些较大的数值和较小的数值会相互抵消。n个正数和负数的偏差会相互抵消，从而使得极端平均值难以出现。这种“难以出现”的程度，与正态分布的钟形曲线恰好相符。</p>
+<p>通过上面的模拟来验证一下：<br/>
+・选择指数分布（向右偏态），n=5 → 平均值分布仍然呈偏态。<br/>
+・设为n=30 → 已经相当符合贝尔分布的特征了。无论原始分布有多扭曲，取平均值后就能接近正态分布。</p>
+<h3>// 样本量 n ≥ 30 就够了吗？</h3>
+<p>常见的教材上常写着“当n ≥ 30时，可以使用中心极限定理”，但实际上这并非数学上的阈值，只是经验法则而已。</p>
+<ul>
+<li>如果是均匀分布（左右对称），即使 n=12 也看起来相当规则。</li>
+<li>如果是指数分布（强烈歪斜），则n=40〜50时效果较好</li>
+<li>如果是双峰分布，即使n=30，仍可能存在凹凸现象。</li>
+</ul>
+<h3>// σ 与 SE 的区别——这里很容易混淆</h3>
+<ul>
+<li><b>σ（标准差）</b>各数据的离散程度。数据本身的属性</li>
+<li><b>SE = σ/√n（标准误）</b>：样本均值的离散程度。由样本量决定</li>
+<li>如果n扩大4倍，SE就会减半（因为√4=2，因此会除以2）。要提升精度2倍，就需要4倍的数据。这就是“调查成本”的真正含义。</li>
+</ul>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“中心极限定理指出，当原始数据服从正态分布时”</b>
+<p>原始数据的形态没有任何变化。变成正态分布的是“样本均值的分布”。从指数分布中得到的数据仍然呈向右偏态。</p>
+</div>
+<div class="misc-item">
+<b>❌“n=30是绝对的标准”</b>
+<p>如上文所述，取决于原始分布。通过模拟改变分布和n值来实际验证是最有效的方式。</p>
+</div>
+<div class="misc-item">
+<b>❌“有了中心极限定理，就不需要总体信息了”</b>
+<p>中心极限定理的成立需要满足“方差 σ² 为有限”的条件。对于柯西分布（方差为无限），即使计算样本均值，也无法收敛于正态分布。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>中心极限定理并非仅局限于这一话题，它还是其他主题中反复出现的核心原理。同样的√n结构以不同的形式出现在其他主题中。</p>
+<ul>
+<li><b>以置信区间的宽度再次出现</b>：总体均值的置信区间为 X̄ ± 1.96·σ/√n。其宽度由 σ/√n决定，这是因为中心极限定理保证 X̄ 接近 N(μ, σ²/n)。</li>
+<li><b>在总体比例的检验中再次出现</b>：1个样本的z检验的SE = √(p₀(1−p₀)/n)，若进行形式转换，其结构与σ/√n以及“离散程度/√n”相同。proptest的正则近似条件np ≥ 5，实际上是将中心极限定理的准则转化为比率领域的标准。</li>
+<li><b>以回归斜率的SE再次出现</b>β₁的标准误SE(β̂₁)也是以“解释变量的离散程度 × √n”作为分母的形式。当n增加时，回归模型的拟合优度也会提升，这也是因为√n起到了作用。</li>
+<li><b>“将 n 扩大为4倍，精度则提升为2倍”</b>：既然√n作为分母，精度只能随着样本量的平方根而提升。这是估计过程中普遍存在的“调查成本形式”。</li>
+</ul>
+<p class="pattern-companion">由中心极限定理所保障的“平均为正态”的区间，其宽度是多少 <a class="pattern-companion-link" href="/zh/topics/ci.html">置信区间</a>。</p></div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 无论分布类型如何，样本均值都会向正态分布靠拢，正态分布便实现了中心极限定理的目标。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 大数定律说明了样本均值会趋近于何值，而中心极限定理则说明了样本均值会在总体均值附近如何分布。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — SE = σ/√n 的幅度由中心极限定理保证，而CI的倍率则叠加在其上。</li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 在通过中心极限定理进行正态计算后，当将σ替换为s时，t / χ² / F这一家族概念便出现了。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 当需要用正态项来近似两个变量时，中心极限定理 最早能够发挥作用的典型例子便出现了。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 在中心极限定理所保证的规范性基础上，将不同单位的z分数进行同一标准下的比较。</li>
+<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — “平均是规范的”，由中心极限定理作为支撑，而偏差值则作为日常化的工具立于其之上。</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — SE = σ/√n 的幅度由中心极限定理来保证；而SD与SE就像位于不同楼层的两栋建筑一样并排排列，此时中心极限定理的意义就体现在SE的精度上，这是另一篇专栏的内容。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什么是标准化？用 z 分数比较不同单位的数据</span>
+<span class="fr-desc">身高为182厘米，TOEIC分数为860，哪个更“偏离正常”呢？用z作为单位进行比较。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>平均值真的能接近真实值吗？ <span class="story-arrow">▸</span> <a href="/zh/topics/lln.html">I2 大数定律</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/clt.html">中心极限定理</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a class="current" href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/morep.html" rel="prev">← 向前</a>
+<a href="/zh/topics/lln.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

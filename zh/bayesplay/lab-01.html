@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="通过观测，逐步解读那些无法直观看到的成功率。在成功或失败出现的情况中，将未知的成功率视为“候选项群”，而非单一分数。当观测数据加入后，就能看到该“候选项群”会向哪个方向倾斜，以及其范围会如何变化。" name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay 实验 01 — 怎样用新观测更新对成功率的判断？</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link href="https://statplay.sasailab.com/zh/bayesplay/lab-01.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-01.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/bayesplay/lab-01.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-01.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="BayesPlay 实验 01 — 怎样用新观测更新对成功率的判断？" property="og:title"/>
+<meta content="通过观测，逐步解读那些无法直观看到的成功率。在成功或失败出现的情况中，将未知的成功率视为“候选项群”，而非单一分数。当观测数据加入后，就能看到该“候选项群”会向哪个方向倾斜，以及其范围会如何变化。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/bayesplay/lab-01.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="BayesPlay 实验 01 — 怎样用新观测更新对成功率的判断？" name="twitter:title"/>
+<meta content="通过观测，逐步解读那些无法直观看到的成功率。在成功或失败出现的情况中，将未知的成功率视为“候选项群”，而非单一分数。当观测数据加入后，就能看到该“候选项群”会向哪个方向倾斜，以及其范围会如何变化。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "BayesPlay 实验 01 — 怎样用新观测更新对成功率的判断？",
+      "description": "通过观测，逐步解读那些无法直观看到的成功率。在成功或失败出现的情况中，将未知的成功率视为“候选项群”，而非单一分数。当观测数据加入后，就能看到该“候选项群”会向哪个方向倾斜，以及其范围会如何变化。",
+      "url": "https://statplay.sasailab.com/zh/bayesplay/lab-01.html",
+      "inLanguage": "zh-Hans",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Interactive visualization",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BayesPlay",
+          "item": "https://statplay.sasailab.com/zh/bayesplay/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BayesPlay 实验 01 — 怎样用新观测更新对成功率的判断？",
+          "item": "https://statplay.sasailab.com/zh/bayesplay/lab-01.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- experience-meta:end -->
+<link href="https://statplay.sasailab.com/zh/bayesplay/lab-01.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-01.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a aria-current="location" class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/bayesplay/lab-01.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/bayesplay/lab-01.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/bayesplay/lab-01.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<!-- bayes-local:start --><div aria-label="BayesPlay 实验室" class="bp-local-nav" role="navigation"><a href="/zh/bayesplay/">BayesPlay</a><a aria-current="page" href="/zh/bayesplay/lab-01.html">01 更新</a><a href="/zh/bayesplay/lab-02.html">02 预测</a><a href="/zh/bayesplay/lab-03.html">03 观测强度</a><a href="/zh/bayesplay/lab-04.html">04 平均</a><a href="/zh/bayesplay/lab-05.html">05 事件次数</a><a href="/zh/bayesplay/lab-06.html">06 收缩估计</a><a href="/zh/bayesplay/lab-07.html">07 分层模型</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-01" class="lab-page-header reveal in">
+<div class="sec-tag">实验 01 / 先验 + 数据 → 后验</div>
+<h1 class="sec-title" id="page-title-01">观测越多，对成功率的判断会怎么变？</h1>
+<p>如果分别增加一次成功和一次失败，表示未知成功率的曲线会向哪个方向移动，其幅度又会如何变化呢？</p>
+<a class="bp-breadcrumb" href="/zh/bayesplay/#lab-index">← 7个实验室 / LAB 01</a>
+</section>
+<details class="bp-reading">
+<summary>先验分布、似然与后验分布</summary>
+<section aria-labelledby="column-note-01" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-01">把起点和观测结果对应到图上</h2>
+<div class="column-note-prose">
+<p>先验分布是指观测前对各个成功概率的估计值。似然则表明在每种成功概率下，本次观测发生的可能性有多大。</p>
+<p>将两者进行组合，使面积达到1的，就是后验分布。不仅可以了解平均值，还能看出成功率候选范围有多大。</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="lab-title" class="lab-workspace reveal in" id="beta-binomial">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="lab-title">每增加一次成功或失败，就更新一次分布。</h2></div>
+<div class="lab-stage">
+<div aria-label="贝叶斯更新流程" class="update-guide" id="updateGuide">
+<div aria-label="表示更新阶段" class="process-steps" role="group">
+<button aria-pressed="true" class="process-step is-active" data-update-step="prior" type="button">
+<span>1</span>
+<strong>起点</strong>
+</button>
+<button aria-pressed="false" class="process-step" data-update-step="evidence" type="button">
+<span>2</span>
+<strong>叠加观测数据</strong>
+</button>
+<button aria-pressed="false" class="process-step" data-update-step="posterior" type="button">
+<span>3</span>
+<strong>更新后</strong>
+</button>
+</div>
+<div aria-live="polite" class="process-narrative" id="processNarrative">
+            强度为10份的权重，相当于成功方5份与失败方5份的虚拟权重，并非实际观测结果。
+          </div>
+<p class="process-detail" hidden="" id="processDetail"></p>
+</div>
+<div aria-label="贝塔分布与二项分布交互图" class="viz-panel">
+<canvas aria-busy="true" aria-describedby="processNarrative processDetail credibleInterval" aria-label="叠加了先验分布、似然和后验分布的图表" class="posterior-canvas" id="posteriorCanvas" role="img"></canvas>
+<div aria-label="图例" class="legend-row">
+<span><i class="legend-swatch legend-prior"></i>出发点（先验分布）</span>
+<span><i class="legend-swatch legend-likelihood"></i>观测所支持的形态（似然・相对值）</span>
+<span><i class="legend-swatch legend-posterior"></i>更新后（后验分布）</span>
+<span><i class="legend-band"></i>95%可信区间</span><span>点线：更新前的状态（更改观测方式时显示）</span>
+</div>
+<p class="canvas-note">横轴上的 p 代表未知的成功概率，纵轴上则是概率密度。似然（虚线）是通过调整高度来用于比较形状的。</p>
+<p><a class="bp-text-link" href="/zh/bayesplay/lab-02.html" id="continuePrediction">在这些观测条件下查看预测结果 →</a></p>
+<div aria-live="polite" class="bp-intervals" id="intervalComparison"></div>
+<p class="canvas-note" hidden="" id="densityScaleNote">由于密度较大，因此被切掉了纵轴显示的上限。无法用于比较分布面积。</p>
+</div>
+<div aria-label="后验分布摘要" class="result-readout" id="resultReadout">
+<span>
+<span>更新后的均值（后验均值）</span>
+<strong id="posteriorMean">-</strong>
+</span>
+<span>
+<span>95%可信区间</span>
+<strong id="credibleInterval">-</strong>
+</span>
+<span>
+<span>下一次的预测</span>
+<strong id="nextSuccess">-</strong>
+</span>
+<span>
+<span>先验权重</span>
+<strong id="priorWeight">-</strong>
+</span>
+</div>
+<div aria-label="更新式" class="update-equation">
+<div class="equation-part equation-part--prior">
+<span class="flow-label">出发点（先验分布）</span>
+<strong id="flowPrior">暂时的成功方 5 / 暂时的失败方 5</strong>
+</div>
+<div class="flow-operator flow-operator--plus">×</div>
+<div class="equation-part equation-part--data">
+<span class="flow-label">观测所支持的形态（似然・相对值）</span>
+<strong class="is-pending" id="flowEvidence">用观测结果加权</strong>
+</div>
+<div class="flow-operator flow-operator--equals">→</div>
+<div class="equation-part equation-part--posterior">
+<span class="flow-label">更新后（后验分布）</span>
+<strong class="is-pending" id="flowPosterior">更新后显示</strong>
+</div>
+</div>
+<div aria-label="观测数据" class="observation-line">
+<span>观测 <strong id="observedRatio">-</strong></span>
+<span aria-label="成功与失败的观察总结" class="trial-summary" id="trialDots"></span>
+</div>
+</div>
+<aside aria-label="操作面板" class="control-panel">
+<div class="control-panel__intro">
+<h2>改变条件</h2>
+<p>改变出发点的平均值和强度，然后比较山脉的位置和宽度。</p>
+</div>
+<div class="control-group">
+<h3>出发点（先验分布）</h3>
+<label class="control">
+<span>先验均值 <output for="priorMean" id="priorMeanValue">0.50</output></span>
+<input id="priorMean" max="0.95" min="0.05" step="0.01" type="range" value="0.50"/>
+</label>
+<label class="control">
+<span>先验分布的强度 <output for="priorStrength" id="priorStrengthValue">10</output></span>
+<input id="priorStrength" max="120" min="2" step="1" type="range" value="10"/>
+</label>
+</div>
+<div class="control-group">
+<h3>观测</h3>
+<label class="control">
+<span>成功次数 <output for="successes" id="successesValue">7</output></span>
+<input id="successes" max="80" min="0" step="1" type="range" value="7"/>
+</label>
+<label class="control">
+<span>失败次数 <output for="failures" id="failuresValue">3</output></span>
+<input id="failures" max="80" min="0" step="1" type="range" value="3"/>
+</label>
+<div class="button-row">
+<button class="command-btn" id="addSuccess" type="button">+ 成功</button>
+<button class="command-btn" id="addFailure" type="button">+ 失败</button>
+<button class="command-btn command-btn--ghost" id="resetData" type="button">重置</button>
+</div>
+</div>
+<div class="control-group">
+<h3>显示</h3>
+<label class="toggle-row">
+<input checked="" id="showLikelihood" type="checkbox"/>
+<span>叠加似然（步骤2及以后）</span>
+</label>
+<label class="toggle-row">
+<input checked="" id="showCredible" type="checkbox"/>
+<span>显示可信区间（步骤3）</span>
+</label>
+</div>
+</aside>
+</section>
+<section aria-labelledby="learn-after-01" class="learning-section learning-section--after reveal in">
+<h2 class="sec-title" id="learn-after-01">观测次数越多，可信区间一定越窄吗？</h2>
+<div class="column-note-prose">
+<p>如果先验分布与观测结果存在较大差异，那么在成功或失败的过程中，可信区间可能会扩大至95%。可以用两条横杠来对比更新前后的宽度。</p>
+</div>
+</section>
+<section aria-labelledby="statplay-related-title" class="learning-section reveal in">
+<div class="related-topics">
+<h3 id="statplay-related-title">// 在StatPlay中尝试相关主题</h3>
+<ul>
+<li><a href="/zh/topics/bayes.html">StatPlay的贝叶斯定理</a> — 以检测为例，可以验证先验概率与后验概率之间的关系。</li>
+<li><a href="/zh/">StatPlay的顶端</a> — 也可以尝试对其他统计数据进行可视化展示。</li>
+</ul>
+</div>
+</section>
+<nav aria-label="实验室页面跳转" class="lab-page-nav"><a href="/zh/bayesplay/">← BayesPlay</a><a href="/zh/bayesplay/">返回目录</a><a href="/zh/bayesplay/lab-02.html">实验 02 →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+</body>
+</html>

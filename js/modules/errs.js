@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: TYPE I / II ERROR VISUALIZATION (two-sided test)
 import { $, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, isEn, makeAxisMap } from '../utils.js';
 
@@ -87,8 +88,8 @@ export function initErrs(){
     // a viewer needs to see, at a glance, whether a region belongs to the
     // H₀-true world or the H₁-true world.
     const greekFont='bold 12px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-    const h0Label = isEn() ? 'H₀: TRUE WORLD' : 'H₀: 真の世界';
-    const h1Label = (isEn() ? 'H₁: TRUE WORLD (δ=' : 'H₁: 真の世界 (δ=') + d.toFixed(1) + ')';
+    const h0Label = isEn() ? 'H₀: TRUE WORLD' : localize('H₀: 真の世界', "H₀ 成立时", "H₀ 成立時");
+    const h1Label = (isEn() ? 'H₁: TRUE WORLD (δ=' : localize('H₁: 真の世界 (δ=', "H₁ 成立时 (δ=", "H₁ 成立時 (δ=")) + d.toFixed(1) + ')';
     ctx.fillStyle=tc.cyan;ctx.font=greekFont;
     ctx.fillText(h0Label, xToPx(0)-8, yToPx(peak)-6);
     ctx.fillStyle=tc.purple;
@@ -109,5 +110,6 @@ export function initErrs(){
     $('eBeta').textContent  = beta.toFixed(3);
     $('ePower').textContent = (1 - beta).toFixed(3);
   }
+  window.addEventListener('resize',sched);
   draw();
 }

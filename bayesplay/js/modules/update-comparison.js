@@ -1,5 +1,7 @@
+import { localize } from '../../../js/modules/localize.js';
 import { resizeCanvas, themeColors, withAlpha, neonLine, throttledDraw, debouncedResize } from '../../../js/utils.js';
 import { betaPdf, betaQuantile, betaUpdate, betaMean, likelihoodShape } from '../math/beta.js';
+import { text } from '../i18n.js';
 
 const levels = { prior: 0, evidence: 1, posterior: 2 };
 const pct = value => `${(100 * value).toFixed(1)}%`;
@@ -46,9 +48,9 @@ function drawComparison(canvas, state) {
   ctx.textAlign = 'center';
   for (const x of [0, 0.25, 0.5, 0.75, 1]) ctx.fillText(`${x * 100}%`, xPixel(x), b.bottom + 17);
   ctx.textAlign = 'left';
-  ctx.fillText('密度', b.left, 13);
+  ctx.fillText(text(localize('密度', "密度", "密度"), 'Density'), b.left, 13);
   ctx.textAlign = 'right';
-  ctx.fillText('未知の成功率 p', b.right, h - 3);
+  ctx.fillText(text(localize('未知の成功率 p', "未知的成功率 p", "未知的成功率 p"), 'Unknown success rate p'), b.right, h - 3);
   const evidenceAlpha = clamp(state.renderLevel);
   const posteriorAlpha = clamp(state.renderLevel - 1);
   if (posteriorAlpha > 0) {
@@ -78,17 +80,30 @@ function syncCopy(state) {
   const showEvidence = state.stage !== 'prior';
   const showPosterior = state.stage === 'posterior';
   const texts = {
-    prior: ['1 / 事前分布', '観測前は、50%を中心に成功率の候補を置く。', '事前分布はBeta(5, 5)。成功側5・失敗側5に相当する仮の重みで、実際の観測ではありません。'],
-    evidence: ['2 / 尤度', `成功${state.successes}回・失敗${state.failures}回。尤度は${pct(m.observed)}付近で最大になる。`, '破線の高さは比較用に調整しています。尤度は成功率の確率分布そのものではありません。'],
-    posterior: ['3 / 事後分布', `事前と観測を合わせると、事後平均は${pct(m.mean)}。`, `95%信用区間は${pct(m.low)}–${pct(m.high)}。このモデルと事前分布のもとで、成功率に残る不確実性を表します。`]
+    prior: [text(localize('1 / 事前分布', "1 / 先验分布", "1 / 先驗分配"), '1 / Prior'),
+      text(localize('観測前は、50%を中心に成功率の候補を置く。', "观测前，先把可能的成功率放在 50% 附近。", "觀測前，先把可能的成功率放在 50% 附近。"), 'Before observing data, the prior centers possible success rates at 50%.'),
+      text(localize('事前分布はBeta(5, 5)。成功側5・失敗側5に相当する仮の重みで、実際の観測ではありません。', "先验分布为 Beta(5, 5)。这相当于为成功和失败各赋予 5 的权重，并非实际观测。", "先驗分配為 Beta(5, 5)。這相當於為成功和失敗各賦予 5 的權重，並非實際觀測。"),
+        'The Beta(5, 5) prior carries hypothetical weights of five successes and five failures. These are not observed trials.')],
+    evidence: [text(localize('2 / 尤度', "2 / 似然", "2 / 概似"), '2 / Likelihood'),
+      text(`${localize("成功", "成功 ", "成功 ")}${state.successes}${localize("回・失敗", " 次、失败 ", " 次、失敗 ")}${state.failures}${localize("回。尤度は", " 次。似然在 ", " 次。概似在 ")}${pct(m.observed)}${localize("付近で最大になる。", " 附近达到最大。", " 附近達到最大。")}`,
+        `${state.successes} successes and ${state.failures} failures. The likelihood peaks near ${pct(m.observed)}.`),
+      text(localize('破線の高さは比較用に調整しています。尤度は成功率の確率分布そのものではありません。', "为方便比较，已调整虚线的高度。似然本身并不是成功率的概率分布。", "為方便比較，已調整虛線的高度。概似本身並不是成功率的機率分配。"),
+        'The dashed curve is rescaled for comparison. The likelihood is not itself a probability distribution over success rates.')],
+    posterior: [text(localize('3 / 事後分布', "3 / 后验分布", "3 / 後驗分配"), '3 / Posterior'),
+      text(`${localize("事前と観測を合わせると、事後平均は", "结合先验和观测，后验均值为 ", "結合先驗和觀測，後驗平均數為 ")}${pct(m.mean)}。`,
+        `Combining the prior and data gives a posterior mean of ${pct(m.mean)}.`),
+      text(`${localize("95%信用区間は", "95% 可信区间为 ", "95% 可信區間為 ")}${pct(m.low)}–${pct(m.high)}${localize("。このモデルと事前分布のもとで、成功率に残る不確実性を表します。", "。它反映了在给定模型和先验下，观测后成功率仍有多少不确定性。", "。它反映了在給定模型和先驗下，觀測後成功率仍有多少不確定性。")}`,
+        `The 95% credible interval is ${pct(m.low)}–${pct(m.high)}. It describes remaining uncertainty about the success rate under this model and prior.`)]
   };
   const [name, point, detail] = texts[state.stage];
-  for (const [id, text] of Object.entries({
+  for (const [id, value] of Object.entries({
     compareStageName: name, compareStagePoint: point, compareStageDetail: detail,
     compareObserved: showEvidence ? pct(m.observed) : '—', compareMean: showPosterior ? pct(m.mean) : '—',
-    compareCounts: `成功 ${state.successes} / 失敗 ${state.failures}`,
-    'demo-title': `${state.successes}回成功した。成功率は${Math.round(m.observed * 100)}%？`
-  })) document.getElementById(id).textContent = text;
+    compareCounts: text(`${localize("成功 ", "成功 ", "成功 ")}${state.successes}${localize(" / 失敗 ", " / 失败 ", " / 失敗 ")}${state.failures}`,
+      `${state.successes} successes / ${state.failures} failures`),
+    'demo-title': text(`${state.successes}${localize("回成功した。成功率は", " 次成功。成功率是 ", " 次成功。成功率是 ")}${Math.round(m.observed * 100)}%？`,
+      `${state.successes} successes. Is the success rate ${Math.round(m.observed * 100)}%?`)
+  })) document.getElementById(id).textContent = value;
   document.getElementById('compareSuccess').disabled = state.successes >= 100;
   document.getElementById('compareFailure').disabled = state.failures >= 100;
   document.querySelectorAll('[data-compare-stage]').forEach(button => {

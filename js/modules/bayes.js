@@ -1,12 +1,28 @@
+import { localize } from './localize.js';
 // StatPlay — module: 8) BAYES
 import { $, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, debouncedResize, isEn } from '../utils.js';
 
 export function initBayes(){
   if(!document.getElementById('bayesCanvas')) return;
   const canvas=$('bayesCanvas');
+  const toggle=$('bPositives');
+  let positivesOnly=false, progress=0, frame=0;
+  toggle.onclick=()=>{
+    positivesOnly=!positivesOnly;
+    toggle.setAttribute('aria-pressed',String(positivesOnly));
+    cancelAnimationFrame(frame);
+    const from=progress, to=Number(positivesOnly), start=performance.now();
+    function step(now){
+      const t=window.__REDUCED_MOTION?1:Math.min(1,(now-start)/360);
+      progress=from+(to-from)*t*t*(3-2*t);
+      draw();
+      if(t<1) frame=requestAnimationFrame(step);
+    }
+    step(start);
+  };
   const ids=['bPd','bSens','bSpec'];
   const fmt={
-    bPd:v=>{const n=Math.round(v*1000);return (isEn()?n+' / 1,000':n+'人 / 1000');},
+    bPd:v=>{const n=Math.round(v*1000);return (isEn()?n+' / 1,000':n+localize('人 / 1000', "人 / 1000", "人 / 1000"));},
     bSens:v=>(v*100).toFixed(1)+'%',
     bSpec:v=>(v*100).toFixed(1)+'%'
   };
@@ -89,14 +105,19 @@ export function initBayes(){
     const sens = parseFloat($('bSens').value);
     const spec = parseFloat($('bSpec').value);
     const total = 1000;
-    const D = pd * total;
-    const notD = total - D;
-    const TP = D * sens;
-    const FN = D - TP;
-    const FP = notD * (1 - spec);
-    const TN = notD - FP;
-    const ppv = TP / (TP + FP) || 0;
-    const npv = TN / (TN + FN) || 0;    const fs=mobile?10:13;
+    const D = Math.round(pd * total), notD = total - D;
+    // The sliders have thousandth precision. Round positive counts once per column.
+    const TP = Math.round(D * Math.round(1000*sens) / 1000), FN = D-TP;
+    const FP = Math.round(notD * (1000-Math.round(1000*spec)) / 1000), TN = notD-FP;
+    const ppv = pd*sens / (pd*sens + (1-pd)*(1-spec));
+    const npv = (1-pd)*spec / ((1-pd)*spec + pd*(1-sens));
+    $('bPpv').textContent=Number.isFinite(ppv)?(ppv*100).toFixed(2)+'%':'—';
+    $('bNpv').textContent=Number.isFinite(npv)?(npv*100).toFixed(2)+'%':'—';
+    $('bTp').textContent=TP;
+    $('bFp').textContent=FP;
+    $('bCount').textContent=TP+' / '+(TP+FP);
+    toggle.textContent=positivesOnly?(isEn()?'Show everyone':localize('全員を見る', "查看所有人", "查看所有人")):(isEn()?'Show positive results':localize('陽性の人だけを見る', "只看阳性者", "只看陽性者"));
+    const fs=mobile?10:13;
     const fsSmall=mobile?9:12;
     const fsTiny=mobile?8:10;
     const padL=mobile?24:34;
@@ -136,26 +157,51 @@ export function initBayes(){
       TN:{x:xHealthy, y:plotTop+healthPosH+rowGap,   w:colWHealthy, h:healthNegH}
     };
 
+    if(progress>0){
+      // The two positive groups meet in one frame, preserving their colours.
+      const half=(plotW-gap)/2;
+      for(const [index,key] of ['TP','FP'].entries()){
+        const rect=rects[key], target={x:padL+index*(half+gap),y:plotTop,w:half,h:plotH};
+        for(const prop of Object.keys(target)) rect[prop]+=(target[prop]-rect[prop])*progress;
+      }
+    }
+    if(progress===1){
+      ctx.strokeStyle=tc.yellow;
+      ctx.strokeRect(padL-3,plotTop-3,plotW+6,plotH+6);
+      ctx.fillStyle=tc.text;
+      ctx.font='bold '+fs+'px sans-serif';
+      ctx.fillText(isEn()?'Positive results':localize('陽性の人', "检测呈阳性的人", "檢測呈陽性的人"),padL,titleY);
+      for(const [key,count,color,label] of [
+        ['TP',TP,tc.cyan,isEn()?'True positive':localize('真陽性', "真阳性", "真陽性")],
+        ['FP',FP,tc.magenta,isEn()?'False positive':localize('偽陽性', "假阳性", "偽陽性")]
+      ]){
+        const r=rects[key];
+        ctx.fillStyle=color;
+        ctx.fillText(label+'  '+count,r.x+4,headerY);
+        drawDots(ctx,r,count,color);
+      }
+      return;
+    }
     ctx.fillStyle=withAlpha(tc.cyan,.06); ctx.fillRect(rects.TP.x,rects.TP.y,rects.TP.w,rects.TP.h);
     ctx.fillStyle=withAlpha(tc.purple,.06);ctx.fillRect(rects.FN.x,rects.FN.y,rects.FN.w,rects.FN.h);
     ctx.fillStyle=withAlpha(tc.magenta,.08);ctx.fillRect(rects.FP.x,rects.FP.y,rects.FP.w,rects.FP.h);
     ctx.fillStyle=withAlpha(tc.dim,.05);ctx.fillRect(rects.TN.x,rects.TN.y,rects.TN.w,rects.TN.h);
 
     ctx.fillStyle=tc.yellow;ctx.font='bold '+fs+'px "Courier New"';
-    ctx.fillText(isEn()?'TOWN OF 1,000 ▸ test everyone':'1000人の町 ▸ 全員に検査',padL,titleY);
+    ctx.fillText(isEn()?'TOWN OF 1,000 ▸ test everyone':localize('1000人の町 ▸ 全員に検査', "1000 人的小镇 ▸ 全员检测", "1000 人的小鎮 ▸ 全員檢測"),padL,titleY);
 
     ctx.font='bold '+fsSmall+'px "Courier New"';
     ctx.fillStyle=tc.cyan;
-    const sickLabel=isEn()?'SICK·'+Math.round(D):'病気·'+Math.round(D)+(mobile?'':'人');
+    const sickLabel=isEn()?'SICK·'+Math.round(D):localize('病気·', "患病 · ", "罹病 · ")+Math.round(D)+(mobile?'':localize('人', "人", "人"));
     ctx.fillText(sickLabel,xSick,headerY);
     ctx.fillStyle=tc.dim;
-    const healthLabel=isEn()?'HEALTHY·'+Math.round(notD):'健康·'+Math.round(notD)+(mobile?'':'人');
+    const healthLabel=isEn()?'HEALTHY·'+Math.round(notD):localize('健康·', "健康 · ", "健康 · ")+Math.round(notD)+(mobile?'':localize('人', "人", "人"));
     ctx.fillText(healthLabel,xHealthy,headerY);
 
     ctx.fillStyle=tc.yellow;ctx.font='bold '+(mobile?9:11)+'px "Courier New"';
-    ctx.fillText(isEn()?'+':'陽', mobile?2:4, plotTop+Math.min(14,sickPosH/2+4));
+    ctx.fillText(isEn()?'+':localize('陽', "阳", "陽"), mobile?2:4, plotTop+Math.min(14,sickPosH/2+4));
     ctx.fillStyle=tc.dim;
-    ctx.fillText(isEn()?'−':'陰', mobile?2:4, plotTop+sickPosH+rowGap+Math.min(14,sickNegH/2+4));
+    ctx.fillText(isEn()?'−':localize('陰', "阴", "陰"), mobile?2:4, plotTop+sickPosH+rowGap+Math.min(14,sickNegH/2+4));
 
     const chipH=mobile?28:36;
     function dotArea(r){return {x:r.x+2,y:r.y+(r.h>chipH+8?chipH+2:4),w:r.w-4,h:r.h-(r.h>chipH+8?chipH+6:8)};}
@@ -166,13 +212,13 @@ export function initBayes(){
 
     const chipFs=mobile?9:11;
     zoneBox(ctx,rects.TP,withAlpha(tc.cyan,.9),
-      'TP',(isEn()?Math.round(TP)+' ppl':Math.round(TP)+'人'),tc.cyan,chipFs);
+      'TP',(isEn()?Math.round(TP)+' ppl':Math.round(TP)+localize('人', "人", "人")),tc.cyan,chipFs);
     zoneBox(ctx,rects.FN,withAlpha(tc.purple,.9),
-      'FN',(isEn()?Math.round(FN)+' ppl':Math.round(FN)+'人'),tc.purple,chipFs);
+      'FN',(isEn()?Math.round(FN)+' ppl':Math.round(FN)+localize('人', "人", "人")),tc.purple,chipFs);
     zoneBox(ctx,rects.FP,withAlpha(tc.magenta,.9),
-      'FP',(isEn()?Math.round(FP)+' ppl':Math.round(FP)+'人'),tc.magenta,chipFs);
+      'FP',(isEn()?Math.round(FP)+' ppl':Math.round(FP)+localize('人', "人", "人")),tc.magenta,chipFs);
     zoneBox(ctx,rects.TN,withAlpha(tc.dim,.9),
-      'TN',(isEn()?Math.round(TN)+' ppl':Math.round(TN)+'人'),tc.dim,chipFs);
+      'TN',(isEn()?Math.round(TN)+' ppl':Math.round(TN)+localize('人', "人", "人")),tc.dim,chipFs);
 
     ctx.strokeStyle=withAlpha(tc.yellow,.5);ctx.setLineDash([5,4]);ctx.lineWidth=1;
     const yPos0=plotTop-3;
@@ -186,20 +232,16 @@ export function initBayes(){
     ctx.fillStyle=tc.dim;ctx.font=fsTiny+'px "Courier New"';
     const hintText=isEn()
       ? 'Column width ≈ population.  Row height ≈ test accuracy.'
-      : '列幅≒人数　行の高さ≒検査の正解率';
+      : localize('列幅≒人数　行の高さ≒検査の正解率', "列宽 ≈ 人数　行高 ≈ 判断正确率", "列寬 ≈ 人數　行高 ≈ 判斷正確率");
     if(mobile){
       wrapText(ctx,hintText,padL,h-8,w-padL-padR,fsTiny+2);
     } else {
       ctx.fillText(isEn()
         ? 'Column width ≈ population size.  Row height ≈ test-correctness ratio.'
-        : '列の幅 ≒ 人数（病気の人は少ない）。行の高さ ≒ 検査で正しく判定された割合。',
+        : localize('列の幅 ≒ 人数（病気の人は少ない）。行の高さ ≒ 検査で正しく判定された割合。', "列宽表示人数（患病的人很少），行高表示检测结果正确的比例。", "列寬表示人數（罹病的人很少），行高表示檢測結果正確的比例。"),
         padL, h-10);
     }
 
-    $('bPpv').textContent=(ppv*100).toFixed(2)+'%';
-    $('bNpv').textContent=(npv*100).toFixed(2)+'%';
-    $('bTp').textContent=Math.round(TP);
-    $('bFp').textContent=Math.round(FP);
   }
   draw();
   window.addEventListener('resize',debouncedResize(draw));

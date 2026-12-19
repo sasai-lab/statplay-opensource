@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通過調整盛行率、敏感度和特異度，可以直觀地看到被診斷為陽性的人實際罹病的機率（陽性預測值）如何變化。這一結果讓貝氏對偽陽性的認知受到了衝擊。" name="description"/>
+<meta content="貝氏定理，陽性預測值，敏感度，特異度，盛行率，偽陽性，條件機率" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>貝氏定理 — 檢測陽性意味著什麼？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/bayes.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/bayes.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/bayes.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/bayes.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="貝氏定理 — 檢測陽性意味著什麼？" property="og:title"/>
+<meta content="通過調整盛行率、敏感度和特異度，可以直觀地看到被診斷為陽性的人實際罹病的機率（陽性預測值）如何變化。這一結果讓貝氏對偽陽性的認知受到了衝擊。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/bayes.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 貝氏定理" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="貝氏定理 — 檢測陽性意味著什麼？" name="twitter:title"/>
+<meta content="通過調整盛行率、敏感度和特異度，可以直觀地看到被診斷為陽性的人實際罹病的機率（陽性預測值）如何變化。這一結果讓貝氏對偽陽性的認知受到了衝擊。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 貝氏定理" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "貝氏定理 — 檢測陽性意味著什麼？",
+      "description": "通過調整盛行率、敏感度和特異度，可以直觀地看到被診斷為陽性的人實際罹病的機率（陽性預測值）如何變化。這一結果讓貝氏對偽陽性的認知受到了衝擊。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "貝氏定理",
+        "條件機率",
+        "陽性預測值"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/bayes.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "貝氏定理"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/bayes.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/bayes.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a aria-current="page" href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/bayes.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/bayes.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/bayes.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">貝氏定理 — 檢測陽性意味著什麼？</a></h1>
+<p class="topic-lead">答案：僅16.7%。這一選擇題甚至讓一半的醫生無法回答，其關鍵不在於敏感度或特異度，而在於**盛行率**。如果追蹤「1000人的城市」這一數字，就能明白其中的原因。</p>
+<section class="reveal in" id="bayes">
+<div class="sec-tag">P.04 / BAYES THEOREM</div>
+<h2 class="sec-title">貝氏定理 <span class="sec-sub">— 檢測陽性，真有病的機率多大？</span></h2>
+<div class="story-bridge">已知罹病的人有多大機率測出陽性，現在想<b>把條件反過來</b>。這就用到了<span class="next">貝氏定理</span>。檢測呈陽性，罹病的機率有多大？這個問題很容易猜錯。</div>
+<p class="sec-desc">
+<b>檢測的敏感度為 99%，特異度為 95%。測出陽性，罹病的機率就是 99% 嗎？</b><br/>
+    …<b>在下面這個例子裡，只有約 16.7%</b>「啊，不是99%嗎？」這是最初讓人困惑的地方。這可是個非常著名的測驗題，連醫生也有一半以上的人答錯，所以這種基於直覺的設定也是理所當然的。<br/>
+    來數一數。<b>一個有 1,000 人的小鎮</b>裡，10 人罹病，990 人健康。給所有人做檢測，預計呈陽性的約有 <b>60 人</b>。其中約 10 人確實罹病（真陽性），約 50 人其實健康（偽陽性）。在這 60 人裡，真正罹病的比例約為 <b>10 ÷ 60 ＝ 16.7%</b>。健康的人數量很大，即使只有一小部分被誤判，也會產生很多偽陽性。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1：</b> 讓盛行率在 <b>0.001（一般人群）</b> 和 <b>0.4（高風險人群）</b> 之間來回切換。敏感度始終是 99%，特異度始終是 95%，可陽性預測值卻 <b>從 1.94% 變為 92.96%</b> 。這就是先驗機率的影響。</li>
+<li><b>步驟 2：</b> 盛行率為 0.001 時，陽性預測值只有 1.94%。每 100 個檢測呈陽性的人裡，約有 2 個真的罹病。和你猜的一樣嗎？</li>
+<li><b>步驟 3：</b> 保持盛行率為 0.001，把特異度調到 <b>99.9%</b> 。偽陽性大幅減少，陽性預測值也隨之提高。</li>
+<li><b>步驟 4：</b> 看著1000人的城市圖，確認TP（真陽性）和FP（偽陽性）的比例。</li>
+</ol>
+</div>
+<!-- @panel:bayes_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl">
+<label><span>盛行率——1000人中有多少人罹病？</span> = <span class="val" id="bPdVal"><span>50人 / 1000</span></span></label>
+<input aria-label="盛行率" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl">
+<label><span>敏感度——將罹病者標記為「陽性」的比例</span> = <span class="val" id="bSensVal">99%</span></label>
+<input aria-label="敏感度" id="bSens" max="0.999" min="0.5" step="0.001" type="range" value="0.99"/>
+</div>
+<div class="ctrl">
+<label><span>特異度——將健康人判定為「陰性」的比例</span> = <span class="val" id="bSpecVal">95%</span></label>
+<input aria-label="特異度" id="bSpec" max="0.999" min="0.5" step="0.001" type="range" value="0.95"/>
+</div>
+</div>
+<button aria-pressed="false" class="btn" id="bPositives" type="button"><span>只看陽性者</span></button>
+<canvas aria-busy="true" aria-label="貝氏定理示意圖" class="canvas-bayes" id="bayesCanvas"></canvas>
+<div class="info">
+<div><span>圖中的陽性人數 / 所有陽性人數</span><strong id="bCount">—</strong></div>
+<div><span>真陽性 TP（疾病 &amp; 陽性）</span><strong id="bTp">—</strong></div>
+<div><span>偽陽性 FP（健康卻呈陽性）</span><strong id="bFp">—</strong></div>
+<div><span>理論值：確實罹病的人出現陽性的機率</span><strong id="bPpv">—</strong></div>
+<div><span>陰性的人真正健康的機率</span><strong id="bNpv">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="貝氏定理"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:bayes_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}</annotation></semantics></math></div>
+<p><span class="symbol-note">這裡將A理解為「真的生病了」，B理解為「檢查結果為陽性」。</span><br/>
+P(A|B)＝陽性→罹病的機率（陽性預測值），P(B|A)＝敏感度，P(A)＝盛行率，P(B)＝出現陽性的總機率。<br/>
+盛行率較低時，分子會縮小，包含偽陽性的分母則相對較大——上面提到的「60人中的10人」正是這種情況。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「陽性 = 疾病」</b>
+<p>如果盛行率為1%，敏感度為95%，特異度為90%，那麼陽性預測值僅為8.8%。在100個陽性病例中，實際上只有9人罹病，其餘91人雖然健康卻被判定為陽性（偽陽性）。在上述模擬中，當降低盛行率時，這一比例會逐步變化。</p>
+</div>
+<div class="misc-item">
+<b>❌「如果敏感度和異質性都高，就安心了」</b>
+<p>在盛行率過低的群體中使用時，無論敏感度和特異度達到99%，陽性預測值仍約為50%。「對誰進行檢測」（事先選擇的機率因素）會極大影響結果。</p>
+</div>
+<div class="misc-item">
+<b>❌「貝氏定理只用一次就結束了」</b>
+<p>第一次的後驗機率可以作為第二次先驗機率來更新。如果連續兩次結果為陽性，後驗機率會大幅上升。這就是「貝氏更新」的原理。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>貝氏定理以不同的形式多次出現在同一位置。</p>
+<ul>
+<li><b>典型的劇情模式</b>「盛行率為 p%，敏感性為 a%，特異度為 b%。檢測結果為陽性時，罹病的機率是多少？」——雖然數值會變化，但結構始終保持這種形式。</li>
+<li><b>分母中所有的機率</b>：<span class="math" data-tex="P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})</annotation></semantics></math></span> 作為貝氏中的分母出現。即將上述「真陽性 + 偽陽性」相加這一表達式。</li>
+<li><b>自然頻率圖</b>如果按1000人一組來統計，就會發現同樣的問題在「無乘法」的計數形式下呈現出不同的形態。</li>
+</ul>
+<p class="pattern-companion">構建貝氏中的分母P(B)的全機率公式 <a class="pattern-companion-link" href="/zh-hant/topics/prob.html">機率的基本法則</a>。</p></div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/bayesplay/">BayesPlay：通過圖表來嘗試更新與預測</a> — 如果加入觀測資料，分配以及後續結果的預測會如何變化呢？可以對比7個實驗室的情況。</li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 用條件機率和全機率公式算出貝氏定理的分母，再求後驗機率。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 諸如「偽陽性，但並非疾病」這樣的偽陽性，與第一類錯誤α相同的機率空間中排列。</li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 當將敏感度、異質性、發病率代入機率模型時，二項分配和卜瓦松分配就會同時顯現出來。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 敏感度、異質性、盛行率這些指標需要通過樣本來估算，因此需要用 CI 來界定區間，不確定性則通過區間來處理。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 將偽陽性的2×2與PPV的關係排列在一張圖表上，從而解讀出偽陽性與第一類錯誤處於同一機率空間中的情況。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一種和第二種錯誤以及檢定力，並非分開處理，而是可以在同一個2×2矩陣中同時解決。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>二項分配、卜瓦松分配與指數分配 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/morep.html">P5 二項・卜瓦松・指數分配</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/bayes.html">貝氏定理</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a class="current" href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/prob.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/morep.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

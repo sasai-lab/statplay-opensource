@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: 5) HYPOTHESIS TEST
 import { $, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, isEn, makeAxisMap } from '../utils.js';
 
@@ -7,6 +8,7 @@ export function initHtest(){
   const z=$('tZ'),a=$('tA'),type=$('tType');
   const sched=throttledDraw(()=>draw());
   [z,a].forEach(s=>s.oninput=()=>{$('tZVal').textContent=parseFloat(z.value).toFixed(2);$('tAVal').textContent=parseFloat(a.value).toFixed(3);sched();});
+  window.addEventListener('resize',sched);
   type.onchange=draw;
   function draw(){
     const {ctx,w,h} = resizeCanvas(canvas);
@@ -30,18 +32,25 @@ export function initHtest(){
       const pts=[[xToPx(r[0]),axisY]];
       for(let x=r[0];x<=r[1];x+=0.05) pts.push([xToPx(x),yToPx(normPDF(x))]);
       pts.push([xToPx(r[1]),axisY]);
-      neonFill(ctx,pts,tc.magenta,.35);
+      ctx.save();
+      ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+      ctx.closePath();ctx.clip();ctx.strokeStyle=withAlpha(tc.magenta,.85);
+      ctx.beginPath();
+      for(let x=xToPx(r[0])-h;x<xToPx(r[1]);x+=6){
+        ctx.moveTo(x,axisY);ctx.lineTo(x+h,axisY-h);
+      }
+      ctx.stroke();ctx.restore();
     });
     // annotation: rejection region labels
     const greekFont10='bold 10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
     ctx.fillStyle=withAlpha(tc.magenta,.85);ctx.font=greekFont10;
-    const rejLabel=isEn()?'Reject H₀':'棄却域';
-    if(t==='two'){
+    const rejLabel=isEn()?'Reject H₀':localize('棄却域', "拒绝域", "拒絕域");
+    if(w>=520 && t==='two'){
       ctx.fillText(rejLabel,xToPx(-4.3),h-28);
       ctx.fillText(rejLabel,xToPx(2.6),h-28);
-    } else if(t==='right'){
+    } else if(w>=520 && t==='right'){
       ctx.fillText(rejLabel,xToPx(2.6),h-28);
-    } else {
+    } else if(w>=520){
       ctx.fillText(rejLabel,xToPx(-4.3),h-28);
     }
 
@@ -56,10 +65,10 @@ export function initHtest(){
     ctx.setLineDash([]);
     // annotation: critical value labels
     ctx.fillStyle=tc.yellow;ctx.font='bold 11px "Courier New"';
-    if(t==='two'){
+    if(w>=520 && t==='two'){
       ctx.fillText(`−${Math.abs(crit).toFixed(2)}`,xToPx(-crit)-36,h-24);
       ctx.fillText(`+${Math.abs(crit).toFixed(2)}`,xToPx(crit)+4,h-24);
-    } else {
+    } else if(w>=520){
       ctx.fillText(crit.toFixed(2),xToPx(crit)+(t==='left'?-32:4),h-24);
     }
 
@@ -72,7 +81,7 @@ export function initHtest(){
     const zPx=xToPx(zObs),dm=5;
     ctx.fillStyle=tc.green;
     ctx.beginPath();ctx.moveTo(zPx,10);ctx.lineTo(zPx+dm,10+dm);ctx.lineTo(zPx,10+dm*2);ctx.lineTo(zPx-dm,10+dm);ctx.closePath();ctx.fill();
-    ctx.font='bold 12px "Courier New"';ctx.fillText(`Z = ${zObs.toFixed(2)}`,xToPx(zObs)+4,24);
+    ctx.font='bold 12px "Courier New"';if(w>=520) ctx.fillText(`Z = ${zObs.toFixed(2)}`,xToPx(zObs)+4,24);
 
     // p-value shading (orange, distinct from rejection region magenta)
     let pval;
@@ -103,7 +112,7 @@ export function initHtest(){
     ctx.fillStyle=tc.orange;ctx.font='bold 11px "Courier New"';
     const pLabel='p = '+pval.toFixed(4);
     const pLabelX=t==='left'?xToPx(zObs)-ctx.measureText(pLabel).width-6:xToPx(zObs)+6;
-    ctx.fillText(pLabel,pLabelX,40);
+    if(w>=520) ctx.fillText(pLabel,pLabelX,40);
 
     // decision: does z fall in rejection region?
     let reject=false;
@@ -111,10 +120,10 @@ export function initHtest(){
     else if(t==='right') reject=zObs>=crit;
     else reject=zObs<=crit;
     $('tZstat').textContent=zObs.toFixed(3);
-    $('tCrit').textContent=(t==='two'?'±':'')+Math.abs(crit).toFixed(3);
+    $('tCrit').textContent=(t==='two'?'±':'')+crit.toFixed(3);
     $('tPval').textContent=pval.toFixed(4);
     $('tPval').style.color=pval<parseFloat(a.value)?'var(--magenta)':'var(--green)';
-    $('tDecision').textContent=(isEn())?(reject?'Reject H₀':'Fail to reject H₀'):(reject?'H₀ 棄却':'H₀ 棄却できず');
+    $('tDecision').textContent=(isEn())?(reject?'Reject H₀':'Fail to reject H₀'):(reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 棄却できず', "未能拒绝 H₀", "未能拒絕 H₀"));
     $('tDecision').style.color=reject?'var(--magenta)':'var(--green)';
 
     // axis

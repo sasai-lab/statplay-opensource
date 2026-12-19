@@ -1,5 +1,6 @@
+import { localize } from './localize.js';
 // StatPlay — module: CHI-SQUARED goodness-of-fit (split from chitest.js)
-import { $, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize, isEn } from '../utils.js';
+import { $, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize, isEn } from '../utils.js';
 import { drawChi2Curve, updateInfo } from './chitest_common.js';
 
 // chi2CritVal is imported directly; no local alias to avoid bundler-time
@@ -42,10 +43,9 @@ export function gof(clickFx){
   }
 
   function pxToAlpha(clientX){
-    const rect = canvas.getBoundingClientRect();
-    const px = (clientX - rect.left) * (canvas.width / rect.width);
-    const { midX } = layout(canvas.width, canvas.height);
-    const rp = { x: midX + 10, w: canvas.width - midX - 20 };
+    const {x:px}=canvasPoint(canvas,clientX,0);
+    const { midX } = layout(canvas.clientWidth, canvas.clientHeight);
+    const rp = { x: midX + 10, w: canvas.clientWidth - midX - 20 };
     const xMax = gofXMax();
     const xVal = (px - rp.x) / rp.w * xMax;
     if(xVal <= 0) return 0.50;
@@ -55,9 +55,8 @@ export function gof(clickFx){
   }
 
   function isRightSide(clientX){
-    const rect = canvas.getBoundingClientRect();
-    const px = (clientX - rect.left) * (canvas.width / rect.width);
-    const { midX } = layout(canvas.width, canvas.height);
+    const {x:px}=canvasPoint(canvas,clientX,0);
+    const { midX } = layout(canvas.clientWidth, canvas.clientHeight);
     return px >= midX;
   }
 
@@ -76,9 +75,9 @@ export function gof(clickFx){
   };
 
   if(btnAuto) btnAuto.onclick = () => {
-    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; btnAuto.innerHTML = isEn() ? '<span>▶ Auto-roll</span>' : '<span>▶ 自動試行</span>';
+    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; btnAuto.innerHTML = isEn() ? '<span>▶ Auto-roll</span>' : localize('<span>▶ 自動試行</span>', "<span>▶ 自动试验</span>", "<span>▶ 自動試驗</span>");
       return;
-    }    btnAuto.innerHTML = isEn() ? '<span>■ Stop</span>' : '<span>■ 停止</span>';
+    }    btnAuto.innerHTML = isEn() ? '<span>■ Stop</span>' : localize('<span>■ 停止</span>', "<span>■ 停止</span>", "<span>■ 停止</span>");
     autoTimer = setInterval(() => {
       const loaded = dieSelect && dieSelect.value === 'loaded';
       const face = loaded ? rollLoaded() : Math.floor(Math.random() * 6);
@@ -88,7 +87,7 @@ export function gof(clickFx){
       if(N >= 300){
         clearInterval(autoTimer); autoTimer = null;
         const isEn2 = isEn();
-        btnAuto.innerHTML = isEn2 ? '<span>▶ Auto-roll</span>' : '<span>▶ 自動試行</span>';
+        btnAuto.innerHTML = isEn2 ? '<span>▶ Auto-roll</span>' : localize('<span>▶ 自動試行</span>', "<span>▶ 自动试验</span>", "<span>▶ 自動試驗</span>");
       }
     }, 80);
   };
@@ -100,9 +99,8 @@ export function gof(clickFx){
   }
 
   function hitTest(clientX /* , clientY */){
-    const rect = canvas.getBoundingClientRect();
-    const px = (clientX - rect.left) * (canvas.width / rect.width);
-    const { midX, pad, barW } = layout(canvas.width, canvas.height);
+    const {x:px}=canvasPoint(canvas,clientX,0);
+    const { midX, pad, barW } = layout(canvas.clientWidth, canvas.clientHeight);
     if(px > midX) return -1;
     const idx = Math.floor((px - pad.l) / barW);
     return (idx >= 0 && idx < 6) ? idx : -1;
@@ -141,10 +139,10 @@ export function gof(clickFx){
     const delta = e.shiftKey ? -1 : 1;
     if(delta < 0){ O[idx] = Math.max(0, O[idx] - 1); } else { O[idx]++; }
     const tc = themeColors();
-    const { pad, barW } = layout(canvas.width, canvas.height);
+    const { pad, barW } = layout(canvas.clientWidth, canvas.clientHeight);
     const N = O.reduce((a, b) => a + b, 0);
     const maxVal = Math.max(...O, N > 0 ? N / k : 1) * 1.25;
-    const gh2 = canvas.height - pad.t - 44;
+    const gh2 = canvas.clientHeight - pad.t - 44;
     const oH = N > 0 ? O[idx] / maxVal * gh2 : 0;
     clickFx.spawn(pad.l + idx * barW + barW / 2, pad.t + gh2 - oH, delta, tc);
     draw(); animateFx();
@@ -231,7 +229,7 @@ export function gof(clickFx){
     }
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
-    const hint = isEn() ? 'Click bar = +1 / Shift+Click = -1' : 'クリック = +1 / Shift+クリック = −1';
+    const hint = isEn() ? 'Click bar = +1 / Shift+Click = -1' : localize('クリック = +1 / Shift+クリック = −1', "点击 +1 / Shift + 点击 −1", "點選 +1 / Shift + 點選 −1");
     ctx.fillText(hint, pad.l, h - 16);
 
     if(N > 0){
@@ -244,7 +242,7 @@ export function gof(clickFx){
       const elN = $('gofN'); if(elN) elN.textContent = N;
     } else {
       ctx.fillStyle = tc.dim; ctx.font = '12px "Courier New"';
-      ctx.fillText(isEn() ? 'Click bars to start' : 'バーをクリックで開始', midX + 20, h / 2);
+      ctx.fillText(isEn() ? 'Click bars to start' : localize('バーをクリックで開始', "点击柱子开始", "點選柱子開始"), midX + 20, h / 2);
       updateInfo(0, df, 1, false, alpha, isEn, 'gof');
       const elN = $('gofN'); if(elN) elN.textContent = '0';
     }

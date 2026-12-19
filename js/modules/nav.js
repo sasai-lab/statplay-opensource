@@ -6,6 +6,8 @@ export function initNav() {
   if (!nav || !toggle || navInitialized.has(nav)) return;
   navInitialized.add(nav);
   const dropdowns = [...nav.querySelectorAll('.nav-dropdown')];
+  const picker = nav.querySelector('.language-picker');
+  const pickerToggle = picker?.querySelector('summary');
   const languageToggle = nav.querySelector('#siteLanguageToggle');
   const languageNotice = nav.querySelector('#siteLanguageNotice');
   function closeDropdowns() {
@@ -15,6 +17,7 @@ export function initNav() {
     });
   }
   function closeLanguage() {
+    if (picker) picker.open = false;
     if (!languageNotice) return;
     languageNotice.hidden = true;
     languageToggle.setAttribute('aria-expanded', 'false');
@@ -42,6 +45,15 @@ export function initNav() {
       button.setAttribute('aria-expanded', String(open));
     });
   });
+  pickerToggle?.addEventListener('click', () => {
+    if (!picker.open) close();
+  });
+  picker?.addEventListener('focusout', event => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) closeLanguage();
+  });
+  nav.addEventListener('click', event => {
+    if (picker?.open && !picker.contains(event.target)) closeLanguage();
+  });
   languageToggle?.addEventListener('click', () => {
     const open = languageNotice.hidden;
     closeDropdowns();
@@ -51,7 +63,10 @@ export function initNav() {
   nav.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const dropdown = dropdowns.find(dd => dd.classList.contains('open'));
-    if (languageNotice && !languageNotice.hidden) {
+    if (picker?.open) {
+      closeLanguage();
+      pickerToggle.focus();
+    } else if (languageNotice && !languageNotice.hidden) {
       closeLanguage();
       languageToggle.focus();
     } else if (dropdown) {

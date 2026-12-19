@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="反覆投擲硬幣時，出現正面的機率會如何變化？通過增加試驗次數，用圖表來驗證大數法則。" name="description"/>
+<meta content="大數法則、大數法則、試驗次數、樣本平均數、向期望值的收斂" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>大數法則 — 試驗次數與母體平均數 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/lln.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/lln.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/lln.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/lln.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="大數法則 — 試驗次數與母體平均數" property="og:title"/>
+<meta content="反覆投擲硬幣時，出現正面的機率會如何變化？通過增加試驗次數，用圖表來驗證大數法則。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/lln.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 大數法則" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="大數法則 — 試驗次數與母體平均數" name="twitter:title"/>
+<meta content="反覆投擲硬幣時，出現正面的機率會如何變化？通過增加試驗次數，用圖表來驗證大數法則。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 大數法則" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "大數法則 — 試驗次數與母體平均數",
+      "description": "反覆投擲硬幣時，出現正面的機率會如何變化？通過增加試驗次數，用圖表來驗證大數法則。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "大數法則",
+        "樣本平均數的收斂",
+        "理論涵蓋率"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/lln.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "大數法則"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/lln.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/lln.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a aria-current="page" href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/lln.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/lln.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/lln.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">大數法則 — 試驗次數與母體平均數</a></h1>
+<p class="topic-lead">拋硬幣時可能連續 10 次出現正面。可要是把同一枚公平硬幣拋 1 萬次，正面的比例通常就很接近一半。為什麼能用資料作為證據？這裡有一條重要線索。</p>
+<section class="reveal in" id="lln">
+<div class="sec-tag">I.02 / LAW OF LARGE NUMBERS</div>
+<h2 class="sec-title">大數法則 <span class="sec-sub">— 試驗次數越多，平均數越接近真值</span></h2>
+<div class="story-bridge">一枚硬幣反覆拋，正面朝上的比例會怎麼變？拋得越多，這個比例就越接近正面朝上的機率。這就是<span class="next">大數法則</span>。</div>
+<p class="sec-desc">
+    拋一枚公平硬幣，開頭連續 10 次正面朝上，雖然少見，卻有可能。可要是拋了 <b>1 萬次</b>，正面朝上的比例通常就在 <b>0.5</b> 附近。<br/>
+    這就是<b>大數法則</b>隨著獨立試驗次數增加，樣本平均數會趨近於母體平均數。
+    <b>憑什麼用樣本來估計母體？</b>這就是一個理由。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1：</b> 將 p 設為 0.5，點選「▶ 模擬」。曲線起初上下波動，越往右，通常就越接近 0.5。</li>
+<li><b>步驟 2：</b> 重設後再試一次。開頭的軌跡每次都不一樣，最後卻越來越靠近同一個值。</li>
+<li><b>步驟 3：</b> 把 p 調到 <b>0.8</b> ，再模擬一次，看看紅線怎樣接近 0.8。</li>
+<li><b>步驟 4：</b> 把 p 調到 <b>0.05</b>（小機率事件）。開始時曲線可能一直貼著 0，繼續拋下去，它還是會向 p 靠近。</li>
+</ol>
+</div>
+<!-- @panel:lln_main -->
+<div class="panel" data-autorun="llnRun">
+<div class="controls">
+<div class="ctrl"><label><span>機率 p</span> = <span class="val" id="llnPVal">0.5</span></label>
+<input aria-label="機率 p" id="llnP" max="0.95" min="0.05" step="0.01" type="range" value="0.5"/>
+</div>
+<button class="btn" id="llnRun"><span>▶ 模擬</span></button>
+<button class="btn magenta" id="llnReset"><span>↺ 重設</span></button>
+</div>
+<canvas aria-busy="true" aria-label="大數法則模擬" height="240" id="llnCanvas"></canvas>
+<div><span>最初的10次</span> <output id="llnFlips">—</output></div>
+<div class="controls" id="llnMarks"><span>正面次數 / 試驗次數</span>
+<button class="btn" disabled="" type="button" value="10">10</button>
+<button class="btn" disabled="" type="button" value="100">100</button>
+<button class="btn" disabled="" type="button" value="1000">1,000</button>
+<output id="llnSnapshot"></output>
+</div>
+<div class="info">
+<div><span>試驗次數</span><strong id="llnN">0</strong></div>
+<div><span>當前正面比例</span><strong id="llnCur">—</strong></div>
+<div><span>理論值</span><strong id="llnTrue">0.50</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="llnCanvas" data-title="大數法則"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:lln_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="P\!\left(|\bar{X}_n - \mu| \geq \varepsilon\right) \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo fence="true">)</mo></mrow><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mover><mo minsize="3.0em" stretchy="true">→</mo><mpadded lspace="0.3em" width="+0.6em"><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></mpadded></mover><mn>0</mn></mrow><annotation encoding="application/x-tex">P\!\left(|\bar{X}_n - \mu| \geq \varepsilon\right) \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0</annotation></semantics></math></div>
+<p><b>用日語表達左邊部分</b><br/>
+・「n人的平均身高與日本人整體平均身高的差距超過ε釐米的機率」</p>
+<p><b>右側的含義</b><br/>
+・σ²/nε²：這個機率<b>上限</b>實際上可能更小，但至少不會低於這個數值。<br/>
+・分母中有 n 這個因子 → 當 n 的值變大時，上限會越來越接近零<br/>
+・也就是說，「只要增加樣本數，平均數就能被逐漸逼近真實值」←這就是大數法則。</p>
+<p><b>具體例子（拋硬幣）</b><br/>
+・當p=0.5（表格機率）、σ²=0.25、ε=0.01（誤差在1%以內）時——<br/>
+・n=100：P ≤ 0.25/(100×0.0001) = 25 → 上限為25，因此無法再說明其他內容（因為機率小於1）<br/>
+・n=100,000：P ≤ 0.025 → 可控制在2.5%以下<br/>
+・n=1,000,000：P ≤ 0.0025 → 低於0.25%。幾乎與真實值一致。<br/>
+・切比舍夫不等式屬於「寬鬆」的上限，因此實際上收斂速度會更快。</p>
+</div>
+<div class="detail-section">
+<h3>// 為什麼有了這條定律，才敢用樣本推論母體？</h3>
+<p>這看似簡單的定理，若沒有大數法則，就無法為「從樣本推論整體」提供依據。換句話說，統計學的根基就會崩潰。</p>
+<ul>
+<li>根據社會調查對1000人進行詢問後顯示「支援率為48%」，但無法保證這一比例能代表整體情況。</li>
+<li>即使在新藥試驗中顯示「改善率很高」，也可能是偶然現象。</li>
+<li>保險公司根據歷史資料估算事故率來確定保費，那種方式也不行。</li>
+</ul>
+<p>大數法則保證「當 n 足夠大時，樣本平均數會接近母體平均數」，因此以上所有內容都是合理的。雖然很平凡，但如果沒有這個定理就不行了。</p>
+<h3>// 注意「賭徒謬誤」</h3>
+<p>即使連續5次出現正面，第6次出現反面的機率仍為0.5。大數法則並沒有說「下一次就能猜對」，只是說「經過成千上萬次的平均後，機率會接近0.5」。每次嘗試仍然具有隨機性。</p>
+<h3>// 大數法則與中央極限定理的區別——這裡很容易混淆</h3>
+<div aria-label="大數法則與中央極限定理對比表" class="table-scroll" role="region" tabindex="0">
+<table>
+<tr><th></th><th>大數法則</th><th>中央極限定理</th></tr>
+<tr><td>說什麼呢？</td><td>平均數<b>值</b>逐漸接近真值</td><td>平均數<b>分配形態</b>趨近於常態分配</td></tr>
+<tr><td>一句話概括</td><td>「走向何方」</td><td>「在途中如何分散」</td></tr>
+<tr><td>必要條件</td><td>存在平均數</td><td>存在平均數和變異數</td></tr>
+</table>
+</div>
+<p>大數法則說明樣本平均數往哪裡靠攏，中央極限定理則描述標準化後的樣本平均數呈現什麼分配。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「拋 100 次硬幣，正面一定恰好出現 50 次。」</b>
+<p>大數法則所闡述的是「比例」接近0.5。次數則……<b>差</b>（|表格次數 - 50|）有時甚至會擴大。在100次中出現48次（比例為48%，相差2）；在10000次中出現4950次（比例為49.5%，相差50）。雖然比例逐漸接近，但差距卻在擴大。</p>
+</div>
+<div class="misc-item">
+<b>❌「有大數法則，就不需要中央極限定理」</b>
+<p>大數法則只說「平均數會趨近於真實值」。它無法回答「達到多高的精度？」以及「誤差分配如何？」等問題。能夠解答這些問題的就是中央極限定理。這兩種條件都是必需的。</p>
+</div>
+<div class="misc-item">
+<b>❌「無論何種分配，大數法則都適用」</b>
+<p>「存在平均數」是前提條件。對於無法定義平均數的分配，如柯西分配，無論增加多少樣本數，平均數都不會收斂。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>在大數法則方面，上限公式與「雙子定理」的對比不斷出現。</p>
+<ul>
+<li><b>切比舍夫的上限形態</b>：當σ²=4，n=100時，P(|X̄−μ|≥1) ≤ 4/(100×1) = 0.04。符合「變異數 ÷（n × ε²）」的形式，且隨著n增大，上限會逐漸降低。</li>
+<li><b>大數法則所解答的問題</b>：「樣本平均數會接近母體平均數嗎？」——對於這個問題，大數法則提供了答案。「走向何方」的保證，即所謂的定理。</li>
+<li><b>大數法則與中央極限定理的區分</b>「平均數逐漸接近真實值」是大數法則，而「平均數的分配形態趨於常態」則是中央極限定理。這兩種現象在功能上有著明顯的差異。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 多次計算基於大數法則的樣本平均數，並通過中央極限定理實驗來驗證其分配形態</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 常態分配的中心值 μ，也是根據大數法則，樣本平均數逐漸趨近於的母體平均數。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 從有限個樣本中，能以多寬的區間來估計母體平均數，通過信賴區間來驗證這一點</li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 對比具有母體平均數的指數分配與沒有母體平均數的柯西分配在大數法則條件下的表現</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 用測量值減去母體平均數，再除以標準差，就可以用統一的尺度來比較與平均數的差距。</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 如果從相同分配中獨立抽取樣本，將樣本數擴大4倍後，樣本平均數的標準誤就會減半。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什麼是標準化？用 z 分數比較不同單位的資料</span>
+<span class="fr-desc">身高為182釐米，TOEIC分數為860，哪個更「偏離正常」呢？用z作為單位進行比較。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>樣本有限，怎麼表示估計的不確定性？ <span class="story-arrow">▸</span> <a href="/zh-hant/topics/ci.html">I3 信賴區間</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/lln.html">大數法則</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a class="current" href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/clt.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/ci.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

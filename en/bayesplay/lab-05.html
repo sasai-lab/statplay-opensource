@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Compare event counts and observation times in an interactive gamma–Poisson update." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay Lab 05 — Event Rates and Exposure Time</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.sasailab.com/en/bayesplay/lab-05.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/bayesplay/lab-05.html">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/bayesplay/lab-05.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/bayesplay/lab-05.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BayesPlay Lab 05 — Event Rates and Exposure Time">
+<meta property="og:description" content="Compare event counts and observation times in an interactive gamma–Poisson update.">
+<meta property="og:url" content="https://statplay.sasailab.com/en/bayesplay/lab-05.html">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BayesPlay Lab 05 — Event Rates and Exposure Time">
+<meta name="twitter:description" content="Compare event counts and observation times in an interactive gamma–Poisson update.">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "BayesPlay Lab 05 — Event Rates and Exposure Time", "description": "Compare event counts and observation times in an interactive gamma–Poisson update.", "url": "https://statplay.sasailab.com/en/bayesplay/lab-05.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "BayesPlay", "item": "https://statplay.sasailab.com/en/bayesplay/"}, {"@type": "ListItem", "position": 3, "name": "BayesPlay Lab 05 — Event Rates and Exposure Time", "item": "https://statplay.sasailab.com/en/bayesplay/lab-05.html"}]}]}</script>
+<!-- experience-meta:end -->
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/bayesplay/lab-05.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-05.html">
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">Skip to content</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="index.html" class="site-experience" aria-current="location">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/bayesplay/lab-05.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/bayesplay/lab-05.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/bayesplay/lab-05.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+<!-- bayes-local:start --><div class="bp-local-nav" role="navigation" aria-label="BayesPlay labs"><a href="index.html">BayesPlay</a><a href="lab-01.html">01 Updating</a><a href="lab-02.html">02 Prediction</a><a href="lab-03.html">03 Evidence strength</a><a href="lab-04.html">04 Means</a><a href="lab-05.html" aria-current="page">05 Counts</a><a href="lab-06.html">06 Shrinkage</a><a href="lab-07.html">07 Partial pooling</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-05" class="lab-page-header reveal in">
+<div class="sec-tag">LAB 05 / GAMMA-POISSON UPDATE</div>
+<h1 class="sec-title" id="page-title-05">Event counts need observation time</h1>
+<p>Ten events in one hour versus ten hours: what event rate per hour does each suggest?</p>
+<a class="bp-breadcrumb" href="/en/bayesplay/#lab-index">← Seven labs / LAB 05</a>
+</section>
+<details class="bp-reading">
+<summary>About estimating an event rate</summary>
+<section aria-labelledby="column-note-05" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-05">Read counts together with exposure time</h2>
+<div class="column-note-prose">
+<p>The target is the average number of events per hour. A gamma–Poisson update combines the observed count and exposure time with the prior to update the distribution over event rates.</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="gamma-poisson-title" class="mini-lab-section reveal in" id="gamma-poisson">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="gamma-poisson-title">Hold the count fixed and change the observation time</h2></div>
+<div class="mini-lab-card bp-compact-lab">
+<div class="bp-lab-figure"><div class="mini-lab-viz"><div class="bp-observation-caption" id="gpEventMarks"></div>
+<canvas aria-busy="true" aria-describedby="gpGuideText gpCredible gpEventMarks" aria-label="Event-rate estimation with a gamma–Poisson update" class="mini-lab-canvas" id="poissonCanvas" role="img"></canvas>
+<p class="canvas-note" hidden="" id="gpDensityScaleNote">Density near zero can exceed the vertical plotting limit, so it is clipped. Do not use the plot to compare areas under the curves.</p>
+<div class="legend-row">
+<span><i class="legend-swatch legend-prior"></i>Prior distribution</span>
+<span><i class="legend-swatch legend-likelihood"></i>Observed event rate (vertical line)</span>
+<span><i class="legend-swatch legend-posterior"></i>Posterior distribution</span>
+</div>
+</div><div class="metrics-grid metrics-grid--compact mini-lab-metrics">
+<div class="metric"><span>Observed event rate</span><strong id="gpObservedRate">-</strong></div>
+<div class="metric"><span>Posterior mean</span><strong id="gpPosteriorMean">-</strong></div>
+<div class="metric"><span>95% credible interval</span><strong id="gpCredible">-</strong></div>
+</div></div><aside aria-label="Experiment settings" class="bp-lab-controls"><div aria-label="Lab 05 activity steps" class="mini-guide">
+<span class="mini-guide__label">What to compare</span>
+<p class="mini-guide__prompt">Hold the count fixed and change the observation time. Watch the yellow curve's position and width.</p>
+<p aria-live="polite" class="mini-guide__readout" id="gpGuideText">The same count suggests a different event rate when the observation time changes.</p>
+</div><div aria-label="Observation-time presets" class="preset-row preset-row--thirds control-preset">
+<button class="preset-btn" data-gp-preset="short" type="button">Short</button>
+<button class="preset-btn" data-gp-preset="middle" type="button">Default</button>
+<button class="preset-btn" data-gp-preset="long" type="button">Long</button>
+</div><div class="mini-controls">
+<label class="control">
+<span>Prior mean event rate <output for="gpPriorMean" id="gpPriorMeanValue">3.0</output></span>
+<input id="gpPriorMean" max="12" min="0.2" step="0.1" type="range" value="3"/>
+</label>
+<label class="control">
+<span>Prior strength <output for="gpPriorStrength" id="gpPriorStrengthValue">4.0</output></span>
+<input id="gpPriorStrength" max="30" min="0.5" step="0.5" type="range" value="4"/>
+</label>
+<label class="control">
+<span>Observed events <output for="gpEvents" id="gpEventsValue">10</output></span>
+<input id="gpEvents" max="80" min="0" step="1" type="range" value="10"/>
+</label>
+<label class="control">
+<span>Observation time <output for="gpExposure" id="gpExposureValue">3.0</output></span>
+<input id="gpExposure" max="30" min="0.2" step="0.1" type="range" value="3"/>
+</label>
+</div></aside></div>
+</section>
+<section aria-labelledby="learn-after-05" class="learning-section learning-section--after reveal in">
+<h2 class="sec-title" id="learn-after-05">Does zero observed events imply a zero event rate?</h2>
+<div class="column-note-prose">
+<p>With zero observed events, a longer observation time supports lower event rates more strongly and narrows the yellow curve. Zero events alone do not establish that the rate is zero.</p>
+</div>
+</section>
+<nav aria-label="Lab navigation" class="lab-page-nav"><a href="/en/bayesplay/lab-04.html">← Lab 04</a><a href="/en/bayesplay/">Back to labs</a><a href="/en/bayesplay/lab-06.html">Lab 06 →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

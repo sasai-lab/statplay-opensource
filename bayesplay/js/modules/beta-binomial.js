@@ -1,3 +1,4 @@
+import { localize } from '../../../js/modules/localize.js';
 import {
   $, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize, throttledDraw
 } from '../../../js/utils.js';
@@ -5,6 +6,7 @@ import {
   betaPdf, betaMean, betaMode, betaQuantile, betaBinomialPmf, binomialPmf, betaUpdate, likelihoodShape
 } from '../math/beta.js';
 import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.js';
+import { text } from '../i18n.js';
 
 const els = {};
 
@@ -110,29 +112,37 @@ function syncOutputs() {
   if (els.posteriorMean) els.posteriorMean.textContent = showPosteriorStats ? pct(summary.mean, 1) : '-';
   if (els.credibleInterval) els.credibleInterval.textContent = showPosteriorStats ? `${pct(summary.low, 1)} - ${pct(summary.high, 1)}` : '-';
   if (els.nextSuccess) els.nextSuccess.textContent = showPosteriorStats ? pct(summary.next, 1) : '-';
-  if (els.priorWeight) els.priorWeight.textContent = `${Math.round(state.priorStrength)}件分`;
+  if (els.priorWeight) els.priorWeight.textContent = text(`${Math.round(state.priorStrength)}${localize("件分", "条观测", "筆觀測")}`,
+    `${Math.round(state.priorStrength)} trials`);
   if (els.observedRatio) {
     els.observedRatio.textContent = observed
       ? `${state.successes}/${observed} (${pct(ratio, 1)})`
-      : '観測なし';
+      : text(localize('観測なし', "暂无观测", "暫無觀測"), 'No observations');
   }
   if (els.predictiveGuideText) {
-    els.predictiveGuideText.textContent =
-      `成功率の事後平均は ${pct(summary.mean, 1)}。次の ${state.futureTrials} 回の成功数を予測します。`;
+    els.predictiveGuideText.textContent = text(
+      `${localize("成功率の事後平均は ", "成功率的后验均值为 ", "成功率的後驗平均數為 ")}${pct(summary.mean, 1)}${localize("。次の ", "。预测接下来 ", "。預測接下來 ")}${state.futureTrials}${localize(" 回の成功数を予測します。", " 次试验的成功次数。", " 次試驗的成功次數。")}`,
+      `The posterior mean success rate is ${pct(summary.mean, 1)}. Predict successes in the next ${state.futureTrials} trials.`);
   }
   if (els.predictiveMode && els.predictiveRange) {
     const predictive = predictiveSummary(summary);
-    els.predictiveMode.textContent = `${predictive.mode}回`;
-    els.predictiveRange.textContent = `${predictive.low} - ${predictive.high}回`;
+    els.predictiveMode.textContent = text(`${predictive.mode}${localize("回", "次", "次")}`, `${predictive.mode} successes`);
+    els.predictiveRange.textContent = text(`${predictive.low} - ${predictive.high}${localize("回", "次", "次")}`,
+      `${predictive.low}–${predictive.high} successes`);
     const comparison = document.getElementById('predictiveComparisonTable');
-    if (comparison) comparison.innerHTML = '<caption>同じ事後分布から予測した成功数</caption><thead><tr><th scope="col">試行数</th><th scope="col">平均</th><th scope="col">80%予測範囲</th></tr></thead><tbody>' + [5, 20, 50].map(futureTrials => {
+    if (comparison) comparison.innerHTML = text(
+      localize('<caption>同じ事後分布から予測した成功数</caption><thead><tr><th scope="col">試行数</th><th scope="col">平均</th><th scope="col">80%予測範囲</th></tr></thead><tbody>', "<caption>用同一个后验分布预测成功次数</caption><thead><tr><th scope=\"col\">试验次数</th><th scope=\"col\">均值</th><th scope=\"col\">80% 预测区间</th></tr></thead><tbody>", "<caption>用同一個後驗分配預測成功次數</caption><thead><tr><th scope=\"col\">試驗次數</th><th scope=\"col\">平均數</th><th scope=\"col\">80% 預測區間</th></tr></thead><tbody>"),
+      '<caption>Successes predicted from the same posterior</caption><thead><tr><th scope="col">Trials</th><th scope="col">Mean</th><th scope="col">80% predictive interval</th></tr></thead><tbody>') + [5, 20, 50].map(futureTrials => {
       const range = predictiveSummary(summary, { ...state, futureTrials });
-      return `<tr><th scope="row">${futureTrials}回</th><td>${range.mean.toFixed(1)}回</td><td>${range.low}–${range.high}回</td></tr>`;
+      return text(`<tr><th scope="row">${futureTrials}${localize("回</th><td>", "次</th><td>", "次</th><td>")}${range.mean.toFixed(1)}${localize("回</td><td>", "次</td><td>", "次</td><td>")}${range.low}–${range.high}${localize("回</td></tr>", "次</td></tr>", "次</td></tr>")}`,
+        `<tr><th scope="row">${futureTrials}</th><td>${range.mean.toFixed(1)}</td><td>${range.low}–${range.high}</td></tr>`);
     }).join('') + '</tbody>';
   }
   if (els.trialDots) renderTrialDots();
   const conditions = document.getElementById('predictionConditions');
-  if (conditions) conditions.textContent = `事前分布 Beta(${countText(summary.alpha)}, ${countText(summary.beta)}) と成功${state.successes}回・失敗${state.failures}回から得た Beta(${countText(summary.posteriorAlpha)}, ${countText(summary.posteriorBeta)}) を使います。`;
+  if (conditions) conditions.textContent = text(
+    `${localize("事前分布 Beta(", "先验分布 Beta(", "先驗分配 Beta(")}${countText(summary.alpha)}, ${countText(summary.beta)}${localize(") と成功", ") 与成功 ", ") 與成功 ")}${state.successes}${localize("回・失敗", " 次、失败 ", " 次、失敗 ")}${state.failures}${localize("回から得た Beta(", " 次的观测得到后验分布 Beta(", " 次的觀測得到後驗分配 Beta(")}${countText(summary.posteriorAlpha)}, ${countText(summary.posteriorBeta)}${localize(") を使います。", ")。", ")。")}`,
+    `This uses a Beta(${countText(summary.posteriorAlpha)}, ${countText(summary.posteriorBeta)}) posterior from a Beta(${countText(summary.alpha)}, ${countText(summary.beta)}) prior, ${state.successes} successes, and ${state.failures} failures.`);
   const continueLink = document.getElementById('continuePrediction');
   if (continueLink) continueLink.href = `lab-02.html?${new URLSearchParams({ priorMean: state.priorMean, priorStrength: state.priorStrength, successes: state.successes, failures: state.failures })}`;
   renderIntervalComparison(summary);
@@ -149,12 +159,16 @@ function syncProcessGuide(summary) {
   });
   const showEvidence = state.updateStep !== 'prior';
   const showPosterior = state.updateStep === 'posterior';
-  els.flowPrior.textContent = `仮の成功側 ${countText(summary.alpha)} / 仮の失敗側 ${countText(summary.beta)}`;
-  els.flowEvidence.textContent = showEvidence ? `成功 ${state.successes} / 失敗 ${state.failures}` : '観測で重みづける';
+  els.flowPrior.textContent = text(`${localize("仮の成功側 ", "假设成功 ", "假設成功 ")}${countText(summary.alpha)}${localize(" / 仮の失敗側 ", " / 假设失败 ", " / 假設失敗 ")}${countText(summary.beta)}`,
+    `Hypothetical success weight ${countText(summary.alpha)} / failure weight ${countText(summary.beta)}`);
+  els.flowEvidence.textContent = showEvidence
+    ? text(`${localize("成功 ", "成功 ", "成功 ")}${state.successes}${localize(" / 失敗 ", " / 失败 ", " / 失敗 ")}${state.failures}`, `${state.successes} successes / ${state.failures} failures`)
+    : text(localize('観測で重みづける', "用观测结果加权", "用觀測結果加權"), 'Weight by observations');
   els.flowEvidence.classList.toggle('is-pending', !showEvidence);
   els.flowPosterior.textContent = showPosterior
-    ? `成功側 ${countText(summary.posteriorAlpha)} / 失敗側 ${countText(summary.posteriorBeta)}`
-    : '更新後で現れる';
+    ? text(`${localize("成功側 ", "成功 ", "成功 ")}${countText(summary.posteriorAlpha)}${localize(" / 失敗側 ", " / 失败 ", " / 失敗 ")}${countText(summary.posteriorBeta)}`,
+      `Success weight ${countText(summary.posteriorAlpha)} / failure weight ${countText(summary.posteriorBeta)}`)
+    : text(localize('更新後で現れる', "更新后显示", "更新後顯示"), 'Appears after updating');
   els.flowPosterior.classList.toggle('is-pending', !showPosterior);
   if (els.resultReadout) {
     els.resultReadout.classList.toggle('is-pending', state.updateStep !== 'posterior');
@@ -162,23 +176,32 @@ function syncProcessGuide(summary) {
 
   const observed = state.successes + state.failures;
   const dataRate = observed ? state.successes / observed : 0;
-  const text = {
-    prior: `強さ ${state.priorStrength} 件分は、成功側 ${countText(summary.alpha)}・失敗側 ${countText(summary.beta)} に相当する仮の重みで、実際の観測ではありません。`,
-    evidence: observed ? `観測は成功 ${state.successes} 回・失敗 ${state.failures} 回。尤度の山は、観測割合の ${pct(dataRate, 1)} で最も高くなります。` : '観測がないため、尤度は一定です。',
-    posterior: `出発点に観測を加えると、成功側は ${countText(summary.alpha)} + ${state.successes}、失敗側は ${countText(summary.beta)} + ${state.failures} になります。`
+  const narratives = {
+    prior: text(`${localize("強さ ", "强度 ", "強度 ")}${state.priorStrength}${localize(" 件分は、成功側 ", " 条相当于给成功 ", " 條相當於給成功 ")}${countText(summary.alpha)}${localize("・失敗側 ", "、失败 ", "、失敗 ")}${countText(summary.beta)}${localize(" に相当する仮の重みで、実際の観測ではありません。", " 的假设权重，并非实际观测。", " 的假設權重，並非實際觀測。")}`,
+      `Prior strength ${state.priorStrength} represents hypothetical weights of ${countText(summary.alpha)} successes and ${countText(summary.beta)} failures, not actual observations.`),
+    evidence: observed
+      ? text(`${localize("観測は成功 ", "观测到成功 ", "觀測到成功 ")}${state.successes}${localize(" 回・失敗 ", " 次、失败 ", " 次、失敗 ")}${state.failures}${localize(" 回。尤度の山は、観測割合の ", " 次。似然在观测比例 ", " 次。概似在觀測比例 ")}${pct(dataRate, 1)}${localize(" で最も高くなります。", " 处达到最大。", " 處達到最大。")}`,
+        `There are ${state.successes} successes and ${state.failures} failures. The likelihood peaks at the observed rate, ${pct(dataRate, 1)}.`)
+      : text(localize('観測がないため、尤度は一定です。', "没有观测数据，似然为常数。", "沒有觀測資料，概似為常數。"), 'With no observations, the likelihood is constant.'),
+    posterior: text(`${localize("出発点に観測を加えると、成功側は ", "将观测加入先验后，成功一侧的权重为 ", "將觀測加入先驗後，成功一側的權重為 ")}${countText(summary.alpha)} + ${state.successes}${localize("、失敗側は ", "，失败一侧为 ", "，失敗一側為 ")}${countText(summary.beta)} + ${state.failures}${localize(" になります。", "。", "。")}`,
+      `Add the data to the prior: success weight ${countText(summary.alpha)} + ${state.successes}, failure weight ${countText(summary.beta)} + ${state.failures}.`)
   };
-  els.processNarrative.textContent = text[state.updateStep];
+  els.processNarrative.textContent = narratives[state.updateStep];
   if (els.processDetail) {
     els.processDetail.hidden = !showPosterior;
     els.processDetail.textContent = showPosterior
-      ? `95%信用区間は ${pct(summary.low, 1)}〜${pct(summary.high, 1)}。このモデルと事前分布のもとで、成功率がこの範囲にある確率は95%です。信頼区間とは定義が異なります。`
+      ? text(`${localize("95%信用区間は ", "95% 可信区间为 ", "95% 可信區間為 ")}${pct(summary.low, 1)}〜${pct(summary.high, 1)}${localize("。このモデルと事前分布のもとで、成功率がこの範囲にある確率は95%です。信頼区間とは定義が異なります。", "。在给定模型、先验和观测数据的条件下，成功率落在该区间的概率为 95%。这与置信区间的定义不同。", "。在給定模型、先驗和觀測資料的條件下，成功率落在該區間的機率為 95%。這與信賴區間的定義不同。")}`,
+        `The 95% credible interval is ${pct(summary.low, 1)}–${pct(summary.high, 1)}. Under this model and prior, the success rate has 95% posterior probability of lying in that range. This differs from a confidence interval.`)
       : '';
   }
 }
 
 function renderTrialDots() {
   const total = state.successes + state.failures;
-  els.trialDots.textContent = total ? `成功 ${state.successes} / 失敗 ${state.failures}（●成功・×失敗、1つが1回）` : 'まだ観測はない';
+  els.trialDots.textContent = total
+    ? text(`${localize("成功 ", "成功 ", "成功 ")}${state.successes}${localize(" / 失敗 ", " / 失败 ", " / 失敗 ")}${state.failures}${localize("（●成功・×失敗、1つが1回）", "（● 成功，× 失败，每个标记代表一次试验）", "（● 成功，× 失敗，每個標記代表一次試驗）")}`,
+      `${state.successes} successes / ${state.failures} failures (● success, × failure; each mark is one trial)`)
+    : text(localize('まだ観測はない', "尚无观测", "尚無觀測"), 'No observations yet');
   const dots = document.createElement('span');
   dots.className = 'bp-observations';
   dots.setAttribute('aria-hidden', 'true');
@@ -202,10 +225,16 @@ function renderIntervalComparison(summary) {
   };
   const width = summary.high - summary.low;
   const oldWidth = before.high - before.low;
-  const change = Math.abs(width - oldWidth) < .00005 ? 'ほぼ同じ' : width < oldWidth ? '狭く' : '広く';
-  box.innerHTML = [[previousPosterior ? '直前の更新後' : '観測前', before], ['今回の更新後', summary]].map(([label, range]) =>
-    `<div class="bp-interval-row"><span>${label}</span><div class="bp-interval-track" aria-label="${pct(range.low)}から${pct(range.high)}"><i style="left:${range.low * 100}%;width:${(range.high - range.low) * 100}%"></i></div></div>`
-  ).join('') + `<p>0〜100%の共通目盛りで95%信用区間を比較。幅は ${(oldWidth * 100).toFixed(1)} → ${(width * 100).toFixed(1)} ポイント。この条件では${change}${change === 'ほぼ同じ' ? 'です' : 'なりました'}。</p>`;
+  const nearlySame = Math.abs(width - oldWidth) < .00005;
+  const change = nearlySame ? localize('ほぼ同じ', "基本不变", "基本不變") : width < oldWidth ? localize('狭く', "更窄", "更窄") : localize('広く', "更宽", "更寬");
+  const englishChange = nearlySame ? 'about the same' : width < oldWidth ? 'narrower' : 'wider';
+  box.innerHTML = [[text(previousPosterior ? localize('直前の更新後', "上次更新后", "上次更新後") : localize('観測前', "观测前", "觀測前"),
+    previousPosterior ? 'Previous posterior' : 'Before observing'), before],
+  [text(localize('今回の更新後', "本次更新后", "本次更新後"), 'Current posterior'), summary]].map(([label, range]) =>
+    `<div class="bp-interval-row"><span>${label}</span><div class="bp-interval-track" role="img" aria-label="${text(`${pct(range.low)}${localize("から", "变为", "變為")}${pct(range.high)}`, `${pct(range.low)} to ${pct(range.high)}`)}"><i style="left:${range.low * 100}%;width:${(range.high - range.low) * 100}%"></i></div></div>`
+  ).join('') + text(
+    `${localize("<p>0〜100%の共通目盛りで95%信用区間を比較。幅は ", "<p>在同一条 0～100% 的刻度上比较 95% 可信区间。宽度由 ", "<p>在同一條 0～100% 的刻度上比較 95% 可信區間。寬度由 ")}${(oldWidth * 100).toFixed(1)} → ${(width * 100).toFixed(1)}${localize(" ポイント。この条件では", " 个百分点。在这种条件下，区间", " 個百分點。在這種條件下，區間")}${change}${change === localize('ほぼ同じ', "基本不变", "基本不變") ? localize('です', "。", "。") : localize('なりました', "了", "了")}。</p>`,
+    `<p>Compare 95% credible intervals on a shared 0–100% scale. Width: ${(oldWidth * 100).toFixed(1)} → ${(width * 100).toFixed(1)} percentage points. Under these conditions, the interval is ${englishChange}.</p>`);
 }
 
 function sampleCurves(width = 360, viewState = state) {
@@ -304,13 +333,13 @@ function drawCredibleBand(ctx, bounds, summary, tc) {
 function drawMarkers(ctx, bounds, summary, tc, viewState = state) {
   const { left, top, bottom, width } = bounds;
   const stepLevel = viewState.stepLevel ?? stepLevels[viewState.updateStep] ?? 0;
-  const lines = [{ x: viewState.priorMean, color: tc.cyan, label: '出発点' }];
+  const lines = [{ x: viewState.priorMean, color: tc.cyan, label: text(localize('出発点', "起点", "起點"), 'Prior') }];
   const observed = viewState.successes + viewState.failures;
   if (observed > 0 && stepLevel > 0) {
-    lines.push({ x: viewState.successes / observed, color: tc.magenta, label: '観測', alpha: Math.min(1, stepLevel) });
+    lines.push({ x: viewState.successes / observed, color: tc.magenta, label: text(localize('観測', "观测", "觀測"), 'Data'), alpha: Math.min(1, stepLevel) });
   }
   if (stepLevel > 1) {
-    lines.push({ x: summary.mean, color: tc.yellow, label: '更新後', alpha: Math.min(1, stepLevel - 1) });
+    lines.push({ x: summary.mean, color: tc.yellow, label: text(localize('更新後', "更新后", "更新後"), 'Posterior'), alpha: Math.min(1, stepLevel - 1) });
   }
   ctx.save();
   ctx.font = `10px ${jpFont}`;
@@ -361,7 +390,7 @@ function drawPosterior(viewState = visualState) {
   const likelihoodAlpha = viewState.showLikelihood ? Math.min(1, Math.max(0, stepLevel)) : 0;
   const posteriorAlpha = Math.min(1, Math.max(0, stepLevel - 1));
 
-  drawAxis(ctx, bounds, tc, '密度');
+  drawAxis(ctx, bounds, tc, text(localize('密度', "密度", "密度"), 'Density'));
   if (viewState.showCredible && posteriorAlpha > 0) {
     ctx.save();
     ctx.globalAlpha = posteriorAlpha;
@@ -395,9 +424,9 @@ function drawPosterior(viewState = visualState) {
   drawMarkers(ctx, bounds, summary, tc, viewState);
 
   const stepLabel = {
-    prior: 'STEP 1 / 出発点',
-    evidence: 'STEP 2 / 観測',
-    posterior: 'STEP 3 / 更新後'
+    prior: text(localize('STEP 1 / 出発点', "第 1 步 / 起点", "第 1 步 / 起點"), 'STEP 1 / Prior'),
+    evidence: text(localize('STEP 2 / 観測', "第 2 步 / 观测", "第 2 步 / 觀測"), 'STEP 2 / Data'),
+    posterior: text(localize('STEP 3 / 更新後', "第 3 步 / 更新后", "第 3 步 / 更新後"), 'STEP 3 / Posterior')
   };
   ctx.fillStyle = displayStep === 'posterior' ? tc.yellow : (displayStep === 'evidence' ? tc.magenta : tc.cyan);
   ctx.font = `bold ${mobile ? 10 : 12}px ${jpFont}`;
@@ -408,8 +437,8 @@ function drawPosterior(viewState = visualState) {
     ctx.font = `12px ${jpFont}`;
     ctx.textAlign = 'left';
     const note = displayStep === 'prior'
-      ? 'STEP 2で観測を重ねる'
-      : 'マゼンタの線は形の比較用に高さをそろえている';
+      ? text(localize('STEP 2で観測を重ねる', "第 2 步叠加观测结果", "第 2 步疊加觀測結果"), 'Add data in Step 2')
+      : text(localize('マゼンタの線は形の比較用に高さをそろえている', "为比较形状，已调整品红色曲线的高度", "為比較形狀，已調整品紅色曲線的高度"), 'Magenta likelihood is rescaled to compare shapes');
     ctx.fillText(note, bounds.left, h - 12);
   }
 }
@@ -431,8 +460,9 @@ function drawPredictive(viewState = visualState) {
   const x = k => left + (k + .5) / 61 * (right - left);
   const y = p => bottom - p / maxP * (bottom - top);
   ctx.font = '11px sans-serif'; ctx.fillStyle = tc.text;
-  ctx.fillText(`未来 ${n}回 / 予測平均 ${(n * summary.mean).toFixed(1)}回`, left, 17);
-  ctx.fillStyle = tc.dim; ctx.fillText('確率', left, 33);
+  ctx.fillText(text(`${localize("未来 ", "未来 ", "未來 ")}${n}${localize("回 / 予測平均 ", "次 / 预测均值 ", "次 / 預測平均數 ")}${(n * summary.mean).toFixed(1)}${localize("回", "次", "次")}`,
+    `${n} future trials / predicted mean ${(n * summary.mean).toFixed(1)} successes`), left, 17);
+  ctx.fillStyle = tc.dim; ctx.fillText(text(localize('確率', "概率", "機率"), 'Probability'), left, 33);
   ctx.lineWidth = 1;
   [0, .5, 1].forEach(t => {
     ctx.strokeStyle = withAlpha(tc.dim, .22);
@@ -448,13 +478,14 @@ function drawPredictive(viewState = visualState) {
   ctx.beginPath(); known.forEach((p, k) => { if (k) ctx.lineTo(x(k), y(p)); else ctx.moveTo(x(k), y(p)); }); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle = tc.dim; ctx.textAlign = 'center';
   for (let k = 0; k <= 60; k += 10) ctx.fillText(String(k), x(k), bottom + 18);
-  ctx.textAlign = 'right'; ctx.fillText('成功数（回）', right, bottom + 36);
+  ctx.textAlign = 'right'; ctx.fillText(text(localize('成功数（回）', "成功次数（次）", "成功次數（次）"), 'Number of successes'), right, bottom + 36);
   ctx.textAlign = 'left'; ctx.fillStyle = tc.text;
-  ctx.fillText('80%予測範囲を同じ目盛りで比べる', left, bottom + 65);
+  ctx.fillText(text(localize('80%予測範囲を同じ目盛りで比べる', "用相同刻度比较 80% 预测区间", "用相同刻度比較 80% 預測區間"), 'Compare 80% predictive intervals on one scale'), left, bottom + 65);
   [5, 20, 50].forEach((futureTrials, index) => {
     const range = predictiveSummary(summary, { ...viewState, futureTrials });
     const rowY = bottom + 88 + index * 32;
-    ctx.textAlign = 'right'; ctx.fillStyle = tc.dim; ctx.fillText(`${futureTrials}回`, left - 5, rowY + 4);
+    ctx.textAlign = 'right'; ctx.fillStyle = tc.dim;
+    ctx.fillText(text(`${futureTrials}${localize("回", "次", "次")}`, `${futureTrials} trials`), left - 5, rowY + 4);
     ctx.strokeStyle = withAlpha(tc.dim, .18); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x(0), rowY); ctx.lineTo(x(60), rowY); ctx.stroke();
     ctx.strokeStyle = tc.yellow; ctx.lineWidth = 6;

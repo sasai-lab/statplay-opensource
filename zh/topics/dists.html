@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="以自由度为参数展示不同形态的t分布、用于方差检验的χ²分布，以及方差比的F分布，通过排列展示使其清晰可见。通过滑块调整自由度，即可一次性了解这三种分布之间的关系与差异。" name="description"/>
+<meta content="t分布，卡方分布，F分布，自由度，三大检验分布，推断统计" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>t、χ² 和 F 分布 — 三种检验分布有什么区别？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/dists.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/dists.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/dists.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/dists.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="t、χ² 和 F 分布 — 三种检验分布有什么区别？" property="og:title"/>
+<meta content="以自由度为参数展示不同形态的t分布、用于方差检验的χ²分布，以及方差比的F分布，通过排列展示使其清晰可见。通过滑块调整自由度，即可一次性了解这三种分布之间的关系与差异。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/dists.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — t分布・χ²分布・F分布" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="t、χ² 和 F 分布 — 三种检验分布有什么区别？" name="twitter:title"/>
+<meta content="以自由度为参数展示不同形态的t分布、用于方差检验的χ²分布，以及方差比的F分布，通过排列展示使其清晰可见。通过滑块调整自由度，即可一次性了解这三种分布之间的关系与差异。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — t分布・χ²分布・F分布" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "t、χ² 和 F 分布 — 三种检验分布有什么区别？",
+      "description": "以自由度为参数展示不同形态的t分布、用于方差检验的χ²分布，以及方差比的F分布，通过排列展示使其清晰可见。通过滑块调整自由度，即可一次性了解这三种分布之间的关系与差异。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "t 分布",
+        "χ² 分布",
+        "F 分布",
+        "自由度"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/dists.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "t分布・χ²分布・F分布"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/dists.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/dists.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a aria-current="page" href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/dists.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/dists.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/dists.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">t、χ² 和 F 分布 — 三种检验分布有什么区别？</a></h1>
+<p class="topic-lead">t表示均值，χ²表示方差，F表示方差的比值。这些都源自标准正态分布，若改变自由度，就能看到相应的图像。</p>
+<section class="reveal in" id="dists">
+<div class="sec-tag">I.05 / t · χ² · F DISTRIBUTIONS</div>
+<h2 class="sec-title">三种常用的检验分布 <span class="sec-sub">— t、χ² 和 F 分布是怎么来的？</span></h2>
+<div class="story-bridge">前面检验均值时，假设已知总体标准差 σ。现实中，往往连 <b>σ 也得靠样本估计</b>。从正态总体独立抽样时，用样本标准差代替 σ，检验统计量就从标准正态分布变成了<span class="next"> t 分布</span>。要检验总体方差，用 <b>χ²</b>；要比较两个独立正态总体的方差，用 <b>F</b>。这三种分布都可以由 <span class="term-gloss" title="N(0,1)：平均值为0、标准差为1的标准正态分布。这是所有正态分布的基准。">N(0,1)</span> 构造出来。关键是看<b>哪些量未知</b>，以及要比较什么。</div>
+<p class="sec-desc">
+<b>t、χ²、F</b> 都可以看作<b>从正态分布推导出的分布</b>。从样本中估计方差时会引入额外的不确定性。这些分布能把它反映在计算中。<br/>
+    简单地说，
+    <b>t</b>：在不知道总体方差的情况下进行平均值的检验（＝实际的平均值检验几乎总是如此）。
+    <b>χ²</b>：方差本身的检验、独立性及拟合优度（分类性）。
+    <b>F</b>：方差比检验（方差分析ANOVA、回归整体F检验）。<br/>
+<span class="text-sub"><span class="term-gloss" title="自由度（df）表示在约束下仍能独立变化的数值个数。这里用样本均值估计总体均值后，剩下 n−1 个自由度。自由度越小，t 分布的尾部越厚。">自由度</span> 当改变 df的值时，t在df→∞时趋近于N(0,1)，而χ²／F则随着df增大而趋近于对称的贝勒曲线。这背后实际上体现了中心极限定理的作用。</span>
+</p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — t分布</b>
+<ol>
+<li><b>步骤 1：</b> n=<b>3</b> → 自由度为 2。对比两条曲线，看看 t 分布的尾部比正态分布厚多少。</li>
+<li><b>步骤 2：</b> n=<b>10</b> → 尾部仍比正态分布厚，但两条曲线已相当接近。</li>
+<li><b>步骤 3：</b> n=<b>31</b> → 几乎无法与 N(0,1) 区分开来。置信区间的两条边界也几乎重合。</li>
+</ol>
+<b>置信区间的体验</b>
+<ol start="4">
+<li><b>步骤 A：</b> n=5、保持95% → t分布的范围更大（与正态分布相比显得更为宽泛）。</li>
+<li><b>步骤 B：</b> 设为n=50 → 在任何置信水平下都几乎一致。大样本的优势。</li>
+<li><b>步骤 C：</b> 将置信水平提升至99% → 差异会进一步扩大（小样本现象更为明显）。</li>
+</ol>
+</div>
+<!-- @panel:dists_t -->
+<div class="panel" id="dists-t">
+<h3 class="cy-head cy-head--compact">▶ t分布</h3>
+<div class="dist-card">
+<b class="cy">制作方法：</b> t = Z / √(χ²ₖ/k) ， Z~N(0,1)。 <br/>
+<b class="cy">恰好的时机：</b> 总体方差未知的均值检验，回归系数的t值。<br/><span class="ctrl-note">例如：在调查30人的班级平均分是否与全国平均水平不同时。</span><br/>
+<b class="cy">特点：</b> t 分布的尾部比正态分布厚，出现极端值的概率更大。df 趋于无穷时，t 分布趋近于 N(0,1)。
+      </div>
+<div class="ctrl ctrl--mb-12"><label><span>样本量 n = </span><span class="val" id="tNVal">5</span> <span class="ctrl-note">(df = <span id="tdVal">4</span>)</span></label>
+<input aria-label="样本量 n" id="tN" max="100" min="3" type="range" value="5"/>
+</div>
+<div class="conf-bar">
+<span class="inline-dim"><span>置信水平：</span></span>
+<label><input name="tConf" type="radio" value="0.10"/> 90%</label>
+<label><input checked="" name="tConf" type="radio" value="0.05"/> 95%</label>
+<label><input name="tConf" type="radio" value="0.01"/> 99%</label>
+</div>
+<div class="drag-hint"><span>↔ 通过左右拖动图表来更改 n 值</span></div>
+<canvas aria-busy="true" aria-label="t分布的概率密度函数。改变自由度后，可以观察到其逐渐接近正态分布的趋势。" class="canvas-block" height="360" id="tDistCanvas"></canvas>
+<canvas aria-busy="true" aria-label="置信区间比较" class="canvas-strip" height="56" id="tCICanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>样本量 n</span> <strong id="tInfoN">5</strong></div>
+<div><span>自由度 df</span> <strong id="tInfoDf">4</strong></div>
+<div><span>置信水平</span> <strong id="tInfoConf">95%</strong></div>
+<div><span>t 临界值</span> <strong class="ln-cyan" id="tInfoTCrit">±2.776</strong></div>
+<div><span>z 临界值</span> <strong class="ln-magenta" id="tInfoZCrit">±1.960</strong></div>
+<div><span>t / z 比</span> <strong id="tInfoRatio">1.416</strong></div>
+</div>
+<p class="dist-caption"><span>当样本量较少时，用正态分布计算出的置信区间会过于狭窄。t分布则真实反映了这种不确定性。随着样本量n的增加，t分布会逐渐接近正态分布——这一点可以通过这两个柱状图看出。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分布"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — χ²分布</b>
+<ol>
+<li><b>步骤 1：</b> 选“公平骰子”，多点几次“掷骰子”。各点数本来等可能，为什么柱子还是高低不齐？看看 χ² 统计量怎样变化。</li>
+<li><b>步骤 2：</b> 将选择模式切换为“操纵”，进行尝试 → 只有第1个值跳出，χ²进入拒绝域。</li>
+<li><b>步骤 3：</b> 增加试验次数滑块 → 样本越多，即使是微小的偏差也能被检测到（检验功效越高）。</li>
+</ol>
+<b>以分布形式感知</b>
+<ol start="4">
+<li><b>步骤 A：</b> df滑块<b>1</b>变成那样 → 向右剧烈扭曲。</li>
+<li><b>步骤 B：</b> df=<b>30</b> → 接近贝尔型。确认平均值为df。</li>
+<li><b>步骤 C：</b> 在观察与正态近似（紫色虚线）的匹配程度的同时调整df值。</li>
+</ol>
+</div>
+<!-- @panel:dists_chi -->
+<div class="panel" id="dists-chi">
+<h3 class="cy-head cy-head--compact">▶ χ² 分布</h3>
+<div class="dist-card">
+<b class="mg">制作方法：</b> χ²ₖ = Z₁² + Z₂² + ... + Zₖ²（标准k次平方和）。<br/>
+<b class="mg">恰好的时机：</b> 方差检验、独立性/拟合优度的卡方检验。<br/><span class="ctrl-note">例如：检查骰子出现的概率是否均匀，或问卷中“是/否”的回答是否存在偏差。</span><br/>
+<b class="mg">特点：</b> 非负，向右歪斜。均值 = k，方差 = 2k。自由度较大，符合正则性。
+      </div>
+<div class="controls controls--gap-8">
+<div class="ctrl"><label><span>投掷次数 n = </span><span class="val" id="chiRollsVal">60</span></label>
+<input aria-label="掷骰次数 n" id="chiRolls" max="300" min="12" type="range" value="60"/>
+</div>
+<div class="ctrl ctrl--narrow">
+<select aria-label="骰子类型" class="select-magenta" id="chiDieType">
+<option data-en="Fair die" data-ja="公平骰子" value="fair">公平骰子</option>
+<option data-en="Loaded (⚅ heavy)" data-ja="有偏骰子（⚅ 更常出现）" value="loaded">有偏骰子（⚅ 更常出现）</option>
+</select>
+</div>
+<button class="btn" id="diceRandom"><span>▶ 掷骰子</span></button>
+</div>
+<canvas aria-busy="true" aria-label="骰子点数分布" class="canvas-dice" height="140" id="diceBarCanvas"></canvas>
+<div class="ctrl ctrl--my-12"><label><span>自由度</span> (k) = <span class="val" id="chiVal">5</span></label>
+<input aria-label="自由度 df" id="chiDf" max="30" min="1" type="range" value="5"/>
+</div>
+<div class="drag-hint"><span>↔ 通过左右拖动图表来调整 df值</span></div>
+<canvas aria-busy="true" aria-label="卡方分布的概率密度函数。改变自由度，观察曲线形状的变化。" class="canvas-block" height="360" id="chiCanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>试验次数 n</span> <strong id="chiInfoN">60</strong></div>
+<div><span>自由度 df</span> <strong id="chiInfoDf">5</strong></div>
+<div><span>骰子检验（自由度5）χ²</span> <strong class="ln-magenta" id="chiInfoStat">—</strong></div>
+<div><span>χ² 临界值</span> <strong id="chiInfoCrit">11.070</strong></div>
+<div><span>p值</span> <strong id="chiInfoP">—</strong></div>
+<div><span>判定</span> <strong id="chiInfoVerdict">—</strong></div>
+</div>
+<p class="dist-caption"><span>卡方分布是衡量“观察与预期差异大小”的标尺。它用于判断这种差异属于偶然现象还是真正的偏差。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="chiCanvas" data-title="χ² 分布"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — F分布</b>
+<ol>
+<li><b>步骤 1：</b> 将A和B的SD设置为相同（例如：10和10）→ F≈1，不会被拒绝。</li>
+<li><b>步骤 2：</b> 仅将B的SD放大（例如：A=5, B=15）→F会变大并进入拒绝域。</li>
+<li><b>步骤 3：</b> 增加n值 → 即使相同的SD差异，p值也会降低（检验功效提升）。</li>
+</ol>
+<b>以分布形式感知</b>
+<ol start="4">
+<li><b>步骤 A：</b> n=<b>6</b> → 尾部很厚，极端值更容易出现。</li>
+<li><b>步骤 B：</b> n=<b>50</b> → 接近贝尔型结构。确认F=1的线。</li>
+<li><b>步骤 C：</b> 交替改变A和B的方差，从而感受“方差比”的含义。</li>
+</ol>
+</div>
+<!-- @panel:dists_f -->
+<div class="panel" id="dists-f">
+<h3 class="cy-head cy-head--compact">▶ F 分布</h3>
+<div class="dist-card">
+<b class="ye">制作方法：</b> F = (χ²ₘ/m) / (χ²ₙ/n)（两个独立χ²值的比值）。<br/>
+<b class="ye">恰好的时机：</b> 方差分析、回归模型的整体F检验。<br/><span class="ctrl-note">例如：在检查3个班级的平均分是否存在差异时（单因素方差分析）。</span><br/>
+<b class="ye">特点：</b> 非负・右偏。其形态由分子/分母的df值决定。
+      </div>
+<div class="ctrl ctrl--mb-4"><label><span>A组SD = </span><span class="val" id="fSdAVal">8</span></label>
+<input aria-label="A 组标准差" id="fSdA" max="20" min="1" type="range" value="8"/>
+</div>
+<div class="ctrl ctrl--mb-4"><label><span>B组SD = </span><span class="val" id="fSdBVal">15</span></label>
+<input aria-label="B 组标准差" id="fSdB" max="20" min="1" type="range" value="15"/>
+</div>
+<div class="ctrl ctrl--mb-12"><label><span>各组 n = </span><span class="val" id="fGroupNVal">20</span> <span class="ctrl-note">(df₁ = df₂ = <span id="fDfLabel">19</span>)</span></label>
+<input aria-label="每组样本量 n" id="fGroupN" max="100" min="5" type="range" value="20"/>
+</div>
+<div class="drag-hint"><span>↔ 通过左右拖动图表来更改 n 值</span></div>
+<canvas aria-busy="true" aria-label="F 分布的概率密度函数。比较两组数据的方差比。" class="canvas-block" height="360" id="fCanvas"></canvas>
+<canvas aria-busy="true" aria-label="比较两组数据的离散程度" class="canvas-strip" height="56" id="fGroupCanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>A组SD</span> <strong id="fInfoSdA">8</strong></div>
+<div><span>B组SD</span> <strong id="fInfoSdB">15</strong></div>
+<div>df₁, df₂ <strong id="fInfoDf">19, 19</strong></div>
+<div><span>F 统计量</span> <strong class="ln-yellow" id="fInfoF">3.516</strong></div>
+<div><span>F 临界值</span> <strong id="fInfoFCrit">2.168</strong></div>
+<div><span>p值</span> <strong id="fInfoP">0.005</strong></div>
+</div>
+<p class="dist-caption"><span>F分布用于评估两个组的“离散程度比例”。方差分析（ANOVA）也利用这一F统计量来检验不同组之间的差异。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="fCanvas" data-title="F 分布"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:dists_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="t_k = \frac{Z}{\sqrt{\chi^2_k / k}}\,,\quad \chi^2_k = \sum_{i=1}^{k} Z_i^2\,,\quad F_{m,n} = \frac{\chi^2_m / m}{\chi^2_n / n}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mfrac><mi>Z</mi><msqrt><mrow><msubsup><mi>χ</mi><mi>k</mi><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mi>k</mi></mrow></msqrt></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msubsup><mi>χ</mi><mi>k</mi><mn>2</mn></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msubsup><mi>Z</mi><mi>i</mi><mn>2</mn></msubsup><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>F</mi><mrow><mi>m</mi><mo separator="true">,</mo><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>χ</mi><mi>m</mi><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mi>m</mi></mrow><mrow><msubsup><mi>χ</mi><mi>n</mi><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">t_k = \frac{Z}{\sqrt{\chi^2_k / k}}\,,\quad \chi^2_k = \sum_{i=1}^{k} Z_i^2\,,\quad F_{m,n} = \frac{\chi^2_m / m}{\chi^2_n / n}</annotation></semantics></math></div>
+<p><b>全部都是 N(0,1) 的子女</b><br/>
+・Z、Z₁、Z₂、……均为标准正态分布。以这些为素材，可以构造出三种分布。</p>
+<p><b>χ²分布：将Z的平方相加起来 ← “离散程度的总和”</b><br/>
+・Z₁² + Z₂² + ... + Zₖ² 满足χ²(k)的规律。由于是平方和，其值始终为正，且呈向右歪斜的形态。<br/>
+・当 k 变大时，会趋近于左右对称（即中心极限定理的结论！）</p>
+<p><b>t分布：用“估计的σ”除以Z ← “不知道σ的正态分布”</b><br/>
+・t = Z / √(χ²/k)。分母中的 χ²/k 可以视为 σ² 的估计值。<br/>
+· k 较小时，估计 σ 的不确定性更大，t 分布的尾部就更厚。<br/>
+· 当 k 趋于无穷时，分母趋近于 1，t 分布也趋近于标准正态分布。</p>
+<p><b>F分布：两个χ²的比值 ← “两个方差的比值”</b><br/>
+・对“A组的方差 ÷ B组的方差”进行检验<br/>
+・分子和分母的自由度不同，交换后就会得到不同的分布方式 ← 注意</p>
+</div>
+<div class="detail-section">
+<h3>// 自由度 (df) 到底是什么？</h3>
+<p>这是从“自由度”这一名称中难以直接理解其含义的术语代表。梳理后可以理解为“可以自由设定数值的数据数量”。</p>
+<p>例如：已知3次测试的平均分为60分。<br/>
+・第1名：70分（自由）<br/>
+・第二人：55分（自由）<br/>
+・第三人：？ → 60×3 − 70 − 55 = 55，自动确定（无限制）<br/>
+→ 虽然只有3个人，但最终能自由决定的人只有2个 → df = n−1 = 2</p>
+<p>自由度较低会如何：<br/>
+· 可用信息少 → 估计不稳定 → 分布尾部变厚，出现极端值的概率更大。<br/>
+· 自由度为 1 的 t 分布尾部很厚。到 30 时，曲线已经和正态曲线很接近了。<br/>
+・在上面的模拟中，调整 df的值来确认一下。</p>
+<h3>// 什么时候用哪种分布？</h3>
+<div aria-label="分布表格" class="table-scroll" role="region" tabindex="0">
+<table>
+<tr><th>想做的事情</th><th>你知道σ吗？</th><th>使用分布</th></tr>
+<tr><td>平均检验</td><td>知道（罕见）</td><td>z（标准正态）</td></tr>
+<tr><td>平均检验</td><td>不知道（通常这边）</td><td>t 分布</td></tr>
+<tr><td>方差检验（1群）</td><td>—</td><td>χ² 分布</td></tr>
+<tr><td>方差比较（2组）</td><td>—</td><td>F 分布</td></tr>
+<tr><td>回归系数是否有显著性？</td><td>—</td><td>t 分布</td></tr>
+<tr><td>整个回归模型是否有显著性？</td><td>—</td><td>F 分布</td></tr>
+<tr><td>分类的契合度与独立性</td><td>—</td><td>χ² 分布</td></tr>
+</table>
+</div>
+<p class="pattern-companion pattern-companion--mt">确定好使用的分布后<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html">交互式概率分布表</a>将临界值与图表一起确认出来</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“t分布与正态分布完全不同”</b>
+<p>从正态总体独立抽样时，如果用样本标准差代替未知的 σ，标准化后的样本均值就服从 t 分布。它的尾部更厚，随着自由度增加，逐渐趋近于 N(0,1)。</p>
+</div>
+<div class="misc-item">
+<b>❌“χ²分布的自由度 = n”</b>
+<p>大多数情况下为 n−1。每次估计平均值时，自由度就会减少1。拟合优度检验为 k−1，独立性检验为 (r−1)(c−1)。</p>
+</div>
+<div class="misc-item">
+<b>❌“交换F分布的df₁和df₂后，结果仍然相同”</b>
+<p>F分布是非对称的。如果混淆了分子的自由度与分母的自由度，临界值就会发生变化，从而导致判断结果也随之改变。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>t・χ²・F这三个指标以相互关联的形式经常出现。</p>
+<ul>
+<li><b>自由度滑动的场景</b>：在1样本t检验中，若n=20，则df = n−1 = 19。即“每次对平均值进行估计，自由度就减少1”这一规律就体现在这里。</li>
+<li><b>t分布的极限形式</b>：当自由度增大时，t分布会与N(0,1)分布重合。在上述模拟中，当移动滑块时，这种重合过程会以图像的形式呈现出来。</li>
+<li><b>χ²(n−1)的出现方式</b>“(n−1)S²/σ² 服从 χ²(n−1)”这一规律在方差检验和置信区间中反复出现</li>
+<li><b>三分布的联系</b>t² 的分布与 F(1, k) 相同。这三个分布并非相互独立，而是源自同一个 N(0,1) 分布的家族。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/test.html">假设检验</a> — 将 t / z / F / χ² 检验统计量，放在此处排列的分布上进行判定</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 当无法得知σ的值时，CI会从z变为t；t分布的尾部宽度直接决定了置信区间的宽度。</li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> — 以F分布作为方差分析的核心，从其中提取出F = MSB/MSW的临界值</li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a> — χ²分布为卡方检验提供了基础，改变自由度时，分布形态与检验方法也会随之变化</li>
+<li><a href="/zh/topics/corr.html">相关系数</a> — 无相关性的检验以 t = r√(n−2)/√(1−r²)的形式落在 t 分布上，而相关性的检验则排列于这个家族的分支中</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 当自由度达到∞时，t分布会与标准正态分布重合，家庭的极限值就落在这里。</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 确认检验中使用的正则近似与t、χ²、F分布的应用差异。</li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a> — 回归系数的检验满足 t = β̂/SE(β̂)的条件，其值超过 t 分布的上限。家庭也会在回归领域露面。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 当中心极限定理将样本均值正常处理后，将σ替换为s的那一刻，落点就会变为t分布，家族入口点就落在了这里。</li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 在通过多元线性回归的检验中，从F分布中提取出多元线性回归整体检验的临界值F，以此来判断整个模型的显著性。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 在将 t/χ²/F 检验统计量排列在拒绝域时，第一类和第二类的框架必然会开始运作</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> ——当σ未知时，会转变为s/√n的形式，比例从z变为t的过程也变得清晰起来。因此，t / χ² / F这一家族之所以占据重要地位，原因也就显而易见了。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一种和第二种错误以及检验功效，并非分开处理，而是可以在同一个2×2矩阵中同时解决。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>将“偏差”数值化后进行检验 <span class="story-arrow">▸</span> <a href="/zh/topics/chitest.html">I7 卡方检验</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/dists.html">三种常用的检验分布</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a class="current" href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/proptest.html" rel="prev">← 向前</a>
+<a href="/zh/topics/chitest.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

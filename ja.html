@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- StatPlay (c) 2026 Sasai Lab. Licensed CC BY-NC 4.0 (NonCommercial). See LICENSE. Built with assistance from Anthropic Claude. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KSDDV3KMKL');
+</script>
+
+<meta name="description" content="95%信頼区間の意味がわからない、中心極限定理のイメージが掴めない、t分布とz分布の違いがわからない——統計学の独習でつまずきやすい概念を、スライダーを動かすだけで直感的に掴む可視化学習サイト。標準正規分布、中心極限定理、信頼区間、仮説検定、t・χ²・F分布、回帰分析、ベイズ定理までをインタラクティブにカバー。">
+<meta name="keywords" content="統計学, 可視化, 信頼区間, 仮説検定, 中心極限定理, t分布, カイ二乗分布, F分布, 回帰分析, ベイズ定理, 標準正規分布, 大数の法則, インタラクティブ学習, 統計学入門">
+<meta name="author" content="Sasai Lab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>StatPlay — 統計学を直感で掴む可視化ラボ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<meta property="og:description" content="参考書の数式で止まった統計学習者のための、直感を取り戻す最初の一歩。95%信頼区間の誤解も、t分布がなぜ存在するかも、スライダーを動かせば見える。式の意味が絵で見えたら、参考書に戻ってください。">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:image:alt" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<meta name="twitter:description" content="参考書の数式で止まった統計学習者のための、直感を取り戻す最初の一歩。95%信頼区間の誤解も、t分布がなぜ存在するかも、スライダーを動かせば見える。式の意味が絵で見えたら、参考書に戻ってください。">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta name="twitter:image:alt" content="StatPlay — 統計学を直感で掴む可視化ラボ">
+<link rel="canonical" href="https://statplay.sasailab.com/">
+<meta property="og:url" content="https://statplay.sasailab.com/">
+<meta property="og:site_name" content="StatPlay">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "StatPlay",
+      "alternateName": "StatPlay — 統計をさわって学ぶ",
+      "description": "統計学の主要概念を、スライダーとアニメーションで直感的に掴むための学習サイト。標準正規分布、中心極限定理、信頼区間、仮説検定、t分布・χ²分布・F分布、回帰分析、ベイズ定理までをインタラクティブに可視化する。",
+      "url": "https://statplay.sasailab.com/",
+      "inLanguage": ["ja", "en"],
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "確率の基本法則・条件付き確率",
+        "標準正規分布",
+        "正規分布と標準化",
+        "二項分布・ポアソン分布・指数分布",
+        "ベイズ定理",
+        "中心極限定理",
+        "大数の法則",
+        "信頼区間",
+        "母比率の検定と推定",
+        "仮説検定",
+        "t分布・カイ二乗分布・F分布",
+        "カイ二乗検定",
+        "分散分析（ANOVA）",
+        "相関係数",
+        "単回帰分析",
+        "重回帰分析"
+      ],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計学初学者全般（独学者・社会人の学び直し・大学初年次の学生）"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#00f3ff">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/">
+<link rel="stylesheet" href="css/stat_cyber.css">
+<!-- KaTeX (CDN — preconnect early so the render-blocking CSS resolves faster) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="./js/katex-render.js"></script>
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/">
+</head>
+<body>
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a href="#main-content" class="skip-to-main" data-lang="ja">メインコンテンツへスキップ</a>
+<a href="#main-content" class="skip-to-main" data-lang="en">Skip to main content</a>
+
+<nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
+  <a class="logo" href="/ja.html" aria-label="StatPlay ホーム">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/ja.html#columns">一覧へ</a><a href="columns/deviation.html">偏差値って何？</a><a href="columns/birthday.html">誕生日のパラドックス</a><a href="columns/standardization.html">標準化とは？</a><a href="columns/income_prediction.html">年収と統計</a><a href="columns/error_types.html">過誤の2×2</a><a href="columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/ja.html#dist-tables">一覧へ</a><a href="tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/ja.html#cat-probability">一覧へ</a><a href="topics/stdnorm.html">標準正規分布</a><a href="topics/normal.html">正規分布と標準化</a><a href="topics/prob.html">確率の基本法則</a><a href="topics/bayes.html">ベイズの定理</a><a href="topics/morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/ja.html#cat-inference">一覧へ</a><a href="topics/clt.html">中心極限定理</a><a href="topics/lln.html">大数の法則</a><a href="topics/ci.html">信頼区間</a><a href="topics/test.html">仮説検定</a><a href="topics/proptest.html">母比率の検定と推定</a><a href="topics/dists.html">三大検定分布</a><a href="topics/chitest.html">カイ二乗検定</a><a href="topics/anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/ja.html#cat-modeling">一覧へ</a><a href="topics/corr.html">相関係数</a><a href="topics/reg.html">単回帰分析</a><a href="topics/mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/" id="langToggle" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <canvas id="heroCanvas" aria-label="Animated particle background" aria-busy="true"></canvas>
+  <h1 class="hero-title glitch" data-text="STATPLAY">STATPLAY</h1>
+  <div class="hero-sub hero-sub--gap">[ <span>PROBABILITY</span> → <span>INFERENCE</span> → <span>MODELING</span> ]</div>
+  <p data-lang="ja" class="hero-lead hero-lead--ja">
+    統計って、じつはめっちゃ面白い。<br>
+    公式を暗記するやつじゃなくて、グラフで感じて「あ、そうだったのか！」と気づく学問だ。
+  </p>
+  <p data-lang="en" class="hero-lead">
+    Statistics is way more fun than it looks.<br>
+    Forget rote formulas — here the graphs move on their own, and the idea takes shape as you watch.
+  </p>
+  <button class="hero-cta" id="heroStart"><span>▶ START</span></button>
+<p data-lang="ja" class="hero-tagline">
+  式は追える。でも絵が浮かばない——そう感じたタイミングで来てください。
+</p>
+<p data-lang="en" class="hero-tagline">
+  Come here when your textbook makes sense — but nothing becomes a picture.
+</p>
+</div>
+
+
+<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
+<section class="reveal section-tight--lead">
+  <div class="story-bridge story-bridge--lead" data-lang="ja">
+    <b>▼ このサイトの立ち位置</b><br>
+    統計学を独習していて、参考書の数式を前に<b>「式は読める。でも何を見ているのかわからない」</b>で手が止まった人のための、最初の一歩。<br>
+    ここは<b>直感を掴む場所</b>で、体系的な学習や計算演習は良質な参考書・問題集に任せる。95%信頼区間の"よくある誤解"も、t分布が正規分布から生える理由も、<b>スライダーを動かせば一発で見える</b>。<br>
+    そこで「あ、こういうことか」が起きたら、自信を持って<b>参考書に戻ってください</b>。それがここの目的です。
+  </div>
+  <div class="story-bridge story-bridge--lead" data-lang="en">
+    <b>▼ What this site is for</b><br>
+    If you're learning statistics on your own and got stuck at <b>"wait, what does this formula even mean?"</b> — this is your first step back.<br>
+    This is a place to <b>rebuild intuition</b>. Systematic study and calculation drills belong to your textbook and problem set. But the "classic misreading" of the 95% confidence interval, or why the t-distribution even exists — <b>drag a slider and you'll see it</b>.<br>
+    Once "oh, that's what it means" clicks, <b>go back to your textbook</b> with confidence. That's the whole point.
+  </div>
+</section>
+
+
+<!-- ============ QUICK START — どこから始める？ / Where do I start? ============ -->
+<section id="quick-start" class="reveal section-tight">
+  <div class="story-bridge story-bridge--lead" data-lang="ja">
+    <b>▼ 参考書のどこで止まった？</b><br>
+    順番に全部やる必要はないです。「ここで手が止まった」ところから触ってみてください。同じところで止まった人、たくさんいます。<br>
+    <span class="hub-link-list">
+      <a href="#stdnorm">正規分布って結局何？</a>
+      <span class="sep">|</span>
+      <a href="#normal">標準化って何をしているの？</a>
+      <span class="sep">|</span>
+      <a href="#test">検定って結局どうやるの？</a>
+      <span class="sep">|</span>
+      <a href="#bayes">ベイズの定理が意味不明</a>
+      <span class="sep">|</span>
+      <a href="#clt">中心極限定理がピンとこない</a>
+    </span><br>
+    <span class="hub-link-list-note">触ってみて「あ、そういうことか」が来たら、参考書に戻るとスッと読めるようになるはずです。</span>
+  </div>
+  <div class="story-bridge story-bridge--lead" data-lang="en">
+    <b>▼ Where did your textbook lose you?</b><br>
+    You don't have to go through everything in order. Jump straight to the concept that made you stop. You're not the only one who got stuck there.<br>
+    <span class="hub-link-list">
+      <a href="#stdnorm">What even is a normal distribution?</a>
+      <span class="sep">|</span>
+      <a href="#normal">What is standardization actually doing?</a>
+      <span class="sep">|</span>
+      <a href="#test">How do I actually run a test?</a>
+      <span class="sep">|</span>
+      <a href="#bayes">Bayes' theorem makes no sense</a>
+      <span class="sep">|</span>
+      <a href="#clt">The Central Limit Theorem stays fuzzy</a>
+    </span><br>
+    <span class="hub-link-list-note">Once "oh, that's what it means" hits, go back to your textbook — it'll read differently.</span>
+  </div>
+</section>
+
+
+<!-- ============ COLUMN PICKS ============ -->
+<section id="columns" class="reveal section-tight">
+  <h2 class="sec-title sec-title--small" data-lang="ja">コラム</h2>
+<h2 class="sec-title sec-title--small" data-lang="en">Columns</h2>
+<div data-lang="ja" class="col-intro">統計は数式だけ眺めていても絵が浮かばない。身近な「あるある」から入ると、公式の意味がすっと見えてくる。</div>
+  <div data-lang="en" class="col-intro">Formulas alone rarely make the picture vivid. Start from everyday surprises and the math behind them becomes intuitive.</div>
+<!-- source-column:multivariate_analysis -->
+<div data-lang="ja" class="col-card"><a href="columns/multivariate_analysis.html" class="col-card__title">多変量解析でできること →</a><br><span class="col-card__desc">カフェのアンケートを使って、予測する・まとめる・関係を探る・分ける動きを見てみます。</span>
+    <span class="col-card__related">関連: <a href="#mreg">重回帰分析</a> &middot; <a href="#corr">相関係数</a></span></div>
+<div data-lang="en" class="col-card"><a href="en/columns/multivariate_analysis.html" class="col-card__title">Multivariate Analysis: What Can It Do? →</a><br><span class="col-card__desc">Explore prediction, dimensionality reduction, common factors, and clustering with a café survey.</span>
+    <span class="col-card__related">Related: <a href="#mreg">Multiple Regression</a> &middot; <a href="#corr">Correlation</a></span></div>
+<!-- /source-column:multivariate_analysis -->
+<div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="columns/deviation.html" class="col-card__title">偏差値って何？ &mdash; 「上位○%」が3秒で見える &rarr;</a><br>
+    <span class="col-card__desc">偏差値60と70の差はたった10。でもレア度は5倍。その正体をインタラクティブに掴む。</span>
+    <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--magenta)">
+    <a href="columns/birthday.html" class="col-card__title">誕生日のパラドックス &mdash; 23人で50%超え？ &rarr;</a><br>
+    <span class="col-card__desc">23人集まれば誕生日が被る確率は50%超。直感を裏切る確率の世界をシミュレーションで体感。</span>
+    <span class="col-card__related">関連: <a href="#prob">確率の基本法則</a> &middot; <a href="#morep">二項・ポアソン・指数分布</a> &middot; <a href="#chitest">カイ二乗検定</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--green)">
+    <a href="columns/standardization.html" class="col-card__title">標準化って何？ &mdash; 世界中の「ふつう」を比べる翻訳機 &rarr;</a><br>
+    <span class="col-card__desc">身長182cmとTOEIC 860点、どっちが「ふつう」から遠い？ Z=(X−μ)/σ で単位を超えて比較する方法を3分で掴む。</span>
+    <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a> &middot; <a href="#lln">大数の法則</a> &middot; <a href="#test">仮説検定</a> &middot; <a href="#ci">信頼区間</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="columns/income_prediction.html" class="col-card__title">年収予測 &mdash; 統計でどこまで当てられるか &rarr;</a><br>
+    <span class="col-card__desc">年齢・性別・都道府県の3つだけで年収の「幅」が見える。重回帰分析の実践コラム。</span>
+    <span class="col-card__related">関連: <a href="#reg">単回帰分析</a> &middot; <a href="#mreg">重回帰分析</a> &middot; <a href="#corr">相関係数</a> &middot; <a href="#ci">信頼区間</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="columns/error_types.html" class="col-card__title">第一種・第二種の過誤って何が違うの？ &mdash; 2&times;2の表で全部見える &rarr;</a><br>
+    <span class="col-card__desc">α・β・検出力・効果量・サンプルサイズ。2&times;2に置き直すと、過誤の混乱が一枚絵に収まる。</span>
+    <span class="col-card__related">関連: <a href="#test">仮説検定</a> &middot; <a href="#ci">信頼区間</a> &middot; <a href="#bayes">ベイズの定理</a> &middot; <a href="#anova">分散分析（ANOVA）</a> &middot; <a href="#proptest">母比率の検定と推定</a> &middot; <a href="#dists">三大検定分布</a></span>
+  </div>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--orange)">
+    <a href="columns/se_vs_sd.html" class="col-card__title">標準偏差と標準誤差の違い &mdash; SDとSEを1枚の絵で見分ける &rarr;</a><br>
+    <span class="col-card__desc">標準偏差（SD）は個々のばらつき、標準誤差（SE）は平均の精度。字も式も似ているけれど別物で、n を動かすと2つは別の方向に動き出す。</span>
+    <span class="col-card__related">関連: <a href="#clt">中心極限定理</a> &middot; <a href="#ci">信頼区間</a> &middot; <a href="#test">仮説検定</a> &middot; <a href="#lln">大数の法則</a> &middot; <a href="#dists">三大検定分布</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="en/columns/deviation.html" class="col-card__title">What Is Hensachi? &mdash; Japan's School Score Is Just a Rescaled z-Score &rarr;</a><br>
+    <span class="col-card__desc">A 10-point gap in hensachi holds 5× the rarity. See what the number really measures, interactively.</span>
+    <span class="col-card__related">Related: <a href="#stdnorm">Standard Normal</a> &middot; <a href="#normal">Normal Distribution</a> &middot; <a href="#clt">Central Limit Theorem</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--magenta)">
+    <a href="en/columns/birthday.html" class="col-card__title">The Birthday Paradox &mdash; 23 People, 50%+ Chance &rarr;</a><br>
+    <span class="col-card__desc">With just 23 people, a shared birthday is more likely than not. Experience the paradox interactively.</span>
+    <span class="col-card__related">Related: <a href="#prob">Probability Rules</a> &middot; <a href="#morep">Discrete & Exponential</a> &middot; <a href="#chitest">Chi-Squared Test</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--green)">
+    <a href="en/columns/standardization.html" class="col-card__title">What Is Standardization? &mdash; The Universal Translator for "Normal" &rarr;</a><br>
+    <span class="col-card__desc">182 cm tall vs. TOEIC 860 — which is further from "average"? Learn how Z=(X−μ)/σ lets you compare across units in 3 minutes.</span>
+    <span class="col-card__related">Related: <a href="#stdnorm">Standard Normal</a> &middot; <a href="#normal">Normal Distribution</a> &middot; <a href="#clt">Central Limit Theorem</a> &middot; <a href="#lln">Law of Large Numbers</a> &middot; <a href="#test">Hypothesis Testing</a> &middot; <a href="#ci">Confidence Interval</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="en/columns/income_prediction.html" class="col-card__title">Income Prediction &mdash; How Far Can Statistics Go? &rarr;</a><br>
+    <span class="col-card__desc">Age, gender, prefecture — just three inputs reveal a range of income. A hands-on column on multiple regression.</span>
+    <span class="col-card__related">Related: <a href="#reg">Simple Regression</a> &middot; <a href="#mreg">Multiple Regression</a> &middot; <a href="#corr">Correlation</a> &middot; <a href="#ci">Confidence Interval</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--yellow)">
+    <a href="en/columns/error_types.html" class="col-card__title">Type I vs Type II Errors &mdash; One 2&times;2 Table Sorts It Out &rarr;</a><br>
+    <span class="col-card__desc">α, β, power, and effect size all live on a single 2&times;2 table. Once you see it, the confusion disappears.</span>
+    <span class="col-card__related">Related: <a href="#test">Hypothesis Testing</a> &middot; <a href="#ci">Confidence Interval</a> &middot; <a href="#bayes">Bayes' Theorem</a> &middot; <a href="#anova">ANOVA</a> &middot; <a href="#proptest">Proportion Test</a> &middot; <a href="#dists">Three Test Distributions</a></span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--orange)">
+    <a href="en/columns/se_vs_sd.html" class="col-card__title">Standard Deviation vs Standard Error &mdash; Telling SD and SE Apart in One Picture &rarr;</a><br>
+    <span class="col-card__desc">Standard deviation (SD) measures the spread of individuals; standard error (SE) measures the precision of the mean. Same-looking formulas, opposite reactions to n.</span>
+    <span class="col-card__related">Related: <a href="#clt">Central Limit Theorem</a> &middot; <a href="#ci">Confidence Interval</a> &middot; <a href="#test">Hypothesis Testing</a> &middot; <a href="#lln">Law of Large Numbers</a> &middot; <a href="#dists">Three Test Distributions</a></span>
+  </div>
+</section>
+
+<!-- ============ TOOL: DISTRIBUTION TABLES ============ -->
+<section id="dist-tables" class="reveal section-tight">
+  <h2 class="sec-title sec-title--small" data-lang="ja">ツール</h2>
+  <h2 class="sec-title sec-title--small" data-lang="en">Tools</h2>
+  <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="tables/index.html" class="col-card__title">インタラクティブ確率分布表 &mdash; 正規・t・χ²・F &rarr;</a><br>
+    <span class="col-card__desc">参考書の巻末にある4つの分布表を、グラフと同期させながら触れるツール。セルをクリックすると曲線上の位置がリアルタイムにハイライト。</span>
+  </div>
+  <div data-lang="en" class="col-card" style="--col-accent:var(--cyan)">
+    <a href="en/tables/index.html" class="col-card__title">Interactive Distribution Tables &mdash; Normal · t · χ² · F &rarr;</a><br>
+    <span class="col-card__desc">Four distribution tables from the back of your textbook, synced with live graphs. Click any cell and see its position highlighted on the curve in real time.</span>
+  </div>
+</section>
+
+<!-- ============ CATEGORY: PROBABILITY ============ -->
+<div class="category-header reveal" id="cat-probability">
+  <div class="cat-tag"><span data-lang="ja">確率と分布</span><span data-lang="en">PROBABILITY</span></div>
+  <p class="cat-desc" data-lang="ja">不確実性を数式にする</p>
+  <p class="cat-desc" data-lang="en">Probability &amp; Distributions — quantifying uncertainty</p>
+</div>
+
+
+<main id="main-content">
+<!-- ============ STANDARD NORMAL DISTRIBUTION — intro ============ -->
+
+
+<section id="stdnorm" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/stdnorm.html">&#9659; このトピックのページへ</a><a data-lang="en" href="en/topics/stdnorm.html">&#9659; Dedicated page for this topic</a></div>
+  <div class="sec-tag">P1 / 標準正規分布</div>
+  <h2 class="sec-title" data-lang="ja">標準正規分布 <span class="sec-sub">&#x2014; すべてのはじまり</span></h2>
+  <h2 class="sec-title" data-lang="en">Standard Normal <span class="sec-sub">&#x2014; The Origin of Everything</span></h2>
+  <div class="story-bridge" data-lang="ja">統計のすべてを支配する<b>あの曲線</b>から始めよう&#x2014;&#x2014;<span class="next">標準正規分布</span>。中心極限定理も仮説検定も信頼区間も、すべてここに帰ってくる。まずはベルカーブを<b>触って</b>みよう。</div>
+  <div class="story-bridge" data-lang="en">Let's start with the <b>curve</b> that dominates all of statistics &#x2014; the <span class="next">standard normal</span>. The Central Limit Theorem, hypothesis testing, confidence intervals &#x2014; everything circles back here. <b>Touch</b> the bell curve first.</div>
+  <p class="sec-desc" data-lang="ja">
+    ぶっちゃけ <b>この曲線ひとつ</b>がなければ、
+    この先に出てくる検定も、信頼区間も、t分布も、回帰分析も、<b>ぜんぶ成立しない</b>。<br>
+    <b>標準正規分布 <code>N(0, 1)</code></b> は、平均0・標準偏差1のベル型カーブ。
+    「どんな正規分布も <code>z = (x &#x2212; &#x03BC;) / &#x03C3;</code> でここに重ねられる」という一行のトリックが、
+    <b>100年前の統計学者たち</b>に"紙の表ひとつで世界中の確率を計算する"力を与えた。<br>
+    つまりこれは、統計の<b>ラスボスじゃなくて、起源（オリジン）</b>。
+    ここさえ掴めれば、残りのページは"標準正規の応用"として一気通貫で読める。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    Honestly &#x2014; <b>without this single curve</b>, none of what follows (tests, confidence intervals, the t-distribution, regression) would work.<br>
+    The <b>standard normal <code>N(0, 1)</code></b> is a bell curve with mean 0 and standard deviation 1.
+    The one-line trick lets <b>every normal distribution</b> collapse onto this same curve &#x2014; and that's how <b>a single paper table</b> can compute probabilities for the entire world.<br>
+    In other words, it's not the final boss of statistics; it's the <b>origin</b>. Once you own this, the rest reads as "applications of the standard normal".
+  </p>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド &#x2014; 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> k のスライダーを <b>1.0</b> にする &#x2192; 面積は約68%。これが「&#xB1;1&#x03C3; に約7割」。</li>
+      <li><b>Step 2:</b> k を <b>1.96</b> にする &#x2192; 面積は約95%。この数字、検定や信頼区間で何度も出てくる。</li>
+      <li><b>Step 3:</b> k を <b>3.0</b> まで広げる &#x2192; ほぼ100%。外側はもうほとんどない。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide &#x2014; try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Set k to <b>1.0</b> &#x2192; area is ~68%. That's "&#xB1;1&#x03C3; covers ~70%."</li>
+      <li><b>Step 2:</b> Set k to <b>1.96</b> &#x2192; area is ~95%. You'll see this number everywhere in testing and CIs.</li>
+      <li><b>Step 3:</b> Stretch k to <b>3.0</b> &#x2192; nearly 100%. Almost nothing lies outside.</li>
+    </ol>
+  </div>
+  <!-- @panel:stdnorm_68 -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head">&#x25B6; 「68 - 95 - 99.7」は暗記じゃなくて見て分かる</h3>
+    <h3 data-lang="en" class="cy-head">&#x25B6; "68 - 95 - 99.7" &#x2014; no memorization, just see it</h3>
+    <p data-lang="ja" class="sec-desc sec-desc--tight-sm">
+      スライダーで幅 <code>k</code> を伸び縮みさせると、青く塗られた面積がそのまま"確率"。
+      &#xB1; 1&#x03C3; ですでに約7割、&#xB1; 2&#x03C3; で約95%、&#xB1; 3&#x03C3; でほぼ全部。<br>
+      <b>z = 1.96</b> という数字に見覚えがあれば、それは"両側5%"の臨界値。
+      検定も信頼区間もこの 1.96 から出発する &#x2014; それくらい、この曲線が主役なのだ。
+    </p>
+    <p data-lang="en" class="sec-desc sec-desc--tight-sm">
+      Slide the width <code>k</code>; the blue-filled area IS the probability.
+      &#xB1; 1&#x03C3; already covers ~68%, &#xB1; 2&#x03C3; is ~95%, &#xB1; 3&#x03C3; is nearly everything.<br>
+      That famous number <b>z = 1.96</b>? It's the two-tail 5% critical value &#x2014; hypothesis tests and confidence intervals all start there.
+    </p>
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">範囲 &#xB1;k &#x03C3;</span><span data-lang="en">Range &#xB1;k &#x03C3;</span> = <span class="val" id="snKVal">1.0</span></label>
+        <input type="range" id="snK" min="0.1" max="3.5" step="0.1" value="1.0" aria-label="Range plus-minus k sigma">
+      </div>
+    </div>
+    <canvas id="snCanvas" aria-label="Standard normal N(0,1) PDF" height="240" aria-busy="true"></canvas>
+    <div class="info">
+      <div>P( |Z| &#x2264; k )<strong id="snInside">&#x2014;</strong></div>
+      <div>P( Z &#x2264; k )<strong id="snLeft">&#x2014;</strong></div>
+      <div><span data-lang="ja">外側の確率</span><span data-lang="en">Outside prob.</span><strong id="snOutside">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="snCanvas" data-title="標準正規分布" data-title-en="Standard Normal" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+  </div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド &#x2014; 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> &#x25B6; 標準化する を押す &#x2192; &#x03BC;=2, &#x03C3;=1.5 の曲線がスーッと N(0,1) に変身する。</li>
+      <li><b>Step 2:</b> &#x03BC; を <b>&#x2212;2</b>、&#x03C3; を <b>2.5</b> に変えて再度 &#x25B6; &#x2192; 全然違う形なのに、同じピンクの曲線にピタッ。</li>
+      <li><b>Step 3:</b> 進度スライダーを途中で止める &#x2192; 変換の"途中経過"を観察。&#x03BC; が0に、&#x03C3; が1に近づいていく。</li>
+      <li><b>Step 4:</b> &#x03C3; を <b>0.5</b> に &#x2192; 尖った曲線が平たくなりながら標準正規に合流。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide &#x2014; try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Press &#x25B6; Standardize &#x2192; the &#x03BC;=2, &#x03C3;=1.5 curve morphs smoothly into N(0,1).</li>
+      <li><b>Step 2:</b> Change &#x03BC; to <b>&#x2212;2</b>, &#x03C3; to <b>2.5</b>, then &#x25B6; again &#x2192; a totally different curve snaps onto the same pink one.</li>
+      <li><b>Step 3:</b> Pause the progress slider midway &#x2192; watch &#x03BC; approach 0 and &#x03C3; approach 1 in real time.</li>
+      <li><b>Step 4:</b> Set &#x03C3; to <b>0.5</b> &#x2192; a sharp peak flattens as it merges into the standard normal.</li>
+    </ol>
+  </div>
+  <!-- @panel:stdnorm_morph -->
+<div class="panel" data-autorun="snAnim">
+    <h3 data-lang="ja" class="cy-head">&#x25B6; 正規分布、ぜんぶ"あの一本"に化ける瞬間</h3>
+    <h3 data-lang="en" class="cy-head">&#x25B6; Watch every normal collapse onto "that one curve"</h3>
+    <p data-lang="ja" class="sec-desc sec-desc--tight">
+      身長、IQ、血圧の測定値、工場の部品誤差 &#x2014; 世の中にある正規分布っぽいものは平均も広がりもバラバラ。
+      でも <b>z = (x &#x2212; &#x03BC;) / &#x03C3;</b> をかませるだけで、全部まとめて<b>ピンクのあの曲線</b>にピタッと重なる。<br>
+      スクロールしたら自動で変身していく（もう一度見たい時は &#x25B6; ボタン）。これが、すべての統計公式が "標準正規分布表" 一枚で済む理由。
+    </p>
+    <p data-lang="en" class="sec-desc sec-desc--tight">
+      Height, IQ, blood pressure readings, factory part errors &#x2014; real-world normal-ish things all have different means and spreads.
+      Yet apply <b>z = (x &#x2212; &#x03BC;) / &#x03C3;</b> and they all snap onto <b>that pink curve</b>.<br>
+      It auto-plays on scroll (&#x25B6; to replay). That's why every statistical formula needs only one standard-normal table.
+    </p>
+    <div class="controls">
+      <div class="ctrl"><label>&#x03BC; = <span class="val" id="snMuVal">2.0</span></label>
+        <input type="range" id="snMu" min="-3" max="3" step="0.1" value="2.0" aria-label="mu">
+      </div>
+      <div class="ctrl"><label>&#x03C3; = <span class="val" id="snSdVal">1.5</span></label>
+        <input type="range" id="snSd" min="0.3" max="3" step="0.1" value="1.5" aria-label="sigma">
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">進度</span><span data-lang="en">Progress</span> = <span class="val" id="snTVal">0</span></label>
+        <input type="range" id="snT" min="0" max="100" value="0" aria-label="Progress">
+      </div>
+      <button class="btn" id="snAnim"><span data-lang="ja">&#x25B6; 標準化する</span><span data-lang="en">&#x25B6; Standardize</span></button>
+    </div>
+    <canvas id="snMorphCanvas" aria-label="Standardization morphing animation" height="240" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span data-lang="ja">元の分布</span><span data-lang="en">Original</span><strong id="snOrig">N(2.0, 1.5&#xB2;)</strong></div>
+      <div><span data-lang="ja">変換後の平均</span><span data-lang="en">Transformed mean</span><strong id="snNewMu">&#x2014;</strong></div>
+      <div><span data-lang="ja">変換後の&#x03C3;</span><span data-lang="en">Transformed &#x03C3;</span><strong id="snNewSd">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="snMorphCanvas" data-title="標準化モーフ" data-title-en="Standardization Morph" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+  </div>
+
+  <div class="learn-more-link">
+    <a data-lang="ja" href="topics/stdnorm.html">&#x1F4D6; 数式・詳細解説を読む &#x2192; 個別ページへ</a>
+    <a data-lang="en" href="en/topics/stdnorm.html">&#x1F4D6; Formulas &amp; detailed explanation &#x2192; dedicated page</a>
+  </div>
+  <div class="learn-more-link learn-more-link--col">
+    <a data-lang="ja" href="columns/standardization.html" class="ln-green">📊 コラム：標準化って何？ — 「ふつう」を比べる翻訳機 →</a>
+    <a data-lang="en" href="en/columns/standardization.html" class="ln-green">📊 Column: What Is Standardization? — The universal translator for "normal" →</a>
+  </div>
+  <div class="story-next" data-lang="ja"><span class="lbl">次は &#x2014;</span>正規分布そのものを扱う <span class="story-arrow">&#x25B8;</span> <a href="#normal">P2 正規分布</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT &#x2014;</span>the normal as a tool <span class="story-arrow">&#x25B8;</span> <a href="#normal">P2 Normal Distribution</a></div>
+</section>
+
+
+<!-- ============ NORMAL ============ -->
+
+
+
+
+<section id="normal" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/normal.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/normal.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">P2 / 正規分布と標準化</div>
+  <h2 class="sec-title" data-lang="ja">正規分布と標準化 <span class="sec-sub">— 平均と散らばりを操る</span></h2>
+  <h2 class="sec-title" data-lang="en">Normal Distribution <span class="sec-sub">— Shaping Mean & Spread</span></h2>
+
+  <div class="story-bridge" data-lang="ja">標準正規は μ=0, σ=1 に固定されていた。実際のデータは<b>平均も散らばりも自由</b>。<span class="next">μ と σ</span> を動かして正規分布を道具として使いこなそう。<b>標準化</b>で Z に戻せば、どんな正規分布も標準正規と行き来できる。</div>
+  <div class="story-bridge" data-lang="en">The standard normal was fixed at μ=0, σ=1. Real data has <b>any mean and spread</b>. Move <span class="next">μ and σ</span> to wield the normal as a tool. <b>Standardization</b> maps it back to Z, so any normal connects to the standard normal.</div>
+  <p class="sec-desc" data-lang="ja">
+    さっきの標準正規の <b>一般バージョン</b>が正規分布 <code>N(μ, σ²)</code>。
+    <code>μ</code> が位置（どこが真ん中か）、<code>σ</code> が広がり（どれくらい散らばるか）。
+    スライダーを動かすと曲線がぬるっと動いて、指定した区間 <code>[a, b]</code> に入る確率（ピンクの面積）が
+    リアルタイムで出る。<br>
+    <b>このピンクの面積こそ「割合」の正体。</b>
+    たとえば成人男性の身長が <code>N(170, 36)</code>（平均170cm, σ=6cm）に従うとすると、
+    <b>165〜175cm の人は全体の何%？</b> → 標準化して z を計算すれば <b>約 59.6%</b> と分かる。
+    偏差値、テストの点、測定誤差——だいたい正規で近似できるものは、<b>ぜんぶこの面積計算</b>で「〜%の人がこの範囲」が求まる。
+    下のスライダーでは標準化済みのスケール（μ=0, σ=1 付近）で同じ原理を体感できる。
+    <br><i class="tip-line">Tip: グラフ上を直接ドラッグすると、近い方の <code>a</code>/<code>b</code> の境界を動かせる。</i>
+  </p>
+  <p class="sec-desc" data-lang="en">
+    The <b>general version</b> of the standard normal is <code>N(μ, σ²)</code>.
+    <code>μ</code> sets the center, <code>σ</code> sets the spread.
+    Slide the parameters and the curve glides; the probability of falling inside <code>[a, b]</code> (pink area) updates live.<br>
+    <b>That pink area IS the "percentage" you hear in the news.</b>
+    Say adult male heights follow <code>N(170, 36)</code> (mean 170 cm, σ=6 cm). <b>What share falls in 165–175 cm?</b>
+    Standardize and compute z-scores — you get <b>≈ 59.6%</b>.
+    Test scores, measurement errors, IQ — anything roughly normal gets its "X% of people in this range" from <b>exactly this area</b>.
+    The sliders below use a standardized scale (μ=0, σ=1 range) so you can feel the same principle.
+    <br><i class="tip-line">Tip: drag directly on the graph to move the <code>a</code>/<code>b</code> bounds — whichever handle is closest follows your finger.</i>
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> μ=0, σ=1 のまま a=−1, b=1 → 約68.3%。これが「±1σ に約7割」。</li>
+      <li><b>Step 2:</b> σ を <b>0.5</b> に縮める → 同じ [−1, 1] でもピンク面積が激増。散らばりが小さい＝ほぼ全員がこの範囲。</li>
+      <li><b>Step 3:</b> μ を <b>2</b> に動かす → 曲線ごとスライド。a, b はそのままなのに面積が激変。</li>
+      <li><b>Step 4:</b> グラフ上を直接ドラッグ → 近い方の境界 a/b が指に追従する。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Keep μ=0, σ=1, set a=−1, b=1 → ~68.3%. That's "±1σ covers ~70%."</li>
+      <li><b>Step 2:</b> Shrink σ to <b>0.5</b> → the pink area for the same [−1, 1] explodes. Less spread = almost everyone is in range.</li>
+      <li><b>Step 3:</b> Slide μ to <b>2</b> → the whole curve shifts. Same a,b, but area changes dramatically.</li>
+      <li><b>Step 4:</b> Drag directly on the graph → the nearest a/b boundary follows your finger.</li>
+    </ol>
+  </div>
+
+
+  <!-- @panel:normal_main -->
+<div class="panel">
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">&#x03BC; (平均)</span><span data-lang="en">&#x03BC; (mean)</span> = <span class="val" id="nMuVal">0</span></label>
+        <input type="range" id="nMu" min="-4" max="4" step="0.1" value="0" aria-label="mu (mean)">
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">&#x03C3; (標準偏差)</span><span data-lang="en">&#x03C3; (std dev)</span> = <span class="val" id="nSdVal">1</span></label>
+        <input type="range" id="nSd" min="0.3" max="3" step="0.1" value="1" aria-label="sigma (std dev)">
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">区間 [a,b] : a</span><span data-lang="en">Interval [a,b]: a</span> = <span class="val" id="nAVal">-1</span></label>
+        <input type="range" id="nA" min="-5" max="5" step="0.1" value="-1" aria-label="Interval a">
+      </div>
+      <div class="ctrl"><label>b = <span class="val" id="nBVal">1</span></label>
+        <input type="range" id="nB" min="-5" max="5" step="0.1" value="1" aria-label="Interval b">
+      </div>
+    </div>
+    <canvas id="normalCanvas" aria-label="Normal distribution N(&#x03BC;,&#x03C3;&#xB2;) PDF" height="260" aria-busy="true"></canvas>
+    <div class="info">
+      <div>P(a &#x2264; X &#x2264; b)<strong id="nProb">&#x2014;</strong></div>
+      <div>z-score (a)<strong id="nZa">&#x2014;</strong></div>
+      <div>z-score (b)<strong id="nZb">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="normalCanvas" data-title="正規分布" data-title-en="Normal Distribution" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/normal.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/normal.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+  <div class="learn-more-link learn-more-link--col">
+    <a data-lang="ja" href="columns/deviation.html" class="ln-yellow">📊 コラム：偏差値って何？ — 正規分布で「上位○%」が一瞬でわかる →</a>
+    <a data-lang="en" href="en/columns/deviation.html" class="ln-yellow">📊 Column: What Is Hensachi? — See "Top X%" through the normal curve →</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>確率の基本法則をベン図で <span class="story-arrow">▸</span> <a href="#prob">P3 確率の基本法則</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>probability rules with Venn diagrams <span class="story-arrow">▸</span> <a href="#prob">P3 Probability Rules</a></div>
+</section>
+
+
+<!-- ============ MORE DISTRIBUTIONS (binomial / poisson / exponential) ============ -->
+
+
+
+
+<section id="prob" class="reveal">
+    <div class="topic-deep-link"><a data-lang="ja" href="topics/prob.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/prob.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">P3 / 確率の基本法則</div>
+  <h2 class="sec-title" data-lang="ja">確率の基本法則 <span class="sec-sub">— ベン図で直感をつかむ</span></h2>
+  <h2 class="sec-title" data-lang="en">Probability Rules <span class="sec-sub">— Intuition with Venn Diagrams</span></h2>
+  <div class="story-bridge" data-lang="ja">正規分布の形を掴んだ。ここで<b>基礎に立ち返る</b>——すべてを支える<span class="next">確率の基本法則</span>。加法定理、乗法定理、条件付き確率を<b>面積</b>で直感的に掴む。</div>
+  <div class="story-bridge" data-lang="en">You've got the shape of the normal. Now let's step back to the <b>foundations</b> — the probability rules that make all of it work. <span class="next">Addition, multiplication, and conditional probability</span> visualized as overlapping areas.</div>
+  <p class="sec-desc" data-lang="ja">
+    加法定理、乗法定理、条件付き確率 — 公式を暗記する前に、面積で「見て」しまおう。<br>
+    <span class="symbol-note">記号メモ: ∪ は「または（和集合）」、∩ は「かつ（共通部分）」、P(A|B) は「B が起きた条件でのAの確率」</span><br>
+    <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> は「2つの円を重ねた面積から、重なりを引く」だけ。
+    条件付き確率 P(A|B) は「B の円の中で A が占める割合」。<br>
+    <b>独立ボタン</b>を押すと P(A∩B) = P(A)·P(B) に自動調整 — 独立ってこういうこと。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    Addition rule, multiplication rule, conditional probability — see them as areas before memorizing formulas.<br>
+    <span class="symbol-note">Symbol cheat-sheet: ∪ = "or" (union), ∩ = "and" (intersection), P(A|B) = "probability of A given B happened"</span><br>
+    <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> is just "area of two circles minus the overlap."
+    Conditional probability P(A|B) is "the fraction of B's circle occupied by A."<br>
+    Press the <b>Independence button</b> to snap P(A∩B) = P(A)·P(B) — that's what independence means.
+  </p>
+  <div class="example-box" data-lang="ja">
+    <b>具体例で考えてみよう</b><br>
+    52枚のトランプから1枚引く。A = ハートが出る（13/52 = 0.25）、B = 絵札が出る（12/52 ≈ 0.23）。<br>
+    A∩B = ハートの絵札（3/52 ≈ 0.06）。→ P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br>
+    <span class="inline-dim">独立の例：サイコロ2個。A = 1個目が偶数、B = 2個目が3以上。1個目の結果は2個目に影響しないので独立。P(A∩B) = 1/2 × 2/3 = 1/3。</span>
+  </div>
+  <div class="example-box" data-lang="en">
+    <b>Concrete example</b><br>
+    Draw one card from a 52-card deck. A = heart (13/52 = 0.25), B = face card (12/52 ≈ 0.23).<br>
+    A∩B = heart face card (3/52 ≈ 0.06). → P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>.<br>
+    <span class="inline-dim">Independence example: two dice. A = 1st is even, B = 2nd is ≥3. The 1st roll doesn't affect the 2nd, so independent. P(A∩B) = 1/2 × 2/3 = 1/3.</span>
+  </div>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> P(A)=0.4, P(B)=0.3, P(A∩B)=0.12 → グラフ下の <b>P(A∪B)</b> 欄が <b>0.58</b> になるのを確認。0.4+0.3−0.12 = 0.58、これが加法定理。</li>
+      <li><b>Step 2:</b> 「独立にする」ボタンを押す → P(A∩B) が自動的に P(A)·P(B) に調整される。これが独立の意味。</li>
+      <li><b>Step 3:</b> P(A∩B) を <b>0</b> 付近にする → 2つの円が離れる。これが「排反」（同時に起きない）。</li>
+      <li><b>Step 4:</b> P(A∩B) を P(B) に近づける → <b>P(A|B)</b> 欄が1に近づく。B が起きたらほぼ A も起きる、という関係。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Set P(A)=0.4, P(B)=0.3, P(A∩B)=0.12 → check the <b>P(A∪B)</b> readout below the graph shows <b>0.58</b>. That's 0.4+0.3−0.12 = 0.58, the addition rule.</li>
+      <li><b>Step 2:</b> Press "Set Independent" → P(A∩B) auto-adjusts to P(A)·P(B). That's what independence means.</li>
+      <li><b>Step 3:</b> Drag P(A∩B) near <b>0</b> → the circles separate. This is "mutually exclusive" (can't happen together).</li>
+      <li><b>Step 4:</b> Push P(A∩B) close to P(B) → the <b>P(A|B)</b> readout approaches 1. If B happens, A almost certainly happens too.</li>
+    </ol>
+  </div>
+
+
+  <!-- @panel:prob_venn -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head">&#x25B6; インタラクティブ・ベン図</h3>
+    <h3 data-lang="en" class="cy-head">&#x25B6; Interactive Venn Diagram</h3>
+    <div class="controls">
+      <div class="ctrl"><label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
+        <input id="probPA" min="0.05" max="0.95" step="0.01" type="range" value="0.4" aria-label="P(A)">
+      </div>
+      <div class="ctrl"><label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
+        <input id="probPB" min="0.05" max="0.95" step="0.01" type="range" value="0.3" aria-label="P(B)">
+      </div>
+      <div class="ctrl"><label>P(A&#x2229;B) = <span class="val" id="probPABVal">0.12</span></label>
+        <input id="probPAB" min="0" max="0.30" step="0.0001" type="range" value="0.12" aria-label="P(A intersect B)">
+      </div>
+      <button class="btn yellow" id="probIndep"><span data-lang="ja">独立にする</span><span data-lang="en">Set Independent</span></button>
+    </div>
+    <canvas id="probCanvas" aria-label="Probability rules: Venn diagram visualization" aria-busy="true" height="320"></canvas>
+    <p class="hint"><span data-lang="ja">円は模式図です。右端のつまみで重なりを変えられます。</span><span data-lang="en">The circles are schematic. Drag the right handle to change the overlap.</span></p>
+    <div class="info">
+      <div>P(A&#x222A;B)<strong id="probUnion">&#x2014;</strong></div>
+      <div>P(A|B)<strong id="probCondAB">&#x2014;</strong></div>
+      <div>P(B|A)<strong id="probCondBA">&#x2014;</strong></div>
+      <div><span data-lang="ja">独立？</span><span data-lang="en">Independent?</span><strong id="probIndepCheck">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="確率の基本法則" data-title-en="Basic Rules of Probability"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/prob.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/prob.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+  <div class="learn-more-link learn-more-link--col">
+    <a data-lang="ja" href="columns/birthday.html" class="ln-magenta">📊 コラム：誕生日のパラドックス — 確率の直感がどれだけ外れるか →</a>
+    <a data-lang="en" href="en/columns/birthday.html" class="ln-magenta">📊 Column: The Birthday Paradox — How far off our probability intuition can be →</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>条件を反転させる <span class="story-arrow">▸</span> <a href="#bayes">P4 ベイズの定理</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>flipping the conditional <span class="story-arrow">▸</span> <a href="#bayes">P4 Bayes' Theorem</a></div>
+</section>
+
+
+<!-- ============ STANDARD NORMAL DISTRIBUTION — intro ============ -->
+
+
+
+
+<section id="bayes" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/bayes.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/bayes.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">P4 / ベイズの定理</div>
+  <h2 class="sec-title" data-lang="ja">ベイズの定理 <span class="sec-sub">— 事後確率の逆転劇</span></h2>
+  <h2 class="sec-title" data-lang="en">Bayes' Theorem <span class="sec-sub">— The Posterior Plot Twist</span></h2>
+
+  <div class="story-bridge" data-lang="ja">分布の道具箱が揃った。最後に<b>条件付き確率を反転させる</b>——これが<span class="next">ベイズの定理</span>。検査で陽性が出た→病気の確率は？ ここで直感はよく裏切られる。</div>
+  <div class="story-bridge" data-lang="en">Distribution toolbox complete. Finally, <span class="next">Bayes' theorem</span> <b>flips the conditioning</b>. You test positive — what's the chance you're actually sick? Intuition fails here; let's build it.</div>
+  <p class="sec-desc" data-lang="ja">
+    <b>「感度99%・特異度95%の検査で陽性」＝ 99%病気？</b><br>
+    …<b>答え：わずか 16.7%</b>。医師でも半分以上が間違える超有名クイズ。<br>
+    数字で追ってみよう。<b>1000人の町</b>のうち 10人が病気、990人が健康。全員に検査すると、陽性と判定されるのは合計 <b>60人</b>。内訳は——本当に病気の10人（真陽性）＋ 健康なのに誤って陽性の50人（偽陽性）。もしあなたがこの60人の中にいるなら、本当に病気の確率は <b>10 ÷ 60 ＝ 16.7%</b>。健康な人の母数が圧倒的に多いほど、偽陽性が"本物"を薄めてしまう。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    <b>"The test has 99% sensitivity & 95% specificity, and you tested positive" — is there a 99% chance you're sick?</b><br>
+    …<b>Answer: only 16.7%</b>. More than half of doctors get this classic quiz wrong.<br>
+    Walk through the numbers. In a <b>town of 1,000</b>, 10 people are sick and 990 are healthy. Test everyone and <b>60 come back positive</b> — 10 truly sick (true positives) + 50 healthy but wrongly flagged (false positives). If you're one of those 60, your chance of actually being sick is <b>10 ÷ 60 = 16.7%</b>. The larger the healthy majority, the more false positives dilute the real cases.
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> 有病率を <b>0.001（一般集団）</b> と <b>0.4（高リスク群）</b> で往復してみる → 同じ感度99%・特異度95%なのに、陽性的中率が <b>1.94% から 92.96%</b> へ大きく動く。事前確率の効き方を体感する。</li>
+      <li><b>Step 2:</b> 有病率 0.001 で陽性的中率はたった 1.94%。陽性100人のうち、実際に病気なのは2人だけ。直感とのズレを味わう。</li>
+      <li><b>Step 3:</b> 有病率を 0.001 のまま、特異度を <b>99.9%</b> にする → 偽陽性が激減し、陽性的中率が劇的に改善。</li>
+      <li><b>Step 4:</b> 1000人の町の図を見ながら、TP（真陽性）と FP（偽陽性）の人数比を確認しよう。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Sweep prevalence between <b>0.001 (general population)</b> and <b>0.4 (high-risk group)</b> → with the same 99% sensitivity and 95% specificity, PPV swings from <b>1.94% to 92.96%</b>. Feel how strongly the prior dominates.</li>
+      <li><b>Step 2:</b> At prevalence 0.001, PPV is just 1.94% — only ~2 of 100 positives are actually sick. Feel the gap from intuition.</li>
+      <li><b>Step 3:</b> Keep prevalence at 0.001 but raise specificity to <b>99.9%</b> → false positives plummet, PPV improves dramatically.</li>
+      <li><b>Step 4:</b> Watch the "town of 1,000" diagram and compare TP (true positive) vs FP (false positive) counts.</li>
+    </ol>
+  </div>
+
+
+  <!-- @panel:bayes_main -->
+<div class="panel">
+    <div class="controls">
+      <div class="ctrl">
+        <label><span data-lang="ja">有病率 &#x2014; 1000人のうち何人が病気？</span><span data-lang="en">Prevalence &#x2014; how many of 1,000 are sick?</span> = <span class="val" id="bPdVal"><span data-lang="ja">50人 / 1000</span><span data-lang="en">50 / 1,000</span></span></label>
+        <input type="range" id="bPd" min="0.001" max="0.5" step="0.001" value="0.05" aria-label="Prevalence">
+      </div>
+      <div class="ctrl">
+        <label><span data-lang="ja">感度 &#x2014; 病気の人を「陽性」と当てる割合</span><span data-lang="en">Sensitivity &#x2014; % of sick people the test correctly flags</span> = <span class="val" id="bSensVal">99%</span></label>
+        <input type="range" id="bSens" min="0.5" max="0.999" step="0.001" value="0.99" aria-label="Sensitivity">
+      </div>
+      <div class="ctrl">
+        <label><span data-lang="ja">特異度 &#x2014; 健康な人を「陰性」と判定する割合</span><span data-lang="en">Specificity &#x2014; % of healthy people correctly cleared</span> = <span class="val" id="bSpecVal">95%</span></label>
+        <input type="range" id="bSpec" min="0.5" max="0.999" step="0.001" value="0.95" aria-label="Specificity">
+      </div>
+    </div>
+    <button class="btn" type="button" id="bPositives" aria-pressed="false"><span data-lang="ja">陽性の人だけを見る</span><span data-lang="en">Show positive results</span></button>
+    <canvas id="bayesCanvas" aria-label="Bayes theorem visualization" class="canvas-bayes" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span data-lang="ja">図の真陽性人数 / 全陽性人数</span><span data-lang="en">True positives / all positives shown</span><strong id="bCount">—</strong></div>
+      <div><span data-lang="ja">真陽性 TP（病気 &amp; 陽性）</span><span data-lang="en">True positives (sick &amp; tested +)</span><strong id="bTp">&#x2014;</strong></div>
+      <div><span data-lang="ja">偽陽性 FP（健康なのに陽性）</span><span data-lang="en">False positives (healthy but tested +)</span><strong id="bFp">&#x2014;</strong></div>
+      <div><span data-lang="ja">理論値：陽性だった人が本当に病気の確率</span><span data-lang="en">Theoretical chance of disease given a positive result</span><strong id="bPpv">&#x2014;</strong></div>
+      <div><span data-lang="ja">陰性だった人が本当に健康な確率</span><span data-lang="en">If you tested &#x2212;, chance you're healthy</span><strong id="bNpv">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="bayesCanvas" data-title="ベイズの定理" data-title-en="Bayes' Theorem" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/bayes.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/bayes.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<!-- source-column-links:bayes -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a data-lang="ja" href="/bayesplay/">BayesPlay：更新・予測をグラフで試す →</a>
+<a data-lang="en" href="en/bayesplay/index.html">BayesPlay: explore updating and prediction →</a></div>
+<!-- /source-column-links:bayes -->
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>二項分布・ポアソン分布・指数分布 <span class="story-arrow">▸</span> <a href="#morep">P5 二項・ポアソン・指数分布</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>discrete and exponential distributions <span class="story-arrow">▸</span> <a href="#morep">P5 Discrete &amp; Exponential</a></div>
+</section>
+
+
+<!-- ============ BAYES ============ -->
+
+
+
+
+<section id="morep" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/morep.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/morep.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">P5 / 二項・ポアソン・指数分布</div>
+  <h2 class="sec-title" data-lang="ja">二項分布・ポアソン分布・指数分布 <span class="sec-sub">— 数える世界の確率モデル</span></h2>
+  <h2 class="sec-title" data-lang="en">Discrete & Exponential <span class="sec-sub">— Counting Probability Models</span></h2>
+  <div class="story-bridge" data-lang="ja">正規分布は連続で対称。でも現実のデータはそうとは限らない。コイン投げは離散、来客数はポアソン、待ち時間は指数分布。<span class="next">残りの分布</span>で道具箱を完成させよう。</div>
+  <div class="story-bridge" data-lang="en">The normal is continuous and symmetric. But real data isn't always — coin flips are discrete, arrivals follow Poisson, wait times are exponential. Meet the <span class="next">other distributions</span> that round out the toolkit.</div>
+  <div class="sec-desc" data-lang="ja">統計の入り口でよく登場する<b>二項分布</b>・<b>ポアソン分布</b>・<b>指数分布</b>の三つ。成功回数・事象発生回数・待ち時間——離散と連続の橋渡しをスライダーで体感する。</div>
+  <div class="sec-desc" data-lang="en">Three core distributions every stats learner runs into: <b>binomial</b>, <b>Poisson</b>, and <b>exponential</b>. Slide through success counts, event counts, and waiting times to feel the bridge between discrete and continuous.</div>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> 二項分布で n=20, p=0.5 → 左右対称のベル型。p を 0.1 に → 右に歪む。</li>
+      <li><b>Step 2:</b> 二項の n を <b>50</b>、p を <b>0.06</b> に → np≈3。ポアソン(λ=3) と見比べてみよう。ほぼ同じ形。</li>
+      <li><b>Step 3:</b> ポアソンの λ=3 にしてグラフ左上の「E[X] = Var[X] = λ = 3.00」で平均=分散を確認。λ を <b>20</b> まで上げるとベル型に近づく。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Binomial: set n=20, p=0.5 → symmetric bell. Change p to 0.1 → skews right.</li>
+      <li><b>Step 2:</b> Set binomial n=<b>50</b>, p=<b>0.06</b> → np≈3. Compare with Poisson(λ=3) — nearly identical shapes.</li>
+      <li><b>Step 3:</b> Set Poisson λ=3 and check "E[X] = Var[X] = λ = 3.00" in the top-left of the graph. Raise λ to <b>20</b> → it approaches a bell.</li>
+    </ol>
+  </div>
+
+  
+    <!-- @panel:morep_binom -->
+<div class="panel">
+      <div class="panel-title" data-lang="ja">二項分布 B(n, p)</div>
+      <div class="use-case" data-lang="ja">いつ使う？ → コイン10回で表が何回出るか、不良品検査で100個中何個不良か</div>
+      <div class="use-case" data-lang="en">When? &#x2192; How many heads in 10 coin flips; how many defects in 100 items</div>
+      <div class="panel-title" data-lang="en">Binomial B(n, p)</div>
+      <canvas id="binomCanvas" aria-label="Binomial distribution simulation" height="180" aria-busy="true"></canvas>
+      <div class="controls">
+        <div class="ctrl"><label data-lang="ja">試行回数 n</label><label data-lang="en">Trials n</label><input id="binomN" type="range" min="1" max="50" step="1" value="20" aria-label="Trials n">
+<span class="val" id="binomNVal">20</span></div>
+        <div class="ctrl"><label data-lang="ja">成功確率 p</label><label data-lang="en">Success p</label><input id="binomP" type="range" min="0.01" max="0.99" step="0.01" value="0.35" aria-label="Success probability p">
+<span class="val" id="binomPVal">0.35</span></div>
+      </div>
+      <div class="sec-bridge" data-lang="ja">n &#x2192; &#x221E; かつ np &#x2192; &#x03BB; で、二項はポアソンへ。</div>
+      <div class="sec-bridge" data-lang="en">As n &#x2192; &#x221E; with np &#x2192; &#x03BB;, the binomial approaches Poisson.</div>
+    </div>
+<!-- /@panel -->
+</div>
+
+    <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+<b>実験ガイド — ポアソン分布</b>
+<ol>
+<li><b>Step 1:</b> λ=3 → 平均3回の事象。0〜6回あたりに集中している。グラフ左上の「E[X] = Var[X] = λ = 3.00」で平均=分散を確認。</li>
+<li><b>Step 2:</b> λ を <b>1</b> に → ピークが左端に寄り、0回が最頻値。めったに起きない事象。</li>
+<li><b>Step 3:</b> λ を <b>10</b> に → ベル型に近づく。正規分布の面影が見えてくる。</li>
+<li><b>Step 4:</b> λ を <b>20</b> まで上げる → ほぼ正規分布の形。λ が大きくなると正規分布で近似できる（中心極限定理の効果）。</li>
+</ol>
+</div>
+<div class="guided-steps" data-lang="en">
+<b>Experiment Guide — Poisson</b>
+<ol>
+<li><b>Step 1:</b> λ=3 → average of 3 events. Most mass sits between 0 and 6. Check "E[X] = Var[X] = λ = 3.00" at the top-left.</li>
+<li><b>Step 2:</b> Lower λ to <b>1</b> → peak shifts to 0. Rare events dominate.</li>
+<li><b>Step 3:</b> Raise λ to <b>10</b> → starts looking bell-shaped. The normal is emerging.</li>
+<li><b>Step 4:</b> Push λ to <b>20</b> → nearly normal in shape. As λ grows, Poisson can be approximated by a normal distribution (Central Limit Theorem at work).</li>
+</ol>
+</div>
+<!-- @panel:morep_poisson -->
+<div class="panel">
+      <div class="panel-title" data-lang="ja">ポアソン分布 Poisson(&#x03BB;)</div>
+      <div class="use-case" data-lang="ja">いつ使う？ → 1時間にコールセンターに来る電話の本数、1日の交通事故件数</div>
+      <div class="use-case" data-lang="en">When? &#x2192; Phone calls per hour at a call center; traffic accidents per day</div>
+      <div class="panel-title" data-lang="en">Poisson(&#x03BB;)</div>
+      <canvas id="poissonCanvas" aria-label="Poisson distribution simulation" height="180" aria-busy="true"></canvas>
+      <div class="controls">
+        <div class="ctrl"><label data-lang="ja">発生率 &#x03BB;</label><label data-lang="en">Rate &#x03BB;</label><input id="poisL" type="range" min="0.5" max="20" step="0.1" value="3" aria-label="Rate lambda">
+<span class="val" id="poisLVal">3</span></div>
+      </div>
+      <div class="sec-bridge" data-lang="ja">&#x03BB; が大きくなるにつれ、ポアソンは正規分布に近づく。</div>
+      <div class="sec-bridge" data-lang="en">As &#x03BB; grows, Poisson approaches the normal distribution.</div>
+    </div>
+<!-- /@panel -->
+</div>
+
+    <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+<b>実験ガイド — 指数分布</b>
+<ol>
+<li><b>Step 1:</b> λ=1 → 平均待ち時間 = 1。曲線は急激に減衰する。</li>
+<li><b>Step 2:</b> λ を <b>0.2</b> に → なだらかに減衰。めったに起きない事象は長く待つ。</li>
+<li><b>Step 3:</b> λ を <b>3</b> に → 急降下。頻繁に起きる事象は待ち時間が短い（平均 1/3）。</li>
+<li><b>Step 4:</b> どの λ でも曲線の形は同じ「L字」。これが無記憶性 — 過去の待ち時間は将来に影響しない。</li>
+</ol>
+</div>
+<div class="guided-steps" data-lang="en">
+<b>Experiment Guide — Exponential</b>
+<ol>
+<li><b>Step 1:</b> λ=1 → mean wait time = 1. The curve drops sharply.</li>
+<li><b>Step 2:</b> Set λ to <b>0.2</b> → gentle decay. Rare events mean long waits.</li>
+<li><b>Step 3:</b> Set λ to <b>3</b> → steep drop. Frequent events = short waits (mean 1/3).</li>
+<li><b>Step 4:</b> Every λ gives the same "L" shape. That is memorylessness — past waiting does not affect the future.</li>
+</ol>
+</div>
+<!-- @panel:morep_exp -->
+<div class="panel">
+      <div class="panel-title" data-lang="ja">指数分布 Exp(&#x03BB;) &#x2014; 待ち時間</div>
+      <div class="use-case" data-lang="ja">いつ使う？ → 次の電話が来るまでの待ち時間、電球が切れるまでの寿命</div>
+      <div class="use-case" data-lang="en">When? &#x2192; Time until next phone call; how long until a light bulb burns out</div>
+      <div class="panel-title" data-lang="en">Exponential(&#x03BB;) &#x2014; Waiting Time</div>
+      <canvas id="expCanvas" aria-label="Exponential distribution PDF" height="180" aria-busy="true"></canvas>
+      <div class="controls">
+        <div class="ctrl"><label data-lang="ja">発生率 &#x03BB;</label><label data-lang="en">Rate &#x03BB;</label><input id="expL" type="range" min="0.1" max="3" step="0.05" value="1" aria-label="Rate lambda">
+<span class="val" id="expLVal">1</span></div>
+      </div>
+      <div class="sec-bridge" data-lang="ja">無記憶性：バスを10分待っても、あと何分待つかは今来た人と同じ。過去の待ち時間は将来に影響しない。</div>
+      <div class="sec-bridge" data-lang="en">Memoryless: past waiting time tells you nothing about the future.</div>
+    </div>
+<!-- /@panel -->
+
+<!-- @panel:morep_memoryless -->
+<div class="panel">
+  <div class="panel-title" data-lang="ja">無記憶性デモ — 「もう10分待った」は無意味？</div>
+  <div class="panel-title" data-lang="en">Memoryless Demo — Does "already waited 10 min" matter?</div>
+  <div class="sec-bridge" data-lang="ja">左は正規分布的な待ち時間。待てば待つほど「そろそろ来る」確率が上がる。右は指数分布。t をどれだけ動かしても曲線が変わらない——これが無記憶性。</div>
+  <div class="sec-bridge" data-lang="en">Left: normal-like waiting. The longer you wait, the more likely arrival becomes. Right: exponential. Move t all you want — the curve never changes. That's memorylessness.</div>
+  <div class="memoryless-pair">
+    <div class="memoryless-col">
+      <div class="memoryless-label" data-lang="ja">正規分布（普通の感覚）</div>
+      <div class="memoryless-label" data-lang="en">Normal (everyday intuition)</div>
+      <canvas id="memNormCanvas" aria-label="Normal remaining time distribution" height="200" aria-busy="true"></canvas>
+      <div class="memoryless-note" data-lang="ja">← t が増えると左にシフト（「そろそろ来る」）</div>
+      <div class="memoryless-note" data-lang="en">← as t grows, shifts left ("should come soon")</div>
+    </div>
+    <div class="memoryless-col">
+      <div class="memoryless-label" data-lang="ja">指数分布（無記憶）</div>
+      <div class="memoryless-label" data-lang="en">Exponential (memoryless)</div>
+      <canvas id="memExpCanvas" aria-label="Exponential remaining time distribution" height="200" aria-busy="true"></canvas>
+      <div class="memoryless-note" data-lang="ja">← t をいくら動かしても同じ形</div>
+      <div class="memoryless-note" data-lang="en">← no matter how much t changes, same shape</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ctrl"><label data-lang="ja">すでに待った時間 t</label><label data-lang="en">Already waited t</label><input id="memT" type="range" min="0" max="30" step="0.5" value="0" aria-label="Already waited time t"><span class="val" id="memTVal">0</span></div>
+    <div class="ctrl"><label data-lang="ja">発生率 &#x03BB;</label><label data-lang="en">Rate &#x03BB;</label><input id="memL" type="range" min="0.1" max="1" step="0.05" value="0.2" aria-label="Rate lambda"><span class="val" id="memLVal">0.20</span></div>
+  </div>
+</div>
+<!-- /@panel -->
+
+<!-- @panel:morep_callcenter -->
+<div class="panel">
+  <div class="panel-title" data-lang="ja">同じ現象、3つの視点 — コールセンターの1時間</div>
+  <div class="panel-title" data-lang="en">One Phenomenon, Three Views — A Call Center Hour</div>
+  <div class="sec-bridge" data-lang="ja">「1時間にλ件電話が来る」を3つの分布で同時に見る。λスライダーを動かすと3つとも変わる。同じ現象を「回数で数える」か「時間で測る」かの違い。</div>
+  <div class="sec-bridge" data-lang="en">One process — "λ calls per hour" — viewed through three distributions simultaneously. Move λ and all three update. Same phenomenon, different angles.</div>
+  <div class="controls controls--mb-12">
+    <div class="ctrl"><label data-lang="ja">1時間あたりの件数 &#x03BB;</label><label data-lang="en">Calls per hour &#x03BB;</label><input id="ccLambda" type="range" min="0.5" max="15" step="0.5" value="3" aria-label="Calls per hour lambda"><span class="val" id="ccLambdaVal">3.0</span></div>
+  </div>
+  <div class="cc-trio">
+    <div class="cc-col">
+      <div class="cc-dist-label" data-lang="ja">二項分布 B(60, λ/60)</div>
+      <div class="cc-dist-label" data-lang="en">Binomial B(60, λ/60)</div>
+      <canvas id="ccBinomCanvas" aria-label="Call center binomial view" height="160" aria-busy="true"></canvas>
+      <div class="cc-caption" data-lang="ja">60分を1分刻み。<br>各分に電話が来るか来ないか。</div>
+      <div class="cc-caption" data-lang="en">60 one-minute slots.<br>Each minute: call or no call.</div>
+    </div>
+    <div class="cc-col">
+      <div class="cc-dist-label" data-lang="ja">ポアソン分布 Poi(λ)</div>
+      <div class="cc-dist-label" data-lang="en">Poisson Poi(λ)</div>
+      <canvas id="ccPoissonCanvas" aria-label="Call center Poisson view" height="160" aria-busy="true"></canvas>
+      <div class="cc-caption" data-lang="ja">1時間に合計何件来る？</div>
+      <div class="cc-caption" data-lang="en">How many calls total in one hour?</div>
+    </div>
+    <div class="cc-col">
+      <div class="cc-dist-label" data-lang="ja">指数分布 Exp(λ)</div>
+      <div class="cc-dist-label" data-lang="en">Exponential Exp(λ)</div>
+      <canvas id="ccExpCanvas" aria-label="Call center exponential view" height="160" aria-busy="true"></canvas>
+      <div class="cc-caption" data-lang="ja">次の電話まで何分待つ？<br>（平均 60/λ 分）</div>
+      <div class="cc-caption" data-lang="en">How long until next call?<br>(mean 60/λ min)</div>
+    </div>
+  </div>
+</div>
+<!-- /@panel -->
+</div>
+
+
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/morep.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/morep.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>平均を取ると正規分布になる？ <span class="story-arrow">▸</span> <a href="#clt">I1 中心極限定理</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>averages become normal <span class="story-arrow">▸</span> <a href="#clt">I1 Central Limit Theorem</a></div>
+</section>
+
+
+
+
+
+<div class="category-preview reveal">
+  <div class="cat-preview-inner">
+    <h3 data-lang="ja" class="cat-preview-title">▼ この先の展開 — 推測統計へ</h3>
+    <h3 data-lang="en" class="cat-preview-title">▼ What comes next — into Inference</h3>
+    <p data-lang="ja" class="cat-preview-desc">
+      確率と分布の基盤を固めた。ここから先は<b>「サンプルから母集団を推測する」</b>ステージ。<br>
+      <b>中心極限定理</b>が「どんな分布でも平均は正規に近づく」と保証し、
+      <b>大数の法則</b>で「n を増やせば真値に収束する」という安心感を得る。
+      その上で<b>信頼区間</b>（どれくらいの精度？）と<b>仮説検定</b>（差はあるか？）を使いこなし、
+      最後に <b>t・χ²・F</b> の三大検定分布で「σ を知らない現実」に立ち向かう。
+    </p>
+    <p data-lang="en" class="cat-preview-desc">
+      Probability and distributions are locked in. Next up: <b>inferring population truths from samples</b>.<br>
+      The <b>Central Limit Theorem</b> guarantees sample means go normal, the <b>Law of Large Numbers</b> says they converge to the truth.
+      Then <b>confidence intervals</b> (how precise?) and <b>hypothesis tests</b> (is there a difference?),
+      capped by the <b>t, χ², F</b> trio for the real world where σ is unknown.
+    </p>
+  </div>
+</div>
+
+<!-- ============ CATEGORY: INFERENCE ============ -->
+<div class="category-header reveal" id="cat-inference">
+  <div class="cat-tag"><span data-lang="ja">推測統計</span><span data-lang="en">INFERENCE</span></div>
+  <p class="cat-desc" data-lang="ja">サンプルから母集団を推測する</p>
+  <p class="cat-desc" data-lang="en">Statistical Inference — learning about populations from samples</p>
+</div>
+
+
+
+
+<section id="clt" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/clt.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/clt.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">I1 / 中心極限定理</div>
+  <h2 class="sec-title" data-lang="ja">中心極限定理 <span class="sec-sub">— なぜ正規分布は最強なのか</span></h2>
+  <h2 class="sec-title" data-lang="en">Central Limit Theorem <span class="sec-sub">— Why Normal Is King</span></h2>
+
+  <div class="story-bridge" data-lang="ja">右に裾の長い分布から5個とったとき、その平均はどこに来るでしょうか。</div>
+  <div class="story-bridge" data-lang="en">Take five draws from a right-skewed population. Where will their mean land?</div>
+  <p class="sec-desc" data-lang="ja">紫の点が1組に集まり、水色の点がその組の平均として山に加わります。同じ分布から独立に抽出すると、この実験では1組の個数 <code>n</code> を増やすほど、標本平均の標準誤差 σ/√n が小さくなります。</p>
+  <p class="sec-desc" data-lang="en">Follow one group of purple draws into a single cyan mean, then watch the means build a distribution. For independent draws from these populations, larger groups give sample means a smaller standard error, σ/√n.</p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド</b>
+    <ol>
+      <li>5個とって平均し、1組の点が1つの棒に加わる様子を追います。</li>
+      <li>同じ個数のまま3,000回試し、個々の平均がどこに集まるかを見ます。</li>
+      <li>5個と30個を比べます。棒と破線のどちらが、より狭い範囲に集まりましたか？</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment guide</b>
+    <ol>
+      <li>Average five draws and follow their mean into the histogram.</li>
+      <li>Repeat 3,000 times at the same sample size. Where do the means collect?</li>
+      <li>Compare groups of five and thirty. Which distribution occupies a narrower range?</li>
+    </ol>
+  </div>
+  <!-- @panel:clt_main -->
+<div class="panel lesson-panel">
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">元の分布</span><span data-lang="en">Source distribution</span></label>
+        <select id="cltDist" aria-label="Base distribution">
+          <option value="exp" selected data-ja="指数分布 &#x03BB;=1（右に超歪み）" data-en="Exponential &#x03BB;=1 (heavy right-skew)">指数分布 &#x03BB;=1（右に超歪み）</option>
+          <option value="uniform" data-ja="一様分布 [0,1]（平ら）" data-en="Uniform [0,1] (flat)">一様分布 [0,1]（平ら）</option>
+          <option value="bimodal" data-ja="二峰分布（山が2つ）" data-en="Bimodal (two peaks)">二峰分布（山が2つ）</option>
+        </select>
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">1回にとる個数 n</span><span data-lang="en">Draws per sample n</span> = <span class="val" id="cltNVal">5</span></label>
+        <input type="range" id="cltN" min="1" max="50" value="5" aria-label="Draws per sample n">
+      </div>
+    </div>
+    <canvas id="cltCanvas" aria-label="抽出した値と標本平均のヒストグラム" data-aria-label-en="Sampled values and histogram of sample means" height="300" aria-busy="true"></canvas>
+    <div class="lesson-actions">
+      <button type="button" class="btn lesson-primary" id="cltOne"><span data-lang="ja">5個とって平均する</span><span data-lang="en">Average 5 draws</span></button>
+      <button class="btn" id="cltRun"><span data-lang="ja">&#x25B6; 3000回 試行</span><span data-lang="en">&#x25B6; Run 3000 trials</span></button>
+      <button type="button" class="btn" id="cltCompare"><span data-lang="ja">5個と30個を比べる</span><span data-lang="en">Compare 5 vs. 30 draws</span></button>
+      <button class="btn magenta" id="cltClear"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+    <p class="lesson-result" id="cltStory" role="status"></p>
+    <div class="info">
+      <div><span data-lang="ja">試行回数</span><span data-lang="en">Trials</span><strong id="cltCount">0</strong></div>
+      <div><span data-lang="ja">標本平均の平均</span><span data-lang="en">Mean of sample means</span><strong id="cltMean">&#x2014;</strong></div>
+      <div><span data-lang="ja">標本平均の標準偏差</span><span data-lang="en">SD of sample means</span><strong id="cltSD">&#x2014;</strong></div>
+      <div><span data-lang="ja">理論SE = &#x03C3;/&#x221A;n</span><span data-lang="en">Theoretical SE = &#x03C3;/&#x221A;n</span><strong id="cltSE">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="cltCanvas" data-title="中心極限定理" data-title-en="Central Limit Theorem" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/clt.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/clt.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>平均は本当に真値に近づく？ <span class="story-arrow">▸</span> <a href="#lln">I2 大数の法則</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>does the sample mean really converge? <span class="story-arrow">▸</span> <a href="#lln">I2 Law of Large Numbers</a></div>
+</section>
+
+
+<!-- ============ LLN ============ -->
+
+
+
+
+<section id="lln" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/lln.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/lln.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">I2 / 大数の法則</div>
+  <h2 class="sec-title" data-lang="ja">大数の法則 <span class="sec-sub">— 試行を重ねれば真値に近づく</span></h2>
+  <h2 class="sec-title" data-lang="en">Law of Large Numbers <span class="sec-sub">— Converging to Truth</span></h2>
+
+  <div class="story-bridge" data-lang="ja">同じコインを何度も投げると、表が出た割合はどう変わるでしょうか。投げる回数を増やすと、表の割合は表が出る確率に近づいていきます。これが<span class="next">大数の法則</span>です。</div>
+  <div class="story-bridge" data-lang="en">The Central Limit Theorem showed that averages become normal. But does the <b>sample mean</b> actually <b>converge</b> to the true mean as n grows? That guarantee is <span class="next">the Law of Large Numbers</span>. The Central Limit Theorem describes the <i>shape</i>; the Law of Large Numbers says <b>the center won't run away</b>.</div>
+  <p class="sec-desc" data-lang="ja">
+    コイン投げで最初の10回連続で表が出た — これ、別に珍しいことじゃない。
+    でも <b>1万回</b>投げたら、表の割合はほぼ <b>ぴったり 0.5</b> に収まる。<br>
+    これが<b>大数の法則</b>。サンプルを増やすほど、観測値は"真の値"に吸い寄せられていく。
+    <b>統計が"なんとなく"じゃなく"証拠"になる理由</b>がここにある。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    10 heads in a row at the start of a coin-flip run? Not that weird.
+    But flip it <b>10,000 times</b> and the heads ratio locks onto <b>almost exactly 0.5</b>.<br>
+    That's the <b>Law of Large Numbers</b> — the more samples you draw, the more observed values get pulled toward the truth.
+    <b>This is why statistics counts as evidence, not a vague hunch.</b>
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> p=0.5 で ▶ シミュレート → 最初は暴れるが、右に行くほど 0.5 に吸い寄せられる。</li>
+      <li><b>Step 2:</b> RESET して、もう一度 ▶ → 序盤の軌道は毎回違うが、終盤は毎回同じ場所に収束する。</li>
+      <li><b>Step 3:</b> p を <b>0.8</b> に変えてシミュレート → 赤線が 0.8 に引き寄せられることを確認。</li>
+      <li><b>Step 4:</b> p を <b>0.05</b>（レアイベント）に → 最初はゼロ付近で張り付くが、やはり p に収束する。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Set p=0.5, hit ▶ → the line wobbles wildly at first, then gets pulled toward 0.5.</li>
+      <li><b>Step 2:</b> RESET and run again → the early path is different every time, but it always converges.</li>
+      <li><b>Step 3:</b> Change p to <b>0.8</b> and simulate → the red line now converges to 0.8.</li>
+      <li><b>Step 4:</b> Set p to <b>0.05</b> (rare event) → it hugs zero early on, but still converges to p. The law holds.</li>
+    </ol>
+  </div>
+  <!-- @panel:lln_main -->
+<div class="panel" data-autorun="llnRun">
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">確率 p</span><span data-lang="en">Probability p</span> = <span class="val" id="llnPVal">0.5</span></label>
+        <input type="range" id="llnP" min="0.05" max="0.95" step="0.01" value="0.5" aria-label="Probability p">
+      </div>
+      <button class="btn" id="llnRun"><span data-lang="ja">&#x25B6; シミュレート</span><span data-lang="en">&#x25B6; Simulate</span></button>
+      <button class="btn magenta" id="llnReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+    <canvas id="llnCanvas" aria-label="Law of Large Numbers simulation" height="240" aria-busy="true"></canvas>
+    <div><span data-lang="ja">最初の10回</span><span data-lang="en">First 10 flips</span> <output id="llnFlips">—</output></div>
+    <div class="controls" id="llnMarks"><span data-lang="ja">表の枚数 / 試行回数</span><span data-lang="en">Heads / trials</span>
+      <button class="btn" type="button" value="10" disabled>10</button>
+      <button class="btn" type="button" value="100" disabled>100</button>
+      <button class="btn" type="button" value="1000" disabled>1,000</button>
+      <output id="llnSnapshot"></output>
+    </div>
+    <div class="info">
+      <div><span data-lang="ja">試行回数</span><span data-lang="en">Trials</span><strong id="llnN">0</strong></div>
+      <div><span data-lang="ja">現在の平均</span><span data-lang="en">Current mean</span><strong id="llnCur">&#x2014;</strong></div>
+      <div><span data-lang="ja">理論値</span><span data-lang="en">Theoretical</span><strong id="llnTrue">0.50</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="llnCanvas" data-title="大数の法則" data-title-en="Law of Large Numbers" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/lln.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/lln.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>有限サンプルで不確実性をどう表す？ <span class="story-arrow">▸</span> <a href="#ci">I3 信頼区間</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>how to quantify uncertainty with finite n <span class="story-arrow">▸</span> <a href="#ci">I3 Confidence Interval</a></div>
+</section>
+
+
+<!-- ============ CI ============ -->
+
+
+
+
+<section id="ci" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/ci.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/ci.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">I3 / 信頼区間</div>
+  <h2 class="sec-title" data-lang="ja">信頼区間 <span class="sec-sub">— 95%の本当の意味</span></h2>
+  <h2 class="sec-title" data-lang="en">Confidence Interval <span class="sec-sub">— What 95% Really Means</span></h2>
+
+  <div class="story-bridge" data-lang="ja">この実験では、母平均が0の正規分布から値を独立に取ります。大数の法則によると、観測を重ねるにつれて標本平均は0に近づきます。手元に30個の値しかないとき、母平均をどのくらいの幅で推定できるでしょうか。標本平均を中心に<span class="next">信頼区間</span>を作ってみましょう。</div>
+  <div class="story-bridge" data-lang="en">LLN says "at infinity, you're right." But in practice we always have a <b>finite sample</b>. So instead of a single point, <b>drape a net around it</b> — that's a <span class="next">confidence interval</span>. Wider net, easier to catch; narrower, more precise. Watch the trade-off play out.</div>
+  <p class="sec-desc" data-lang="ja">
+    <b>95% 信頼区間</b>って実は<b>よく誤解される</b>概念。<br>
+    「真の値が95%の確率でここに入る」 <b>…ではなくて</b>、
+    「同じサンプリングを何百回も繰り返すと、そのうち約95%の区間が真の値を掴む」が正しい。<br>
+    下のラボではそれをゴリ押しで実演する。ピンクの細い線が"捕まえられなかった不運な区間"。
+    300本では、全体のピンク比率が <b>5%前後でばらつく</b>のを確認してみよう。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    The <b>95% confidence interval</b> is <b>famously misunderstood</b>.<br>
+    It does <b>NOT</b> mean "the true value is inside with 95% probability". The correct reading:
+    "repeat this sampling many times, and ~95% of the resulting intervals will capture the true value".<br>
+    The lab below brute-forces that intuition. Thin pink = the unlucky intervals that missed.
+    With 300 intervals, watch the pink share <b>fluctuate around 5%</b>.
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド</b>
+    <ol>
+      <li>縦の破線は母平均です。何本の区間がそこまで届くか見てください。</li>
+      <li>「外れた区間をたどる」で1本を選びます。区間の端と母平均の間に、どれだけ隙間がありますか？</li>
+      <li>300本つくって捕捉率を確認します。信頼度や標本サイズを変えて繰り返せます。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment guide</b>
+    <ol>
+      <li>Watch how many intervals reach the dashed population mean.</li>
+      <li>Use “Inspect a miss” to see the gap between its nearest endpoint and the population mean.</li>
+      <li>Generate 300 intervals and check coverage. Try a different confidence level or sample size.</li>
+    </ol>
+  </div>
+
+
+<!-- @panel:ci_main -->
+<div class="panel lesson-panel ci-panel">
+    <div class="controls">
+      <div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
+        <input type="range" id="ciN" min="5" max="200" step="1" value="30" aria-label="Sample size n">
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">信頼度</span><span data-lang="en">Confidence</span> = <span class="val" id="ciLvlVal">95%</span></label>
+        <input type="range" id="ciLvl" min="80" max="99" step="1" value="95" aria-label="Confidence level">
+      </div>
+    </div>
+    <canvas id="ciCanvas" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-describedby="ciResult" aria-label="標本平均と区間の両端、真の平均の位置を示した信頼区間" data-aria-label-en="Confidence interval with endpoints, sample mean and population mean" height="240" aria-busy="true"></canvas>
+    <div class="lesson-actions">
+      <button type="button" class="btn lesson-primary" id="ciOne"><span data-lang="ja">区間を1本つくる</span><span data-lang="en">Draw one interval</span></button>
+      <button class="btn" id="ciRun"><span data-lang="ja">&#x25B6; 300回 生成</span><span data-lang="en">&#x25B6; Generate 300</span></button>
+      <button type="button" class="btn" id="ciCompare"><span data-lang="ja">同じ標本で 80% → 95%</span><span data-lang="en">Same samples: 80% → 95%</span></button>
+      <button type="button" class="btn" id="ciMiss" disabled><span data-lang="ja">外れた区間をたどる</span><span data-lang="en">Inspect a miss</span></button>
+      <button class="btn magenta" id="ciReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+    <p class="lesson-result" id="ciResult" role="status"></p>
+    <div class="info">
+      <div><span data-lang="ja">作成した区間</span><span data-lang="en">Intervals built</span><strong id="ciMade">0</strong></div>
+      <div><span data-lang="ja">捕捉率</span><span data-lang="en">Coverage</span><strong id="ciCov">&#x2014;</strong></div>
+      <div><span data-lang="ja">期待値</span><span data-lang="en">Expected</span><strong id="ciExp">95%</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="ciCanvas" data-title="信頼区間" data-title-en="Confidence Interval" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/ci.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/ci.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>幅から YES/NO へ <span class="story-arrow">▸</span> <a href="#test">I4 仮説検定</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>from width to yes/no <span class="story-arrow">▸</span> <a href="#test">I4 Hypothesis Testing</a></div>
+</section>
+
+
+<!-- ============ TEST ============ -->
+
+
+
+
+<section id="test" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/test.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/test.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">I4 / 仮説検定</div>
+  <h2 class="sec-title" data-lang="ja">仮説検定 <span class="sec-sub">— 棄却か、棄却できないか</span></h2>
+  <h2 class="sec-title" data-lang="en">Hypothesis Testing <span class="sec-sub">— Reject or Fail to Reject</span></h2>
+
+  <div class="story-bridge" data-lang="ja">信頼区間が「幅として」不確実性を出す道具なら、<span class="next">仮説検定</span>は「YES/NO として」それを使う道具。<b>帰無仮説の世界</b>でこのデータは起こりえるか？ 起こりにくいなら reject——同じ分布、同じ σ／n、<b>質問が違うだけ</b>。</div>
+  <div class="story-bridge" data-lang="en">If a CI expresses uncertainty as a <i>width</i>, <span class="next">hypothesis testing</span> turns it into a <b>yes/no</b> decision. Under the <b>null world</b>, could this data have happened? If it's too unlikely, reject. Same distribution, same σ/n — just a different question.</div>
+  <p class="sec-desc" data-lang="ja">
+    <b>検定 = 裁判</b>だと思うと超わかりやすい。<br>
+    「<code>H₀</code>（<span class="term-gloss" title="帰無仮説：「効果なし」「差なし」という控えめな仮説。まずこれを正しいと仮定して検定する">帰無仮説</span>）：この薬は効かない（＝無罪）」をいったん仮置きし、データから計算した <b>検定統計量 z</b> が
+    <b>事前に決めた棄却域</b> に落ちたら有罪宣告 — つまり <b>H₀ を棄却</b> する。<br>
+    ここでは2画面で攻める：<b>① z値と棄却域の幾何学（両側・右側・左側）</b>・
+    <b>② 冤罪(α)と見逃し(β)のトレードオフ</b>。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    Think of <b>testing as a trial</b>.<br>
+    You start by assuming <code>H₀</code> ("the drug has no effect" = "innocent"). Then if your computed <b>test statistic z</b> lands in the <b>pre-chosen rejection region</b>, you convict — that is, <b>reject H₀</b>.<br>
+    Two panels below: <b>① geometry of z and rejection regions (two-sided, right, left)</b>, and <b>② false alarms (α) vs. misses (β)</b>.
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> ① で z=1.96, α=0.05, 両側 → ギリギリ棄却域の境界。p値≈0.05。ここが分水嶺。<br/><span class="inline-dim">α（有意水準）＝「これより極端なら偶然じゃないと判断する」基準線。α が棄却域の広さを決める。</span></li>
+      <li><b>Step 2:</b> 「観測 z」スライダーを <b>2.5</b> に → 棄却域に深く入り、p値が小さくなる。「強い証拠」。</li>
+      <li><b>Step 3:</b> 検定タイプのドロップダウンを「右側」に切替 → 同じ z=1.96 でも棄却域が片側に集中し、p値が半分に。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> Panel ①: z=1.96, α=0.05, two-sided → right on the boundary. p≈0.05. The watershed.<br/><span class="inline-dim">α (significance level) = the threshold for "too extreme to be coincidence." It sets the width of the rejection region.</span></li>
+      <li><b>Step 2:</b> Drag the "Observed z" slider to <b>2.5</b> → deep in the rejection region, the p-value shrinks. "Strong evidence."</li>
+      <li><b>Step 3:</b> Switch the test-type dropdown to "Right" → same z=1.96 but the rejection region is one-sided; the p-value halves.</li>
+    </ol>
+  </div>
+<!-- @panel:test_main -->
+<div class="panel">
+  <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2460; 基本：z値と棄却域</h3>
+  <h3 data-lang="en" class="cy-head">&#x25B6; &#x2460; Basics: z-statistic &amp; rejection region</h3>
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">観測 z</span><span data-lang="en">Observed z</span> = <span class="val" id="tZVal">1.96</span></label>
+        <input type="range" id="tZ" min="-4" max="4" step="0.01" value="1.96" aria-label="Observed z">
+      </div>
+      <div class="ctrl"><label>&#x03B1; = <span class="val" id="tAVal">0.05</span></label>
+        <input type="range" id="tA" min="0.001" max="0.2" step="0.001" value="0.05" aria-label="Significance alpha">
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">検定タイプ</span><span data-lang="en">Test type</span></label>
+        <select id="tType" aria-label="Test type">
+          <option value="two" data-ja="両側" data-en="Two-sided">両側</option>
+          <option value="right" data-ja="右側" data-en="Right">右側</option>
+          <option value="left" data-ja="左側" data-en="Left">左側</option>
+        </select>
+      </div>
+    </div>
+    <canvas id="testCanvas" aria-label="仮説検定の可視化。検定統計量と棄却域の関係をインタラクティブに確認できる" data-aria-label-en="Hypothesis testing visualization. Explore the relationship between test statistic and rejection region" height="260" aria-busy="true"></canvas>
+    <p class="click-hint"><span data-lang="ja">斜線は棄却域、塗りはp値。図の上で観測値を動かせます。</span><span data-lang="en">Hatching marks the rejection region. Shading shows the p-value. Move the observed z on the graph.</span></p>
+    <div class="info">
+      <div><span data-lang="ja">検定統計量 z</span><span data-lang="en">Test statistic z</span><strong id="tZstat">&#x2014;</strong></div>
+      <div><span data-lang="ja">臨界値</span><span data-lang="en">Critical value</span><strong id="tCrit">&#x2014;</strong></div>
+      <div><span data-lang="ja">p値</span><span data-lang="en">p-value</span><strong id="tPval">&#x2014;</strong></div>
+      <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span><strong id="tDecision">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="testCanvas" data-title="仮説検定" data-title-en="Hypothesis Test" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+<b>実験ガイド — 順番に試してみよう</b>
+<ol>
+<li><b>Step 1:</b> δ=2, α=0.05 → 検出力が高い（紫のほとんどが棄却域に入る）。</li>
+<li><b>Step 2:</b> δ を <b>0.5</b> に → 紫と青がほぼ重なり、検出力がガクッと落ちる。小さな差は見逃しやすい。</li>
+<li><b>Step 3:</b> α を <b>0.01</b> に厳しくする → 棄却域が狭まり、β（見逃し）が増える。トレードオフ。</li>
+<li><b>Step 4:</b> グラフ上を左右にドラッグ → 臨界値を直接動かして α と β の綱引きを体感。</li>
+</ol>
+</div>
+<div class="guided-steps" data-lang="en">
+<b>Experiment Guide — try these in order</b>
+<ol>
+<li><b>Step 1:</b> δ=2, α=0.05 → high power (most of the purple curve falls in the rejection region).</li>
+<li><b>Step 2:</b> Lower δ to <b>0.5</b> → purple and blue nearly overlap; power drops sharply. Small effects are hard to detect.</li>
+<li><b>Step 3:</b> Tighten α to <b>0.01</b> → rejection region shrinks, β (misses) increases. The trade-off in action.</li>
+<li><b>Step 4:</b> Drag horizontally on the chart → move the critical boundary and feel the α vs β tug-of-war.</li>
+</ol>
+</div>
+<!-- @panel:test_err -->
+<div class="panel" id="test_err">
+    <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2461; 2つの誤り：&#x03B1;・&#x03B2;・検出力</h3>
+    <h3 data-lang="en" class="cy-head">&#x25B6; &#x2461; Two kinds of errors: &#x03B1;, &#x03B2;, power</h3>
+    <p data-lang="ja" class="sec-desc sec-desc--tight">
+      ここは &#x03B1;（第1種の誤り）/ &#x03B2;（第2種の誤り）/ 検出力 のトレードオフを<b>触って体感する場</b>。<br>
+      気になったら戻ってきてOK。深い概念整理（2&#x00D7;2マトリクス・&#x03B1; と &#x03B2; が「別の世界」の確率である理由など）は <a href="../columns/error_types.html" class="ln-cyan">『過誤の2&#x00D7;2』コラム</a>でまとめています。
+      <br><i class="tip-line">Tip: グラフ上を左右にドラッグすると、臨界値（&#x03B1; の境界）を直接動かせる。</i>
+    </p>
+    <p data-lang="en" class="sec-desc sec-desc--tight">
+      This panel is a <b>hands-on playground</b> for the &#x03B1; (Type I) / &#x03B2; (Type II) / power trade-off.<br>
+      Come back whenever you want to feel the trade-off. For the deeper conceptual write-up (the 2&#x00D7;2 matrix, why &#x03B1; and &#x03B2; live in different worlds), see the <a href="../../en/columns/error_types.html" class="ln-cyan">"Type I &amp; II in a 2&#x00D7;2 table" column</a>.
+      <br><i class="tip-line">Tip: drag horizontally on the chart to slide the critical boundary (&#x03B1;).</i>
+    </p>
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">効果量 &#x03B4;</span><span data-lang="en">Effect size &#x03B4;</span> = <span class="val" id="eDVal">2.0</span></label>
+        <input type="range" id="eD" min="0" max="5" step="0.1" value="2" aria-label="Effect size delta">
+      </div>
+      <div class="ctrl"><label>&#x03B1; = <span class="val" id="eAVal">0.050</span></label>
+        <input type="range" id="eA" min="0.001" max="0.3" step="0.001" value="0.05" aria-label="Significance alpha">
+      </div>
+    </div>
+    <canvas id="errCanvas" aria-label="第一種・第二種の過誤と検出力の関係を可視化" data-aria-label-en="Visualize the relationship between Type I/II errors and statistical power" height="260" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span data-lang="ja">&#x03B1; (第1種の誤り)</span><span data-lang="en">&#x03B1; (Type I error)</span><strong id="eAlpha">&#x2014;</strong></div>
+      <div><span data-lang="ja">臨界値</span><span data-lang="en">Critical value</span><strong id="eCrit">&#x2014;</strong></div>
+      <div><span data-lang="ja">&#x03B2; (第2種の誤り)</span><span data-lang="en">&#x03B2; (Type II error)</span><strong id="eBeta">&#x2014;</strong></div>
+      <div><span data-lang="ja">検出力 1&#x2212;&#x03B2;</span><span data-lang="en">Power 1&#x2212;&#x03B2;</span><strong id="ePower">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="errCanvas" data-title="&#x03B1;・&#x03B2;・検出力" data-title-en="&#x03B1; &#x00B7; &#x03B2; &#x00B7; Power" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/test.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/test.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>平均から比率へ <span class="story-arrow">▸</span> <a href="#proptest">I5 母比率の検定と推定</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>from means to proportions <span class="story-arrow">▸</span> <a href="#proptest">I5 Proportion Test</a></div>
+</section>
+
+
+<!-- ============ PROPTEST ============ -->
+
+
+
+
+<section id="proptest" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/proptest.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/proptest.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">I5 / 母比率の検定と推定</div>
+  <h2 class="sec-title" data-lang="ja">母比率の検定と推定 <span class="sec-sub">— 標本比率から母比率を探る</span></h2>
+  <h2 class="sec-title" data-lang="en">Proportion Test &amp; Estimation <span class="sec-sub">— From Sample Proportion to the Truth</span></h2>
+
+  <div class="story-bridge" data-lang="ja">母平均で信頼区間や検定をやったときと、考え方はまったく同じ。ただ「連続的なデータの平均」から「成功 or 失敗のカウント」に変わると、<span class="next">標準誤差の形</span>がちょっと違ってくる。ここを触って慣れておくと、参考書の公式がスッと入ってくるはず。</div>
+  <div class="story-bridge" data-lang="en">The logic is exactly the same as when we did confidence intervals and hypothesis tests for means. The only twist: data is now "success or failure" counts instead of continuous measurements, so <span class="next">the standard error formula</span> changes shape. Play with the sliders here and the textbook formulas read more easily afterward.</div>
+  <p class="sec-desc" data-lang="ja">
+    データが「成功 / 失敗」の二択しかない世界。<b>標本比率 p̂ = x/n</b> がすべての出発点で、n が十分大きければ正規分布で近似できる（中心極限定理のおかげ）。<br>
+    ここでは <b>① 区間推定</b> → <b>② 1標本検定</b> → <b>③ 2標本検定</b> の順に触っていく。平均のときと何が同じで何が違うのか、比べながら進めると整理しやすい。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    A world where every data point is just "success" or "failure." <b>The sample proportion p̂ = x/n</b> is the starting point, and when n is large enough the normal approximation kicks in (thanks to the Central Limit Theorem).<br>
+    We'll work through <b>① interval estimation</b> → <b>② one-sample test</b> → <b>③ two-sample test</b>. Compare each step with what you learned for means — spotting the similarities makes the differences easy to absorb.
+  </p>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> 15人中8人が賛成したとき、標本比率は53.3%。95%信頼区間の両端を見よう。</li>
+      <li><b>Step 2:</b> 標本サイズを150人、賛成を80人にする。同じ割合のまま、区間の幅はどう変わる？</li>
+      <li><b>Step 3:</b> 150人中135人を賛成にする。標本サイズを保ったまま、割合と区間の幅を比べよう。</li>
+      <li><b>Step 4:</b> 10人中9人にすると、賛成しなかった人は1人。正規近似に関する注意が出る。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> With 8 of 15 people in favour, the sample proportion is 53.3%. Read the endpoints of the 95% interval.</li>
+      <li><b>Step 2:</b> Set the sample size to 150, then the count to 80. How does the width change at the same proportion?</li>
+      <li><b>Step 3:</b> Set the count to 135 of 150. Compare the proportion and the width at the same sample size.</li>
+      <li><b>Step 4:</b> Try 9 of 10. Only one person is against. Look for the note about the normal approximation.</li>
+    </ol>
+  </div>
+<!-- @panel:proptest_ci -->
+<div class="panel">
+  <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2460; 母比率の区間推定</h3>
+  <h3 data-lang="en" class="cy-head">&#x25B6; &#x2460; Confidence interval for a proportion</h3>
+
+  <div class="controls">
+    <div class="ctrl"><label><span data-lang="ja">標本サイズ n</span><span data-lang="en">Sample size n</span> = <span class="val" id="ptCiNVal">15</span></label>
+      <input type="range" id="ptCiN" min="10" max="200" step="1" value="15" aria-label="Sample size n">
+    </div>
+    <div class="ctrl"><label for="ptCiX"><span data-lang="ja">賛成した人数</span><span data-lang="en">People in favour</span> = <span class="val" id="ptCiXVal">8</span></label>
+      <input type="range" id="ptCiX" min="0" max="15" step="1" value="8">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">信頼水準</span><span data-lang="en">Confidence level</span></label>
+      <select id="ptCiLvl" aria-label="Confidence level">
+        <option value="90" data-ja="90%" data-en="90%">90%</option>
+        <option value="95" data-ja="95%" data-en="95%" selected>95%</option>
+        <option value="99" data-ja="99%" data-en="99%">99%</option>
+      </select>
+    </div>
+  </div>
+  <p class="lesson-result" id="ptCiPVal"><span data-lang="ja">15人中8人（53.3%）</span><span data-lang="en">8 of 15 (53.3%)</span></p>
+  <canvas id="ptCiCanvas" aria-label="母比率の信頼区間の可視化。標本比率を中心に信頼区間がどう広がるかをインタラクティブに確認できる" data-aria-label-en="Confidence interval for a proportion. Interactively see how the interval widens or narrows around the sample proportion" class="canvas-aspect-16-9" aria-busy="true"></canvas>
+  <div class="info">
+    <div><span data-lang="ja">標準誤差 SE</span><span data-lang="en">Standard error SE</span><strong id="ptCiSE">&#x2014;</strong></div>
+    <div><span data-lang="ja">信頼区間 下限</span><span data-lang="en">CI lower bound</span><strong id="ptCiLo">&#x2014;</strong></div>
+    <div><span data-lang="ja">信頼区間 上限</span><span data-lang="en">CI upper bound</span><strong id="ptCiHi">&#x2014;</strong></div>
+    <div><span data-lang="ja">誤差幅 E</span><span data-lang="en">Margin of error E</span><strong id="ptCiMoe">&#x2014;</strong></div>
+  </div>
+  <p class="lesson-result" id="ptCiApprox"></p>
+  <div class="share-row">
+    <button class="share-btn dl" data-share="ptCiCanvas" data-title="母比率の区間推定" data-title-en="Proportion CI" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+  </div>
+</div>
+<!-- /@panel -->
+</div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>シミュレーション — 「95%」の意味を確かめる</b>
+    <p>「95%信頼区間って、つまり何？」── 言葉だけ追うと迷子になりやすい場面。整理すると「同じ調査を何回もやったら、そのうち約95%の区間が真の母比率を捕まえる」ということ。<br/>
+    200回試してみると、この「95%」が本当かどうか確かめられる。</p>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Simulation — verify what "95%" really means</b>
+    <p>"What does a 95% CI actually mean?" — easy to lose the thread by chasing the words alone. Reframed: "if you repeated the same survey many times, about 95% of the intervals would capture the true proportion."<br/>
+    Run it 200 times and see whether that 95% claim holds up.</p>
+  </div>
+<!-- @panel:proptest_sim -->
+<div class="panel lesson-panel proportion-sim">
+  <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2460;-b 信頼区間シミュレーション</h3>
+  <h3 data-lang="en" class="cy-head">&#x25B6; &#x2460;-b CI simulation</h3>
+
+  <div class="controls">
+    <div class="ctrl"><label><span data-lang="ja">母比率 p（真の値）</span><span data-lang="en">True proportion p</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
+      <input type="range" id="ptCiSimP" min="0.05" max="0.95" step="0.01" value="0.50" aria-label="True proportion p">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">標本サイズ n</span><span data-lang="en">Sample size n</span> = <span class="val" id="ptCiSimNVal">30</span></label>
+      <input type="range" id="ptCiSimN" min="10" max="200" step="1" value="30" aria-label="Sample size n">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">信頼水準</span><span data-lang="en">Confidence level</span></label>
+      <select id="ptCiSimLvl" aria-label="Confidence level">
+        <option value="90" data-ja="90%" data-en="90%">90%</option>
+        <option value="95" data-ja="95%" data-en="95%" selected>95%</option>
+        <option value="99" data-ja="99%" data-en="99%">99%</option>
+      </select>
+    </div>
+  </div>
+  <div class="controls controls--my-8">
+    <button class="btn" id="ptCiSimRun"><span data-lang="ja">&#x25B6; 生成</span><span data-lang="en">&#x25B6; Run</span></button>
+    <button class="btn magenta" id="ptCiSimReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+  </div>
+  <canvas id="ptCiSimCanvas" aria-label="信頼区間シミュレーション。200回の標本抽出で信頼区間が母比率を捕捉する割合を視覚化" data-aria-label-en="CI simulation. Visualize how often confidence intervals capture the true proportion across 200 samples" class="canvas-aspect-16-9" aria-busy="true"></canvas>
+  <div class="ctrl">
+    <label for="ptCiInspect"><span data-lang="ja">詳しく見る区間</span><span data-lang="en">Inspect interval</span> <span class="val" id="ptCiInspectVal">—</span></label>
+    <input type="range" id="ptCiInspect" min="1" max="1" value="1" step="1" disabled>
+  </div>
+  <output class="lesson-result" id="ptCiDetail" for="ptCiInspect"></output>
+  <div class="info">
+    <div><span data-lang="ja">生成数</span><span data-lang="en">Generated</span><strong id="ptCiSimMade">0</strong></div>
+    <div><span data-lang="ja">捕捉率</span><span data-lang="en">Coverage rate</span><strong id="ptCiSimCov">&#x2014;</strong></div>
+  </div>
+</div>
+<!-- /@panel -->
+</div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 比率の検定を体験</b>
+    <ol>
+      <li><b>Step 1:</b> n=100, p̂=0.60, p₀=0.50, α=0.05, 両側 → 「60%は50%と有意に違うか？」</li>
+      <li><b>Step 2:</b> p₀ を 0.55 に → z が小さくなり棄却できなくなる。差が小さいと見分けがつかない。</li>
+      <li><b>Step 3:</b> n を 400 に → 同じ p̂=0.60, p₀=0.55 でも今度は棄却できる。サンプルサイズの威力。</li>
+      <li><b>Step 4:</b> 検定タイプを「右側」に → 「50%より大きいか」だけを問う片側検定。p値が半分に。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — experience proportion testing</b>
+    <ol>
+      <li><b>Step 1:</b> n=100, p̂=0.60, p₀=0.50, α=0.05, two-sided → "Is 60% significantly different from 50%?"</li>
+      <li><b>Step 2:</b> Change p₀ to 0.55 → z shrinks and you can no longer reject. Small differences are hard to detect.</li>
+      <li><b>Step 3:</b> Increase n to 400 → same p̂=0.60, p₀=0.55 but now you reject. The power of sample size.</li>
+      <li><b>Step 4:</b> Switch test type to "Right" → one-sided test asking only "greater than 50%?" The p-value halves.</li>
+    </ol>
+  </div>
+<!-- @panel:proptest_test -->
+<div class="panel">
+  <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2461; 母比率の検定（1標本z検定）</h3>
+  <h3 data-lang="en" class="cy-head">&#x25B6; &#x2461; One-sample z-test for a proportion</h3>
+
+  <p data-lang="ja" class="sec-desc sec-desc--tight">
+    母平均の検定でやったことと同じ流れ。帰無仮説 H&#x2080;: p = p&#x2080; を立てて、標本から計算した z が棄却域に入るかどうかを見るだけ。<br/>
+    標準誤差の式が &#x221A;(p&#x2080;(1&#x2212;p&#x2080;)/n) に変わるところだけ押さえれば、もう迷わないはず。
+  </p>
+  <p data-lang="en" class="sec-desc sec-desc--tight">
+    Same flow as testing a population mean. Set up H&#x2080;: p = p&#x2080;, compute z from the sample, and check whether it lands in the rejection region.<br/>
+    The only twist is that the standard error becomes &#x221A;(p&#x2080;(1&#x2212;p&#x2080;)/n). Nail that, and the rest is familiar.
+  </p>
+
+  <div class="controls">
+    <div class="ctrl"><label><span data-lang="ja">標本サイズ n</span><span data-lang="en">Sample size n</span> = <span class="val" id="ptTNVal">100</span></label>
+      <input type="range" id="ptTN" min="10" max="1000" step="1" value="100" aria-label="Sample size n">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">標本比率 p&#x0302;</span><span data-lang="en">Sample proportion p&#x0302;</span> = <span class="val" id="ptTPVal">0.60</span></label>
+      <input type="range" id="ptTP" min="0.01" max="0.99" step="0.01" value="0.60" aria-label="Sample proportion">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">帰無仮説 p&#x2080;</span><span data-lang="en">Null hypothesis p&#x2080;</span> = <span class="val" id="ptTP0Val">0.50</span></label>
+      <input type="range" id="ptTP0" min="0.01" max="0.99" step="0.01" value="0.50" aria-label="Null hypothesis p0">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">有意水準 &#x03B1;</span><span data-lang="en">Significance level &#x03B1;</span> = <span class="val" id="ptTAVal">0.050</span></label>
+      <input type="range" id="ptTA" min="0.001" max="0.2" step="0.001" value="0.05" aria-label="Significance alpha">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">検定タイプ</span><span data-lang="en">Test type</span></label>
+      <select id="ptTType" aria-label="Test type">
+        <option value="two" data-ja="両側" data-en="Two-sided">両側</option>
+        <option value="right" data-ja="右側" data-en="Right">右側</option>
+        <option value="left" data-ja="左側" data-en="Left">左側</option>
+      </select>
+    </div>
+  </div>
+  <canvas id="ptTestCanvas" aria-label="母比率の検定の可視化。検定統計量zと棄却域の関係をインタラクティブに確認できる" data-aria-label-en="Proportion test visualization. Interactively explore the relationship between the z-statistic and the rejection region" height="260" aria-busy="true"></canvas>
+  <div class="info">
+    <div><span data-lang="ja">検定統計量 z</span><span data-lang="en">Test statistic z</span><strong id="ptTZstat">&#x2014;</strong></div>
+    <div><span data-lang="ja">臨界値</span><span data-lang="en">Critical value</span><strong id="ptTCrit">&#x2014;</strong></div>
+    <div><span data-lang="ja">p値</span><span data-lang="en">p-value</span><strong id="ptTPval">&#x2014;</strong></div>
+    <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span><strong id="ptTDecision">&#x2014;</strong></div>
+  </div>
+  <div class="share-row">
+    <button class="share-btn dl" data-share="ptTestCanvas" data-title="母比率の検定" data-title-en="Proportion Test" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+  </div>
+</div>
+<!-- /@panel -->
+</div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 2群の比率を比較</b>
+    <ol>
+      <li><b>Step 1:</b> n₁=n₂=100, p̂₁=0.60, p̂₂=0.45 → 差は有意か？</li>
+      <li><b>Step 2:</b> p̂₂ を 0.55 に近づける → z が小さくなり、棄却が難しくなる。</li>
+      <li><b>Step 3:</b> n₁=n₂=400 に増やす → 同じ差でも検出力が上がる。</li>
+      <li><b>Step 4:</b> n₁=50, n₂=200 と非対称にしてみる → 小さい方のnが精度のボトルネック。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — compare two groups</b>
+    <ol>
+      <li><b>Step 1:</b> n₁=n₂=100, p̂₁=0.60, p̂₂=0.45 → is the difference significant?</li>
+      <li><b>Step 2:</b> Move p̂₂ toward 0.55 → z shrinks, rejection gets harder.</li>
+      <li><b>Step 3:</b> Increase both to n₁=n₂=400 → same gap, more power.</li>
+      <li><b>Step 4:</b> Try n₁=50, n₂=200 (asymmetric) → the smaller n is the bottleneck.</li>
+    </ol>
+  </div>
+<!-- @panel:proptest_two -->
+<div class="panel">
+  <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2462; 2つの母比率の差の検定</h3>
+  <h3 data-lang="en" class="cy-head">&#x25B6; &#x2462; Two-proportion z-test</h3>
+
+  <p data-lang="ja" class="sec-desc sec-desc--tight">
+    「薬Aと薬B、どっちが効く？」「広告A vs B、クリック率に差はある？」&#x2500;&#x2500; そういう2群比較のための検定。<br/>
+    H&#x2080;: p&#x2081; = p&#x2082; を仮定して<b>プール比率</b>で共通のSEを作るところがポイント。ここだけ押さえれば1標本と同じ。
+  </p>
+  <p data-lang="en" class="sec-desc sec-desc--tight">
+    "Drug A vs. Drug B &#x2014; which works better?" "Ad A vs. Ad B &#x2014; is the click-through rate really different?" This test is for comparing two groups.<br/>
+    The key idea: under H&#x2080;: p&#x2081; = p&#x2082;, both samples are pooled into a single <b>pooled proportion</b> to build a shared SE. Get that, and the rest mirrors the one-sample test.
+  </p>
+
+  <div class="controls">
+    <div class="ctrl"><label>n&#x2081; = <span class="val" id="ptTwoN1Val">100</span></label>
+      <input type="range" id="ptTwoN1" min="10" max="500" step="1" value="100" aria-label="Sample size n1">
+    </div>
+    <div class="ctrl"><label>p&#x0302;&#x2081; = <span class="val" id="ptTwoP1Val">0.60</span></label>
+      <input type="range" id="ptTwoP1" min="0.01" max="0.99" step="0.01" value="0.60" aria-label="Sample proportion p1">
+    </div>
+    <div class="ctrl"><label>n&#x2082; = <span class="val" id="ptTwoN2Val">100</span></label>
+      <input type="range" id="ptTwoN2" min="10" max="500" step="1" value="100" aria-label="Sample size n2">
+    </div>
+    <div class="ctrl"><label>p&#x0302;&#x2082; = <span class="val" id="ptTwoP2Val">0.45</span></label>
+      <input type="range" id="ptTwoP2" min="0.01" max="0.99" step="0.01" value="0.45" aria-label="Sample proportion p2">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">有意水準 &#x03B1;</span><span data-lang="en">Significance level &#x03B1;</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
+      <input type="range" id="ptTwoA" min="0.001" max="0.2" step="0.001" value="0.05" aria-label="Significance alpha">
+    </div>
+    <div class="ctrl"><label><span data-lang="ja">検定タイプ</span><span data-lang="en">Test type</span></label>
+      <select id="ptTwoType" aria-label="Test type">
+        <option value="two" data-ja="両側" data-en="Two-sided">両側</option>
+        <option value="right" data-ja="右側" data-en="Right">右側</option>
+        <option value="left" data-ja="左側" data-en="Left">左側</option>
+      </select>
+    </div>
+  </div>
+  <canvas id="ptTwoCanvas" aria-label="2つの母比率の差の検定。2群の標本比率からz値を計算し棄却域との関係を可視化" data-aria-label-en="Two-proportion z-test. Compute z from two sample proportions and visualize its position relative to the rejection region" height="260" aria-busy="true"></canvas>
+  <div class="info">
+    <div><span data-lang="ja">プール比率 p&#x0302;</span><span data-lang="en">Pooled proportion p&#x0302;</span><strong id="ptTwoPool">&#x2014;</strong></div>
+    <div><span data-lang="ja">検定統計量 z</span><span data-lang="en">Test statistic z</span><strong id="ptTwoZstat">&#x2014;</strong></div>
+    <div><span data-lang="ja">p値</span><span data-lang="en">p-value</span><strong id="ptTwoPval">&#x2014;</strong></div>
+    <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span><strong id="ptTwoDecision">&#x2014;</strong></div>
+  </div>
+  <div class="share-row">
+    <button class="share-btn dl" data-share="ptTwoCanvas" data-title="2つの母比率の差の検定" data-title-en="Two-Proportion Test" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+  </div>
+</div>
+<!-- /@panel -->
+</div>
+
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/proptest.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/proptest.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>σ を知らない世界へ <span class="story-arrow">▸</span> <a href="#dists">I6 t・χ²・F</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>into the world where σ is unknown <span class="story-arrow">▸</span> <a href="#dists">I6 t, χ², F</a></div>
+</section>
+
+
+<!-- ============ DISTS ============ -->
+
+
+
+
+<section id="dists" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/dists.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/dists.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag"><span data-lang="ja">I6 / t · χ² · F 分布</span><span data-lang="en">I6 / t · χ² · F Distributions</span></div>
+  <h2 class="sec-title" data-lang="ja">三大検定分布 <span class="sec-sub">— t・χ²・F の素顔</span></h2>
+  <h2 class="sec-title" data-lang="en">Three Test Distributions <span class="sec-sub">— Meet t, χ² & F</span></h2>
+
+  <div class="story-bridge" data-lang="ja">ここまで平均の検定には σ を知っている前提だった。現実では <b>σ も推定</b>するしかない。その瞬間 Z は<span class="next"> t 分布</span>に化ける。分散を直接検定するなら <b>χ²</b>、2つの分散を比べるなら <b>F</b>。全部 <span class="term-gloss" title="N(0,1)：平均0・標準偏差1の標準正規分布。すべての正規分布の基準">N(0,1)</span> の子孫だけど、<b>何を知らないか</b>で名前が変わる。</div>
+  <div class="story-bridge" data-lang="en">Up to now we've tested means assuming σ is known. In practice you must <b>estimate σ</b> too — and the moment you do, Z morphs into <span class="next">t</span>. Test a variance directly: <b>χ²</b>. Compare two variances: <b>F</b>. All descendants of N(0,1); the name changes based on <b>what you don't know</b>.</div>
+  <p class="sec-desc" data-lang="ja">
+    <b>t・χ²・F</b> は、どれも<b>正規分布から"作って"生まれた派生分布</b>。
+    "もとは標準正規なんだけど、標本からしか情報を取れない現実"を反映するためにスケーリングしたもの、と思うとスッキリする。<br>
+    ざっくり使い分けると —
+    <b>t</b>：母分散を知らずに平均を検定する時（＝現実の平均検定はほぼ全部これ）。
+    <b>χ²</b>：分散そのものの検定、独立性や適合度（カテゴリカル）。
+    <b>F</b>：分散比の検定（分散分析 ANOVA、回帰の全体 F 検定）。<br>
+    <span class="text-sub"><span class="term-gloss" title="自由度（df）：自由に値を決められるデータの個数。だいたい「サンプルサイズ−1」。少ないほど不確実性が大きく、分布の裾が広がる">自由度</span> df を動かすと、t は df→∞ で N(0,1) に一致し、χ²／F は df が大きいほど対称なベル形に近づく。これ自体、裏では中心極限定理が効いている。</span>
+  </p>
+  <p class="sec-desc" data-lang="en">
+    <b>t, χ², F</b> are all <b>derived from the normal</b>. Think of them as "the standard normal, scaled to reflect that we only ever see a sample".<br>
+    Use them for: <b>t</b> — testing a mean when the population variance is unknown (i.e. nearly every real test of a mean);
+    <b>χ²</b> — testing a variance, independence, goodness-of-fit for categorical data;
+    <b>F</b> — ratios of variances (ANOVA, the overall F in regression).<br>
+    <span class="text-sub">Slide df: t converges to N(0,1) as df→∞, and χ²/F get more symmetric with more df. The Central Limit Theorem is quietly doing the work under the hood.</span>
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> n=<b>3</b> → 自由度2、裾がめちゃくちゃ重い。正規分布（灰色の点線）と比べてみよう。</li>
+      <li><b>Step 2:</b> n=<b>10</b> → まだ正規より裾が厚いが、だいぶ近づいてきた。</li>
+      <li><b>Step 3:</b> n=<b>31</b> → ほぼ N(0,1) と区別がつかない。信頼区間の2本のバーもほぼ重なる。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> n=<b>3</b> → df=2, extremely heavy tails. Compare with the normal (gray dashed line).</li>
+      <li><b>Step 2:</b> n=<b>10</b> → still heavier tails than normal, but getting closer.</li>
+      <li><b>Step 3:</b> n=<b>31</b> → nearly indistinguishable from N(0,1). The CI bars nearly overlap.</li>
+    </ol>
+  </div>
+  
+<!-- @panel:dists_t -->
+<div class="panel" id="dists-t">
+      <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; t 分布</h3>
+      <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; t distribution</h3>
+      <div class="dist-card" data-lang="ja">
+        <b class="cy">作り方:</b> t = Z / &#x221A;(&#x03C7;&#x00B2;&#x2096;/k) &#xFF0C; Z~N(0,1)&#x3002; <br>
+        <b class="cy">使いどころ:</b> 母分散未知の平均検定、回帰係数の t 値。<br><span class="ctrl-note">例：クラス30人の平均点が全国平均と違うか調べるとき。</span><br>
+        <b class="cy">クセ:</b> 正規より裾が重い（外れ値に優しい）。df&#x2192;&#x221E; で N(0,1)。
+      </div>
+      <div class="dist-card" data-lang="en">
+        <b class="cy">Built from:</b> t = Z / &#x221A;(&#x03C7;&#x00B2;&#x2096;/k), Z~N(0,1).<br>
+        <b class="cy">Use for:</b> testing means with unknown variance, regression t-values.<br>
+        <b class="cy">Flavor:</b> heavier tails than N(0,1); matches N(0,1) as df&#x2192;&#x221E;.
+      </div>
+      <div class="ctrl ctrl--mb-12"><label><span data-lang="ja">サンプルサイズ n = </span><span data-lang="en">Sample size n = </span><span class="val" id="tNVal">5</span> <span class="ctrl-note">(df = <span id="tdVal">4</span>)</span></label>
+        <input type="range" id="tN" min="3" max="100" value="5" aria-label="Sample size n">
+      </div>
+      <div class="conf-bar">
+        <span class="inline-dim"><span data-lang="ja">信頼水準:</span><span data-lang="en">Confidence:</span></span>
+        <label><input type="radio" name="tConf" value="0.10"/> 90%</label>
+        <label><input type="radio" name="tConf" value="0.05" checked/> 95%</label>
+        <label><input type="radio" name="tConf" value="0.01"/> 99%</label>
+      </div>
+      <div class="drag-hint"><span data-lang="ja">&#x2194; グラフを左右にドラッグで n 変更</span><span data-lang="en">&#x2194; Drag the graph horizontally to change n</span></div>
+      <canvas id="tDistCanvas" aria-label="t分布の確率密度関数。自由度を変えると正規分布に近づく様子を確認できる" data-aria-label-en="t distribution PDF. Change degrees of freedom and watch it approach the normal distribution" height="360" class="canvas-block" aria-busy="true"></canvas>
+      <canvas id="tCICanvas" height="56" class="canvas-strip" aria-label="信頼区間の比較" data-aria-label-en="Confidence interval comparison" aria-busy="true"></canvas>
+      <div class="info info--mt-6">
+        <div><span data-lang="ja">サンプルサイズ n</span><span data-lang="en">Sample size n</span> <strong id="tInfoN">5</strong></div>
+        <div><span data-lang="ja">自由度 df</span><span data-lang="en">df</span> <strong id="tInfoDf">4</strong></div>
+        <div><span data-lang="ja">信頼水準</span><span data-lang="en">Confidence</span> <strong id="tInfoConf">95%</strong></div>
+        <div><span data-lang="ja">t 臨界値</span><span data-lang="en">t critical</span> <strong id="tInfoTCrit" class="ln-cyan">&#x00B1;2.776</strong></div>
+        <div><span data-lang="ja">z 臨界値</span><span data-lang="en">z critical</span> <strong id="tInfoZCrit" class="ln-magenta">&#x00B1;1.960</strong></div>
+        <div><span data-lang="ja">t / z 比</span><span data-lang="en">t / z ratio</span> <strong id="tInfoRatio">1.416</strong></div>
+      </div>
+      <p class="dist-caption"><span data-lang="ja">サンプルが少ないとき、正規分布で計算した信頼区間は狭すぎる。t分布はその不確実性を正直に反映した分布です。nが増えるにつれt分布は正規分布に近づく——それがこの2本のバーで見えます。</span><span data-lang="en">With small samples, a normal-based CI is too narrow — overconfident. The t distribution honestly reflects that extra uncertainty. As n grows, t converges to normal — that's what the two bars show.</span></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-share="tDistCanvas" data-title="t分布" data-title-en="t-Distribution" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+      </div>
+    </div>
+<!-- /@panel -->
+</div>
+
+
+    <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+<b>実験ガイド — χ²分布</b>
+<ol>
+<li><b>Step 1:</b> 「公正なサイコロ」のまま試行ボタンを何度か押す → 均等なはずでも毎回バラつく。棒グラフの偏りとχ²統計量の変化を見る。</li>
+<li><b>Step 2:</b> セレクトを「イカサマ」に切り替えて試行 → 1の目だけ飛び出て、χ²が棄却域に入る。</li>
+<li><b>Step 3:</b> 試行回数スライダーを増やす → サンプルが多いほど小さな偏りでも検出できる（検出力が上がる）。</li>
+<li><b>Step 4:</b> dfスライダーを動かして分布の形状変化も確認。df=30 → ほぼ正規分布に。</li>
+</ol>
+</div>
+<div class="guided-steps" data-lang="en">
+<b>Experiment Guide — χ² distribution</b>
+<ol>
+<li><b>Step 1:</b> Keep "Fair die" selected and press Roll a few times → even a fair die varies each time. Watch the bar chart and χ² statistic change.</li>
+<li><b>Step 2:</b> Switch to "Loaded" and roll → face 1 jumps out, χ² enters the rejection region.</li>
+<li><b>Step 3:</b> Increase the rolls slider → more samples detect smaller biases (higher power).</li>
+<li><b>Step 4:</b> Move the df slider to explore the shape. df=30 → nearly normal.</li>
+</ol>
+</div>
+<!-- @panel:dists_chi -->
+<div class="panel" id="dists-chi">
+      <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; &#x03C7;&#x00B2; 分布</h3>
+      <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; &#x03C7;&#x00B2; distribution</h3>
+      <div class="dist-card" data-lang="ja">
+        <b class="mg">作り方:</b> &#x03C7;&#x00B2;&#x2096; = Z&#x2081;&#x00B2; + Z&#x2082;&#x00B2; + ... + Z&#x2096;&#x00B2; （標準正規 k 個の二乗和）。<br>
+        <b class="mg">使いどころ:</b> 分散の検定、独立性／適合度のカイ二乗検定。<br><span class="ctrl-note">例：サイコロの出目が均等か、アンケートの「はい/いいえ」に偏りがないか調べるとき。</span><br>
+        <b class="mg">クセ:</b> 非負・右に歪む。平均 = k、分散 = 2k。df大で正規ベル化。
+      </div>
+      <div class="dist-card" data-lang="en">
+        <b class="mg">Built from:</b> &#x03C7;&#x00B2;&#x2096; = Z&#x2081;&#x00B2; + Z&#x2082;&#x00B2; + ... + Z&#x2096;&#x00B2; (sum of k squared standard normals).<br>
+        <b class="mg">Use for:</b> variance tests, chi-squared tests of independence / goodness-of-fit.<br>
+        <b class="mg">Flavor:</b> non-negative, right-skewed. Mean = k, variance = 2k. Goes bell-shaped with large df.
+      </div>
+      <div class="controls controls--gap-8">
+        <div class="ctrl"><label><span data-lang="ja">試行回数 n = </span><span data-lang="en">Rolls n = </span><span class="val" id="chiRollsVal">60</span></label>
+          <input type="range" id="chiRolls" min="12" max="300" value="60" aria-label="Rolls n">
+        </div>
+        <div class="ctrl ctrl--narrow">
+          <select id="chiDieType" class="select-magenta" aria-label="Die type">
+            <option value="fair" data-ja="公正なサイコロ" data-en="Fair die">公正なサイコロ</option>
+            <option value="loaded" data-ja="イカサマ（&#x2685; 重め）" data-en="Loaded (&#x2685; heavy)">イカサマ（&#x2685; 重め）</option>
+          </select>
+        </div>
+        <button class="btn" id="diceRandom"><span data-lang="ja">&#x25B6; 振る</span><span data-lang="en">&#x25B6; Roll</span></button>
+      </div>
+      <canvas id="diceBarCanvas" height="140" class="canvas-dice" aria-label="サイコロの出目分布" data-aria-label-en="Dice roll distribution" aria-busy="true"></canvas>
+      <div class="ctrl ctrl--my-12"><label><span data-lang="ja">分布の自由度</span><span data-lang="en">Distribution df</span> (k) = <span class="val" id="chiVal">5</span></label>
+        <input type="range" id="chiDf" min="1" max="30" value="5" aria-label="Degrees of freedom df">
+      </div>
+      <div class="drag-hint"><span data-lang="ja">&#x2194; グラフを左右にドラッグで df 変更</span><span data-lang="en">&#x2194; Drag the graph horizontally to change df</span></div>
+      <canvas id="chiCanvas" aria-label="カイ二乗分布の確率密度関数。自由度による形状変化を確認できる" data-aria-label-en="Chi-squared distribution PDF. See how shape changes with degrees of freedom" height="360" class="canvas-block" aria-busy="true"></canvas>
+      <div class="info info--mt-6">
+        <div><span data-lang="ja">試行回数 n</span><span data-lang="en">Rolls n</span> <strong id="chiInfoN">60</strong></div>
+        <div><span data-lang="ja">自由度 df</span><span data-lang="en">df</span> <strong id="chiInfoDf">5</strong></div>
+        <div><span data-lang="ja">サイコロの検定（自由度5） &#x03C7;&#x00B2;</span><span data-lang="en">Dice test (df=5) &#x03C7;&#x00B2;</span> <strong id="chiInfoStat" class="ln-magenta">&#x2014;</strong></div>
+        <div><span data-lang="ja">&#x03C7;&#x00B2; 臨界値</span><span data-lang="en">&#x03C7;&#x00B2; critical</span> <strong id="chiInfoCrit">11.070</strong></div>
+        <div><span data-lang="ja">p 値</span><span data-lang="en">p-value</span> <strong id="chiInfoP">&#x2014;</strong></div>
+        <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span> <strong id="chiInfoVerdict">&#x2014;</strong></div>
+      </div>
+      <p class="dist-caption"><span data-lang="ja">カイ二乗分布は「観察と期待のズレの大きさ」を測る物差しです。ズレが偶然の範囲か、本物の偏りかを判定するために使います。</span><span data-lang="en">The chi-squared distribution measures "how big is the gap between observed and expected." It tells you whether that gap is just random noise or a real bias.</span></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-share="chiCanvas" data-title="&#x03C7;&#x00B2;分布" data-title-en="&#x03C7;&#x00B2; Distribution" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+      </div>
+    </div>
+<!-- /@panel -->
+</div>
+
+    <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+<b>実験ガイド — F分布</b>
+<ol>
+<li><b>Step 1:</b> AとBのSDを同じ（例：10と10）にする → F≈1、棄却されない。</li>
+<li><b>Step 2:</b> BのSDだけ大きくする（例：A=5, B=15）→ Fが大きくなり棄却域に入る。</li>
+<li><b>Step 3:</b> nを増やす → 同じSD差でもp値が下がる（検出力が上がる）。</li>
+<li><b>Step 4:</b> AとBのSDを交互に変えて「分散比」の意味を体感しよう。</li>
+</ol>
+</div>
+<div class="guided-steps" data-lang="en">
+<b>Experiment Guide — F distribution</b>
+<ol>
+<li><b>Step 1:</b> Set A and B to the same SD (e.g. 10 and 10) → F≈1, not rejected.</li>
+<li><b>Step 2:</b> Increase B only (e.g. A=5, B=15) → F grows and enters the rejection region.</li>
+<li><b>Step 3:</b> Increase n → same SD gap but lower p-value (more power).</li>
+<li><b>Step 4:</b> Alternate A and B's SD to feel what "variance ratio" means.</li>
+</ol>
+</div>
+<!-- @panel:dists_f -->
+<div class="panel" id="dists-f">
+      <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; F 分布</h3>
+      <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; F distribution</h3>
+      <div class="dist-card" data-lang="ja">
+        <b class="ye">作り方:</b> F = (&#x03C7;&#x00B2;&#x2098;/m) / (&#x03C7;&#x00B2;&#x2099;/n) （2つの独立な &#x03C7;&#x00B2; の比）。<br>
+        <b class="ye">使いどころ:</b> 分散分析（ANOVA）、回帰モデルの全体 F 検定。<br><span class="ctrl-note">例：3クラスの平均点に差があるか調べるとき（一元配置分散分析）。</span><br>
+        <b class="ye">クセ:</b> 非負・右歪み。分子/分母の df で形が変わる。
+      </div>
+      <div class="dist-card" data-lang="en">
+        <b class="ye">Built from:</b> F = (&#x03C7;&#x00B2;&#x2098;/m) / (&#x03C7;&#x00B2;&#x2099;/n) (ratio of two independent &#x03C7;&#x00B2; / df).<br>
+        <b class="ye">Use for:</b> ANOVA, overall F-test in regression.<br>
+        <b class="ye">Flavor:</b> non-negative, right-skewed. Shape depends on both df.
+      </div>
+      <div class="ctrl ctrl--mb-4"><label><span data-lang="ja">グループA SD = </span><span data-lang="en">Group A SD = </span><span class="val" id="fSdAVal">8</span></label>
+        <input type="range" id="fSdA" min="1" max="20" value="8" aria-label="Group A standard deviation">
+      </div>
+      <div class="ctrl ctrl--mb-4"><label><span data-lang="ja">グループB SD = </span><span data-lang="en">Group B SD = </span><span class="val" id="fSdBVal">15</span></label>
+        <input type="range" id="fSdB" min="1" max="20" value="15" aria-label="Group B standard deviation">
+      </div>
+      <div class="ctrl ctrl--mb-12"><label><span data-lang="ja">各グループ n = </span><span data-lang="en">Sample size n = </span><span class="val" id="fGroupNVal">20</span> <span class="ctrl-note">(df&#x2081; = df&#x2082; = <span id="fDfLabel">19</span>)</span></label>
+        <input type="range" id="fGroupN" min="5" max="100" value="20" aria-label="Sample size n per group">
+      </div>
+      <div class="drag-hint"><span data-lang="ja">&#x2194; グラフを左右にドラッグで n 変更</span><span data-lang="en">&#x2194; Drag the graph horizontally to change n</span></div>
+      <canvas id="fCanvas" aria-label="F分布の確率密度関数。2グループのばらつきの比を可視化する" data-aria-label-en="F distribution PDF. Visualize the variance ratio between two groups" height="360" class="canvas-block" aria-busy="true"></canvas>
+      <canvas id="fGroupCanvas" height="56" class="canvas-strip" aria-label="2グループのばらつき比較" data-aria-label-en="Variance comparison between two groups" aria-busy="true"></canvas>
+      <div class="info info--mt-6">
+        <div><span data-lang="ja">グループA SD</span><span data-lang="en">Group A SD</span> <strong id="fInfoSdA">8</strong></div>
+        <div><span data-lang="ja">グループB SD</span><span data-lang="en">Group B SD</span> <strong id="fInfoSdB">15</strong></div>
+        <div>df&#x2081;, df&#x2082; <strong id="fInfoDf">19, 19</strong></div>
+        <div><span data-lang="ja">F 統計量</span><span data-lang="en">F-statistic</span> <strong id="fInfoF" class="ln-yellow">3.516</strong></div>
+        <div><span data-lang="ja">F 臨界値</span><span data-lang="en">F critical</span> <strong id="fInfoFCrit">2.168</strong></div>
+        <div><span data-lang="ja">p 値</span><span data-lang="en">p-value</span> <strong id="fInfoP">0.005</strong></div>
+      </div>
+      <p class="dist-caption"><span data-lang="ja">F分布は2つのグループの「ばらつきの比」を評価します。分散分析（ANOVA）もこのF統計量を使って、グループ間の差を検定しています。</span><span data-lang="en">The F distribution evaluates the ratio of two groups' spread. ANOVA also uses this F-statistic to test whether group means differ.</span></p>
+      <div class="share-row">
+        <button class="share-btn dl" data-share="fCanvas" data-title="F分布" data-title-en="F-Distribution" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+      </div>
+    </div>
+<!-- /@panel -->
+</div>
+  
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/dists.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/dists.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>「ズレ」を数値化して検定する <span class="story-arrow">▸</span> <a href="#chitest">I7 カイ二乗検定</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>quantifying "deviation" and testing it <span class="story-arrow">▸</span> <a href="#chitest">I7 Chi-Squared Test</a></div>
+</section>
+
+
+<!-- ============ CHI-SQUARED TEST ============ -->
+
+<section id="chitest" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/chitest.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/chitest.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag"><span data-lang="ja">I7 / カイ二乗検定</span><span data-lang="en">I7 / Chi-Squared Test</span></div>
+  <h2 class="sec-title" data-lang="ja">カイ二乗検定 <span class="sec-sub">— ズレを数値化する</span></h2>
+  <h2 class="sec-title" data-lang="en">Chi-Squared Test <span class="sec-sub">— Quantifying the Gap</span></h2>
+
+  <div class="story-bridge" data-lang="ja">ここまでは「平均」の検定だった。でも世の中には<b>カテゴリ</b>しかないデータがある — アンケートの選択肢、サイコロの出目、病気と喫煙の組み合わせ。こういうデータの「ズレ」を測るのが <span class="next">カイ二乗検定</span>。期待からのズレが大きいほど、χ² 統計量が光る。</div>
+  <div class="story-bridge" data-lang="en">So far we've tested <b>means</b>. But some data is purely <b>categorical</b> — survey choices, dice outcomes, disease × smoking. The <span class="next">chi-squared test</span> quantifies "deviation from expectation" for these counts. The bigger the mismatch, the brighter the χ² statistic glows.</div>
+
+  <p class="sec-desc" data-lang="ja">
+    <b>適合度検定</b>は「観測されたカテゴリ分布は、理論分布と合っているか？」を調べる。サイコロが公正かどうか、が典型例。<br>
+    <b>独立性検定</b>は「2つのカテゴリ変数は独立か？」を調べる。クロス集計表の各セルで期待度数とのズレを計算し、χ² = Σ (O−E)²/E を合計する。<br>
+    <span class="text-sub">なぜ E で割る？ → 「期待10人に対して2人のズレ」と「期待1000人に対して2人のズレ」は重みが違う。E で割ることで<b>相対的なズレ</b>に揃えている。<br>どちらも χ²分布に従う統計量を使い、右裾の面積が p 値になる。自由度は適合度なら k−1、独立性なら (r−1)(c−1)。</span>
+  </p>
+  <p class="sec-desc" data-lang="en">
+    <b>Goodness-of-fit</b> asks: "Does the observed category distribution match a theoretical one?" Classic example: is the die fair?<br>
+    <b>Test of independence</b> asks: "Are two categorical variables independent?" Compute χ² = Σ (O−E)²/E across every cell of the contingency table.<br>
+    <span class="text-sub">Why divide by E? → A deviation of 2 from an expected 10 matters more than 2 from an expected 1,000. Dividing by E turns raw gaps into <b>relative</b> ones.<br>Both use a χ²-distributed statistic; the p-value is the right-tail area. df = k−1 for goodness-of-fit, (r−1)(c−1) for independence.</span>
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 順番に試してみよう</b>
+    <ol>
+      <li><b>Step 1:</b> ① 適合度：「公正なサイコロ」で自動試行 → n を増やしても χ² と p 値は揺れる。公正でも、α=0.05 なら約5%の確率で棄却される。</li>
+      <li><b>Step 2:</b> 「イカサマ」に切り替えて自動試行 → χ² が急上昇し、p値が α を下回る。不正が検出される瞬間。</li>
+      <li><b>Step 3:</b> ② 独立性：左上のセルだけクリックして偏りを作る → χ² が跳ね上がり、独立性が棄却される。</li>
+      <li><b>Step 4:</b> リセットして、各セルを均等にクリック → χ² は小さいまま。偏りがなければ独立と判定。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — try these in order</b>
+    <ol>
+      <li><b>Step 1:</b> ① Goodness-of-fit: select "Fair die" and auto-roll → χ² and the p-value still fluctuate as n grows. Even a fair die is rejected about 5% of the time at α=0.05.</li>
+      <li><b>Step 2:</b> Switch to "Loaded" and auto-roll → χ² shoots up, p-value drops below α. The cheat is caught.</li>
+      <li><b>Step 3:</b> ② Independence: click only the top-left cell to create imbalance → χ² spikes, independence is rejected.</li>
+      <li><b>Step 4:</b> Reset and click cells evenly → χ² stays small. No imbalance = independence holds.</li>
+    </ol>
+  </div>
+
+<!-- @panel:chitest_gof -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; &#x2460; 適合度検定 &#x2014; サイコロは公正か？</h3>
+    <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; &#x2460; Goodness-of-Fit &#x2014; Is the Die Fair?</h3>
+
+    <div class="drag-hint drag-hint--tight"><span data-lang="ja">&#x1F3B2; 左側のバーをクリックして出目を1つずつ追加（Shift+クリックで&#x2212;1）</span><span data-lang="en">&#x1F3B2; Click a bar on the left to add one roll (Shift+click to subtract)</span></div>
+    <div class="controls controls--tight">
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">有意水準 &#x03B1;</span>
+          <span data-lang="en">Significance &#x03B1;</span>
+          = <span class="val" id="gofAVal">0.05</span>
+        </label>
+        <input type="range" id="gofA" min="0.01" max="0.10" step="0.01" value="0.05" aria-label="Significance alpha">
+      </div>
+      <div class="ctrl ctrl--narrow">
+        <select id="gofDie" class="select-cyan" aria-label="Die type">
+          <option value="fair" data-ja="公正なサイコロ" data-en="Fair die">公正なサイコロ</option>
+          <option value="loaded" data-ja="イカサマ（&#x2685; 重め）" data-en="Loaded (&#x2685; heavy)">イカサマ（&#x2685; 重め）</option>
+        </select>
+      </div>
+      <button class="btn" id="gofAutoRoll"><span data-lang="ja">&#x25B6; 自動試行</span><span data-lang="en">&#x25B6; Auto-roll</span></button>
+      <button class="btn magenta" id="gofReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+
+    <canvas id="chitestCanvas" aria-label="適合度検定の可視化。クリックでサイコロの出目を追加しχ²統計量の変化を観察" data-aria-label-en="Goodness-of-fit test visualization. Click to add dice rolls and watch the chi-squared statistic change" height="300" class="canvas-crosshair" aria-busy="true"></canvas>
+
+    <div class="info">
+      <div><span data-lang="ja">試行回数 n</span><span data-lang="en">Rolls n</span> <strong id="gofN">0</strong></div>
+      <div><span data-lang="ja">検定統計量 &#x03C7;&#x00B2;</span><span data-lang="en">Test statistic &#x03C7;&#x00B2;</span> <strong id="gofStat">&#x2014;</strong></div>
+      <div><span data-lang="ja">自由度 df</span><span data-lang="en">df</span> <strong id="gofDf">&#x2014;</strong></div>
+      <div><span data-lang="ja">p値</span><span data-lang="en">p-value</span> <strong id="gofP">&#x2014;</strong></div>
+      <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span> <strong id="gofResult">&#x2014;</strong></div>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn dl" data-share="chitestCanvas" data-title="適合度検定" data-title-en="Goodness-of-Fit Test" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+<b>実験ガイド — 順番に試してみよう</b>
+<ol>
+<li><b>Step 1:</b> 左上セルと右下セルを多めにクリック → 対角に偏ると χ² が上がり「独立でない」と判定。</li>
+<li><b>Step 2:</b> ↺ リセットし、全セルを均等にクリック → χ² が小さいまま。偏りがなければ独立。</li>
+<li><b>Step 3:</b> α を <b>0.01</b> に → 棄却のハードルが上がる。同じデータでも判定が変わることがある。</li>
+<li><b>Step 4:</b> 極端に1つのセルだけ大量クリック → 期待度数との乖離が大きく、p値が激減する。</li>
+</ol>
+</div>
+<div class="guided-steps" data-lang="en">
+<b>Experiment Guide — try these in order</b>
+<ol>
+<li><b>Step 1:</b> Click the top-left and bottom-right cells repeatedly → diagonal bias raises χ², verdict: "not independent."</li>
+<li><b>Step 2:</b> Reset, then click all cells evenly → χ² stays small. No bias = independent.</li>
+<li><b>Step 3:</b> Set α to <b>0.01</b> → higher bar for rejection. Same data might flip the verdict.</li>
+<li><b>Step 4:</b> Flood a single cell → huge gap from expected frequencies, p-value plummets.</li>
+</ol>
+</div>
+<!-- @panel:chitest_ind -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; &#x2461; 独立性検定 &#x2014; 2変数は独立か？</h3>
+    <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; &#x2461; Test of Independence &#x2014; Are Two Variables Independent?</h3>
+
+    <div class="drag-hint drag-hint--tight"><span data-lang="ja">左側のセルをクリックして観測値を+1（Shift+クリックで&#x2212;1）</span><span data-lang="en">Click a cell on the left to add +1 (Shift+click for &#x2212;1)</span></div>
+    <div class="controls controls--tight">
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">有意水準 &#x03B1;</span>
+          <span data-lang="en">Significance &#x03B1;</span>
+          = <span class="val" id="indAVal">0.05</span>
+        </label>
+        <input type="range" id="indA" min="0.01" max="0.10" step="0.01" value="0.05" aria-label="Significance alpha">
+      </div>
+      <button class="btn magenta" id="indReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+
+    <canvas id="indCanvas" aria-label="独立性検定の可視化。セルをクリックして観測値を追加しχ²統計量の変化を観察" data-aria-label-en="Independence test visualization. Click cells to add observations and watch the chi-squared statistic change" height="300" class="canvas-crosshair" aria-busy="true"></canvas>
+
+    <div class="info">
+      <div><span data-lang="ja">総数 n</span><span data-lang="en">Total n</span> <strong id="indN">0</strong></div>
+      <div><span data-lang="ja">検定統計量 &#x03C7;&#x00B2;</span><span data-lang="en">Test statistic &#x03C7;&#x00B2;</span> <strong id="indStat">&#x2014;</strong></div>
+      <div><span data-lang="ja">自由度 df</span><span data-lang="en">df</span> <strong id="indDf">&#x2014;</strong></div>
+      <div><span data-lang="ja">p値</span><span data-lang="en">p-value</span> <strong id="indP">&#x2014;</strong></div>
+      <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span> <strong id="indResult">&#x2014;</strong></div>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn dl" data-share="indCanvas" data-title="独立性検定" data-title-en="Test of Independence" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/chitest.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/chitest.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>3群以上を一度に比較する <span class="story-arrow">▸</span> <a href="#anova">I8 分散分析（ANOVA）</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>comparing three or more groups at once <span class="story-arrow">▸</span> <a href="#anova">I8 ANOVA</a></div>
+</section>
+
+
+<!-- ============ ANOVA ============ -->
+
+<section id="anova" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/anova.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/anova.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">I8 / ANOVA</div>
+  <h2 class="sec-title" data-lang="ja">分散分析（ANOVA） <span class="sec-sub">— F値の直感を掴む</span></h2>
+  <h2 class="sec-title" data-lang="en">ANOVA <span class="sec-sub">— Feel What the F-Statistic Really Means</span></h2>
+
+  <div class="story-bridge" data-lang="ja">カイ二乗検定は「カテゴリのズレ」を測った。では「3グループ以上の<b>平均値</b>に差があるか？」はどう調べる？ t検定を何度も繰り返すと偽陽性が膨らむ — <span class="next">分散分析（ANOVA）</span>なら、全グループを一度に比較できる。</div>
+  <div class="story-bridge" data-lang="en">The chi-squared test quantified "category deviations." But how do we test whether <b>means</b> differ across three or more groups? Repeating t-tests inflates false positives — <span class="next">ANOVA</span> compares all groups in a single test.</div>
+
+  <p class="sec-desc" data-lang="ja">
+    「グループ間の違い」と「グループ内のばらつき」を比べるのがANOVA。<br>
+    違いがばらつきに比べて大きければ「差がある」と判定。スライダーで動かして体感しよう。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    ANOVA compares "how different the groups are" vs. "how spread out each group is."<br>
+    When the difference outweighs the spread, we conclude the groups really differ. Move the sliders to feel it.
+  </p>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+  <b>実験ガイド — 多重比較の問題</b>
+  <ol>
+  <li><b>Step 1:</b> ▶ 100回 をクリック — 差がない3群でt検定を3回繰り返す試行を100回実施。</li>
+  <li><b>Step 2:</b> 四角は3組のうち少なくとも1組で偽陽性が出た試行。全試行の何%で起きた？</li>
+  <li><b>Step 3:</b> ▶ 1000回 で試行を追加。実測の偽陽性率と、1組だけを検定するときの5%を比べよう。</li>
+  </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+  <b>Experiment Guide — Multiple Comparisons Problem</b>
+  <ol>
+  <li><b>Step 1:</b> Click ▶ 100 trials — runs 100 experiments where 3 identical groups are compared with 3 pairwise t-tests.</li>
+  <li><b>Step 2:</b> A square marks an experiment with at least one false positive. What percentage of experiments is that?</li>
+  <li><b>Step 3:</b> Add 1,000 trials and compare the observed rate with the 5% level for a single test.</li>
+  </ol>
+  </div>
+  <!-- @panel:anova_sim -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; なぜt検定を繰り返してはいけないか</h3>
+    <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; Why You Can't Just Repeat t-Tests</h3>
+    <div class="drag-hint drag-hint--tight">
+      <span data-lang="ja">まず「ANOVAがなぜ必要か」を体験。差がない3群（N(0,1)&#x00D7;20人）でt検定を3回繰り返すと、偽陽性はどこまで膨らむ？</span>
+      <span data-lang="en">First, experience why ANOVA is needed. With 3 identical groups (N(0,1), n=20), run 3 pairwise t-tests — how bad does the false-positive rate get?</span>
+    </div>
+    <div class="controls controls--tight">
+      <button class="btn" id="mcRun"><span data-lang="ja">&#x25B6; 100回</span><span data-lang="en">&#x25B6; 100 trials</span></button>
+      <button class="btn" id="mcRun1000"><span data-lang="ja">&#x25B6; 1000回</span><span data-lang="en">&#x25B6; 1000 trials</span></button>
+      <button class="btn magenta" id="mcReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+    <canvas id="mcSimCanvas" aria-label="多重比較シミュレーション" data-aria-label-en="Multiple comparisons simulation" height="260" class="canvas-block" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span data-lang="ja">試行回数</span><span data-lang="en">Trials</span> <strong id="mcTotal">0</strong></div>
+      <div><span data-lang="ja">偽陽性</span><span data-lang="en">False positives</span> <strong id="mcFP">0</strong></div>
+      <div><span data-lang="ja">偽陽性率</span><span data-lang="en">FP rate</span> <strong id="mcRate">0.0%</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="mcSimCanvas" data-title="多重比較シミュレーション" data-title-en="Multiple Comparisons Simulation" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+  </div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+  <p class="sim-warning">上のシミュレーションで見た「偽陽性の膨張」を、一度の検定で回避するのがこのF検定（ANOVA）です。</p>
+  <b>実験ガイド — F値を体感する</b>
+  <ol>
+  <li><b>Step 1:</b> 群間の差をゼロにする → F値が1付近に。全群が「同じ集団」のように見える。</li>
+  <li><b>Step 2:</b> 群間の差を大きくする → F値が上がり、p値が下がる。棄却域に入る瞬間を確認。</li>
+  <li><b>Step 3:</b> 群内のばらつきを大きくする → 同じ差でもF値が下がる。「差があっても検出できない」体験。</li>
+  <li><b>Step 4:</b> サンプルサイズを増やす → F値が上がる。大きなサンプルほど小さな差を検出できる（検出力）。</li>
+  </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+  <p class="sim-warning">The F-test (ANOVA) below is how we avoid the false-positive inflation you just saw in the simulation above.</p>
+  <b>Experiment Guide — Feel the F-Statistic</b>
+  <ol>
+  <li><b>Step 1:</b> Set between-group difference to zero → F ≈ 1. All groups look like one population.</li>
+  <li><b>Step 2:</b> Increase between-group difference → F rises, p drops. Watch it cross the rejection threshold.</li>
+  <li><b>Step 3:</b> Increase within-group spread → same difference but F drops. "Real differences can hide in noise."</li>
+  <li><b>Step 4:</b> Increase sample size → F rises. Larger samples detect smaller effects (statistical power).</li>
+  </ol>
+  </div>
+  <!-- @panel:anova_main -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head cy-head--compact">&#x25B6; 群間分散 vs 群内分散 &#x2014; F値をスライダーで体感</h3>
+    <h3 data-lang="en" class="cy-head cy-head--compact">&#x25B6; Between vs. Within &#x2014; Feel the F-Statistic</h3>
+    <div class="controls controls--tight">
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">群間の差</span>
+          <span data-lang="en">Between-group diff</span>
+          = <span class="val" id="anovaEffectVal">1.5</span>
+        </label>
+        <input type="range" id="anovaEffect" min="0" max="5" step="0.1" value="1.5" aria-label="Between-group difference">
+      </div>
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">群内のばらつき (&#x03C3;)</span>
+          <span data-lang="en">Within-group spread (&#x03C3;)</span>
+          = <span class="val" id="anovaWithinVal">1.5</span>
+        </label>
+        <input type="range" id="anovaWithin" min="0.3" max="5" step="0.1" value="1.5" aria-label="Within-group spread sigma">
+      </div>
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">各群のn</span>
+          <span data-lang="en">n per group</span>
+          = <span class="val" id="anovaNkVal">20</span>
+        </label>
+        <input type="range" id="anovaNk" min="5" max="80" step="1" value="20" aria-label="n per group">
+      </div>
+      <button class="btn" id="anovaGen"><span data-lang="ja">&#x21BB; 再生成</span><span data-lang="en">&#x21BB; Regenerate</span></button>
+    </div>
+    <canvas id="anovaCanvas" aria-label="分散分析の可視化。スライダーで群間の差と群内ばらつきを操作しF値の変化を観察" data-aria-label-en="ANOVA visualization. Move sliders to change between-group difference and within-group variance and observe the F-statistic" height="320" class="canvas-block" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span>F</span> <strong id="anovaF">&#x2014;</strong></div>
+      <div><span data-lang="ja">群間 df</span><span data-lang="en">Between df</span> <strong id="anovaDfB">&#x2014;</strong></div>
+      <div><span data-lang="ja">群内 df</span><span data-lang="en">Within df</span> <strong id="anovaDfW">&#x2014;</strong></div>
+      <div><span>p</span> <strong id="anovaP">&#x2014;</strong></div>
+      <div><span>SSB</span> <strong id="anovaSSB">&#x2014;</strong></div>
+      <div><span>SSW</span> <strong id="anovaSSW">&#x2014;</strong></div>
+      <div><span>η²</span> <strong id="anovaEta2">&#x2014;</strong></div>
+      <div><span data-lang="ja">判定</span><span data-lang="en">Decision</span> <strong id="anovaResult">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="anovaCanvas" data-title="分散分析（ANOVA）" data-title-en="ANOVA" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+  </div>
+
+  <div class="learn-more-link">
+    <a data-lang="ja" href="topics/anova.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/anova.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+  <div class="story-next" data-lang="ja"><span class="lbl">次は —</span>2変数の「つながり」を測る <span class="story-arrow">▸</span> <a href="#corr">M0 相関係数</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>measuring the "link" between two variables <span class="story-arrow">▸</span> <a href="#corr">M0 Correlation</a></div>
+</section>
+
+
+<div class="category-preview reveal">
+  <div class="cat-preview-inner">
+    <h3 data-lang="ja" class="cat-preview-title">▼ この先の展開 — モデリングへ</h3>
+    <h3 data-lang="en" class="cat-preview-title">▼ What comes next — into Modeling</h3>
+    <p data-lang="ja" class="cat-preview-desc">
+      検定で「差があるか」「独立か」を判定できるようになった。ここから先は<b>「関係を見つけて予測する」</b>ステージ。<br>
+      <b>相関係数</b>で 2 変数の「つながり」を測り、<b>単回帰</b>で直線を引いて予測に変える。
+      そして<b>重回帰</b>で「複数の要因を組み合わせて予測する」——
+      検定・信頼区間・F 分布が全部ここに合流する。統計の道具箱の集大成へ。
+    </p>
+    <p data-lang="en" class="cat-preview-desc">
+      You can now test for differences and independence. Next: <b>finding relationships and predicting</b>.<br>
+      <b>Correlation</b> measures the "link" between two variables, then <b>simple regression</b> turns it into prediction.
+      Then <b>multiple regression</b> combines several predictors in one model —
+      tests, CIs, and the F-distribution all converge here. The full statistical toolkit comes together.
+    </p>
+  </div>
+</div>
+
+<!-- ============ CATEGORY: MODELING ============ -->
+<div class="category-header reveal" id="cat-modeling">
+  <div class="cat-tag"><span data-lang="ja">モデリング</span><span data-lang="en">MODELING</span></div>
+  <p class="cat-desc" data-lang="ja">関係を見つけ、予測する</p>
+  <p class="cat-desc" data-lang="en">Modeling — finding relationships and making predictions</p>
+</div>
+
+
+<!-- ============ CORRELATION ============ -->
+
+<section id="corr" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/corr.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/corr.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">M0 / 相関係数</div>
+  <h2 class="sec-title" data-lang="ja">相関係数 <span class="sec-sub">— 2変数の「つながり」を測る</span></h2>
+  <h2 class="sec-title" data-lang="en">Correlation <span class="sec-sub">— Measuring the Link Between Two Variables</span></h2>
+
+  <div class="story-bridge" data-lang="ja">カイ二乗検定は「カテゴリ同士の関連」を数値化した。でも「身長と体重」「勉強時間とテストの点」のように<b>連続な数値どうし</b>の関係はどう測る？ → <span class="next">相関係数 r</span> が「一緒に動く度合い」を <b>−1 〜 +1</b> の1つの数字にまとめてくれる。</div>
+  <div class="story-bridge" data-lang="en">The chi-squared test quantified associations between <b>categories</b>. But how do we measure the relationship between <b>continuous numbers</b> — height vs. weight, study time vs. test scores? → The <span class="next">correlation coefficient r</span> compresses "how much they move together" into a single number from <b>−1 to +1</b>.</div>
+
+  <p class="sec-desc" data-lang="ja">
+    2つの変数が「一緒に動くかどうか」を測るのが<b>相関係数 r</b>。
+    +1 なら完全な正の直線関係、−1 なら完全な負の直線関係、0 なら直線的な関係がない。
+    キャンバスを<b>クリック</b>すると点が追加され、r がリアルタイムで変わる。
+    黄色い破線が平均線で、4つの象限に分かれる——<b>緑の象限</b>に点が多いほど正の相関、<b>赤の象限</b>に多いほど負の相関。
+    この色分けが、公式 Σ(x−x̄)(y−ȳ) の「符号の綱引き」そのもの。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    The <b>correlation coefficient r</b> measures whether two variables move together.
+    +1 means a perfect positive linear relationship, −1 a perfect negative one, 0 means no linear relationship.
+    <b>Click</b> the canvas to add points and watch r update in real time.
+    The yellow dashed lines mark the means, splitting the space into four quadrants — more points in <b>green quadrants</b> means positive correlation, more in <b>red</b> means negative.
+    This coloring is the "tug-of-war of signs" in the formula Σ(x−x̄)(y−ȳ).
+  </p>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 相関係数を体感する</b>
+    <ol>
+      <li><b>Step 1:</b> r = 0.80 で「生成」→ 右上がりの帯。<b>緑の象限</b>に点が集中している。</li>
+      <li><b>Step 2:</b> r = −0.60 に変えて「生成」→ 右下がり。<b>赤の象限</b>に点が多い。</li>
+      <li><b>Step 3:</b> r = 0.00 で「生成」→ 四象限にほぼ均等に散らばる。帯ではなく「雲」。</li>
+      <li><b>Step 4:</b> CLEAR して、<b>U字型</b>に手で点を配置 → r ≈ 0 なのに明らかに関係がある！ → r は「直線関係」しか捉えられない。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — Feel the Correlation</b>
+    <ol>
+      <li><b>Step 1:</b> Set r = 0.80, click Generate → an upward-sloping band. Points cluster in the <b>green quadrants</b>.</li>
+      <li><b>Step 2:</b> Change to r = −0.60, Generate → downward slope. More points in the <b>red quadrants</b>.</li>
+      <li><b>Step 3:</b> Set r = 0.00, Generate → points spread evenly across all four quadrants. A "cloud," not a band.</li>
+      <li><b>Step 4:</b> CLEAR, then manually place a <b>U-shape</b> → r ≈ 0 yet there's an obvious pattern! r only captures <b>linear</b> relationships.</li>
+    </ol>
+  </div>
+
+<!-- @panel:corr_main -->
+<div class="panel" data-autorun="corrGen">
+    <div class="controls">
+      <div class="ctrl">
+        <label><span data-lang="ja">目標 r</span><span data-lang="en">Target r</span>
+          = <span class="val" id="corrTargetR">0.80</span>
+        </label>
+        <input type="range" id="corrR" min="-1" max="1" step="0.01" value="0.80" aria-label="Target r">
+      </div>
+      <div class="ctrl">
+        <label><span data-lang="ja">点の数 n</span><span data-lang="en">Points n</span>
+          = <span class="val" id="corrTargetN">50</span>
+        </label>
+        <input type="range" id="corrN" min="10" max="200" step="1" value="50" aria-label="Points n">
+      </div>
+      <button class="btn" id="corrGen"><span data-lang="ja">&#x25B6; 生成</span><span data-lang="en">&#x25B6; Generate</span></button>
+      <button class="btn magenta" id="corrClear"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+      <button class="btn" id="corrUndo" type="button" disabled><span data-lang="ja">最後の追加を戻す</span><span data-lang="en">Undo last addition</span></button>
+      <span class="click-hint"><span data-lang="ja">&#x2191; キャンバスをクリックで点を追加</span><span data-lang="en">&#x2191; Click canvas to add points</span></span>
+    </div>
+    <canvas id="corrCanvas" aria-label="散布図と相関係数。クリックで点を追加し、相関係数rの変化を観察する" data-aria-label-en="Scatter plot and correlation coefficient. Click to add points and watch r change" height="320" class="canvas-crosshair" aria-busy="true"></canvas>
+    <div class="info">
+      <div>n<strong id="corrNval">0</strong></div>
+      <div><span data-lang="ja">相関係数 r</span><span data-lang="en">Correlation r</span><strong id="corrRval">&#x2014;</strong><output id="corrChange"></output></div>
+      <div>R&#x00B2;<strong id="corrR2val">&#x2014;</strong></div>
+      <div><span data-lang="ja">共分散 Cov</span><span data-lang="en">Covariance</span><strong id="corrCov">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="corrCanvas" data-title="相関係数" data-title-en="Correlation" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+    <b>実験ガイド — 数字の裏をのぞく</b>
+    <ol>
+      <li><b>Step 1:</b> アニメーションを見る。点が順に現れて、パターンが全然違うのに…</li>
+      <li><b>Step 2:</b> 各プロットの r ≈ 0.816 を確認。全部ほぼ同じ！</li>
+      <li><b>Step 3:</b> 回帰直線が出現 → 直線もほぼ同じ。でも II は曲線、III は外れ値、IV は1点が支配。</li>
+      <li><b>Step 4:</b> 「再生」で何度でも見直せる。数字だけでは見えないものがある。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment Guide — Peek Behind the Numbers</b>
+    <ol>
+      <li><b>Step 1:</b> Watch the animation. Points appear one by one, patterns look totally different…</li>
+      <li><b>Step 2:</b> Check each plot's r ≈ 0.816. They're all nearly identical!</li>
+      <li><b>Step 3:</b> Regression lines appear → lines are nearly identical too. Yet II is curved, III has an outlier, IV is dominated by one point.</li>
+      <li><b>Step 4:</b> Click "Replay" to watch again. Numbers alone don't tell the whole story.</li>
+    </ol>
+  </div>
+
+<!-- @panel:corr_anscombe -->
+<div class="panel" data-autorun="anscombeReplay">
+    <h3 class="cy-head cy-head--compact"><span data-lang="ja">&#x25B6; r の落とし穴 &#x2014; アンスコムの例</span><span data-lang="en">&#x25B6; The pitfall of r &#x2014; Anscombe&#x27;s Quartet</span></h3>
+    <div class="controls controls--tight">
+      <button class="btn" id="anscombeReplay"><span data-lang="ja">&#x25B6; 再生</span><span data-lang="en">&#x25B6; Replay</span></button>
+    </div>
+    <canvas id="anscombeCanvas" aria-label="アンスコムの4つの例。同じ相関係数でもパターンが全く異なることを示す" data-aria-label-en="Anscombe's quartet. Four datasets with the same correlation but entirely different patterns" height="360" class="canvas-block" aria-busy="true"></canvas>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="anscombeCanvas" data-title="アンスコムの例" data-title-en="Anscombe's Quartet" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+
+  <div class="learn-more-link">
+    <a data-lang="ja" href="topics/corr.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/corr.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<!-- source-column-links:corr -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a data-lang="ja" href="columns/multivariate_analysis.html" class="ln-yellow">📊 コラム：多変量解析でできること →</a>
+<a data-lang="en" href="en/columns/multivariate_analysis.html" class="ln-yellow">📊 Column: Multivariate Analysis: What Can It Do? →</a></div>
+<!-- /source-column-links:corr -->
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>関係を「予測」に変える <span class="story-arrow">▸</span> <a href="#reg">M1 単回帰分析</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>turning relationships into predictions <span class="story-arrow">▸</span> <a href="#reg">M1 Simple Regression</a></div>
+</section>
+
+
+<section id="reg" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/reg.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/reg.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">M1 / 単回帰分析</div>
+  <h2 class="sec-title" data-lang="ja">単回帰分析 <span class="sec-sub">— 最小二乗法で線を引く</span></h2>
+  <h2 class="sec-title" data-lang="en">Simple Regression <span class="sec-sub">— Drawing the OLS Line</span></h2>
+
+  <div class="story-bridge" data-lang="ja">相関係数で「つながりの強さ」は測れた。次は「x が 1 増えたら y はどれだけ動く？」——関係を<b>予測</b>に変えるのが<span class="next">単回帰</span>。2 変数に直線を 1 本引くだけ——でも、その傾き β̂ の背後にはさっきまでやった <b>t 検定・信頼区間</b> がしっかり効いている。</div>
+  <div class="story-bridge" data-lang="en">Correlation measured "how strong the link is." Next: "if x goes up by 1, how much does y move?" — <span class="next">simple regression</span> turns the relationship into <b>prediction</b>. One line through two variables — and the <b>t-tests and CIs</b> you just learned power the inference on its slope β̂.</div>
+  <p class="sec-desc" data-lang="ja">
+    説明変数が1つだけの回帰が<b>単回帰</b>。x が1増えると y は β₁ だけ動く、という線形関係を仮定する。
+    <b>最小二乗法</b>は、全ての点との縦方向の差（残差）の二乗和を最小化する直線を選ぶ方法。
+    キャンバスを<b>クリック</b>すると点が追加され、回帰直線が"ぴろん"と動く。
+    緑のバーが残差。R² は「どれだけ直線で説明できたか」の指標（0〜1）。
+  </p>
+  <p class="sec-desc" data-lang="en">
+    Regression with just one explanatory variable is <b>simple regression</b>. It assumes a linear relationship: when x increases by 1, y moves by β₁.
+    <b>Ordinary least squares (OLS)</b> picks the line that minimizes the sum of squared vertical residuals.
+    <b>Click</b> the canvas to add points and watch the line snap into place.
+    Green bars are residuals. R² (from 0 to 1) measures how much of y the line explains.
+  </p>
+  <div class="sim-layout">
+<div class="guided-steps" data-lang="ja">
+    <b>実験ガイド</b>
+    <ol>
+      <li>外れた点を1個加え、破線と実線の傾きを比べます。</li>
+      <li>追加した点から直線までの縦の線が残差です。別の位置をクリックして違いを見ます。</li>
+      <li>ランダムな20点でも試せます。リセット後は好きな位置に点を追加できます。</li>
+    </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+    <b>Experiment guide</b>
+    <ol>
+      <li>Add one outlying point and compare the slopes of the dashed and solid lines.</li>
+      <li>The vertical gap at the new point is its residual. Click elsewhere and compare.</li>
+      <li>Try 20 random points, or reset to start your own scatterplot.</li>
+    </ol>
+  </div>
+
+
+<!-- @panel:reg_main -->
+<div class="panel lesson-panel">
+    <canvas id="regCanvas" aria-label="単回帰分析の散布図と回帰直線。点をクリックして追加できる" data-aria-label-en="Simple regression scatter plot and regression line. Click to add points" height="280" class="canvas-crosshair" aria-busy="true"></canvas>
+    <div class="lesson-actions">
+      <button type="button" class="btn lesson-primary" id="regExample"><span data-lang="ja">外れた点を1個加える</span><span data-lang="en">Add an outlying point</span></button>
+      <button class="btn" id="regRandom"><span data-lang="ja">&#x25B6; 独立に生成した20点</span><span data-lang="en">&#x25B6; 20 independent pairs</span></button>
+      <button class="btn magenta" id="regClear"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
+    </div>
+    <p class="lesson-result" id="regResult" role="status"></p>
+    <div class="info">
+      <div>n<strong id="regN">0</strong></div>
+      <div><span data-lang="ja">傾き &#x03B2;&#x2081;</span><span data-lang="en">Slope &#x03B2;&#x2081;</span><strong id="regB1">&#x2014;</strong></div>
+      <div><span data-lang="ja">切片 &#x03B2;&#x2080;</span><span data-lang="en">Intercept &#x03B2;&#x2080;</span><strong id="regB0">&#x2014;</strong></div>
+      <div>R&#x00B2;<strong id="regR2">&#x2014;</strong></div>
+      <div><span data-lang="ja">相関係数 r</span><span data-lang="en">Correlation r</span><strong id="regR">&#x2014;</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="regCanvas" data-title="単回帰分析" data-title-en="Simple Regression" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+</div>
+    <div class="learn-more-link">
+    <a data-lang="ja" href="topics/reg.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/reg.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+<!-- source-column-links:reg -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a data-lang="ja" href="columns/multivariate_analysis.html" class="ln-yellow">📊 コラム：多変量解析でできること →</a>
+<a data-lang="en" href="en/columns/multivariate_analysis.html" class="ln-yellow">📊 Column: Multivariate Analysis: What Can It Do? →</a>
+<a data-lang="ja" href="/math/">MathPlay：偏微分から最小二乗法の谷底へ →</a>
+<a data-lang="en" href="en/math/index.html">MathPlay: partial derivatives and least squares →</a></div>
+<!-- /source-column-links:reg -->
+<div class="story-next" data-lang="ja"><span class="lbl">次は —</span>他の影響を取り除く <span class="story-arrow">▸</span> <a href="#mreg">M2 重回帰分析</a></div>
+  <div class="story-next" data-lang="en"><span class="lbl">UP NEXT —</span>controlling for everything else <span class="story-arrow">▸</span> <a href="#mreg">M2 Multiple Regression</a></div>
+</section>
+
+
+<!-- ============ MULTIPLE REGRESSION ============ -->
+
+
+
+
+<section id="mreg" class="reveal">
+  <div class="topic-deep-link"><a data-lang="ja" href="topics/mreg.html">▸ このトピックのページへ</a><a data-lang="en" href="en/topics/mreg.html">▸ Dedicated page for this topic</a></div>
+  <div class="sec-tag">M2 / 重回帰分析</div>
+  <h2 class="sec-title" data-lang="ja">重回帰分析 <span class="sec-sub">— 複数の変数で予測する</span></h2>
+  <h2 class="sec-title" data-lang="en">Multiple Regression <span class="sec-sub">— Predict with Multiple Variables</span></h2>
+
+  <!-- @panel:mreg_intro -->
+<div data-lang="ja" class="story-bridge">勉強時間だけで成績を予測したときと、睡眠時間も加えたとき。<b>同じデータでも、勉強時間の係数が変わる</b>ことがあります。<span class="next">重回帰</span>で、複数の説明変数を一緒に扱ってみます。</div><p data-lang="ja" class="sec-desc">説明変数が一つなら直線、二つなら3D空間の平面になります。まずは比較パネルで係数の変化を見てみましょう。ここでは架空のデータを使います。係数を因果効果と読めるかどうかは、別の検討が必要です。</p>
+<div data-lang="en" class="story-bridge">Predict scores with study hours alone, then add sleep hours. <b>The study coefficient can change even though the data stays the same.</b> <span class="next">Multiple regression</span> lets us work with several predictors together.</div><p data-lang="en" class="sec-desc">One predictor gives a line; two give a plane in 3D. Start by comparing the coefficients in the panel below. This example uses synthetic data; whether a coefficient represents a causal effect is a separate question.</p>
+<!-- /@panel -->
+<div class="sim-layout">
+  <!-- @panel:mreg_guide -->
+<div data-lang="ja" class="guided-steps"><b>実験ガイド — 係数の変化を見る</b><ol><li>相関が−0.5の設定で、二つのβ₁を見比べます。</li><li>相関の設定を0にしてみます。差は小さくなりやすいですが、標本によるばらつきは残ります。</li><li>相関を＋0.5にすると、差の向きはどう変わるでしょうか。再生成して確かめてみます。</li><li>R²も比較します。同じデータへの当てはまりは、変数を加えても悪くなりません。未知のデータでの予測がよくなるとは限りません。</li></ol></div>
+<div data-lang="en" class="guided-steps"><b>Experiment guide — Watch the coefficients change</b><ol><li>Compare the two β₁ estimates at a correlation setting of −0.5.</li><li>Try zero correlation. The gap tends to shrink, but sampling variation remains.</li><li>Try +0.5. Does the direction of the gap change? Regenerate the data and compare.</li><li>Compare R² too. Adding a predictor cannot worsen the fit to the same data, but it need not improve predictions on unseen data.</li></ol></div>
+<!-- /@panel -->
+<!-- @panel:mreg_vs -->
+<div class="panel">
+    <h3 data-lang="ja" class="cy-head cy-head--compact">▶ 単回帰 vs 重回帰 — β₁が変わる瞬間</h3>
+    <h3 data-lang="en" class="cy-head cy-head--compact">▶ Simple vs. Multiple Regression — Watch β₁ Shift</h3>
+    <div class="drag-hint drag-hint--tight">
+      <span data-lang="ja">同じデータで「勉強時間だけ」と「勉強＋睡眠」で回帰する。相関スライダーで、説明変数どうしの関係を変えてみよう。</span>
+      <span data-lang="en">Same data, two models: "study hours only" vs. "study + sleep." Adjust the correlation between the predictors.</span>
+    </div>
+    <div class="controls controls--tight">
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">勉強↔睡眠の相関</span>
+          <span data-lang="en">Study↔Sleep correlation</span>
+          = <span class="val" id="mvCorrVal">−0.50</span>
+        </label>
+        <input type="range" id="mvCorr" min="-0.8" max="0.8" step="0.05" value="-0.5" aria-label="Study-Sleep correlation">
+      </div>
+      <div class="ctrl">
+        <label>
+          <span data-lang="ja">サンプルサイズ n</span>
+          <span data-lang="en">Sample size n</span>
+          = <span class="val" id="mvNVal">50</span>
+        </label>
+        <input type="range" id="mvN" min="20" max="100" step="5" value="50" aria-label="Sample size n">
+      </div>
+      <button class="btn" id="mvGen"><span data-lang="ja">↻ 再生成</span><span data-lang="en">↻ Regenerate</span></button>
+    </div>
+    <canvas id="mvCanvas" aria-label="単回帰と重回帰のβ₁比較" data-aria-label-en="Simple vs. multiple regression β₁ comparison" height="320" class="canvas-block" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span data-lang="ja">単回帰 β₁</span><span data-lang="en">Simple β₁</span> <strong id="mvSimpleB1">—</strong></div>
+      <div><span data-lang="ja">重回帰 β₁</span><span data-lang="en">Multiple β₁</span> <strong id="mvMultiB1">—</strong></div>
+      <div><span data-lang="ja">係数の差</span><span data-lang="en">Coefficient gap</span> <strong id="mvGap">—</strong></div>
+      <div><span data-lang="ja">単回帰 R²</span><span data-lang="en">Simple R²</span> <strong id="mvSimpleR2">—</strong></div>
+      <div><span data-lang="ja">重回帰 R²</span><span data-lang="en">Multiple R²</span> <strong id="mvMultiR2">—</strong></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="mvCanvas" data-title="単回帰 vs 重回帰" data-title-en="Simple vs. Multiple Regression" data-kind="dl"><span data-lang="ja">💾 画像保存</span><span data-lang="en">💾 Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+  </div>
+
+  <div class="sim-layout">
+  <div class="guided-steps" data-lang="ja">
+  <b>実験ガイド — 3Dで回帰平面を体感する</b>
+  <ol>
+  <li><b>Step 1:</b> 3Dグラフをドラッグして回転。半透明の面が回帰平面——データ点がこの面に沿って並んでいる。</li>
+  <li><b>Step 2:</b> 勉強時間のスライダーを動かす → 予測点が平面の「x₁方向」に移動。傾き = β₁。</li>
+  <li><b>Step 3:</b> 睡眠時間も動かす → 「x₂方向」に移動。傾き = β₂。2つの変数それぞれの貢献が見える。</li>
+  <li><b>Step 4:</b> 再サンプリングを数回押す → β₁, β₂, R²が毎回少し変わる。推定値にも「ばらつき」がある。</li>
+  </ol>
+  </div>
+  <div class="guided-steps" data-lang="en">
+  <b>Experiment Guide — Feel the Regression Plane in 3D</b>
+  <ol>
+  <li><b>Step 1:</b> Drag the 3D plot to rotate. The translucent surface is the regression plane — data points align along it.</li>
+  <li><b>Step 2:</b> Move the study slider → the prediction dot slides along the x₁ direction. The tilt = β₁.</li>
+  <li><b>Step 3:</b> Move sleep too → it moves along x₂. The tilt = β₂. Each variable's contribution is visible.</li>
+  <li><b>Step 4:</b> Hit Resample a few times → β₁, β₂, R² shift slightly each time. Estimates have variability too.</li>
+  </ol>
+  </div>
+
+<!-- @panel:mreg_main -->
+<div class="panel">
+    <div class="controls">
+      <div class="ctrl"><label><span data-lang="ja">勉強時間 x&#x2081;</span><span data-lang="en">Study hours x&#x2081;</span> = <span class="val" id="mStudyVal">5.0</span><span data-lang="ja">時間</span><span data-lang="en">h</span></label>
+        <input type="range" id="mStudy" min="1" max="9" step="0.1" value="5" aria-label="Study hours x1">
+      </div>
+      <div class="ctrl"><label><span data-lang="ja">睡眠時間 x&#x2082;</span><span data-lang="en">Sleep hours x&#x2082;</span> = <span class="val" id="mSleepVal">7.0</span><span data-lang="ja">時間</span><span data-lang="en">h</span></label>
+        <input type="range" id="mSleep" min="4" max="10" step="0.1" value="7" aria-label="Sleep hours x2">
+      </div>
+      <button class="btn" id="mGen"><span data-lang="ja">&#x21BA; 再サンプリング</span><span data-lang="en">&#x21BA; Resample</span></button>
+    </div>
+    <canvas id="mregCanvas" aria-label="3D回帰平面の散布図" data-aria-label-en="3D scatter plot with regression plane" height="500" aria-busy="true"></canvas>
+    <div class="info">
+      <div><span data-lang="ja" id="mPredLabel"></span><span data-lang="en" id="mPredLabelEn"></span><strong id="mPredBig">&#x2014;</strong></div>
+      <div><span data-lang="ja">&#x03B2;&#x0302;&#x2081;（勉強1hあたり）</span><span data-lang="en">&#x03B2;&#x0302;&#x2081; (per study hour)</span><strong id="mCoefStudy">&#x2014;</strong></div>
+      <div><span data-lang="ja">&#x03B2;&#x0302;&#x2082;（睡眠1hあたり）</span><span data-lang="en">&#x03B2;&#x0302;&#x2082; (per sleep hour)</span><strong id="mCoefSleep">&#x2014;</strong></div>
+      <div>R&#x00B2;<strong id="mR2">&#x2014;</strong></div>
+    </div>
+    <div id="mPredSub" class="mpred-sub"></div>
+    <div class="share-row">
+      <button class="share-btn dl" data-share="mregCanvas" data-title="重回帰分析" data-title-en="Multiple Regression" data-kind="dl"><span data-lang="ja">&#x1F4BE; 画像保存</span><span data-lang="en">&#x1F4BE; Save image</span></button>
+    </div>
+  </div>
+<!-- /@panel -->
+  </div>
+  <div class="learn-more-link">
+    <a data-lang="ja" href="topics/mreg.html">📖 数式・詳細解説を読む → 個別ページへ</a>
+    <a data-lang="en" href="en/topics/mreg.html">📖 Formulas & detailed explanation → dedicated page</a>
+  </div>
+  <div class="learn-more-link learn-more-link--col">
+    <a data-lang="ja" href="columns/income_prediction.html" class="ln-yellow">📊 コラム：年収予測で重回帰を体感する →</a>
+    <a data-lang="en" href="en/columns/income_prediction.html" class="ln-yellow">📊 Column: Feel multiple regression through income prediction →</a>
+  </div>
+<!-- source-column-links:mreg -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a data-lang="ja" href="columns/multivariate_analysis.html" class="ln-yellow">📊 コラム：多変量解析でできること →</a>
+<a data-lang="en" href="en/columns/multivariate_analysis.html" class="ln-yellow">📊 Column: Multivariate Analysis: What Can It Do? →</a>
+<a data-lang="ja" href="/math/">MathPlay：2つの入力と偏微分を図で追う →</a>
+<a data-lang="en" href="en/math/index.html">MathPlay: two inputs and partial derivatives →</a></div>
+<!-- /source-column-links:mreg -->
+</section>
+
+
+<div class="category-preview reveal">
+  <div class="cat-preview-inner">
+    <h3 data-lang="ja" class="cat-preview-title">▼ ここまでの全体像</h3>
+    <h3 data-lang="en" class="cat-preview-title">▼ The Big Picture</h3>
+    <p data-lang="ja" class="cat-preview-desc">
+      標準正規から始まり、確率→分布→推測統計→回帰モデルと、入門統計学の主要トピックを一気通貫で体験した。<br>
+      すべてのページは<b>標準正規分布 N(0,1)</b> から派生している——
+      t 分布は「σ を知らない正規」、χ² は「正規の二乗和」、F は「χ² の比」、回帰の検定は t と F。
+      <b>各トピックの個別ページ</b>で数式や詳細な解説をさらに深掘りできる。
+    </p>
+    <p data-lang="en" class="cat-preview-desc">
+      From the standard normal through probability, distributions, inference, and regression — the core scope of introductory statistics, end to end.<br>
+      Every page is a descendant of <b>N(0,1)</b>:
+      t = "normal with unknown σ," χ² = "sum of squared normals," F = "ratio of χ²'s," regression tests use t and F.
+      Dive deeper into <b>each topic's dedicated page</b> for formulas and detailed explanations.
+    </p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="foot-head">// TECH STACK</div>
+      <div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br>
+        <span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">// BUILT WITH</div>
+      <div class="built">
+        Crafted with Claude<br>
+        <span class="foot-dim">Anthropic · 2026</span>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">// LICENSE</div>
+      <div class="built">
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" class="ln-cyan">CC BY-NC 4.0 ↗</a><br>
+        <a href="https://github.com/sasai-lab/statplay-opensource" target="_blank" rel="noopener" class="ln-cyan-sm">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br>
+      <span class="foot-dim-strong">
+        <span data-lang="ja">笹井研究所の教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
+        <span data-lang="en">You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+      </span>
+    </div>
+    <div data-lang="ja">StatPlay · <span class="mg" id="app-version"></span> &middot; <a href="/privacy.html">プライバシーポリシー</a></div>
+    <div data-lang="en">StatPlay · <span class="mg" id="app-version-en"></span> &middot; <a href="/en/privacy.html">Privacy Policy</a></div>
+  </div>
+</footer>
+
+
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

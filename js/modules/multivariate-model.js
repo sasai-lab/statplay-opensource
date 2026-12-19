@@ -1,5 +1,6 @@
+import { localize } from './localize.js';
 // Fixed synthetic teaching data and small, dependency-free calculations.
-export const labels = ['味', '接客', '静かさ', '席の快適さ', '内装', '価格の納得感'];
+export const labels = [localize('味', "口味", "口味"), localize('接客', "服务", "服務"), localize('静かさ', "安静程度", "安靜程度"), localize('席の快適さ', "座位舒适度", "座位舒適度"), localize('内装', "装修", "裝修"), localize('価格の納得感', "价格合理性", "價格合理性")];
 export const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
 export const variance = a => { const m = mean(a); return a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1); };
 export function makeData() {

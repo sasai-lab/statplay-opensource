@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="當比較3個以上群體的平均數時，為什麼不能反覆進行t檢定呢？可以通過滑桿來調整群體間變異數與群體內變異數的比值，從而直觀地理解這一原理。" name="description"/>
+<meta content="變異數分析，ANOVA，F值，單因素變異數分析，組間變異數，組內變異數，多重比較" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>變異數分析（ANOVA）— F 值比較的是什麼？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/anova.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/anova.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/anova.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/anova.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="變異數分析（ANOVA）— F 值比較的是什麼？" property="og:title"/>
+<meta content="當比較3個以上群體的平均數時，為什麼不能反覆進行t檢定呢？可以通過滑桿來調整群體間變異數與群體內變異數的比值，從而直觀地理解這一原理。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/anova.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 變異數分析（ANOVA）— 把握F值的直覺" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="變異數分析（ANOVA）— F 值比較的是什麼？" name="twitter:title"/>
+<meta content="當比較3個以上群體的平均數時，為什麼不能反覆進行t檢定呢？可以通過滑桿來調整群體間變異數與群體內變異數的比值，從而直觀地理解這一原理。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 變異數分析（ANOVA）— 把握F值的直覺" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "變異數分析（ANOVA）— F 值比較的是什麼？",
+      "description": "當比較3個以上群體的平均數時，為什麼不能反覆進行t檢定呢？可以通過滑桿來調整群體間變異數與群體內變異數的比值，從而直觀地理解這一原理。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "變異數分析",
+        "F值",
+        "群體變異數與群體內變異數",
+        "多重比較問題"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/anova.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "變異數分析（ANOVA）— F 值比較的是什麼？"
+        }
+      ]
+    }
+  ]
+}</script>
+<link href="https://statplay.sasailab.com/zh/topics/anova.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/anova.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a aria-current="page" href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/anova.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/anova.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/anova.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">變異數分析（ANOVA）— F 值比較的是什麼？</a></h1>
+<p class="topic-lead">將差異不大的3個組分成2組進行比較。如果一次檢定的顯著水準為5%，那麼3次檢定中至少有一次出現「顯著」結果的比例會如何變化呢？</p>
+<section class="reveal in" id="anova">
+<div class="sec-tag">I.07 / ANOVA</div>
+<h2 class="sec-title">變異數分析（ANOVA） <span class="sec-sub">— F 值比較的是什麼？</span></h2>
+<div class="story-bridge">卡方檢定衡量分類次數的偏差。那要比較三組或更多組的<b>平均數</b>，該怎麼做？兩兩反覆做 t 檢定，出現偽陽性的機會就多了。 <span class="next">變異數分析（ANOVA）</span>可以一次檢定所有組的母體平均數是否相同。</div>
+<p class="sec-desc">
+    ANOVA用於比較「群體間的差異」與「群體內的差異」。<br/>
+    如果差異比波動更大，則判定為「有區別」。可以通過滑桿來體驗一下。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試 — 多重比較</b>
+<ol>
+<li><b>步驟 1：</b> 點選「▶ 100 次」。每次從三個平均數相同的母體中抽樣，做三次兩兩 t 檢定。</li>
+<li><b>步驟 2：</b> 方塊表示至少一次檢定出現了偽陽性。數一數，它們佔全部試驗的百分之幾？</li>
+<li><b>步驟 3：</b> ▶ 在1000次試驗中增加更多試驗次數。將實際測得的偽陽性率與僅進行1組檢定時的5%進行比較。</li>
+</ol>
+</div>
+<!-- @panel:anova_sim -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 為什麼不能反覆進行t檢定？</h3>
+<div class="drag-hint drag-hint--tight">
+<span>首先體驗「為什麼需要ANOVA」。在沒有差異的3個組（N(0,1)×20人）中重複進行3次t檢定，偽陽性會達到什麼程度？</span>
+</div>
+<div class="controls controls--tight">
+<button class="btn" id="mcRun"><span>▶ 100次</span></button>
+<button class="btn" id="mcRun1000"><span>▶ 1000次</span></button>
+<button class="btn magenta" id="mcReset"><span>↺ 重設</span></button>
+</div>
+<canvas aria-busy="true" aria-label="多重比較模擬" class="canvas-block" height="260" id="mcSimCanvas"></canvas>
+<div class="info">
+<div><span>試驗次數</span> <strong id="mcTotal">0</strong></div>
+<div><span>偽陽性</span> <strong id="mcFP">0</strong></div>
+<div><span>偽陽性率</span> <strong id="mcRate">0.0%</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="多重比較模擬"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<p class="sim-warning">這種檢定能夠避免上述模擬中出現的「偽陽性現象」，也就是通過一次檢定就能實現這一點。</p>
+<b>實驗指南 — 體驗F值</b>
+<ol>
+<li><b>步驟 1：</b> 將群體間的差異歸零 → F值接近1。所有群體看起來像「同一個群體」。</li>
+<li><b>步驟 2：</b> 增加群體間的差異 → F值上升，p值下降。確認進入拒絕域的瞬間。</li>
+<li><b>步驟 3：</b> 群體內的離散程度增大 → 即使差異存在，F值也會降低。即「即使有差異也無法被檢測到」的情況。</li>
+<li><b>步驟 4：</b> 增加樣本數 → F值會升高。樣本越大，就能檢測到更小的差異（檢定力）。</li>
+</ol>
+</div>
+<!-- @panel:anova_main -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 群體變異數 vs 個體變異數 — 通過滑桿感受F值</h3>
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>組間差異</span>
+
+          = <span class="val" id="anovaEffectVal">1.5</span>
+</label>
+<input aria-label="組間差異" id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>組內標準差 σ</span>
+
+          = <span class="val" id="anovaWithinVal">1.5</span>
+</label>
+<input aria-label="組內標準差 σ" id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>每組樣本數 n</span>
+
+          = <span class="val" id="anovaNkVal">20</span>
+</label>
+<input aria-label="每組人數 n" id="anovaNk" max="80" min="5" step="1" type="range" value="20"/>
+</div>
+<button class="btn" id="anovaGen"><span>↻ 重新產生</span></button>
+</div>
+<canvas aria-busy="true" aria-label="變異數分析的視覺化。通過滑桿調整不同組間的差異以及組內的離散程度，觀察F值的變化。" class="canvas-block" height="320" id="anovaCanvas"></canvas>
+<div class="info">
+<div><span>F</span> <strong id="anovaF">—</strong></div>
+<div><span>群間 df</span> <strong id="anovaDfB">—</strong></div>
+<div><span>群內 df</span> <strong id="anovaDfW">—</strong></div>
+<div><span>p</span> <strong id="anovaP">—</strong></div>
+<div><span>SSB</span> <strong id="anovaSSB">—</strong></div>
+<div><span>SSW</span> <strong id="anovaSSW">—</strong></div>
+<div><span>η²</span> <strong id="anovaEta2">—</strong></div>
+<div><span>判定</span> <strong id="anovaResult">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="anovaCanvas" data-title="變異數分析（ANOVA）"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:anova_text -->
+<div class="detail-section">
+<h3>// 變異數分析表</h3>
+<div aria-label="變異數分析" class="table-scroll" role="region" tabindex="0">
+<table class="anova-tbl" id="anovaTable">
+<thead><tr>
+<th><span>因素</span></th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th>
+</tr></thead>
+<tbody>
+<tr><td><span>群間（B）</span></td><td data-cell="ssb">—</td><td data-cell="dfb">—</td><td data-cell="msb">—</td><td data-cell="f">—</td><td data-cell="p">—</td></tr>
+<tr><td><span>群內（W）</span></td><td data-cell="ssw">—</td><td data-cell="dfw">—</td><td data-cell="msw">—</td><td></td><td></td></tr>
+<tr class="total"><td><span>全體</span></td><td data-cell="sst">—</td><td data-cell="dft">—</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="detail-section">
+<h3>// F值到底是用來做什麼的？</h3>
+<p>假設想要比較三個班級的測試結果。<br/>
+「各班級的平均水平差異較大」＝教學方式可能存在差異。<br/>
+「但班級內每個人的差異也很大」＝ 也許只是偶然而已。</p>
+<p>F值就是比較這二者所得出的數字。<br/>
+<b>「各班級間的離散程度」÷「各班級內的離散程度」</b> —— 就這些。<br/>
+分子越大，就可以判斷「各群體之間存在差異」。</p>
+<p>按照公式來說就是這樣，不必一下子就記住。<br/>
+先拖曳上面的圖表，在拖曳滑桿的同時觀察效果會更好。</p>
+<div class="formula" data-tex="F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mtext>MSB</mtext><mtext>MSW</mtext></mfrac><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}</annotation></semantics></math></div>
+<p>・SS<sub>B</sub>（群體變化）= 組平均數與整體平均數的偏差程度<br/>
+・SS<sub>W</sub>（群內變化）= 各個組中資料分配得有多散亂<br/>
+・通過除以df，以「每自由度」為單位進行整理，即MS<br/>
+、<b>F ≈ 1</b> 那麼「不能說有差距」<b>F 很大</b>似乎「差距很大」</p>
+<p>達到何種程度才算具有顯著性，取決於自由度與顯著水準α。<br/>
+<a class="ln-cyan" href="/zh-hant/tables/index.html?dist=f">互動式機率分配表</a>可以確認出臨界值。</p>
+</div>
+<div class="detail-section">
+<h3>// 動手算一算 — 考試成績的例子</h3>
+<p>假設由15人分別比較了三種教學方法A、B、C。</p>
+<p>① 首先看平均數。<br/>
+　群A = 65分，群B = 72分，群C = 73分，整體平均 = 70分</p>
+<p>② 群體間變化 SS<sub>B</sub> 進行計算<br/>
+　各群體的人數 × (群體平均數 - 整體平均數)² 相加<br/>
+　= 15×(65−70)² + 15×(72−70)² + 15×(73−70)² = 15×(25+4+9) = <b>570</b></p>
+<p>③ 群內波動 SS<sub>W</sub><br/>
+　各群中資料與平均數的偏差總和 = 假設如此 <b>2520</b></p>
+<p>④ 獲得自由度<br/>
+　df<sub>B</sub> = 群體數量−1 = 3−1 = 2<br/>
+　df<sub>W</sub> = 總人數 - 群體數量 = 45 - 3 = 42</p>
+<p>⑤ 輸出MS值至F值<br/>
+　MSB = 570÷2 = 285、MSW = 2520÷42 = 60<br/>
+　<b>F = 285÷60 = 4.75</b></p>
+<p>⑥ 判定<br/>
+　F(2, 42)的臨界值（α=0.05）約為3.22。<br/>
+　4.75 &gt; 3.22 → <b>拒絕</b>（至少與其中一個群體存在差異）。<br/>
+　——不過，「屬於哪一組與哪一組」目前還不清楚（→ 需要進行多重比較）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 容易卡住的地方</h3>
+<div class="misc-item">
+<b>「ANOVA分析有顯著性 = 可以知道哪個組之間存在差異？」</b>
+<p>單憑這個結果還看不出來。變異數分析只能告訴你，至少有一組的母體平均數和其他組不同。<br/>
+要確定哪些組之間存在差異，就需要使用Tukey法或Bonferroni法等多重比較方法。</p>
+</div>
+<div class="misc-item">
+<b>「多次進行t檢定不就好了？」</b>
+<p>對比A與B、A與C、B與C的情況，每個組的資料各被使用兩次。由於三種檢定結果之間存在關聯，無法使用獨立的3次檢定公式1 - 0.95³，該公式無法用於至少一次出現「顯著」結果的機率。圖的實際值，即至少出現一次「顯著」結果的頻率。<br/>
+像這個實驗那樣，如果滿足常態性、等變異數和樣本獨立性條件，那麼就可以在5%的顯著水準下，一次性對「整個群體平均數相等」的假設進行檢定。</p>
+</div>
+<div class="misc-item">
+<b>「F值大 = 效果也大」？</b>
+<p>樣本數越大，即使差異很小，F值也會變大。<br/>
+「實際存在多大的差異」建議通過效應量（η²）來衡量。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>進行變異數分析時，會看到一些重複出現的結構。</p>
+<ul>
+<li><b>變異數分析表的結構</b> — 當SS和df並排排列時，MS和F會自動填充在它們的旁邊。上面的具體例子就是這種模板的形式。</li>
+<li><b>自由度確定方式</b> — 群體數 = k−1，群體內數量 = N−k，總數量 = N−1。這三者必然成一組出現。</li>
+<li><b>t檢定的重複次數增加的原因</b> — 關於多重比較的問題。在反覆使用同一組樣本時，需要區分各個檢定以及整個實驗的偽陽性率。</li>
+<li><b>作為前提的3個條件</b> — 正定性、等變異數性、獨立性。當這三者都具備時，上述F分配的影像就成立。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 當不重複進行3次，而是用1次F檢定時，ANOVA便自然地擴充套件了檢定的適用範圍</li>
+<li><a href="/zh-hant/topics/dists.html#dists-f">三種常用的檢定分配</a> — 以F分配作為ANOVA的核心，從其中提取出MSB/MSW的臨界值</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 多元線性迴歸的F檢定（整個模型的顯著性）與ANOVA具有相同的模型結構。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 通過ANOVA檢測到群間差異後，通過各群平均數的CI，以區間的形式來解讀「各個群之間的差異有多大」。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 在多重比較導致 α 值膨脹的情況下，可以將效應量與檢定力的整理內容合併在一段中閱讀理解</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一種和第二種錯誤以及檢定力，並非分開處理，而是可以在同一個2×2矩陣中同時解決。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>測量兩個變數的「關聯」程度 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/corr.html">M0 相關係數</a></div>
+</section>
+</main>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/chitest.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/corr.html" rel="next">下一頁 →</a>
+</nav>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a class="current" href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+</body>
+</html>

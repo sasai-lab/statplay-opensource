@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通过从样本中反复生成的300个区间，确认95%置信区间的含义。改变置信水平和样本量，观察包含真实平均值的比例以及区间宽度。" name="description"/>
+<meta content="置信区间，95%置信区间，覆盖概率，置信水平，推断统计，误解" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>置信区间的覆盖率 — 95% 到底指什么？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/ci.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/ci.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/ci.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/ci.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="置信区间的覆盖率 — 95% 到底指什么？" property="og:title"/>
+<meta content="通过从样本中反复生成的300个区间，确认95%置信区间的含义。改变置信水平和样本量，观察包含真实平均值的比例以及区间宽度。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/ci.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 置信区间" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="置信区间的覆盖率 — 95% 到底指什么？" name="twitter:title"/>
+<meta content="通过从样本中反复生成的300个区间，确认95%置信区间的含义。改变置信水平和样本量，观察包含真实平均值的比例以及区间宽度。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 置信区间的覆盖率" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "置信区间的覆盖率 — 95% 到底指什么？",
+      "description": "通过从样本中反复生成的300个区间，确认95%置信区间的含义。改变置信水平和样本量，观察包含真实平均值的比例以及区间宽度。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "置信区间",
+        "覆盖概率",
+        "95%的正确解读"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/ci.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "置信区间"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/ci.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/ci.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a aria-current="page" href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/ci.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/ci.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/ci.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">置信区间的覆盖率 — 95% 到底指什么？</a></h1>
+<p class="topic-lead">95% 描述的是反复抽样时的长期覆盖率。生成 300 个区间，看看有多少个碰到了总体均值。</p>
+<section class="reveal in" id="ci">
+<div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
+<h2 class="sec-title">置信区间 <span class="sec-sub">— 95% 到底指什么？</span></h2>
+<div class="story-bridge">从均值为 0 的正态总体中独立抽样。根据大数定律，抽得越多，样本均值越接近 0。可要是手头只有 30 个数，能把总体均值估计到多窄的范围？试着以样本均值为中心，构造一个<span class="next">置信区间</span>看看。</div>
+<p class="sec-desc">
+<b>95% 置信区间</b>里的 95%，是个<b>很容易被误解</b>的数字。<br/>
+    “总体均值有 95% 的概率落在这个区间里。” <b>这句话错在哪儿？</b>一旦区间算出来，它要么包含总体均值，要么不包含。95% 说的是同样的抽样和计算过程重复很多次，长期来看约有 95% 的区间能覆盖总体均值。<br/>
+    动手生成 300 个区间。粉色的线就是没能覆盖总体均值的区间。每次重做，它们的比例会 <b>在 5% 上下波动</b>。不妨多试几次。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>竖虚线标出总体均值。生成几个区间，看看哪些线段碰到了它。</li>
+<li>点击“逐个查看未覆盖的区间”。区间端点离总体均值还差多少？</li>
+<li>生成 300 个区间，查看覆盖率。再改变置信水平或样本量，看看结果有什么变化。</li>
+</ol>
+</div>
+<!-- @panel:ci_main -->
+<div class="panel lesson-panel ci-panel">
+<div class="controls">
+<div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
+<input aria-label="样本量 n" id="ciN" max="200" min="5" step="1" type="range" value="30"/>
+</div>
+<div class="ctrl"><label><span>置信水平</span> = <span class="val" id="ciLvlVal">95%</span></label>
+<input aria-label="置信水平" id="ciLvl" max="99" min="80" step="1" type="range" value="95"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-describedby="ciResult" aria-label="显示样本均值、区间两端和总体均值位置的置信区间图" aria-valuemax="1" aria-valuemin="1" aria-valuenow="1" height="240" id="ciCanvas" role="slider" tabindex="0"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="ciOne" type="button"><span>生成一个区间</span></button>
+<button class="btn" id="ciRun"><span>▶ 生成 300 个区间</span></button>
+<button class="btn" id="ciCompare" type="button"><span>同一批样本，80% → 95%</span></button>
+<button class="btn" disabled="" id="ciMiss" type="button"><span>逐个查看未覆盖的区间</span></button>
+<button class="btn magenta" id="ciReset"><span>↺ 重置</span></button>
+</div>
+<p class="lesson-result" id="ciResult" role="status"></p>
+<div class="info">
+<div><span>区间总数</span><strong id="ciMade">0</strong></div>
+<div><span>覆盖率</span><strong id="ciCov">—</strong></div>
+<div><span>理论覆盖率</span><strong id="ciExp">95%</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="ciCanvas" data-title="置信区间"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:ci_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>±</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}</annotation></semantics></math></div>
+<p><b>各部件的作用</b><br/>
+・x̄（样本均值）：区间的中心值。即“本次调查结果中最可信的数值”。<br/>
+・z<sub>α/2</sub>：与置信水平相关的“宽度倍率”。95%时为1.96，99%时为2.576<br/>
+・σ/√n（标准误）：估计值的波动幅度。σ越大，波动越明显；n越大，波动则越小。</p>
+<p><b>置信区间是怎样构造的？</b><br/>
+· 以样本均值为中心，向左右各延伸“临界值 × 标准误”的距离。<br/>
+· 其余条件不变时，样本量 n 增加到 4 倍，√n 就增大到 2 倍，区间宽度减半。<br/>
+· 提高置信水平，临界值 z<sub>α/2</sub> 也会增大。区间更宽，长期覆盖率也更高。</p>
+<p><b>如果不知道 σ 呢？</b><br/>
+上面的公式假设知道总体标准差 σ。可现实中通常只知道样本标准差 s。对于来自正态总体的独立样本，可用 s 代替 σ，再用 <b>t 分布</b>的临界值代替 z。样本量越大，t 分布越接近标准正态分布，两个临界值的差距也越小。详情可在<a class="ln-cyan" href="/zh/topics/dists.html#dists-t">t 分布一节</a>查看。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“总体均值有 95% 的概率落在这个已算出的区间里。”</b>
+<p>总体均值 μ 是固定的。算出的区间要么包含 μ，要么不包含。95% 描述的是反复抽样并用同一方法构造区间时的长期覆盖率。</p>
+</div>
+<div class="misc-item">
+<b>❌“区间越窄就越准确。”</b>
+<p>窄区间看起来更精确，却未必包含真值。降低置信水平就能让区间变窄，代价是漏掉真值的机会也变大了。</p>
+</div>
+<div class="misc-item">
+<b>❌“只有均值才有置信区间。”</b>
+<p>总体比例、方差、回归系数和两个均值之差都可以构造置信区间。很多常见区间采用“估计值 ± 临界值 × 标准误”的形式，也有不对称的区间。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>留意下面几个反复出现的关系。</p>
+<ul>
+<li><b>中心 ± 临界值 × 标准误</b>：x̄=50，σ=10，n=25 时，95% 置信区间为 50 ± 1.96×(10/5) = [46.08, 53.92]。</li>
+<li><b>宽度与样本量</b>：其他条件不变，宽度与 √n 成反比。要让宽度减半，样本量就得增加到 4 倍。</li>
+<li><b>置信区间与检验的关系</b>：如果 95% 置信区间为 [2.1, 4.3]，μ₀=2 不在区间内，那么相应的双侧检验在 α=0.05 时会拒绝该原假设。</li>
+<li><b>置信水平与倍率对应关系</b>：将置信水平从95%提升至99%，倍数也会从1.96扩大至2.576，这一变化会直接体现在幅度上。</li>
+</ul>
+<p class="pattern-companion pattern-companion--mt">z = 1.96或2.576的依据是<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=norm&amp;mode=twosided">交互式概率分布表</a>可以通过两侧模式来确认</p>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/test.html">假设检验</a> — CI与检验用不同的图像呈现相同的判断结果，当μ₀从CI中逸出时，以及以α=0.05进行拒绝时，这两个时刻会重合。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 当 σ 未知，用 t 临界值代替 z 临界值。样本量越小，t 分布的尾部越厚，相同置信水平下所需的倍数也越大。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 中心极限定理提供了作为CI依据“平均值趋于正常”的情况，并确保了SE = σ/√n的波动范围。</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — “中心值 ± 倍数 × SE”这三层结构，在比率的CI和检验中同样适用。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 从标准正态表中提取“中心 ± 1.96 × SE”的倍率，以此确定置信区间的宽度。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 利用样本均值进行估计的理由，可以通过大数定律的实验来验证。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 置信水平为95%时，与“排除概率为5%”的置信区间处于同一概率空间内，通过单一的α和CI即可解读该专栏</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> ——产生1.96倍CI比例的z刻度，被作为“统一单位的翻译工具”的专栏</li>
+<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 可以通过实际数据感受出回归预测区间与置信区间之间的差异，正是CI的双重结构在实际工作中发挥着作用</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 在专栏中，将“中心 ± 1.96 × SE”中的SE与标准差区分开，可以确认置信区间的范围来自SE这一领域。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一种和第二种错误以及检验功效，并非分开处理，而是可以在同一个2×2矩阵中同时解决。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>从区间到判断 <span class="story-arrow">▸</span> <a href="/zh/topics/test.html">I4 假设检验</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/ci.html">置信区间</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a class="current" href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/lln.html" rel="prev">← 向前</a>
+<a href="/zh/topics/test.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

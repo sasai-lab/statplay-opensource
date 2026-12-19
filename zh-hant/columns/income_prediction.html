@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="僅通過年齡、性別和都道府縣這3個資訊，能否對您的年收入進行預測呢？基於工資結構基本統計調查的公開資料，您可以直觀體驗出可進行的「預測範圍」。" name="description"/>
+<meta content="年收入預測，統計年收入，工資統計，信賴區間，預測區間，多元線性迴歸" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>年收入預測 — 統計學能猜多準？ </title>
+<link href="https://statplay.sasailab.com/zh-hant/columns/income_prediction.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/columns/income_prediction.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/columns/income_prediction.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/columns/income_prediction.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="年收入預測 — 統計學能猜多準？" property="og:title"/>
+<meta content="僅通過年齡、性別和都道府縣這3個資訊，能預測到多少收入水平呢？體驗具有可互動性的、能夠獲取統計資料的「預測範圍」。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/columns/income_prediction.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay——年收入預測" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="年收入預測 — 統計學能猜多準？" name="twitter:title"/>
+<meta content="僅通過年齡、性別和都道府縣這3個資訊，能預測到多少收入水平呢？體驗具有可互動性的、能夠獲取統計資料的「預測範圍」。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<style>
+body.column-page section { padding-top: 0; }
+body.column-page .col-breadcrumb {
+  max-width: 800px; margin: 48px auto 4px; padding: 0 24px;
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+body.column-page .col-breadcrumb a { color: var(--cyan); text-decoration: none; }
+body.column-page .col-breadcrumb a:hover { text-decoration: underline; }
+body.column-page .col-breadcrumb .sep { margin: 0 8px; opacity: .5; }
+body.column-page main { padding-top: 4px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* ── Cinematic hero ── */
+.hero-cinema {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; z-index: 2;
+}
+#heroCanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  max-width: 720px; padding: 0 24px;
+  text-shadow: 0 0 30px var(--bg), 0 0 60px var(--bg);
+}
+body.theme-light .hero-content {
+  text-shadow: 0 0 30px rgba(240,243,250,.9), 0 0 60px rgba(240,243,250,.8);
+}
+.hero-content h1 {
+  font-family: 'Courier New', monospace; font-size: clamp(24px, 5vw, 38px);
+  line-height: 1.4; color: var(--text); margin-bottom: 20px;
+  opacity: 0; transform: translateY(20px);
+}
+.hero-content h1.hero-in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.hero-content h1 em {
+  font-style: normal; color: var(--yellow);
+  text-shadow: 0 0 24px rgba(255,230,0,.5);
+}
+.hero-content .hook-sub {
+  color: var(--dim); font-size: 15px; line-height: 1.7;
+  opacity: 0;
+}
+.hero-content .hook-sub.hero-in {
+  opacity: 1; transition: opacity .8s ease .6s;
+}
+.hero-content .hook-sub strong { color: var(--magenta); }
+.hero-impact {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(36px, 10vw, 72px); font-weight: 900;
+  color: var(--yellow); letter-spacing: -2px;
+  text-shadow: 0 0 40px rgba(255,230,0,.6), 0 0 80px rgba(255,230,0,.3);
+  opacity: 0; transform: scale(2);
+  margin-bottom: 20px;
+}
+.hero-impact.hero-in {
+  opacity: 1; transform: scale(1);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.17,.67,.3,1.3);
+}
+body.theme-light .hero-impact {
+  text-shadow: 0 0 20px rgba(180,140,0,.3);
+}
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-family: 'Courier New', monospace; font-size: 12px; color: var(--dim);
+  opacity: 0; animation: heroFadeIn 1s ease 3.5s forwards;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer; z-index: 3; border: none; background: none;
+  padding: 8px 16px; transition: color .2s;
+}
+.hero-scroll:hover { color: var(--cyan); }
+.hero-scroll:hover .chevron { border-color: var(--cyan); }
+.hero-scroll .chevron {
+  width: 20px; height: 20px; border-right: 2px solid var(--cyan);
+  border-bottom: 2px solid var(--cyan);
+  transform: rotate(45deg); animation: heroChevron 1.5s ease-in-out infinite;
+}
+@keyframes heroChevron {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: .5; }
+  50% { transform: rotate(45deg) translateY(6px); opacity: 1; }
+}
+@keyframes heroFadeIn { to { opacity: 1; } }
+
+/* Section styling */
+.col-section {
+  margin-bottom: 48px; position: relative; z-index: 2;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.col-section.visible { opacity: 1; transform: translateY(0); }
+.col-section h2 {
+  font-family: 'Courier New', monospace; font-size: 18px;
+  color: var(--cyan); margin-bottom: 16px; letter-spacing: 1px;
+}
+.col-section p, .col-section li {
+  color: var(--text); font-size: 15px; line-height: 1.85; margin-bottom: 12px;
+}
+.col-section blockquote {
+  border-left: 3px solid var(--cyan); padding: 12px 16px; margin: 16px 0;
+  background: rgba(0,243,255,.03); color: var(--text); font-size: 15px; line-height: 1.85;
+}
+
+/* Section divider */
+.col-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 56px 0 48px; position: relative; z-index: 2;
+}
+.col-divider::before, .col-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,243,255,.2), transparent);
+}
+.col-divider .divider-num {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--cyan);
+  letter-spacing: 2px; white-space: nowrap; opacity: .6;
+}
+
+/* Takeaway */
+.takeaway {
+  position: relative; z-index: 2;
+  border: 1px solid rgba(255,230,0,.2);
+  background: rgba(255,230,0,.03);
+  padding: 24px 28px; margin: 48px 0 32px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.takeaway.visible { opacity: 1; transform: translateY(0); }
+.takeaway h3 {
+  font-family: 'Courier New', monospace; font-size: 14px;
+  color: var(--yellow); margin-bottom: 12px; letter-spacing: 1px;
+}
+.takeaway ul { list-style: none; padding: 0; }
+.takeaway li {
+  color: var(--text); font-size: 14px; line-height: 1.8;
+  padding-left: 16px; position: relative; margin-bottom: 6px;
+}
+.takeaway li::before { content: '▸'; position: absolute; left: 0; color: var(--yellow); }
+
+/* Simulator */
+#incomeCanvas { width: 100%; height: 420px; display: block; }
+.sim-result {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin: 16px 0; padding: 16px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  font-family: 'Courier New', monospace;
+}
+.sim-result .sim-item { text-align: center; }
+.sim-result .sim-label { font-size: 11px; color: var(--dim); display: block; margin-bottom: 4px; }
+.sim-result .sim-val { font-size: 22px; font-weight: bold; color: var(--cyan); }
+.sim-result .sim-val.mean-val { color: var(--yellow); font-size: 28px; }
+
+.sim-interact {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px;
+  margin-top: 20px; align-items: start;
+}
+.sim-panel-label {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--dim);
+  letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;
+}
+.sim-ctrl { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sim-ctrl label {
+  font-family: 'Courier New', monospace; font-size: 13px; color: var(--dim);
+  min-width: 100px;
+}
+.sim-ctrl input[type="range"] { flex: 1; min-width: 80px; }
+.sim-ctrl .val {
+  font-family: 'Courier New', monospace; font-size: 14px;
+  color: var(--yellow); min-width: 36px; text-align: right;
+}
+.sim-ctrl select {
+  flex: 1; min-width: 120px; padding: 6px 10px;
+  background: #0a0e1a; border: 1px solid rgba(0,243,255,.25);
+  color: #d8f7ff; font-family: 'Courier New', monospace; font-size: 13px;
+  cursor: pointer;
+}
+.sim-ctrl select option {
+  background: #0a0e1a; color: #d8f7ff;
+}
+body.theme-light .sim-ctrl select {
+  background: #f5f7fa; border-color: rgba(0,100,130,.25); color: #1a1a2e;
+}
+body.theme-light .sim-ctrl select option {
+  background: #f5f7fa; color: #1a1a2e;
+}
+
+/* Coefficient table */
+.coeff-table-wrap {
+  overflow-x: auto; margin: 16px 0;
+}
+.coeff-table {
+  width: 100%; border-collapse: collapse;
+  font-family: 'Courier New', monospace; font-size: 13px;
+}
+.coeff-table th {
+  text-align: left; padding: 6px 10px; font-size: 11px; color: var(--dim);
+  border-bottom: 1px solid rgba(0,243,255,.2); letter-spacing: 1px;
+}
+.coeff-table td {
+  padding: 5px 10px; border-bottom: 1px solid rgba(0,243,255,.06); color: var(--text);
+}
+.coeff-table td:last-child {
+  color: var(--cyan); font-weight: bold; text-align: right;
+}
+.coeff-table tr:hover { background: rgba(0,243,255,.04); }
+
+/* Formula box */
+.regression-formula {
+  text-align: center; font-family: 'Courier New', monospace;
+  font-size: clamp(13px, 2.5vw, 16px); color: var(--yellow); padding: 20px;
+  border: 1px dashed rgba(255,230,0,.2); margin: 16px 0 24px;
+  background: rgba(255,230,0,.03); line-height: 1.8;
+}
+
+/* Gender buttons */
+.gender-group {
+  display: flex; gap: 8px; flex: 1;
+}
+.gender-btn {
+  padding: 6px 20px; border: 1px solid rgba(0,243,255,.3); background: transparent;
+  color: var(--cyan); font-family: 'Courier New', monospace; font-size: 13px;
+  cursor: pointer; transition: .2s;
+}
+.gender-btn:hover { background: rgba(0,243,255,.08); }
+.gender-btn.active {
+  background: rgba(0,243,255,.15); border-color: var(--cyan);
+  color: var(--text); font-weight: bold;
+}
+body.theme-light .gender-btn.active {
+  background: rgba(0,100,130,.12);
+}
+
+/* Graph share bar */
+.graph-share-bar {
+  display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(0,243,255,.08);
+}
+.graph-share-bar .share-btn,
+.share-row .share-btn {
+  padding: 6px 14px; border: 1px solid rgba(0,243,255,.25);
+  background: transparent; color: var(--cyan);
+  font-family: 'Courier New', monospace; font-size: 12px;
+  cursor: pointer; transition: .2s; white-space: nowrap;
+}
+.graph-share-bar .share-btn:hover,
+.share-row .share-btn:hover {
+  background: rgba(0,243,255,.08); border-color: rgba(0,243,255,.5);
+}
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid rgba(0,243,255,.1); }
+.faq-q {
+  display: flex; align-items: center; width: 100%;
+  padding: 16px 0; background: none; border: none;
+  color: var(--text); font-size: 15px; font-weight: bold;
+  font-family: inherit; cursor: pointer; text-align: left;
+  gap: 12px; transition: color .2s;
+}
+.faq-q::before {
+  content: '+'; flex-shrink: 0;
+  width: 24px; height: 24px; display: flex;
+  align-items: center; justify-content: center;
+  border: 1px solid rgba(0,243,255,.3);
+  font-family: 'Courier New', monospace; font-size: 16px;
+  color: var(--cyan); transition: .3s;
+}
+.faq-item.open .faq-q::before { content: '-'; background: rgba(0,243,255,.1); transform: rotate(180deg); }
+.faq-q:hover { color: var(--cyan); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+  padding: 0 0 0 36px;
+}
+.faq-item.open .faq-a { max-height: 500px; padding: 0 0 16px 36px; }
+.faq-a p { color: var(--dim); font-size: 14px; line-height: 1.8; margin-bottom: 8px; }
+.faq-a p:last-child { margin-bottom: 0; }
+
+/* CTA */
+.col-cta { border-top: none; margin-top: 0; padding-top: 0; padding-bottom: 16px; }
+.cta-headline {
+  font-family: 'Courier New', monospace; font-size: 18px;
+  color: var(--text); margin-bottom: 8px;
+}
+.cta-sub { color: var(--dim); font-size: 14px; margin-bottom: 0; }
+.col-cta .cta-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+.col-cta .cta-links a {
+  padding: 10px 20px; border: 1px solid rgba(0,243,255,.3);
+  color: var(--cyan); text-decoration: none;
+  font-family: 'Courier New', monospace; font-size: 13px; transition: .2s;
+}
+.col-cta .cta-links a:hover { background: rgba(0,243,255,.08); }
+.share-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Progress bar */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  width: 0%; transition: width .1s linear;
+  box-shadow: 0 0 8px var(--cyan);
+}
+body.theme-light .progress-bar { box-shadow: none; }
+
+/* Article meta */
+.article-meta {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  margin-top: 20px;
+  font-family: 'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+.article-meta span::before {
+  content: ''; display: inline-block;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--cyan); margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Data source box */
+.data-source {
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  padding: 16px 20px; margin: 20px 0; font-size: 13px; line-height: 1.8;
+  color: var(--dim);
+}
+.data-source a { color: var(--cyan); text-decoration: none; }
+.data-source a:hover { text-decoration: underline; }
+
+/* Light theme */
+body.theme-light .hero-content h1 em { text-shadow: none; }
+body.theme-light .hero-impact { text-shadow: 0 0 20px rgba(180,140,0,.3); }
+body.theme-light .takeaway { border-color: rgba(140,100,0,.2); background: rgba(255,230,0,.05); }
+body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "年收入預測 — 統計學能猜多準？",
+      "description": "僅通過年齡、性別和都道府縣這3個資訊，能否對您的年收入進行預測呢？基於工資結構基本統計調查的公開資料，您可以直觀體驗出可進行的「預測範圍」。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/columns/income_prediction.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "專欄",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "年收入預測"
+        }
+      ]
+    }
+  ]
+}</script>
+<script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.sasailab.com/zh/columns/income_prediction.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/columns/income_prediction.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<div class="progress-bar" id="progressBar"></div>
+<nav aria-label="StatPlay 導覽" class="site-nav column-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a aria-current="page" href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/income_prediction.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/income_prediction.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><a data-site-lang="zh" href="/zh/columns/income_prediction.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<!-- ═══ 1. CINEMATIC HERO ═══ -->
+<div class="hero-cinema" id="heroCinema">
+<canvas aria-hidden="true" id="heroCanvas"></canvas>
+<div class="hero-content">
+<div class="hero-impact" id="heroImpact"> StatPlay</div>
+<h1 id="heroTitle">年齡、性別、居住地。<br/>只用這三項，<br/><em>能把年收入縮小到什麼範圍？</em></h1>
+<p class="hook-sub" id="heroSub">
+    統計並非「直接預測」的工具。<br/>
+<strong>誠實地展現不確定性</strong>這就是統計的誠實性。
+  </p>
+<div class="article-meta" id="heroMeta" style="opacity:0">
+<span>5分鐘就能讀完</span>
+<span>互動式解析</span>
+<span>Sasai Lab</span>
+</div>
+</div>
+<button aria-label="對內容進行滾動瀏覽" class="hero-scroll" id="heroScroll" type="button">
+<span>向下滾動</span>
+<div class="chevron"></div>
+</button>
+</div>
+<div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">年收入與統計學</span></div>
+<main>
+<aside class="col-precede">
+<span class="precede-label">// 先查看框架，再閱讀？</span>
+<a class="col-link-strong" data-target="topic" href="/zh-hant/topics/mreg.html">嘗試用3個變數進行多元線性迴歸分析</a>
+<span class="precede-note">— 先以主題部分來介紹預測的框架，這樣就能更直觀地理解本文中的信賴區間與預測區間之間的區別。</span>
+</aside>
+<!-- ═══ INTRO ═══ -->
+<div class="col-section">
+<p>
+    當被問到如何根據統計資料估算年收入時，可能會覺得像占卜一樣。<br/>
+    不過，僅憑藉年齡、性別和居住地區這三項資訊，就能做出相當準確的判斷。
+  </p>
+<p>
+    「按範圍標註」而不是「精準定位」，這才是統計的誠實做法。
+  </p>
+<p>請實際操作一下吧。</p>
+</div>
+<div class="col-divider"><span class="divider-num">01</span></div>
+<!-- ═══ PREDICTOR ═══ -->
+<div class="col-section" id="predictor">
+<h2>// 年收入預測模擬器</h2>
+<p>請選擇您的屬性。圖表與數值會即時聯動。</p>
+<div class="sim-interact">
+<div class="sim-sliders">
+<div class="sim-ctrl">
+<label for="incomeAge">年齡</label>
+<input id="incomeAge" max="65" min="22" step="1" type="range" value="35"/>
+<span class="val" id="incomeAgeVal">35</span><span style="color:var(--dim);font-size:12px">歲</span>
+</div>
+<div class="sim-ctrl">
+<label>性別</label>
+<div class="gender-group">
+<button class="gender-btn active" data-gender="male" type="button">男性</button>
+<button class="gender-btn" data-gender="female" type="button">女性</button>
+</div>
+</div>
+<div class="sim-ctrl">
+<label for="incomePref">都道府縣</label>
+<select aria-label="選擇都道府縣" id="incomePref">
+<option value="東京都">東京都</option>
+<option value="神奈川県">神奈川縣</option>
+<option value="大阪府">大阪府</option>
+<option value="愛知県">愛知縣</option>
+<option value="千葉県">千葉縣</option>
+<option value="埼玉県">埼玉縣</option>
+<option value="京都府">京都府</option>
+<option value="兵庫県">兵庫縣</option>
+<option value="北海道">北海道</option>
+<option value="福岡県">福岡縣</option>
+<option value="茨城県">茨城縣</option>
+<option value="静岡県">靜岡縣</option>
+<option value="広島県">廣島縣</option>
+<option value="宮城県">宮城縣</option>
+<option value="新潟県">新潟縣</option>
+<option value="長野県">長野縣</option>
+<option value="岐阜県">岐阜縣</option>
+<option value="栃木県">栃木縣</option>
+<option value="群馬県">群馬縣</option>
+<option value="三重県">三重縣</option>
+<option value="滋賀県">滋賀縣</option>
+<option value="奈良県">奈良縣</option>
+<option value="富山県">富山縣</option>
+<option value="石川県">石川縣</option>
+<option value="福井県">福井縣</option>
+<option value="山梨県">山梨縣</option>
+<option value="和歌山県">和歌山縣</option>
+<option value="岡山県">岡山縣</option>
+<option value="山口県">山口縣</option>
+<option value="香川県">香川縣</option>
+<option value="徳島県">德島縣</option>
+<option value="愛媛県">愛媛縣</option>
+<option value="福島県">福島縣</option>
+<option value="山形県">山形縣</option>
+<option value="岩手県">岩手縣</option>
+<option value="大分県">大分縣</option>
+<option value="佐賀県">佐賀縣</option>
+<option value="熊本県">熊本縣</option>
+<option value="長崎県">長崎縣</option>
+<option value="鹿児島県">鹿兒島縣</option>
+<option value="島根県">島根縣</option>
+<option value="鳥取県">鳥取縣</option>
+<option value="高知県">高知縣</option>
+<option value="秋田県">秋田縣</option>
+<option value="宮崎県">宮崎縣</option>
+<option value="青森県">青森縣</option>
+<option value="沖縄県">沖繩縣</option>
+</select>
+</div>
+<div class="sim-ctrl">
+<label for="incomeEdu">學歷</label>
+<select aria-label="選擇學歷" id="incomeEdu">
+<option value="university">本科畢業（基準）</option>
+<option value="graduate">研究生畢業（+80 萬日圓）</option>
+<option value="vocational">專科或短期大學畢業（−40 萬日圓）</option>
+<option value="high_school">高中畢業（−80 萬日圓）</option>
+</select>
+</div>
+<div class="sim-ctrl">
+<label for="incomeComp">企業規模</label>
+<select aria-label="選擇企業規模" id="incomeComp">
+<option value="large">大型企業 100〜999人（標準）</option>
+<option value="enterprise">規模在1000人以上（+60萬）</option>
+<option value="medium">中型企業 30〜99人（-20萬）</option>
+<option value="small">小型企業 10〜29人（-60萬）</option>
+</select>
+</div>
+</div>
+</div>
+<canvas aria-label="年收入預測模擬器：通過拖曳操作調整年齡，以常態分配的形式顯示預測區間和信賴區間" height="420" id="incomeCanvas"></canvas>
+<div class="sim-result">
+<div class="sim-item">
+<span class="sim-label">預測年收入（平均）</span>
+<span class="sim-val mean-val" id="incomeMean">—</span><span style="color:var(--dim);font-size:14px">萬日圓</span>
+</div>
+<div class="sim-item">
+<span class="sim-label"><span style="display:inline-block;width:10px;height:10px;background:var(--cyan);border-radius:2px;margin-right:4px;vertical-align:middle"></span>95%預測區間</span>
+<span class="sim-val" id="incomeRange">—</span>
+</div>
+<div class="sim-item">
+<span class="sim-label"><span style="display:inline-block;width:10px;height:10px;background:var(--yellow);border-radius:2px;margin-right:4px;vertical-align:middle"></span>95%信賴區間</span>
+<span class="sim-val" id="incomeConfRange">—</span>
+</div>
+</div>
+<div class="interval-note" style="margin:10px 0 14px;padding:12px 16px;font-size:13px;line-height:1.7;color:var(--dim);border-left:3px solid rgba(0,243,255,.3);background:rgba(0,243,255,.03)">
+<b style="color:var(--cyan)">預測區間</b>（寬泛區間）：當選擇到1位屬於同一屬性的物件時，其年收入落在該範圍內的機率為95%。<br/>
+<b style="color:var(--yellow)">信賴區間</b>（狹窄區間）：屬於同一屬性的所有人「真實平均收入」處於該範圍內的機率為95%。<br/>
+<span style="font-size:12px">雖然估算100人的平均數相對簡單，但預測出下一個人的分數卻很困難。由於個人之間存在離散程度，預測區間總是比信賴區間更寬。<a href="/zh-hant/topics/ci.html">改變信賴區間本身</a>）。</span>
+</div>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="incomeCanvas" data-title="年收入預測模擬器">💾 儲存圖片</button>
+<button class="share-btn" data-kind="url" data-share="incomeCanvas" data-title="年收入預測模擬器">🔗 複製連結</button>
+<button class="share-btn" data-kind="x" data-share="incomeCanvas" data-title="年收入預測模擬器">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="incomeCanvas" data-title="年收入預測模擬器">📤 分享</button>
+</div>
+</div>
+<div class="col-divider"><span class="divider-num">02</span></div>
+<!-- ═══ HOW IT WORKS ═══ -->
+<div class="col-section">
+<h2>// 是如何進行預測的</h2>
+<p>
+<a href="/zh-hant/topics/mreg.html" style="color:var(--cyan)">多元線性迴歸</a>使用的是這種統計方法。這是一種從多個解釋變數（年齡、性別、省份、學歷、企業規模）來預測一個目標變數（年收入）的模型。
+  </p>
+<div class="regression-formula">
+  ŷ = f（年齡） + β<sub>性別</sub> + β<sub>都道府縣</sub> + β<sub>學歷</sub> + β<sub>企業規模</sub>
+</div>
+<p>
+    這是一個簡單的線性模型，只需將各個變數的「效應」相加即可。<br/>
+    以下是該模擬器所使用的參數列表。
+  </p>
+<h3 style="color:var(--cyan);font-size:15px;margin:24px 0 8px">不同年齡的基準年收入（萬日圓）</h3>
+<div class="coeff-table-wrap">
+<table class="coeff-table">
+<tr><th>年齡</th><th>22</th><th>25</th><th>30</th><th>35</th><th>40</th><th>45</th><th>50</th><th>55</th><th>60</th><th>65</th></tr>
+<tr><td>年收入</td><td>280</td><td>340</td><td>420</td><td>480</td><td>540</td><td>590</td><td>620</td><td>640</td><td>580</td><td>480</td></tr>
+</table>
+</div>
+<p style="font-size:12px;color:var(--dim)">中間年齡通過線性插值計算得出。</p>
+<h3 style="color:var(--cyan);font-size:15px;margin:24px 0 8px">性別效應（萬日圓）</h3>
+<div class="coeff-table-wrap">
+<table class="coeff-table">
+<tr><th>性別</th><th>效果</th></tr>
+<tr><td>男性（標準）</td><td>±0</td></tr>
+<tr><td>女性</td><td>−120</td></tr>
+</table>
+</div>
+<h3 style="color:var(--cyan);font-size:15px;margin:24px 0 8px">學歷效應（萬日圓）</h3>
+<div class="coeff-table-wrap">
+<table class="coeff-table">
+<tr><th>學歷</th><th>效果</th></tr>
+<tr><td>研究生院卒</td><td>+80</td></tr>
+<tr><td>本科畢業（基準）</td><td>±0</td></tr>
+<tr><td>專業/大專畢業</td><td>−40</td></tr>
+<tr><td>高中畢業</td><td>−80</td></tr>
+</table>
+</div>
+<h3 style="color:var(--cyan);font-size:15px;margin:24px 0 8px">企業規模效應（萬日圓）</h3>
+<div class="coeff-table-wrap">
+<table class="coeff-table">
+<tr><th>企業規模</th><th>效果</th></tr>
+<tr><td>大手（1000人以上）</td><td>+60</td></tr>
+<tr><td>大企業（100〜999人・標準）</td><td>±0</td></tr>
+<tr><td>中型企業（30〜99人）</td><td>−20</td></tr>
+<tr><td>小型企業（10〜29人）</td><td>−60</td></tr>
+</table>
+</div>
+<h3 style="color:var(--cyan);font-size:15px;margin:24px 0 8px">都道府縣效應（萬日圓・摘要）</h3>
+<div class="coeff-table-wrap">
+<table class="coeff-table">
+<tr><th>都道府縣</th><th>效果</th><th>都道府縣</th><th>效果</th><th>都道府縣</th><th>效果</th></tr>
+<tr><td>東京都</td><td>+130</td><td>神奈川縣</td><td>+80</td><td>大阪府</td><td>+50</td></tr>
+<tr><td>愛知縣</td><td>+40</td><td>千葉縣</td><td>+30</td><td>福岡縣</td><td>+5</td></tr>
+<tr><td>北海道</td><td>−30</td><td>宮崎縣</td><td>−60</td><td>青森縣</td><td>−70</td></tr>
+<tr><td>沖繩縣</td><td>−80</td><td colspan="4" style="font-size:12px;color:var(--dim)">…覆蓋全47個都道府縣</td></tr>
+</table>
+</div>
+<p>
+    想要更詳細瞭解多元線性迴歸的分析機制的人，請閱讀。
+    <a href="/zh-hant/topics/mreg.html" style="color:var(--cyan)">多元線性迴歸主題頁面</a>這樣就能以互動的方式學習。
+  </p>
+<div class="data-source">
+    本專欄以日本厚生勞動省《2023 年（令和 5 年）工資結構基本統計調查》為基礎。<br/>
+    來源： <a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2023/" rel="noopener" target="_blank">https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2023/ ↗</a><br/><br/>
+    從公開資料中提取出的代表值被設定為固定值，並非即時從 API 中獲取。資料的準確性以調查時的狀態為準。
+  </div>
+</div>
+<div class="col-divider"><span class="divider-num">03</span></div>
+<!-- ═══ AVERAGE vs INDIVIDUAL ═══ -->
+<div class="col-section">
+<h2>// 「平均」和「你個人」是不同的</h2>
+<p>
+    再看看剛才的預測結果。
+  </p>
+<p>
+    「與您屬於同一屬性的人的年收入，平均為○○萬日圓」<br/>
+    「95%的人處於△△萬日圓 ~ □□萬日圓之間」
+  </p>
+<p>
+    這裡重要的是，這個範圍指的是「同一屬性人群中的分配」。
+  </p>
+<p>
+    僅憑統計資料無法知道你個人位於其中的哪個位置。<br/>
+    職位、工作年限、運氣、努力——<br/>
+    因為有很多未被納入模型的要素。
+  </p>
+<p>因此，統計結果可以說明如下。</p>
+<blockquote>
+    如果收集到100個與你有相同屬性的人，<br/>
+    其中95人位於△△萬日圓到□□萬日圓這個範圍內。
+  </blockquote>
+<p>
+    並不是用點刺法來操作的。<br/>
+    不過，你不覺得這比占卜更真誠嗎？
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">04</span></div>
+<!-- ═══ CONFIDENCE vs PREDICTION ═══ -->
+<div class="col-section">
+<h2>// 信賴區間與預測區間的區別</h2>
+<p>
+    圖表<b style="color:var(--cyan)">較寬的色帶</b>和<b style="color:var(--yellow)">較窄的色帶</b>這是不同的「問題」在尋求的答案。
+  </p>
+<p>
+<b style="color:var(--cyan)">預測區間</b>回答的問題：<br/>
+    「隨機選出一名屬於同一屬性的人，那個人的年收入大概在什麼範圍呢？」
+  </p>
+<p>
+<b style="color:var(--yellow)">信賴區間</b>回答的問題：<br/>
+    「當把所有屬於同一屬性的人聚集起來時，這些人的平均年收入實際上是多少？」
+  </p>
+<p>
+    請試著想像一下。<br/>
+    假設有1萬人擁有與您相同的屬性。
+  </p>
+<blockquote>
+    1萬人<b>平均年收入</b>進行估計 → 大概在580萬日圓到620萬日圓之間（信賴區間）<b style="color:var(--yellow)">狹窄的</b>）<br/>
+    1萬人中的<b>指向一個人</b>預測收入 → 404萬日圓至796萬日圓（預測區間）<b style="color:var(--cyan)">一直很寬敞</b>）
+  </blockquote>
+<p>
+    平均數會隨著資料量的增加而更加穩定，但由於每個人不同，離散程度則較大。<br/>
+    因此，「預測單個數值的幅度」總是比「估算平均數所需的幅度」更寬。
+  </p>
+<p>
+    不少解釋會混淆兩者，聲稱「有95%的可靠性」。<br/>
+    如果能清晰地區分這些，對資料的解讀能力也會提升一個檔次。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">05</span></div>
+<!-- ═══ OPEN SOURCE ═══ -->
+<div class="col-section">
+<h2>// 公開計算依據</h2>
+<p>
+    本專欄中使用的所有計算內容，都已在 GitHub 上公開。<br/>
+<a href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" style="color:var(--cyan)" target="_blank">github.com/sasai-lab/statplay-opensource ↗</a>
+</p>
+<p>資料：</p>
+<ul>
+<li>不同年齡段的平均年收入（22〜65歲）</li>
+<li>性別校正係數</li>
+<li>都道府縣別補正係數（47個都道府縣）</li>
+<li>學歷別修正係數</li>
+<li>企業規模別修正係數</li>
+</ul>
+<p>
+    這是一個簡單的線性模型，將這些設定為固定值，然後根據輸入值進行相加。關於係數的細節則……<a href="#" onclick="document.querySelector('.col-divider:nth-of-type(2)').scrollIntoView({behavior:'smooth'});return false" style="color:var(--cyan)">第02節</a>已刊登在上面。
+  </p>
+<p>
+    此外，Qiita還詳細解釋了該模擬器的背後邏輯，比如係數的推導過程、預測函數的整體結構，以及預測區間與信賴區間的計算方法。<br/>
+<a href="https://qiita.com/sasailab/items/787bd06e05528aa336e4" rel="noopener" style="color:var(--cyan)" target="_blank">從公開統計資料中構建出基於年齡、性別和都道府縣資料的收入迴歸模型——Qiita ↗</a>
+</p>
+</div>
+<!-- ═══ TAKEAWAY ═══ -->
+<div class="takeaway">
+<h3>// 要點</h3>
+<ul>
+<li>統計並非「直接預測」，<b style="color:var(--cyan)">如實地以幅來表示</b></li>
+<li>相同屬性的「平均數」與你個人的「預測」<b style="color:var(--yellow)">尺寸不同</b></li>
+<li><b style="color:var(--yellow)">信賴區間</b>（狹窄的）是平均估計寬度。<b style="color:var(--cyan)">預測區間</b>（寬敞的）是個人預測的範圍</li>
+<li>「誠實地展現不確定性」，這比精準預測更為有效。<b style="color:var(--magenta)">一直很有用</b></li>
+</ul>
+</div>
+<div class="col-divider"><span class="divider-num">常見問題</span></div>
+<!-- ═══ FAQ ═══ -->
+<div class="col-section">
+<h2>// 關於這個專欄中的計算</h2>
+<div class="faq-item">
+<button class="faq-q" type="button">資料的來源是？</button>
+<div class="faq-a">
+<p>來源為日本厚生勞動省《2023 年（令和 5 年）工資結構基本統計調查》。這裡採用從公開資料中提取的固定代表值，可能與最新資料有所差異。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">增加變數數量能提升更多精度嗎？</button>
+<div class="faq-a">
+<p>是的，增加變數數量，如職業、工作年限、行業等，模型的準確性就會提高。不過，這個專欄的目的是讓讀者感受「信賴區間與預測區間之間的區別」。目前的5個變數（年齡、性別、所在省/市、教育背景、企業規模）已經足夠複雜，足以幫助人們理解相關概念。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">預測結果能保證個人的實際收入嗎？</button>
+<div class="faq-a">
+<p><b style="color:var(--magenta)">不。</b>這反映的是統計意義上的「相同屬性人群的分配情況」，並非能夠確保或預測個人的年收入。職業類別、工作年限等未被納入模型的因素，對收入有著很大的影響。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">計算邏輯已經公開了嗎？</button>
+<div class="faq-a">
+<p>是的。計算邏輯全部都如此。 <a href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" style="color:var(--cyan)" target="_blank">GitHub</a> 已將其公開。可以查看係數、計算方法和完整程式碼。</p>
+</div>
+</div>
+</div>
+<!-- ═══ CTA ═══ -->
+<div class="col-cta">
+<p class="cta-headline">統計數字並非精準的預測。</p>
+<p class="cta-sub">
+    一種能夠誠實地用區間來表示「大概在這一區間有多少百分比的機率」的工具。<br/>
+    「直接命中」其實不如「誠實地展現不確定性」更有用。<br/>
+    這就是這個專欄想要傳達的最重要的內容。
+  </p>
+</div>
+<aside id="col-relations">
+<div class="col-topic-cta">
+<h3>// 動手試試</h3>
+<a class="col-card-topic-cta" href="/zh-hant/topics/mreg.html">
+<span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
+<span class="col-card-topic-cta__body">
+<span class="col-card-topic-cta__title">通過多元線性迴歸，將年收入中的離散程度按各個變數進行劃分</span>
+<span class="col-card-topic-cta__desc">同時調整年齡、性別和都道府縣這3個變數，觀察偏迴歸係數與相關性之間的關係，就能看到專欄中的討論作為預測區間顯現出來。</span>
+</span>
+<span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
+</a>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<ul>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 以年齡↔年收入為變數，對簡單線性迴歸模型y = β₀ + β₁x進行實際擬合，感受一下斜率和截距。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> ——結合年齡、性別、都道府縣這3個變數來分析年收入，這就是多元線性迴歸的實際應用。</li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 觀察變數之間之間的相關性如何影響β₁，從而建立理解變數相關性的基礎。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 在將「預測區間」與「信賴區間」作為兩個層次來劃分並操作的場景中，專欄內容的結構依然保持原樣。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">在判斷迴歸係數的顯著性時，第1種與第2種框架總會發揮作用，其判斷邏輯與其他專欄共享。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh-hant/columns/multivariate_analysis.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">多變量分析能做什麼？</span>
+<span class="fr-desc">使用多個指標進行的分析，可以通過同一問卷的圖表來查看。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+</aside>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/modules/income_prediction.js" type="module"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // Scroll button
+  const scrollBtn = document.getElementById('heroScroll');
+  scrollBtn?.addEventListener('click', () => {
+    const main = document.querySelector('main');
+    if (main) main.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.col-section, .takeaway').forEach(el => obs.observe(el));
+
+  // Cinematic hero animation
+  const hc = document.getElementById('heroCanvas');
+  if (hc) {
+    const TAU = Math.PI * 2;
+    const pdf = (x, mu, sd) => Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(TAU));
+    const dpr = window.devicePixelRatio || 1;
+    let w, h, ctx;
+    const lt = () => document.body.classList.contains('theme-light');
+
+    function sizeCanvas() {
+      const rect = hc.parentElement.getBoundingClientRect();
+      hc.width = rect.width * dpr;
+      hc.height = rect.height * dpr;
+      w = rect.width; h = rect.height;
+      ctx = hc.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const mean = 480, sd = 100;
+    const toX = v => w * 0.1 + (v - (mean - 3.5 * sd)) / (7 * sd) * (w * 0.8);
+    const toY = v => h * 0.88 - v / pdf(mean, mean, sd) * (h * 0.35);
+
+    function drawFrame(progress) {
+      ctx.clearRect(0, 0, w, h);
+      const curveP = Math.min(1, progress / 0.35);
+      const fillP  = Math.max(0, Math.min(1, (progress - 0.25) / 0.2));
+      const markP  = Math.max(0, Math.min(1, (progress - 0.4) / 0.15));
+      const impactP = Math.max(0, Math.min(1, (progress - 0.55) / 0.15));
+      const textP   = Math.max(0, Math.min(1, (progress - 0.65) / 0.2));
+
+      // grid
+      const gridA = lt() ? 0.06 : 0.04;
+      ctx.strokeStyle = lt() ? `rgba(0,60,90,${gridA})` : `rgba(0,243,255,${gridA})`;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // bell curve
+      if (curveP > 0) {
+        const steps = Math.floor(400 * curveP);
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const v = (mean - 3.5 * sd) + (7 * sd * i / 400);
+          pts.push([toX(v), toY(pdf(v, mean, sd))]);
+        }
+        ctx.save();
+        ctx.strokeStyle = lt() ? 'rgba(0,100,130,.3)' : 'rgba(0,243,255,.35)';
+        ctx.lineWidth = 2.5;
+        ctx.shadowBlur = lt() ? 0 : 16;
+        ctx.shadowColor = 'rgba(0,243,255,.5)';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // prediction interval fill
+      if (fillP > 0) {
+        const lb = mean - 1.96 * sd, ub = mean + 1.96 * sd;
+        const aFill = fillP * (lt() ? 0.1 : 0.12);
+        ctx.save();
+        ctx.fillStyle = lt() ? `rgba(0,100,130,${aFill})` : `rgba(0,243,255,${aFill})`;
+        ctx.beginPath();
+        ctx.moveTo(toX(lb), toY(0));
+        for (let v = lb; v <= ub; v += 2) ctx.lineTo(toX(v), toY(pdf(v, mean, sd)));
+        ctx.lineTo(toX(ub), toY(0));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // mean line
+      if (markP > 0) {
+        const mx = toX(mean);
+        ctx.save();
+        ctx.globalAlpha = markP;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = lt() ? 'rgba(140,100,0,.4)' : 'rgba(255,230,0,.45)';
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = lt() ? 0 : 10;
+        ctx.shadowColor = 'rgba(255,230,0,.5)';
+        ctx.beginPath();
+        ctx.moveTo(mx, toY(pdf(mean, mean, sd)));
+        ctx.lineTo(mx, toY(0));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = lt() ? 'rgba(140,100,0,.5)' : 'rgba(255,230,0,.5)';
+        ctx.font = 'bold 15px "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('480 萬日圓', mx, toY(0) + 20);
+        ctx.restore();
+      }
+
+      // impact / title / sub
+      const impactEl = document.getElementById('heroImpact');
+      if (impactP > 0 && !impactEl.classList.contains('hero-in')) impactEl.classList.add('hero-in');
+      const titleEl = document.getElementById('heroTitle');
+      if (textP > 0 && !titleEl.classList.contains('hero-in')) titleEl.classList.add('hero-in');
+      const subEl = document.getElementById('heroSub');
+      if (textP > 0.5 && !subEl.classList.contains('hero-in')) subEl.classList.add('hero-in');
+      const metaEl = document.getElementById('heroMeta');
+      if (progress > 0.9) { metaEl.style.opacity = '1'; metaEl.style.transition = 'opacity .8s ease'; }
+    }
+
+    sizeCanvas();
+    const duration = 3000;
+    let start = null;
+    function animate(ts) {
+      if (!start) start = ts;
+      const p = Math.min(1, (ts - start) / duration);
+      drawFrame(p);
+      if (p < 1) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    const redrawFinal = () => { sizeCanvas(); drawFrame(1); };
+    window.addEventListener('resize', redrawFinal);
+    new MutationObserver(redrawFinal).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+});
+</script>
+</body>
+</html>

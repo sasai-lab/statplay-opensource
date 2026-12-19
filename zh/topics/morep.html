@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="泊松分布的重复次数、二项分布表示罕见事件发生的次数，以及表示无记忆等待时间的指数分布。通过滑块可以体验离散与连续之间的过渡。" name="description"/>
+<meta content="二项分布、泊松分布、指数分布、离散分布、连续分布、无记忆性" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>二项分布、泊松分布与指数分布 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/morep.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/morep.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/morep.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/morep.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="二项分布、泊松分布与指数分布" property="og:title"/>
+<meta content="泊松分布的重复次数、二项分布表示罕见事件发生的次数，以及表示无记忆等待时间的指数分布。通过滑块可以体验离散与连续之间的过渡。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/morep.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 二项分布・泊松分布・指数分布" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="二项分布、泊松分布与指数分布" name="twitter:title"/>
+<meta content="泊松分布的重复次数、二项分布表示罕见事件发生的次数，以及表示无记忆等待时间的指数分布。通过滑块可以体验离散与连续之间的过渡。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 二项分布・泊松分布・指数分布" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "二项分布、泊松分布与指数分布",
+      "description": "泊松分布的重复次数、二项分布表示罕见事件发生的次数，以及表示无记忆等待时间的指数分布。通过滑块可以体验离散与连续之间的过渡。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "二项分布 B(n,p)",
+        "泊松分布 Pois(λ)",
+        "指数分布 Exp(λ)"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/morep.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "二项分布、泊松分布与指数分布"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/morep.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/morep.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a aria-current="page" href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/morep.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/morep.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/morep.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">二项分布、泊松分布与指数分布</a></h1>
+<p class="topic-lead">成功次数、事件次数、等待时间。看似不同的三个分布，在改变 n 和 p 的值后，会汇聚成一条统一的曲线。</p>
+<section class="reveal in" id="morep">
+<div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
+<h2 class="sec-title">二项分布、泊松分布与指数分布 <span class="sec-sub">— 怎样描述事件次数和等待时间？</span></h2>
+<div class="story-bridge">正态分布连续而对称，现实中的数据却常常是另一副模样。抛硬币数的是正面次数，商店数的是客流量，排队时在意的是还要等多久。下面这<span class="next">三种分布</span>，各自能解释什么？</div>
+<div class="sec-desc">把这三个问题放在一起，就有了<b>二项分布</b>、<b>泊松分布</b>、<b>指数分布</b>。成功次数、事件发生次数、等待时间，哪些是离散的，哪些是连续的？拖动滑块试试。</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 二项分布</b>
+<ol>
+<li><b>步骤 1：</b> n=20，p=0.5 → 左右对称的贝尔形。将p改为0.1 → 向右歪斜。</li>
+<li><b>步骤 2：</b> 把 n 调到 <b>50</b>，p 调到 <b>0.06</b> np≈3。与下方的泊松分布（λ=3）形状几乎相同。</li>
+<li><b>步骤 3：</b> 保持 n 较大、p 较小的状态 → 可以看到逐渐向泊松分布收敛的过程。</li>
+</ol>
+</div>
+<!-- @panel:morep_binom -->
+<div class="panel">
+<div class="panel-title">二项分布 B(n, p)</div>
+<div class="use-case">什么时候用？比如抛 10 次硬币，正面朝上几次？抽查 100 件产品，有几件不合格？</div>
+<canvas aria-busy="true" aria-label="二项分布模拟" height="180" id="binomCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>试验次数 n</label><input aria-label="试验次数 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
+<span class="val" id="binomNVal">20</span></div>
+<div class="ctrl"><label>成功概率 p</label><input aria-label="成功概率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
+<span class="val" id="binomPVal">0.35</span></div>
+</div>
+<div class="sec-bridge">当 n → ∞ 且 np → λ 时，二项式趋近于泊松分布。</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:morep_detail_binom -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}</annotation></semantics></math></div>
+<p><b>以具体例子来说明（抛10次硬币，出现3次正面的概率）</b><br/>
+・当p=0.5, n=10, k=3时——<br/>
+· p³ = 0.5³：指定的 3 次都出现正面的概率<br/>
+・(1−p)⁷ = 0.5⁷：“剩余7次全部为反面”的概率<br/>
+· 把两者相乘，得到“正正正反反反反反反反”这种<b>指定顺序</b>出现的概率。<br/>
+· 不过，恰好出现 3 次正面的顺序还有很多种（如正、反、正、反、反……），共有 ₁₀C₃ = 120 种。<br/>
+・因此，P(X=3) = 120 × 0.5³ × 0.5⁷ ≈ 0.117</p>
+<p><b>记住它会有好处的性质</b><br/>
+・平均值 = np（10次×0.5 = 5次，按直觉判断）<br/>
+・方差 = np(1−p)。当p=0.5时，方差最大 ← 最难以理解的结果出现在各占一半的情况中</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 泊松分布</b>
+<ol>
+<li><b>步骤 1：</b> λ=1时呈向零方向集中的急降状态；λ=5时则接近贝尔型形态。</li>
+<li><b>步骤 2：</b> 把 λ 调到 <b>20</b> 直至如此 → 与正态分布的贝尔曲线极为相似（中心极限定理的预兆）。</li>
+<li><b>步骤 3：</b> λ既是平均值，也是方差。当λ=3时，可查看图表左上方的“E[X] = Var[X] = λ = 3.00”这一结果。</li>
+</ol>
+</div>
+<!-- @panel:morep_poisson -->
+<div class="panel">
+<div class="panel-title">泊松分布 Poisson(λ)</div>
+<div class="use-case">什么时候使用？ → 每小时到呼叫中心打的电话数量，以及一天内的交通事故数量</div>
+<canvas aria-busy="true" aria-label="泊松分布模拟" height="180" id="poissonCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
+<span class="val" id="poisLVal">3</span></div>
+</div>
+<div class="sec-bridge">当λ值变大时，泊松分布会趋近于正态分布。</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:morep_detail_poisson -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}</annotation></semantics></math></div>
+<p><b>以具体例子来说明（每小时平均有3封邮件。收到5封邮件的概率是多少？）</b><br/>
+・当λ=3，k=5时——<br/>
+・λ⁵ = 3⁵ = 243：“5件的力量”（λ越大，力量越多）<br/>
+・e⁻³ ≈ 0.050：以“没有一件来到的概率”作为标准。λ值越大，该数值就越小。<br/>
+・5! = 120：不区分5个事件的排列顺序 ← 不关心邮件A先还是B先<br/>
+・P(X=5) = 243 × 0.050 / 120 ≈ 0.101</p>
+<p><b>与二项分布的关系 ← 这里需要重点说明</b><br/>
+・若将二项分布中的 n 值设置得过大，而 p 值设置得过小，从而保持 np=λ，则就会转化为泊松分布<br/>
+・在上面的模拟中，设 n=50，p=0.06。此时模型形状与λ=3的泊松模型几乎相同。<br/>
+・最大特点：<b>平均值 = 方差 = λ</b>如果将泊松模型应用于无法成立的数据上，就会失败。</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 指数分布</b>
+<ol>
+<li><b>步骤 1：</b> λ=1 → 平均等待时间为1。λ=2 → 平均为0.5。λ值越大，则“会立刻起床”。</li>
+<li><b>步骤 2：</b> 把 λ 调到 0.1，右尾拉得很长。这就是很少发生的事件所对应的等待时间分布。</li>
+<li><b>步骤 3：</b> 无记忆性：再等10分钟，还需要等多少时间，就和刚来的人一样。</li>
+</ol>
+</div>
+<!-- @panel:morep_exp -->
+<div class="panel">
+<div class="panel-title">指数分布 Exp(λ) — 等待时间</div>
+<div class="use-case">什么时候用？ → 在下一通电话到来之前的等待时间，以及灯泡耗尽前的使用寿命。</div>
+<canvas aria-busy="true" aria-label="指数分布的概率密度函数" height="180" id="expCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
+<span class="val" id="expLVal">1</span></div>
+</div>
+<div class="sec-bridge">无记忆性：即使等待10分钟，还需要等待多少时间，则取决于当前的人。过去的等待时间不会影响未来。</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:morep_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>x</mi></mrow></msup><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}</annotation></semantics></math></div>
+<p><b>以具体例子来说明（平均每5分钟有一辆公交车经过。等待10分钟以上的概率是多少？）</b><br/>
+・当λ=1/5（每分0.2根）、t=10时——<br/>
+・P(X &gt; 10) = e⁻⁰·²×¹⁰ = e⁻² ≈ 0.135 → 约13.5%<br/>
+・右侧的式子表示“需要等待 t 分钟以上的概率”。t 越大，该概率就越快趋近于零。</p>
+<p><b>泊松分布与这一现象之间的对立关系</b><br/>
+・泊松指的是“在固定时间内出现的次数”（次数的分布）<br/>
+・指数分布表示“再出现前需要等待多少分钟”（时间的分布）<br/>
+・只是将相同的λ以“次数”还是“等待时间”来看待，这两种方式之间的区别而已</p>
+<p><b>无记忆性 ← 这是指数分布最显著的特征</b><br/>
+・即使已经等待了10分钟，从一开始就计算“在5分钟内到达的概率”也是一样的。<br/>
+・“已经等了这么久，应该快到了”这种说法并不适用<br/>
+・实际上，只有“发生率不随时间而变化”的情况才会如此（例如：放射性衰变）。<br/>
+· 公交车和列车通常按时刻表运行，等待时间并不具有无记忆性。<br/>
+· 如果班车准点，等得越久，离下一班就越近。此时已经等了多久会影响剩余等待时间的分布。</p>
+</div>
+<div class="detail-section">
+<h3>// 三种分布的关联——如果各自独立学习的话就太可惜了</h3>
+<p>这3种内容在参考书上被写在不同的页面上，看起来像是“3种独立的分布”，但实际上它们是相互关联的。当能看清这种关联时，头脑中的整理工作就会有所进展。</p>
+<div class="connection-diagram">二项分布──n大・p小──→ 泊松分布 │ │ │ 当np和n(1-p)均较大时 │ 属于“后续逐渐减少的等待时间”类型，可近似于正态分布 指数分布</div>
+<ul>
+<li><b>二项 → 泊松</b>在不良品率为0.5%的工厂中进行了200个样本的检验（n=200, p=0.005）→ 可近似为泊松分布，λ=1</li>
+<li><b>泊松 ↔ 指数</b>“1小时内返回λ”是泊松，而“到下一次到来前的时间”则是一个指数。这是同一现象的正反两面。</li>
+<li><b>二项 → 正态</b>当 np ≥ 5 且 n(1−p) ≥ 5 时，可以用正态分布 N(np, np(1−p))来近似（中心极限定理的结论）</li>
+</ul>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“泊松分布可以永远替代二项分布使用”</b>
+<p>仅当p值较小且n值较大时。当p=0.5、n=20时，使用泊松近似进行抛硬币模拟结果完全不符合实际。通过上面的模拟来实际对比一下。</p>
+</div>
+<div class="misc-item">
+<b>❌“已经等了10分钟了，公交车应该快来了吧？”</b>
+<p>如果等待时间服从指数分布，已经等了多久并不影响接下来要等多久的分布。但有时刻表的公交车就不同了，临近发车时，接下来一分钟内等到车的概率可能会上升。要描述这种情形，可以考虑随时间变化的风险率或固定到达时间。</p>
+<p class="external-pointer">※ 虽然 StatPlay 并不涉及瓦伊布尔分布，但在相关书籍中，它通常作为与“指数分布”同属一类的概念被提及。如果感兴趣的话，可以查阅手中的入门书籍，翻到下一页看看。</p>
+</div>
+<div class="misc-item">
+<b>❌“二项分布的方差为np”</b>
+<p>np为平均值，方差则为np(1−p)。忘记计算(1−p)这一项是常见的错误点。当p接近0或1时，方差会较小（因为结果几乎确定下来）。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在离散分布中，相同的调整或相同的均值与方差组合经常会出现。</p>
+<ul>
+<li><b>余事象的形态</b>“3次以上成功的概率”常被改写为1 − P(0) − P(1) − P(2)这种形式。这种“从总数中减去下方数值”的写法也经常出现。</li>
+<li><b>泊松近似的形式</b>：例如抽查 100 件产品，不良率为 2%。当 n 较大、p 较小时，可以用 λ = np = 2 的泊松分布近似二项分布。</li>
+<li><b>指数分布的生存概率形式</b>对于平均寿命为1000小时的灯泡来说，其寿命超过500小时的概率约为e⁻⁰·⁵ ≈ 0.607。P(X &gt; t) = e⁻λt这一形式，在涉及寿命或等待时间时会被反复使用。</li>
+<li><b>均值与方差的组合</b>：在泊松分布中，均值 = 方差 = λ；在二项分布中，方差 = np(1−p)。每种分布都具有其独特的参数组合。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 当n值逐渐增大时，两项会正常地重叠在一起，这就是中心极限定理最初的应用实例。</li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a> — 从独立尝试与“成功或失败”的组合中，产生了二项分布和泊松分布。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 将项进行正态替换，就是中心极限定理本身，从离散走向连续的过程。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 指数分布具有总体均值，而柯西分布没有。需要针对每种分布验证大数定律的条件。</li>
+<li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> ——“至少一人”的额外事件计算开始运作，形成了与直觉相悖的离散概率现象。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/birthday.html">
+<span aria-hidden="true" class="fr-icon">🎂</span>
+<span class="fr-body">
+<span class="fr-title">生日悖论 — 23人中超过50%</span>
+<span class="fr-desc">以事物现象的图表，一次性解读出“直觉被违背的概率”的经典专栏</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<!-- @panel:morep_memoryless -->
+<div class="panel">
+<div class="panel-title">无记忆性演示——“再等10分钟”没有意义吗？</div>
+<div class="sec-bridge">左侧是正态分布的等待时间。等待时间越长，“即将到来”的概率就越高。右侧则是指数分布。无论移动t多少，曲线都不会改变——这就是无记忆性。</div>
+<div class="memoryless-pair">
+<div class="memoryless-col">
+<div class="memoryless-label">正态分布（普通的感觉）</div>
+<canvas aria-busy="true" aria-label="正态分布下的剩余等待时间分布" height="200" id="memNormCanvas"></canvas>
+<div class="memoryless-note">← 当t值增加时，会向左移动（“差不多要来了”）</div>
+</div>
+<div class="memoryless-col">
+<div class="memoryless-label">指数分布（无记忆）</div>
+<canvas aria-busy="true" aria-label="指数分布下的剩余等待时间分布" height="200" id="memExpCanvas"></canvas>
+<div class="memoryless-note">← 无论移动 t 到什么位置，形状都不变</div>
+</div>
+</div>
+<div class="controls">
+<div class="ctrl"><label>已等待时间 t</label><input aria-label="已等待的时间 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/><span class="val" id="memTVal">0</span></div>
+<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/><span class="val" id="memLVal">0.20</span></div>
+</div>
+</div>
+<!-- /@panel -->
+<!-- @panel:morep_callcenter -->
+<div class="panel">
+<div class="panel-title">同样的现象，三个视角——科尔中心的一小时</div>
+<div class="sec-bridge">可以同时用三种分布来查看“每小时有λ个电话来电”的情况。移动滑块后三种分布都会发生变化。这种现象在“按次数计算”与“按时间计算”两种方式下会有差异。</div>
+<div class="controls controls--mb-12">
+<div class="ctrl"><label>每小时平均事件数 λ</label><input aria-label="每小时来电次数 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/><span class="val" id="ccLambdaVal">3.0</span></div>
+</div>
+<div class="cc-trio">
+<div class="cc-col">
+<div class="cc-dist-label">二项分布 B(60, λ/60)</div>
+<canvas aria-busy="true" aria-label="呼叫中心的二项分布图" height="160" id="ccBinomCanvas"></canvas>
+<div class="cc-caption">60分精确到1分。<br/>各个部门是否会有电话打来。</div>
+</div>
+<div class="cc-col">
+<div class="cc-dist-label">泊松分布 Poi(λ)</div>
+<canvas aria-busy="true" aria-label="呼叫中心的泊松分布图" height="160" id="ccPoissonCanvas"></canvas>
+<div class="cc-caption">1小时内总共会来多少件？</div>
+</div>
+<div class="cc-col">
+<div class="cc-dist-label">指数分布 Exp(λ)</div>
+<canvas aria-busy="true" aria-label="呼叫中心的指数分布图" height="160" id="ccExpCanvas"></canvas>
+<div class="cc-caption">到下一通电话还要等几分钟？<br/>（平均 60/λ 分）</div>
+</div>
+</div>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>取平均值后就会变成正态分布吗？ <span class="story-arrow">▸</span> <a href="/zh/topics/clt.html">I1 中心极限定理</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a class="current" href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/bayes.html" rel="prev">← 向前</a>
+<a href="/zh/topics/clt.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

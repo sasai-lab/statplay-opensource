@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通过学习时间和睡眠时间来预测成绩。加入解释变量后系数会如何变化，会与一元线性回归进行比较，并在回归平面上进行验证。" name="description"/>
+<meta content="多元线性回归分析，偏回归系数，共线性，多重回归，3D可视化，回归分析" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>多元线性回归 — 用多个变量预测成绩 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/mreg.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/mreg.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/mreg.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/mreg.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="多元线性回归 — 用多个变量预测成绩" property="og:title"/>
+<meta content="通过学习时间和睡眠时间来预测成绩。加入解释变量后系数会如何变化，会与一元线性回归进行比较，并在回归平面上进行验证。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/mreg.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 多元线性回归" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="多元线性回归 — 用多个变量预测成绩" name="twitter:title"/>
+<meta content="通过学习时间和睡眠时间来预测成绩。加入解释变量后系数会如何变化，会与一元线性回归进行比较，并在回归平面上进行验证。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 多元线性回归" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "多元线性回归 — 用多个变量预测成绩",
+      "description": "通过学习时间和睡眠时间来预测成绩。加入解释变量后系数会如何变化，会与一元线性回归进行比较，并在回归平面上进行验证。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "多元线性回归",
+        "偏回归系数",
+        "社交行为的控制",
+        "与一元线性回归的比较"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/mreg.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-modeling"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "多元线性回归"
+        }
+      ]
+    }
+  ]
+}</script>
+<link href="https://statplay.sasailab.com/zh/topics/mreg.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/mreg.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a aria-current="page" href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/mreg.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/mreg.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/mreg.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">多元线性回归 — 用多个变量预测成绩</a></h1>
+<p class="topic-lead">无论是仅根据学习时间进行预测，还是加上睡眠时间来看。即使是相同的数据，学习时间的系数也可能发生变化。</p>
+<section class="reveal in" id="mreg">
+<div class="sec-tag">M2 / 多元线性回归</div>
+<h2 class="sec-title">多元线性回归 <span class="sec-sub">— 通过多个变量进行预测</span></h2>
+<!-- @panel:mreg_intro -->
+<div class="story-bridge">先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class="next">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。</div><p class="sec-desc">一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。</p>
+<!-- /@panel -->
+<div class="sim-layout">
+<!-- @panel:mreg_guide -->
+<div class="guided-steps"><b>动手试试 — 观察系数的变化</b><ol><li>在相关性为-0.5的设定下，比较两个β₁的值。</li><li>将相关性设置为0试试。差异可能会变小，但基于样本的离散程度仍然存在。</li><li>将相关性设为+0.5后，差异的方向会如何变化呢？重新生成一下来验证一下。</li><li>也会进行R²的对比。对于相同的数据，即使增加变量也不会导致结果变差。在未知数据上的预测不一定会更好。</li></ol></div>
+<!-- /@panel -->
+<!-- @panel:mreg_vs -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 一元线性回归 vs 多元线性回归 — β₁发生变化的时刻</h3>
+<div class="drag-hint drag-hint--tight">
+<span>使用相同的数据，分别进行“仅学习时间”和“学习+睡眠”的回归分析。通过相关性滑块，尝试改变各解释变量之间的关系。</span>
+</div>
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>学习时间与睡眠时间的相关系数</span>
+
+          = <span class="val" id="mvCorrVal">−0.50</span>
+</label>
+<input aria-label="学习时间与睡眠时间的相关系数" id="mvCorr" max="0.8" min="-0.8" step="0.05" type="range" value="-0.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>样本量 n</span>
+
+          = <span class="val" id="mvNVal">50</span>
+</label>
+<input aria-label="样本量 n" id="mvN" max="100" min="20" step="5" type="range" value="50"/>
+</div>
+<button class="btn" id="mvGen"><span>↻ 重新生成</span></button>
+</div>
+<canvas aria-busy="true" aria-label="一元回归与多元回归中的 β₁" class="canvas-block" height="320" id="mvCanvas"></canvas>
+<div class="info">
+<div><span>一元线性回归 β₁</span> <strong id="mvSimpleB1">—</strong></div>
+<div><span>多元线性回归 β₁</span> <strong id="mvMultiB1">—</strong></div>
+<div><span>系数差异</span> <strong id="mvGap">—</strong></div>
+<div><span>一元线性回归 R²</span> <strong id="mvSimpleR2">—</strong></div>
+<div><span>多元线性回归 R²</span> <strong id="mvMultiR2">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="一元回归与多元回归"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 在3D环境中体验回归平面</b>
+<ol>
+<li><b>步骤 1：</b> 拖动3D图表进行旋转。半透明的面就是回归平面——数据点就排列在这一平面上。</li>
+<li><b>步骤 2：</b> 移动学习时间的滑块 → 预测点会移动到平面的“x₁方向”。倾斜度 = β₁。</li>
+<li><b>步骤 3：</b> 改变睡眠时间 → 向“x₂方向”移动。倾斜度 = β₂。可以看清两个变量的各自贡献。</li>
+<li><b>步骤 4：</b> 再次进行多次抽样 → β₁、β₂、R²每次都会略有变化。估计值也存在“离散程度”。</li>
+</ol>
+</div>
+<!-- @panel:mreg_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl"><label><span>学习时间 x₁</span> = <span class="val" id="mStudyVal">5.0</span><span>小时</span></label>
+<input aria-label="学习时间 x₁" id="mStudy" max="9" min="1" step="0.1" type="range" value="5"/>
+</div>
+<div class="ctrl"><label><span>睡眠时间 x₂</span> = <span class="val" id="mSleepVal">7.0</span><span>小时</span></label>
+<input aria-label="睡眠时间 x₂" id="mSleep" max="10" min="4" step="0.1" type="range" value="7"/>
+</div>
+<button class="btn" id="mGen"><span>↺ 再次采样</span></button>
+</div>
+<canvas aria-busy="true" aria-label="三维散点图与回归平面" height="500" id="mregCanvas"></canvas>
+<div class="info">
+<div><span id="mPredLabel"></span><strong id="mPredBig">—</strong></div>
+<div><span>β̂₁（每1小时学习量）</span><strong id="mCoefStudy">—</strong></div>
+<div><span>β̂₂（每1小时睡眠）</span><strong id="mCoefSleep">—</strong></div>
+<div>R²<strong id="mR2">—</strong></div>
+</div>
+<div class="mpred-sub" id="mPredSub"></div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mregCanvas" data-title="多元线性回归"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link" style="margin:8px 0 16px;text-align:center">
+<a class="ln-yellow" href="/zh/columns/income_prediction.html">📊 专栏：通过多元线性回归体验收入预测 →</a>
+</div>
+<!-- @panel:mreg_text -->
+<div class="detail-section">
+<h3>// 添加变量后，为什么系数会发生变化？</h3>
+<p>上面的面板是一些虚构的数据，这些数据反映了学习时间与睡眠时间之间的关系。成绩则由“40 + 3 × 学习时间 + 2 × 睡眠时间 + 随机误差”计算得出。</p>
+<p>仅从学习时间的角度进行预测来看，与学习时间相关的睡眠时长变化也包含在其中。在存在负相关关系的设定下，一元线性回归的系数往往会小于用于建模的3。</p>
+<p>多元线性回归<b>偏回归系数</b>它表示在其他解释变量保持相同值时，预测值之间的差异。当增加睡眠时间时，学习时间的系数会趋近于最初使用的3。不过，样本和噪声的影响会导致数值发生变化。</p>
+<p>并非只要加入变量就能理解因果关系。要从实际数据中得出因果效应，还需要分别研究混杂因素的选择、测量方法以及模型的假设。</p>
+<p>将相关性设置为0时，两个系数会更容易接近。由于是有限样本，不可能完全一致。</p>
+</div>
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2</annotation></semantics></math></div>
+<p><b>各部件的作用</b><br/>
+・β₀（切片）：所有变量均为0时的预测值。基准值<br/>
+・β₁x₁：“当x₂保持不变时，x₁增加1后y会变化多少”×x₁的值<br/>
+・β₂x₂：同样地，在“x₁保持不变的情况下，x₂增加1”的贡献部分</p>
+<p><b>与一元线性回归的区别</b><br/>
+・一元线性回归的β₁：仅基于x₁进行预测时的斜率<br/>
+・多元线性回归的β₁：在模型中将x₂设置为相同值后，与x₁的回归系数<br/>
+・将生成时的相关性设为0后，两个系数会更接近，但样本间的差异仍然存在</p>
+<p><b>几何的形象</b><br/>
+・如果是两个变量，预测面则是一个平面（3D图中的半透明面）。选择使数据点与该平面之间的偏差（残差）的平方和最小的斜率。</p>
+</div>
+<div class="detail-section">
+<h3>// 试着动手操作一下 — 具体示例</h3>
+<p>这是用于预测30名学生成绩情况的计算示例。以下数值仅为说明之用，与上面的面板无关。</p>
+<p>① 首先确认平均值。<br/>
+　平均学习时间 = 5.0 小时，平均睡眠时间 = 7.0 小时，平均成绩 = 65 分<br/>
+　学习与睡眠的关联 r = −0.45（学习越多，睡眠时间就越短）</p>
+<p>② 一元线性回归 y ~ x₁（仅学习时间）<br/>
+　β₁ = +2.4 点/小时，R² = 0.32<br/>
+　→ 如果学习时间增加1小时，预测值会高2.4分。</p>
+<p>③ 多元线性回归 y ~ x₁ + x₂（增加睡眠时间）<br/>
+　β₁ = +3.1 点/小时，β₂ = +2.0 点/小时，R² = 0.57<br/>
+　在比较相同睡眠时间的模型中，学习时间的系数为<b>3.1</b></p>
+<p>④ 为什么改变了？<br/>
+　在这个例子中，学习时间与睡眠时间存在负相关关系。<br/>
+　通过包括睡眠时间在内的预测，学习时间的系数也发生了变化。<br/>
+　仅从这种差异来看，无法决定学习与睡眠之间的因果关系。</p>
+<p>⑤ 尝试预测一下<br/>
+　β₀ 等于 ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1×5 − 2.0×7 = 35.5（OLS回归总是通过平均点）。<br/>
+　学习6小时、睡眠7小时的学生 → ŷ = 35.5 + 3.1×6 + 2.0×7 = 35.5 + 18.6 + 14.0 = <b>68.1分</b><br/>
+　β₀指的是“学习0小时、睡眠0小时的虚拟分数”，在此时它并不具有直观的含义（请注意其可能属于类比推理）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“偏回归系数较大的变量更为重要”</b>
+<p>“学习时间（0〜10小时）”和“睡眠时间（4〜10小时）”的度量标准不同。为了比较这两个系数的大小，需要使用标准化偏回归系数（两个系数都经过标准化，使其标准差为1）。</p>
+</div>
+<div class="misc-item">
+<b>❌“解释变量越多越好”</b>
+<p>当增加变量数量时，R²值通常会上升，但经过自由度调整后的R²值可能会下降。不必要的变量会增加噪声，从而使估计结果变得不稳定。在上面的模拟中，如果某个变量对应的系数几乎为0，那它或许就是不必要的。</p>
+</div>
+<div class="misc-item">
+<b>❌“不必在意多重共线性”</b>
+<p>当同时纳入“学习时间”与“在图书馆的时间”这样高度相关的两个变量时，各个系数就会变得不稳定（甚至其中一个变量的符号也会反转）。VIF大于10则属于危险信号。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在多元线性回归中，系数解释与检验的对比以相同的形式反复出现。</p>
+<ul>
+<li><b>偏回归系数图</b>当β₁=3时，可以理解为“固定x₂后，将x₁增加1，则y的平均值会增加3”。“停止其他变量的影响”这一条件，始终与这一模型紧密相关。</li>
+<li><b>在一元线性回归和多元线性回归中，β₁会出现差异</b>如果各个变量之间存在相关性，那么添加这些变量后，斜率会发生变化。如果将相关性设置为零，则两个变量会更容易接近。</li>
+<li><b>R²与经自由度调整的R²对比</b>当加入某个变量时，R²值一定会上升，但经过调整后的数值可能会下降。此时就会出现“如果下降了，说明那个变量就是不合适的添加项”这种情况。</li>
+<li><b>F检验与t检验的分工</b>：F检验是一种“所有偏回归系数均为0”的整体检验方式，而t检验则是“逐一检查是否为0”的方式。关于整体模型与各个偏回归系数，两种检验方法有着不同的侧重点。</li>
+<li><b>多重共线性信号</b>VIF &gt; 10通常是一个参考标准，也是系数波动时的前兆。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/math/">MathPlay：输入两个参数，并绘制出偏导数曲线</a> — 当停止其他输入并仅移动一个输入时，其倾斜度可以通过3D曲面的视角来观察。</li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a> — 解析一元线性回归的β₁与多元线性回归的β₁为何会得出不同的数值这一现象</li>
+<li><a href="/zh/topics/corr.html">相关系数</a> — 变量之间的相关性（多重共线性、混杂效应）导致β₁变得不稳定。</li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> — 多元线性回归的F检验是在与ANOVA相同的框架内判断整个模型的显著性</li>
+<li><a href="/zh/topics/dists.html#dists-f">三种常用的检验分布</a> — F 分布提供了“所有偏回归系数均为零”的检验临界值。</li>
+<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 结合年龄、性别、都道府县这3个变量，利用实际数据来分析收入水平的差异，即多元线性回归的应用场景。</li>
+<li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能实现的事情》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">年收入预测 — 统计学能猜多准？</span>
+<span class="fr-desc">通过年龄、性别、都道府县这3个变量来反映年收入的差异，即多元线性回归分析的故事版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh/columns/multivariate_analysis.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">多变量分析能做什么？</span>
+<span class="fr-desc">用一份咖啡馆问卷，看看怎样预测、提取信息、寻找关联和分组。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+</section>
+</main>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/reg.html" rel="prev">← 向前</a>
+<a aria-hidden="true" class="empty">—</a>
+</nav>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/mreg.html">多元线性回归</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a class="current" href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+</body>
+</html>

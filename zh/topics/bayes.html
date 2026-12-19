@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通过调整患病率、敏感度和特异度，可以直观地看到被诊断为阳性的人实际患病的概率（阳性预测值）如何变化。这一结果让贝叶斯对假阳性的认知受到了冲击。" name="description"/>
+<meta content="贝叶斯定理，阳性预测值，灵敏度，特异度，患病率，假阳性，条件概率" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>贝叶斯定理 — 检测阳性意味着什么？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/bayes.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/bayes.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/bayes.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/bayes.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="贝叶斯定理 — 检测阳性意味着什么？" property="og:title"/>
+<meta content="通过调整患病率、敏感度和特异度，可以直观地看到被诊断为阳性的人实际患病的概率（阳性预测值）如何变化。这一结果让贝叶斯对假阳性的认知受到了冲击。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/bayes.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 贝叶斯定理" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="贝叶斯定理 — 检测阳性意味着什么？" name="twitter:title"/>
+<meta content="通过调整患病率、敏感度和特异度，可以直观地看到被诊断为阳性的人实际患病的概率（阳性预测值）如何变化。这一结果让贝叶斯对假阳性的认知受到了冲击。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 贝叶斯定理" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "贝叶斯定理 — 检测阳性意味着什么？",
+      "description": "通过调整患病率、敏感度和特异度，可以直观地看到被诊断为阳性的人实际患病的概率（阳性预测值）如何变化。这一结果让贝叶斯对假阳性的认知受到了冲击。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "贝叶斯定理",
+        "条件概率",
+        "阳性预测值"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/bayes.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "贝叶斯定理"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/bayes.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/bayes.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a aria-current="page" href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/bayes.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/bayes.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/bayes.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">贝叶斯定理 — 检测阳性意味着什么？</a></h1>
+<p class="topic-lead">答案：仅16.7%。这一选择题甚至让一半的医生无法回答，其关键不在于灵敏度或特异度，而在于**患病率**。如果追踪“1000人的城市”这一数字，就能明白其中的原因。</p>
+<section class="reveal in" id="bayes">
+<div class="sec-tag">P.04 / BAYES THEOREM</div>
+<h2 class="sec-title">贝叶斯定理 <span class="sec-sub">— 检测阳性，真有病的概率多大？</span></h2>
+<div class="story-bridge">已知患病的人有多大概率测出阳性，现在想<b>把条件反过来</b>。这就用到了<span class="next">贝叶斯定理</span>。检测呈阳性，患病的概率有多大？这个问题很容易猜错。</div>
+<p class="sec-desc">
+<b>检测的灵敏度为 99%，特异度为 95%。测出阳性，患病的概率就是 99% 吗？</b><br/>
+    …<b>在下面这个例子里，只有约 16.7%</b>“啊，不是99%吗？”这是最初让人困惑的地方。这可是个非常著名的测验题，连医生也有一半以上的人答错，所以这种基于直觉的设定也是理所当然的。<br/>
+    来数一数。<b>一个有 1,000 人的小镇</b>里，10 人患病，990 人健康。给所有人做检测，预计呈阳性的约有 <b>60 人</b>。其中约 10 人确实患病（真阳性），约 50 人其实健康（假阳性）。在这 60 人里，真正患病的比例约为 <b>10 ÷ 60 ＝ 16.7%</b>。健康的人数量很大，即使只有一小部分被误判，也会产生很多假阳性。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 让患病率在 <b>0.001（一般人群）</b> 和 <b>0.4（高风险人群）</b> 之间来回切换。灵敏度始终是 99%，特异度始终是 95%，可阳性预测值却 <b>从 1.94% 变为 92.96%</b> 。这就是先验概率的影响。</li>
+<li><b>步骤 2：</b> 患病率为 0.001 时，阳性预测值只有 1.94%。每 100 个检测呈阳性的人里，约有 2 个真的患病。和你猜的一样吗？</li>
+<li><b>步骤 3：</b> 保持患病率为 0.001，把特异度调到 <b>99.9%</b> 。假阳性大幅减少，阳性预测值也随之提高。</li>
+<li><b>步骤 4：</b> 看着1000人的城市图，确认TP（真阳性）和FP（假阳性）的比例。</li>
+</ol>
+</div>
+<!-- @panel:bayes_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl">
+<label><span>患病率——1000人中有多少人患病？</span> = <span class="val" id="bPdVal"><span>50人 / 1000</span></span></label>
+<input aria-label="患病率" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl">
+<label><span>灵敏度——将患病者标记为“阳性”的比例</span> = <span class="val" id="bSensVal">99%</span></label>
+<input aria-label="灵敏度" id="bSens" max="0.999" min="0.5" step="0.001" type="range" value="0.99"/>
+</div>
+<div class="ctrl">
+<label><span>特异度——将健康人判定为“阴性”的比例</span> = <span class="val" id="bSpecVal">95%</span></label>
+<input aria-label="特异度" id="bSpec" max="0.999" min="0.5" step="0.001" type="range" value="0.95"/>
+</div>
+</div>
+<button aria-pressed="false" class="btn" id="bPositives" type="button"><span>只看阳性者</span></button>
+<canvas aria-busy="true" aria-label="贝叶斯定理示意图" class="canvas-bayes" id="bayesCanvas"></canvas>
+<div class="info">
+<div><span>图中的阳性人数 / 所有阳性人数</span><strong id="bCount">—</strong></div>
+<div><span>真阳性 TP（疾病 &amp; 阳性）</span><strong id="bTp">—</strong></div>
+<div><span>假阳性 FP（健康却呈阳性）</span><strong id="bFp">—</strong></div>
+<div><span>理论值：确实患病的人出现阳性的概率</span><strong id="bPpv">—</strong></div>
+<div><span>阴性的人真正健康的概率</span><strong id="bNpv">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="贝叶斯定理"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:bayes_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}</annotation></semantics></math></div>
+<p><span class="symbol-note">这里将A理解为“真的生病了”，B理解为“检查结果为阳性”。</span><br/>
+P(A|B)＝阳性→患病的概率（阳性预测值），P(B|A)＝灵敏度，P(A)＝患病率，P(B)＝出现阳性的总概率。<br/>
+患病率较低时，分子会缩小，包含假阳性的分母则相对较大——上面提到的“60人中的10人”正是这种情况。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“阳性 = 疾病”</b>
+<p>如果患病率为1%，灵敏度为95%，特异度为90%，那么阳性预测值仅为8.8%。在100个阳性病例中，实际上只有9人患病，其余91人虽然健康却被判定为阳性（假阳性）。在上述模拟中，当降低患病率时，这一比例会逐步变化。</p>
+</div>
+<div class="misc-item">
+<b>❌“如果灵敏度和异质性都高，就安心了”</b>
+<p>在患病率过低的群体中使用时，无论敏感度和特异度达到99%，阳性预测值仍约为50%。“对谁进行检测”（事先选择的概率因素）会极大影响结果。</p>
+</div>
+<div class="misc-item">
+<b>❌“贝叶斯定理只用一次就结束了”</b>
+<p>第一次的后验概率可以作为第二次先验概率来更新。如果连续两次结果为阳性，后验概率会大幅上升。这就是“贝叶斯更新”的原理。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>贝叶斯定理以不同的形式多次出现在同一位置。</p>
+<ul>
+<li><b>典型的剧情模式</b>“患病率为 p%，敏感性为 a%，特异度为 b%。检测结果为阳性时，患病的概率是多少？”——虽然数值会变化，但结构始终保持这种形式。</li>
+<li><b>分母中所有的概率</b>：<span class="math" data-tex="P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})</annotation></semantics></math></span> 作为贝叶斯中的分母出现。即将上述“真阳性 + 假阳性”相加这一表达式。</li>
+<li><b>自然频率图</b>如果按1000人一组来统计，就会发现同样的问题在“无乘法”的计数形式下呈现出不同的形态。</li>
+</ul>
+<p class="pattern-companion">构建贝叶斯中的分母P(B)的全概率公式 <a class="pattern-companion-link" href="/zh/topics/prob.html">概率的基本法则</a>。</p></div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/bayesplay/">BayesPlay：通过图表来尝试更新与预测</a> — 如果加入观测数据，分布以及后续结果的预测会如何变化呢？可以对比7个实验室的情况。</li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a> — 用条件概率和全概率公式算出贝叶斯公式的分母，再求后验概率。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 诸如“假阳性，但并非疾病”这样的假阳性，与第一类错误α相同的概率空间中排列。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 当将灵敏度、异质性、发病率代入概率模型时，二项分布和泊松分布就会同时显现出来。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 灵敏度、异质性、患病率这些指标需要通过样本来估算，因此需要用 CI 来界定区间，不确定性则通过区间来处理。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 将假阳性的2×2与PPV的关系排列在一张图表上，从而解读出假阳性与第一类错误处于同一概率空间中的情况。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一种和第二种错误以及检验功效，并非分开处理，而是可以在同一个2×2矩阵中同时解决。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>二项分布、泊松分布与指数分布 <span class="story-arrow">▸</span> <a href="/zh/topics/morep.html">P5 二项・泊松・指数分布</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/bayes.html">贝叶斯定理</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a class="current" href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/prob.html" rel="prev">← 向前</a>
+<a href="/zh/topics/morep.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

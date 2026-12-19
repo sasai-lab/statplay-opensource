@@ -47,14 +47,12 @@ initLang();
 initTheme();
 initGraphDrag();
 initAnchor();
-initA11y();
 initToc();
 initScrolltop();
 initVersion();
 initPwa();
 initTables();
-initAutorun();
-initUrlParams();
+
 
 // --- Lazy widgets ----------------------------------------------------------
 // sentinel: DOM element id whose presence means "this widget is on the page".
@@ -85,6 +83,15 @@ const WIDGETS = [
   { sentinel: 'errCanvas', load: () => import('./modules/errs.js'),     inits: ['initErrs'] },
 ];
 
+const lessonRoots=new Map();
+for(const {sentinel} of WIDGETS){
+  const el=document.getElementById(sentinel);
+  if(el) lessonRoots.set(sentinel==='errCanvas'?el.closest('.panel'):el,sentinel);
+}
+const restoreLesson=initUrlParams(lessonRoots);
+initA11y();
+initAutorun();
+
 function activateWidget(w){
   if(w.__loading) return;
   w.__loading = true;
@@ -93,8 +100,7 @@ function activateWidget(w){
       try{ if(typeof mod[name] === 'function') mod[name](); }
       catch(err){ console.error('[statplay] widget init failed:', name, err); }
     }
-    // Belt-and-suspenders: let autorun.js / urlParams.js re-process any panels
-    // or deep-link params that fired before this widget was initialised.
+    restoreLesson(w.sentinel);
     try{ document.dispatchEvent(new CustomEvent('statplay:widget-ready', { detail: { sentinel: w.sentinel } })); }
     catch(_){ /* CustomEvent unsupported — older engine; rootMargin covers the common case */ }
   }).catch(err => {

@@ -1,18 +1,20 @@
 // StatPlay - Service Worker
 // Cache-first for exact-version static assets; build derives the cache key from content.
-const CACHE = 'sp-v4.0.5-d7bc34906da8';
-const EXPERIENCE_ASSETS = ["./bayesplay/", "./bayesplay/css/bayesplay.css", "./bayesplay/css/site-shell.css", "./bayesplay/index.html", "./bayesplay/js/main.js", "./bayesplay/js/math/beta.js", "./bayesplay/js/math/gamma.js", "./bayesplay/js/math/normal.js", "./bayesplay/js/math/pooling.js", "./bayesplay/js/modules/beta-binomial.js", "./bayesplay/js/modules/gamma-poisson.js", "./bayesplay/js/modules/hero.js", "./bayesplay/js/modules/hierarchical-bayes.js", "./bayesplay/js/modules/likelihood-strength.js", "./bayesplay/js/modules/normal-normal.js", "./bayesplay/js/modules/shrinkage.js", "./bayesplay/js/modules/update-comparison.js", "./bayesplay/js/ui/graph-motion.js", "./bayesplay/js/ui/group-plot.js", "./bayesplay/lab-01.html", "./bayesplay/lab-02.html", "./bayesplay/lab-03.html", "./bayesplay/lab-04.html", "./bayesplay/lab-05.html", "./bayesplay/lab-06.html", "./bayesplay/lab-07.html", "./en/math/partial-derivative.html", "./math/", "./math/index.html", "./math/partial-derivative.html"];
-const ASSET_VERSION = '4.0.5';
+const CACHE = 'sp-v4.0.8-7eb0557a88ed';
+const EXPERIENCE_ASSETS = ["./bayesplay/", "./bayesplay/css/bayesplay.css", "./bayesplay/css/site-shell.css", "./bayesplay/index.html", "./bayesplay/js/i18n.js", "./bayesplay/js/main.js", "./bayesplay/js/math/beta.js", "./bayesplay/js/math/gamma.js", "./bayesplay/js/math/normal.js", "./bayesplay/js/math/pooling.js", "./bayesplay/js/modules/beta-binomial.js", "./bayesplay/js/modules/gamma-poisson.js", "./bayesplay/js/modules/hero.js", "./bayesplay/js/modules/hierarchical-bayes.js", "./bayesplay/js/modules/likelihood-strength.js", "./bayesplay/js/modules/normal-normal.js", "./bayesplay/js/modules/shrinkage.js", "./bayesplay/js/modules/update-comparison.js", "./bayesplay/js/ui/graph-motion.js", "./bayesplay/js/ui/group-plot.js", "./bayesplay/lab-01.html", "./bayesplay/lab-02.html", "./bayesplay/lab-03.html", "./bayesplay/lab-04.html", "./bayesplay/lab-05.html", "./bayesplay/lab-06.html", "./bayesplay/lab-07.html", "./en/bayesplay/", "./en/bayesplay/index.html", "./en/bayesplay/lab-01.html", "./en/bayesplay/lab-02.html", "./en/bayesplay/lab-03.html", "./en/bayesplay/lab-04.html", "./en/bayesplay/lab-05.html", "./en/bayesplay/lab-06.html", "./en/bayesplay/lab-07.html", "./en/math/", "./en/math/index.html", "./en/math/partial-derivative.html", "./math/", "./math/index.html", "./math/partial-derivative.html"];
+const ASSET_VERSION = '4.0.8';
 const COLUMN_SLUGS = ["deviation", "birthday", "standardization", "income_prediction", "error_types", "se_vs_sd", "multivariate_analysis"];
 const TOPIC_SLUGS = /* __TOPIC_SLUGS__ */ ["stdnorm", "normal", "prob", "bayes", "morep", "clt", "lln", "ci", "test", "proptest", "dists", "chitest", "anova", "corr", "reg", "mreg"];
-const MODULE_FILES = ["a11y.js", "anchor.js", "anova.js", "autorun.js", "bayes.js", "birthday.js", "chitest.js", "chitest_common.js", "chitest_gof.js", "chitest_independence.js", "ci.js", "clt.js", "column-shell.js", "corr.js", "descriptive.js", "deviation.js", "dist.js", "dist_chi2.js", "dist_f.js", "dist_t.js", "error_types.js", "errs.js", "graphDrag.js", "hero.js", "htest.js", "income_prediction.js", "lang.js", "lln.js", "mathplay-preview.js", "morep.js", "mreg.js", "multivariate-hero.js", "multivariate-i18n.js", "multivariate-model.js", "multivariate-motion.js", "multivariate-pca.js", "multivariate.js", "nav.js", "normal.js", "partial-derivative-model.js", "partial-derivative.js", "prefs.js", "prob.js", "proptest.js", "pwa.js", "reg.js", "reveal.js", "scrolltop.js", "se_vs_sd.js", "share.js", "site-shell.js", "stdnorm.js", "tables.js", "theme.js", "toc.js", "urlParams.js", "version.js"];
-const CORE_MODULE_FILES = ["prefs.js", "hero.js", "reveal.js", "nav.js", "autorun.js", "share.js", "urlParams.js", "lang.js", "theme.js", "graphDrag.js", "anchor.js", "a11y.js", "toc.js", "scrolltop.js", "version.js", "pwa.js", "tables.js"];
+const MODULE_FILES = ["a11y.js", "anchor.js", "anova.js", "autorun.js", "bayes.js", "birthday.js", "chitest.js", "chitest_common.js", "chitest_gof.js", "chitest_independence.js", "ci.js", "clt-plot.js", "clt.js", "column-shell.js", "corr.js", "descriptive.js", "deviation.js", "dist.js", "dist_chi2.js", "dist_f.js", "dist_t.js", "error_types.js", "errs.js", "graphDrag.js", "hero.js", "htest.js", "income_prediction.js", "lang.js", "lesson-animation.js", "lesson-drawing.js", "lln.js", "localize.js", "mathplay-preview.js", "morep.js", "mreg.js", "multivariate-hero.js", "multivariate-i18n.js", "multivariate-model.js", "multivariate-motion.js", "multivariate-pca.js", "multivariate.js", "nav.js", "normal.js", "partial-derivative-model.js", "partial-derivative.js", "prefs.js", "prob.js", "proportion-simulation.js", "proptest.js", "pwa.js", "reg.js", "reveal.js", "scrolltop.js", "se_vs_sd.js", "share.js", "site-shell.js", "stdnorm.js", "tables.js", "theme-bootstrap.js", "theme.js", "toc.js", "urlParams.js", "version.js"];
+const CORE_MODULE_FILES = ["theme-bootstrap.js", "prefs.js", "hero.js", "reveal.js", "nav.js", "autorun.js", "share.js", "urlParams.js", "lang.js", "theme.js", "graphDrag.js", "anchor.js", "a11y.js", "toc.js", "scrolltop.js", "version.js", "pwa.js", "tables.js"];
 const CSS_FILES = ["./css/math-lab.css", "./css/multivariate.css", "./css/stat_cyber.css"];
+const ZH_ASSETS = ["./zh-hant/", "./zh-hant/about.html", "./zh-hant/bayesplay/", "./zh-hant/bayesplay/index.html", "./zh-hant/bayesplay/lab-01.html", "./zh-hant/bayesplay/lab-02.html", "./zh-hant/bayesplay/lab-03.html", "./zh-hant/bayesplay/lab-04.html", "./zh-hant/bayesplay/lab-05.html", "./zh-hant/bayesplay/lab-06.html", "./zh-hant/bayesplay/lab-07.html", "./zh-hant/columns/birthday.html", "./zh-hant/columns/deviation.html", "./zh-hant/columns/error_types.html", "./zh-hant/columns/income_prediction.html", "./zh-hant/columns/multivariate_analysis.html", "./zh-hant/columns/se_vs_sd.html", "./zh-hant/columns/standardization.html", "./zh-hant/index.html", "./zh-hant/manifest.webmanifest", "./zh-hant/math/", "./zh-hant/math/index.html", "./zh-hant/math/partial-derivative.html", "./zh-hant/privacy.html", "./zh-hant/tables/index.html", "./zh-hant/topics/anova.html", "./zh-hant/topics/bayes.html", "./zh-hant/topics/chitest.html", "./zh-hant/topics/ci.html", "./zh-hant/topics/clt.html", "./zh-hant/topics/corr.html", "./zh-hant/topics/dists.html", "./zh-hant/topics/lln.html", "./zh-hant/topics/morep.html", "./zh-hant/topics/mreg.html", "./zh-hant/topics/normal.html", "./zh-hant/topics/prob.html", "./zh-hant/topics/proptest.html", "./zh-hant/topics/reg.html", "./zh-hant/topics/stdnorm.html", "./zh-hant/topics/test.html", "./zh/", "./zh/about.html", "./zh/bayesplay/", "./zh/bayesplay/index.html", "./zh/bayesplay/lab-01.html", "./zh/bayesplay/lab-02.html", "./zh/bayesplay/lab-03.html", "./zh/bayesplay/lab-04.html", "./zh/bayesplay/lab-05.html", "./zh/bayesplay/lab-06.html", "./zh/bayesplay/lab-07.html", "./zh/columns/birthday.html", "./zh/columns/deviation.html", "./zh/columns/error_types.html", "./zh/columns/income_prediction.html", "./zh/columns/multivariate_analysis.html", "./zh/columns/se_vs_sd.html", "./zh/columns/standardization.html", "./zh/index.html", "./zh/manifest.webmanifest", "./zh/math/", "./zh/math/index.html", "./zh/math/partial-derivative.html", "./zh/privacy.html", "./zh/tables/index.html", "./zh/topics/anova.html", "./zh/topics/bayes.html", "./zh/topics/chitest.html", "./zh/topics/ci.html", "./zh/topics/clt.html", "./zh/topics/corr.html", "./zh/topics/dists.html", "./zh/topics/lln.html", "./zh/topics/morep.html", "./zh/topics/mreg.html", "./zh/topics/normal.html", "./zh/topics/prob.html", "./zh/topics/proptest.html", "./zh/topics/reg.html", "./zh/topics/stdnorm.html", "./zh/topics/test.html"];
 const ASSETS = [
+  ...ZH_ASSETS,
   ...EXPERIENCE_ASSETS,
   './',
-  './index.html',
-  './en/index.html',
+  './index.html', './ja.html',
+  './en/', './en/index.html',
   ...CSS_FILES,
   './js/main.js',
   './js/utils.js',
@@ -20,6 +22,7 @@ const ASSETS = [
   ...MODULE_FILES.map(f => `./js/modules/${f}`),
   './stat_cyber_og.png',
   './manifest.webmanifest',
+  './LICENSE',
   './sitemap.xml',
   './robots.txt',
   './icons/icon-192.png',
@@ -38,14 +41,15 @@ const ASSETS = [
 // lessons are cached independently: one missing optional asset must not abort
 // a Service Worker update or discard all the other offline lessons.
 const CORE_ASSETS = [
-  './', './index.html', './en/index.html',
+  './', './index.html', './en/index.html', './zh/', './zh/index.html', './zh-hant/', './zh-hant/index.html', './js/modules/localize.js',
   './css/stat_cyber.css', './js/main.js', './js/utils.js',
   ...CORE_MODULE_FILES.map(f => `./js/modules/${f}`)
 ];
 const coreSet = new Set(CORE_ASSETS);
 const OPTIONAL_ASSETS = ASSETS.filter(url => !coreSet.has(url));
+const ASSET_BASE = './';
 function cacheRequest(url){
-  return new Request(/\.(js|css)$/.test(url) ? `${url}?v=${ASSET_VERSION}` : url, {cache: 'reload'});
+  return new Request(/\.(js|css)$/.test(url) ? `${ASSET_BASE}${url.slice(2)}?v=${ASSET_VERSION}` : url, {cache: 'reload'});
 }
 
 function matchCurrentFirst(request){
@@ -98,7 +102,18 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then(c => c.put(req, copy));
         }
         return res;
-      }).catch(() => matchCurrentFirst(req).then(hit => hit || Response.error()))
+      }).catch(async () => {
+        const exact = await matchCurrentFirst(req);
+        if(exact) return exact;
+        if(isLocal && url.search){
+          const relative = '.' + url.pathname;
+          const html = relative.endsWith('/') ? relative+'index.html' : relative;
+          if(html.endsWith('.html') && ASSETS.includes(html)){
+            return await matchCurrentFirst(new URL(html,self.location.href).href) || Response.error();
+          }
+        }
+        return Response.error();
+      })
     );
   } else {
     // Cache-first for static assets (CSS/JS/images).

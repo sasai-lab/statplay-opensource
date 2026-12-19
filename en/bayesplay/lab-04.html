@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Change sample size and variability to see how a normal–normal update weights the prior and observed means." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay Lab 04 — Updating a Mean</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.sasailab.com/en/bayesplay/lab-04.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/bayesplay/lab-04.html">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/bayesplay/lab-04.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/bayesplay/lab-04.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BayesPlay Lab 04 — Updating a Mean">
+<meta property="og:description" content="Change sample size and variability to see how a normal–normal update weights the prior and observed means.">
+<meta property="og:url" content="https://statplay.sasailab.com/en/bayesplay/lab-04.html">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BayesPlay Lab 04 — Updating a Mean">
+<meta name="twitter:description" content="Change sample size and variability to see how a normal–normal update weights the prior and observed means.">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "BayesPlay Lab 04 — Updating a Mean", "description": "Change sample size and variability to see how a normal–normal update weights the prior and observed means.", "url": "https://statplay.sasailab.com/en/bayesplay/lab-04.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "BayesPlay", "item": "https://statplay.sasailab.com/en/bayesplay/"}, {"@type": "ListItem", "position": 3, "name": "BayesPlay Lab 04 — Updating a Mean", "item": "https://statplay.sasailab.com/en/bayesplay/lab-04.html"}]}]}</script>
+<!-- experience-meta:end -->
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/bayesplay/lab-04.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-04.html">
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">Skip to content</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="index.html" class="site-experience" aria-current="location">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/bayesplay/lab-04.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/bayesplay/lab-04.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/bayesplay/lab-04.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+<!-- bayes-local:start --><div class="bp-local-nav" role="navigation" aria-label="BayesPlay labs"><a href="index.html">BayesPlay</a><a href="lab-01.html">01 Updating</a><a href="lab-02.html">02 Prediction</a><a href="lab-03.html">03 Evidence strength</a><a href="lab-04.html" aria-current="page">04 Means</a><a href="lab-05.html">05 Counts</a><a href="lab-06.html">06 Shrinkage</a><a href="lab-07.html">07 Partial pooling</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-04" class="lab-page-header reveal in">
+<div class="sec-tag">LAB 04 / NORMAL-NORMAL UPDATE</div>
+<h1 class="sec-title" id="page-title-04">The estimate of a mean moves with evidence strength</h1>
+<p>How does the estimate of a mean change with sample size and measurement variability?</p>
+<a class="bp-breadcrumb" href="/en/bayesplay/#lab-index">← Seven labs / LAB 04</a>
+</section>
+<details class="bp-reading">
+<summary>About weighting means</summary>
+<section aria-labelledby="column-note-04" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-04">More precise information gets more weight</h2>
+<div class="column-note-prose">
+<p>In a normal–normal update, the prior mean and observed mean are weighted by precision, the inverse of variance. More observations or less variable measurements increase the precision of the observed mean.</p>
+<p>The yellow curve's width shows uncertainty about the mean being estimated, not the spread of individual measurements.</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="normal-normal-title" class="mini-lab-section reveal in" id="normal-normal">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="normal-normal-title">Change evidence strength and compare means</h2></div>
+<div class="mini-lab-card bp-compact-lab">
+<div class="bp-lab-figure"><div class="mini-lab-viz">
+<canvas aria-busy="true" aria-describedby="nnGuideText nnPosteriorSd" aria-label="Mean estimation with a normal–normal update" class="mini-lab-canvas" id="normalCanvas" role="img"></canvas>
+<div class="legend-row">
+<span><i class="legend-swatch legend-prior"></i>Prior distribution</span>
+<span><i class="legend-swatch legend-likelihood"></i>Dashed: means supported by the data (relative likelihood)</span>
+<span><i class="legend-swatch legend-posterior"></i>Posterior distribution</span>
+</div>
+</div><p class="canvas-note">This model treats the observation SD as known. The likelihood curve is normalized to unit area here solely to compare shapes.</p><div class="metrics-grid metrics-grid--compact mini-lab-metrics">
+<div class="metric"><span>Posterior mean</span><strong id="nnPosteriorMean">-</strong></div>
+<div class="metric"><span>Posterior SD</span><strong id="nnPosteriorSd">-</strong></div>
+<div class="metric"><span>Weight of the observations</span><strong id="nnDataWeight">-</strong></div>
+</div></div><aside aria-label="Experiment settings" class="bp-lab-controls"><div aria-label="Lab 04 activity steps" class="mini-guide">
+<span class="mini-guide__label">What to compare</span>
+<p class="mini-guide__prompt">Increase the sample size. The yellow curve moves toward the observed mean and becomes narrower.</p>
+<p aria-live="polite" class="mini-guide__readout" id="nnGuideText">The yellow curve lies between the cyan prior and magenta observation curves.</p>
+</div><div aria-label="Evidence-strength presets" class="preset-row preset-row--thirds control-preset">
+<button class="preset-btn" data-nn-preset="low" type="button">Weak</button>
+<button class="preset-btn" data-nn-preset="middle" type="button">Default</button>
+<button class="preset-btn" data-nn-preset="high" type="button">Strong</button>
+</div><div class="mini-controls">
+<label class="control">
+<span>Prior mean <output for="nnPriorMean" id="nnPriorMeanValue">0.0</output></span>
+<input id="nnPriorMean" max="5" min="-5" step="0.1" type="range" value="0"/>
+</label>
+<label class="control">
+<span>Prior SD <output for="nnPriorSd" id="nnPriorSdValue">2.0</output></span>
+<input id="nnPriorSd" max="5" min="0.4" step="0.1" type="range" value="2"/>
+</label>
+<label class="control">
+<span>Observed mean <output for="nnObservedMean" id="nnObservedMeanValue">1.8</output></span>
+<input id="nnObservedMean" max="5" min="-5" step="0.1" type="range" value="1.8"/>
+</label>
+<label class="control">
+<span>Observation SD <output for="nnNoiseSd" id="nnNoiseSdValue">1.5</output></span>
+<input id="nnNoiseSd" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
+</label>
+<label class="control">
+<span>Sample size <output for="nnN" id="nnNValue">8</output></span>
+<input id="nnN" max="80" min="1" step="1" type="range" value="8"/>
+</label>
+</div></aside></div>
+</section>
+<nav aria-label="Lab navigation" class="lab-page-nav"><a href="/en/bayesplay/lab-02.html">← Lab 02</a><a href="/en/bayesplay/">Back to labs</a><a href="/en/bayesplay/lab-05.html">Lab 05 →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="偏差值為70的人僅佔100人中的2人。只需花3分鐘就能明白這個偏差值的含義。只需移動滑桿，就能知道你的偏差值處於常態分配的哪個位置。" name="description"/>
+<meta content="偏差值，什麼是偏差值？如何計算偏差值？常態分配、統計學，以及佔比例的多少？" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>什麼是偏差值？看看你排在前百分之幾 </title>
+<link href="https://statplay.sasailab.com/zh-hant/columns/deviation.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/columns/deviation.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/columns/deviation.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/columns/deviation.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="偏差值 70，在 100 人裡大約有幾人能達到？" property="og:title"/>
+<meta content="只需3分鐘就能明白偏差值的含義。只需移動滑桿，就能知道你的偏差值處於常態分配的哪個位置。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/columns/deviation.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 偏差值是什麼？" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="偏差值 70，在 100 人裡大約有幾人能達到？" name="twitter:title"/>
+<meta content="只需3分鐘就能明白偏差值的含義。只需移動滑桿，就能知道你的偏差值處於常態分配的哪個位置。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<style>
+body.column-page section { padding-top: 0; }
+body.column-page .col-breadcrumb {
+  max-width: 800px; margin: 48px auto 4px; padding: 0 24px;
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+body.column-page .col-breadcrumb a { color: var(--cyan); text-decoration: none; }
+body.column-page .col-breadcrumb a:hover { text-decoration: underline; }
+body.column-page .col-breadcrumb .sep { margin: 0 8px; opacity: .5; }
+body.column-page main { padding-top: 4px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* ── Cinematic hero ── */
+.hero-cinema {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; z-index: 2;
+}
+#heroCanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  max-width: 720px; padding: 0 24px;
+  text-shadow: 0 0 30px var(--bg), 0 0 60px var(--bg);
+}
+body.theme-light .hero-content {
+  text-shadow: 0 0 30px rgba(240,243,250,.9), 0 0 60px rgba(240,243,250,.8);
+}
+.hero-content h1 {
+  font-family: 'Courier New', monospace; font-size: clamp(26px, 5.5vw, 42px);
+  line-height: 1.35; color: var(--text); margin-bottom: 20px;
+  opacity: 0; transform: translateY(20px);
+}
+.hero-content h1.hero-in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.hero-content h1 em {
+  font-style: normal; color: var(--yellow);
+  text-shadow: 0 0 24px rgba(255,230,0,.5);
+}
+.hero-content .hook-sub {
+  color: var(--dim); font-size: 15px; line-height: 1.7;
+  opacity: 0;
+}
+.hero-content .hook-sub.hero-in {
+  opacity: 1; transition: opacity .8s ease .6s;
+}
+.hero-content .hook-sub strong { color: var(--magenta); }
+.hero-impact {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(48px, 12vw, 96px); font-weight: 900;
+  color: var(--yellow); letter-spacing: -2px;
+  text-shadow: 0 0 40px rgba(255,230,0,.6), 0 0 80px rgba(255,230,0,.3);
+  opacity: 0; transform: scale(2);
+  margin-bottom: 20px;
+}
+.hero-impact.hero-in {
+  opacity: 1; transform: scale(1);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.17,.67,.3,1.3);
+}
+body.theme-light .hero-impact {
+  text-shadow: 0 0 20px rgba(180,140,0,.3);
+}
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-family: 'Courier New', monospace; font-size: 12px; color: var(--dim);
+  opacity: 0; animation: heroFadeIn 1s ease 3.5s forwards;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer; z-index: 3; border: none; background: none;
+  padding: 8px 16px; transition: color .2s;
+}
+.hero-scroll:hover { color: var(--cyan); }
+.hero-scroll:hover .chevron { border-color: var(--cyan); }
+.hero-scroll .chevron {
+  width: 20px; height: 20px; border-right: 2px solid var(--cyan);
+  border-bottom: 2px solid var(--cyan);
+  transform: rotate(45deg); animation: heroChevron 1.5s ease-in-out infinite;
+}
+@keyframes heroChevron {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: .5; }
+  50% { transform: rotate(45deg) translateY(6px); opacity: 1; }
+}
+@keyframes heroFadeIn { to { opacity: 1; } }
+
+/* Section styling */
+.col-section {
+  margin-bottom: 48px; position: relative; z-index: 2;
+}
+.col-section h2 {
+  font-family: 'Courier New', monospace; font-size: 18px;
+  color: var(--cyan); margin-bottom: 16px; letter-spacing: 1px;
+}
+.col-section p, .col-section li {
+  color: var(--text); font-size: 15px; line-height: 1.85; margin-bottom: 12px;
+}
+
+/* Quiz */
+.quiz-item { margin-bottom: 24px; }
+.quiz-item .quiz-q {
+  font-size: 15px; font-weight: bold; color: var(--text); margin-bottom: 10px;
+}
+.quiz-choices { display: flex; gap: 8px; flex-wrap: wrap; }
+.quiz-choice {
+  padding: 8px 20px; border: 1px solid rgba(0,243,255,.3); background: transparent;
+  color: var(--cyan); font-family: 'Courier New', monospace; font-size: 14px;
+  cursor: pointer; transition: .2s;
+}
+.quiz-choice:hover { background: rgba(0,243,255,.08); }
+.quiz-choice.correct { border-color: var(--green); color: var(--green); background: rgba(0,255,156,.1); }
+.quiz-choice.wrong { border-color: var(--magenta); color: var(--magenta); background: rgba(255,43,214,.1); }
+.quiz-explain {
+  display: none; margin-top: 10px; padding: 12px 16px;
+  border-left: 3px solid var(--cyan); color: var(--dim); font-size: 13px; line-height: 1.7;
+}
+
+/* Formula */
+.col-formula {
+  text-align: center; font-family: 'Courier New', monospace;
+  font-size: clamp(14px, 3vw, 18px); color: var(--yellow); padding: 20px;
+  border: 1px dashed rgba(255,230,0,.2); margin: 16px 0 24px;
+  background: rgba(255,230,0,.03);
+}
+
+/* Unified simulator + rarity */
+#devCanvas { width: 100%; height: 280px; display: block; }
+.sim-result {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin: 16px 0; padding: 16px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  font-family: 'Courier New', monospace;
+}
+.sim-result .sim-item { text-align: center; }
+.sim-result .sim-label { font-size: 11px; color: var(--dim); display: block; margin-bottom: 4px; }
+.sim-result .sim-val { font-size: 22px; font-weight: bold; color: var(--cyan); }
+.sim-result .sim-val.dev-val { color: var(--yellow); font-size: 28px; }
+
+.sim-interact {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-top: 20px; align-items: start;
+}
+@media (max-width: 640px) {
+  .sim-interact { grid-template-columns: 1fr; }
+}
+
+/* Sliders panel */
+.sim-panel-label {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--dim);
+  letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;
+}
+.sim-controls { margin-bottom: 0; }
+.sim-ctrl { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sim-ctrl label {
+  font-family: 'Courier New', monospace; font-size: 13px; color: var(--dim);
+  min-width: 100px;
+}
+.sim-ctrl input[type="range"] { flex: 1; min-width: 80px; }
+.sim-ctrl .val {
+  font-family: 'Courier New', monospace; font-size: 14px;
+  color: var(--yellow); min-width: 36px; text-align: right;
+}
+
+/* Rarity table */
+.rarity-table { width: 100%; border-collapse: collapse; }
+.rarity-table th {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--dim);
+  padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(0,243,255,.2);
+}
+.rarity-row {
+  cursor: pointer; transition: background .15s;
+}
+.rarity-row:hover { background: rgba(0,243,255,.06); }
+.rarity-row td {
+  padding: 5px 8px; font-size: 13px; font-family: 'Courier New', monospace;
+  border-bottom: 1px solid rgba(0,243,255,.06);
+}
+.rarity-row td:first-child { color: var(--yellow); font-weight: bold; }
+.rarity-row td:nth-child(2) { color: var(--cyan); }
+.rarity-row td:nth-child(3) { color: var(--magenta); }
+.rarity-row td:last-child { color: var(--dim); font-size: 11px; font-family: sans-serif; }
+.rarity-row.rarity-active {
+  background: rgba(0,243,255,.08);
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+.rarity-row.rarity-active td:first-child { text-shadow: 0 0 10px rgba(255,230,0,.5); }
+body.theme-light .rarity-row.rarity-active { background: rgba(0,100,130,.08); }
+body.theme-light .rarity-row:hover { background: rgba(0,100,130,.04); }
+
+/* Skew section */
+.skew-controls { margin-bottom: 16px; }
+#skewCanvas { width: 100%; height: 280px; display: block; }
+.skew-compare {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; margin: 16px 0 8px; flex-wrap: wrap;
+}
+.skew-box {
+  text-align: center; padding: 12px 20px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  font-family: 'Courier New', monospace; min-width: 140px;
+}
+.skew-label {
+  display: block; font-size: 11px; color: var(--dim); margin-bottom: 4px;
+}
+.skew-val {
+  font-size: 24px; font-weight: bold; color: var(--cyan);
+}
+.skew-val-actual { color: var(--magenta); }
+.skew-unit { color: var(--dim); font-size: 13px; font-family: 'Courier New', monospace; }
+.skew-vs {
+  font-family: 'Courier New', monospace; font-size: 16px; color: var(--dim);
+  font-weight: bold;
+}
+.skew-gap {
+  text-align: center; padding: 10px 16px; margin-top: 8px;
+  border: 1px solid rgba(0,243,255,.15);
+  font-family: 'Courier New', monospace; font-size: 14px; color: var(--dim);
+  transition: border-color .3s;
+}
+.skew-gap strong {
+  font-size: 20px; color: var(--yellow); margin: 0 4px;
+}
+
+/* CTA / share */
+.col-cta {
+  text-align: center; padding: 32px 0 48px;
+  border-top: 1px dashed rgba(0,243,255,.15); margin-top: 32px;
+}
+.col-cta p { color: var(--dim); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+.col-cta .cta-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+.col-cta .cta-links a {
+  padding: 10px 20px; border: 1px solid rgba(0,243,255,.3);
+  color: var(--cyan); text-decoration: none;
+  font-family: 'Courier New', monospace; font-size: 13px; transition: .2s;
+}
+.col-cta .cta-links a:hover { background: rgba(0,243,255,.08); }
+.share-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  width: 0%; transition: width .1s linear;
+  box-shadow: 0 0 8px var(--cyan);
+}
+body.theme-light .progress-bar { box-shadow: none; }
+
+/* (hero canvas styles are in .hero-cinema block above) */
+
+/* ── Article meta ── */
+.article-meta {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  margin-top: 20px;
+  font-family: 'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+.article-meta span::before {
+  content: ''; display: inline-block;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--cyan); margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ── Scroll reveal ── */
+.col-section {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.col-section.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* ── Section divider ── */
+.col-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 56px 0 48px; position: relative; z-index: 2;
+}
+.col-divider::before, .col-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,243,255,.2), transparent);
+}
+.col-divider .divider-num {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--cyan);
+  letter-spacing: 2px; white-space: nowrap; opacity: .6;
+}
+
+/* ── Takeaway box ── */
+.takeaway {
+  position: relative; z-index: 2;
+  border: 1px solid rgba(255,230,0,.2);
+  background: rgba(255,230,0,.03);
+  padding: 24px 28px; margin: 48px 0 32px;
+}
+.takeaway h3 {
+  font-family: 'Courier New', monospace; font-size: 14px;
+  color: var(--yellow); margin-bottom: 12px; letter-spacing: 1px;
+}
+.takeaway ul {
+  list-style: none; padding: 0;
+}
+.takeaway li {
+  color: var(--text); font-size: 14px; line-height: 1.8;
+  padding-left: 16px; position: relative; margin-bottom: 6px;
+}
+.takeaway li::before {
+  content: '▸'; position: absolute; left: 0; color: var(--yellow);
+}
+
+/* ── Graph share bar ── */
+.graph-share-bar {
+  display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(0,243,255,.08);
+}
+.graph-share-bar .share-btn,
+.share-row .share-btn {
+  padding: 6px 14px; border: 1px solid rgba(0,243,255,.25);
+  background: transparent; color: var(--cyan);
+  font-family: 'Courier New', monospace; font-size: 12px;
+  cursor: pointer; transition: .2s; white-space: nowrap;
+}
+.graph-share-bar .share-btn:hover,
+.share-row .share-btn:hover {
+  background: rgba(0,243,255,.08); border-color: rgba(0,243,255,.5);
+}
+
+/* ── FAQ accordion ── */
+.faq-item {
+  border-bottom: 1px solid rgba(0,243,255,.1);
+}
+.faq-q {
+  display: flex; align-items: center; width: 100%;
+  padding: 16px 0; background: none; border: none;
+  color: var(--text); font-size: 15px; font-weight: bold;
+  font-family: inherit; cursor: pointer; text-align: left;
+  gap: 12px; transition: color .2s;
+}
+.faq-q::before {
+  content: '+'; flex-shrink: 0;
+  width: 24px; height: 24px; display: flex;
+  align-items: center; justify-content: center;
+  border: 1px solid rgba(0,243,255,.3);
+  font-family: 'Courier New', monospace; font-size: 16px;
+  color: var(--cyan); transition: .3s;
+}
+.faq-item.open .faq-q::before {
+  content: '-'; background: rgba(0,243,255,.1);
+  transform: rotate(180deg);
+}
+.faq-q:hover { color: var(--cyan); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+  padding: 0 0 0 36px;
+}
+.faq-item.open .faq-a {
+  max-height: 300px; padding: 0 0 16px 36px;
+}
+.faq-a p {
+  color: var(--dim); font-size: 14px; line-height: 1.8; margin-bottom: 8px;
+}
+.faq-a p:last-child { margin-bottom: 0; }
+
+/* ── Enhanced CTA ── */
+.col-cta { border-top: none; margin-top: 0; padding-top: 0; padding-bottom: 16px; }
+.cta-headline {
+  font-family: 'Courier New', monospace; font-size: 18px;
+  color: var(--text); margin-bottom: 8px;
+}
+.cta-sub { color: var(--dim); font-size: 14px; margin-bottom: 0; }
+
+/* Light theme adjustments */
+body.theme-light .hero-content h1 em { text-shadow: none; }
+body.theme-light .hero-impact { text-shadow: 0 0 20px rgba(180,140,0,.3); }
+body.theme-light .takeaway { border-color: rgba(140,100,0,.2); background: rgba(255,230,0,.05); }
+body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "什麼是偏差值？——「排名前○%」能在3秒內被看到",
+      "description": "偏差值為70的人僅佔100人中的2人。只需花3分鐘就能明白這個偏差值的含義。只需移動滑桿，就能知道你的偏差值處於常態分配的哪個位置。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/columns/deviation.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "偏差值的計算方法是？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "偏差值 = 50 + 10 × （你的分數 − 平均分）÷ 標準差。從所有人的分數中求出平均分和標準差，再以此換算出你的分數。如果屬於平均分，則為50；如果比平均分高1個標準差，則為60。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "偏差值50是什麼意思？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "偏差值50意味著「群體中的正中間＝平均水平」。無論測試分數是多少，只要達到平均水平，偏差值就為50。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "偏差值為 60，能排在前百分之幾？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "偏差值為60的佔比例約為15.87%（約每6人中就有1人）。偏差值為65的佔比例為6.68%，偏差值為70的佔比例為2.28%。偏差值每增加10，稀有度就急劇上升。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "偏差值與排名相同嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不對。偏差值表示與平均數的差距大小。排名則是根據實際分數進行排序得出的。要從偏差值中得知排名比例，還需要了解分配形態。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以比較不同模擬考試的偏差值嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "原則上無法進行比較。偏差值反映的是在參加該模擬考試的群體中的位置，因此即使偏差值都是60，由於考生群體的不同，水平也會截然不同。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以直接取五門課偏差值的平均數嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以作為參考指標使用，但從統計角度來看屬於較為粗糙的指標。各科目的偏差值是由不同的分數分配計算得出的，標準差和離散程度也各不相同，因此實際上並非簡單的相加結果。在由同一考生群體參加所有科目的模擬考試中，這種評分標準往往能夠保持一致性，因此被廣泛使用。不過它並非嚴格的綜合數值，而只是對整體水平的粗略判斷。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "專欄",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "偏差值是什麼？"
+        }
+      ]
+    }
+  ]
+}</script>
+<script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.sasailab.com/zh/columns/deviation.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/columns/deviation.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<div class="progress-bar" id="progressBar"></div>
+<nav aria-label="StatPlay 導覽" class="site-nav column-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a aria-current="page" href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/deviation.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/deviation.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><a data-site-lang="zh" href="/zh/columns/deviation.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<!-- ═══ 1. CINEMATIC HERO ═══ -->
+<div class="hero-cinema" id="heroCinema">
+<canvas aria-hidden="true" id="heroCanvas"></canvas>
+<div class="hero-content">
+<div class="hero-impact" id="heroImpact">7x</div>
+<h1 id="heroTitle"> StatPlay<br/>只差 10 分。<br/>可達到這兩個分數的<em>人數比例</em>卻相差約 7 倍。</h1>
+<p class="hook-sub" id="heroSub">
+      偏差值並非「智力得分」。<br/>
+      它的真實身分是，<strong>常態分配中的「你的位置」</strong>是的。
+    </p>
+<div class="article-meta" id="heroMeta" style="opacity:0">
+<span>3分鐘就能讀完</span>
+<span>互動式解析</span>
+<span>Sasai Lab</span>
+</div>
+</div>
+<button aria-label="對內容進行滾動瀏覽" class="hero-scroll" id="heroScroll" type="button">
+<span>向下滾動</span>
+<div class="chevron"></div>
+</button>
+</div>
+<div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">偏差值是什麼？</span></div>
+<main>
+<!-- ═══ INTRO ═══ -->
+<div class="col-section">
+<p>
+    「偏差值越高，人就越聰明。」你也這樣想過嗎？<br/>
+    但一旦被問到「什麼是偏差值？」時，就難以用合適的詞語來表達。<br/>
+    本頁中包含了偏差值的相關內容。<b style="color:var(--cyan)">正體</b>在3分鐘內就能完成。<br/>
+    首先來試試觸控這個圖表。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">01</span></div>
+<!-- ═══ SIMULATOR (first — graphical hook) ═══ -->
+<div class="col-section" id="simulator">
+<h2>// 動手模擬</h2>
+<p>可以通過滑桿自由調整，也可以在右側表格中選擇預設值。所有圖表和數值都是相互關聯的。</p>
+<canvas aria-label="偏差值模擬器：顯示你在常態分配上的位置。可通過滑桿或稀有度表進行操作。" height="280" id="devCanvas"></canvas>
+<div class="sim-result">
+<div class="sim-item">
+<span class="sim-label">偏差值</span>
+<span class="sim-val dev-val" id="devResult">—</span>
+</div>
+<div class="sim-item">
+<span class="sim-label">前</span>
+<span class="sim-val" id="devPct">—</span><span style="color:var(--dim);font-size:14px">%</span>
+</div>
+<div class="sim-item">
+<span class="sim-label">每1人1個</span>
+<span class="sim-val" id="devRank">—</span><span style="color:var(--dim);font-size:14px">每人1個</span>
+</div>
+</div>
+<div class="sim-interact">
+<div class="sim-sliders">
+<div class="sim-panel-label">▶ 通過滑桿進行操作</div>
+<div class="sim-controls">
+<div class="sim-ctrl">
+<label>你的分數</label>
+<input aria-label="你的分數" id="devScore" max="100" min="0" step="1" type="range" value="70"/>
+<span class="val" id="devScoreVal">70</span>
+</div>
+<div class="sim-ctrl">
+<label>平均分</label>
+<input aria-label="平均分" id="devMean" max="90" min="10" step="1" type="range" value="55"/>
+<span class="val" id="devMeanVal">55</span>
+</div>
+<div class="sim-ctrl">
+<label>標準差</label>
+<input aria-label="標準差" id="devSD" max="30" min="3" step="1" type="range" value="15"/>
+<span class="val" id="devSDVal">15</span>
+</div>
+</div>
+</div>
+<div class="sim-rarity">
+<div class="sim-panel-label">▶ 稀有度預設</div>
+<table class="rarity-table">
+<thead>
+<tr><th>偏差值</th><th>排在前 %</th><th>直觀感受</th></tr>
+</thead>
+<tbody>
+<tr class="rarity-row" data-dev="75"><td>75</td><td>0.62%</td><td>學年內1-2人</td></tr>
+<tr class="rarity-row" data-dev="70"><td>70</td><td>2.28%</td><td>在40名學生中排名第一</td></tr>
+<tr class="rarity-row" data-dev="65"><td>65</td><td>6.68%</td><td>前2〜3名</td></tr>
+<tr class="rarity-row" data-dev="60"><td>60</td><td>15.87%</td><td>前六分之一</td></tr>
+<tr class="rarity-row" data-dev="55"><td>55</td><td>30.85%</td><td>比平均數稍高一點</td></tr>
+<tr class="rarity-row" data-dev="50"><td>50</td><td>50.00%</td><td>那平均</td></tr>
+<tr class="rarity-row" data-dev="45"><td>45</td><td>69.15%</td><td>比平均數稍低一點</td></tr>
+<tr class="rarity-row" data-dev="40"><td>40</td><td>84.13%</td><td>下位約16%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="devCanvas" data-title="偏差值模擬器">💾 儲存圖片</button>
+<button class="share-btn" data-kind="url" data-share="devCanvas" data-title="偏差值模擬器">🔗 複製連結</button>
+<button class="share-btn" data-kind="x" data-share="devCanvas" data-title="偏差值模擬器">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="devCanvas" data-title="偏差值模擬器">📤 分享</button>
+</div>
+</div>
+<div class="col-divider"><span class="divider-num">02</span></div>
+<!-- ═══ FORMULA ═══ -->
+<div class="col-section">
+<h2>// 偏差值的含義</h2>
+<p>在上述模擬器上使用的「偏差值」的計算方式就只有這些。</p>
+<div class="col-formula">偏差值 = 50 + 10 × （你的分數 − 平均分）÷ 標準差</div>
+<p>
+    做法很簡單：平均數設為50，標準差（離散程度）設為10。<b>尺度變換</b>只是那樣做而已。<br/>
+    也就是說「<b style="color:var(--cyan)">一種能夠用相同的測量標準來測量任何測試結果的數值</b>」——這就是偏差值。<a href="/zh-hant/topics/stdnorm.html">通過調整基礎z分貝來確認一下</a>）。
+  </p>
+</div>
+<div class="col-divider"><span class="divider-num">03</span></div>
+<!-- ═══ QUIZ ═══ -->
+<div class="col-section">
+<h2>// 3道選擇題 — 確認對目前內容的理解</h2>
+<div class="quiz-item">
+<p class="quiz-q">Q1. 偏差值80意味著在考試中得了80分嗎？</p>
+<div class="quiz-choices">
+<button class="quiz-choice" data-correct="false">是</button>
+<button class="quiz-choice" data-correct="true">NO</button>
+</div>
+<div class="quiz-explain">偏差值並非分數本身，而是表示「在群體中的位置」的數值。即使測試的平均分是30分，偏差值也可能達到80分。</div>
+</div>
+<div class="quiz-item">
+<p class="quiz-q">Q2. 偏差值50與「平均點」相同嗎？</p>
+<div class="quiz-choices">
+<button class="quiz-choice" data-correct="true">是</button>
+<button class="quiz-choice" data-correct="false">NO</button>
+</div>
+<div class="quiz-explain">根據偏差值的定義，取平均數的人其偏差值恰好為50。這一數值被納入了偏差值的計算公式中。</div>
+</div>
+<div class="quiz-item">
+<p class="quiz-q">Q3. 兩份模擬考試中的偏差值均為60。可以認為具備相同的水平嗎？</p>
+<div class="quiz-choices">
+<button class="quiz-choice" data-correct="false">是</button>
+<button class="quiz-choice" data-correct="true">NO</button>
+</div>
+<div class="quiz-explain">如果母體不同，60的偏差值就毫無意義了。無法將重點學校內部的模擬考試與全國性的模擬考試進行比較。</div>
+</div>
+</div>
+<div class="col-divider"><span class="divider-num">04</span></div>
+<!-- ═══ PITFALL ═══ -->
+<div class="col-section" id="pitfall">
+<h2>// 陷阱：當偏差值撒謊時</h2>
+<p>
+    所謂偏差值，實際上都是基於「分數呈現常態分配」這一前提來計算的。<br/>
+    但是，現實中的測試結果往往不會呈現出那麼完美的曲線。<br/>
+<b style="color:var(--yellow)">將歪斜滑桿向右移動</b>在保持平均數和標準差不變的情況下，比較不同分配形態下的最高比例如何變化。
+  </p>
+<div class="skew-controls">
+<div class="sim-ctrl">
+<label>偏差值</label>
+<input aria-label="偏差值" id="skewDev" max="75" min="40" step="1" type="range" value="65"/>
+<span class="val" id="skewDevVal">65</span>
+</div>
+<div class="sim-ctrl">
+<label>分配的偏態</label>
+<input aria-label="偏態" id="skewAmount" max="2" min="0" step="0.1" type="range" value="1.0"/>
+<span class="val" id="skewAmountVal">1.0</span>
+</div>
+</div>
+<canvas aria-label="對比常態分配與偏態分配。拖曳滑桿調整偏差值和偏態，看看相同的分數分別排在前百分之幾。" height="280" id="skewCanvas"></canvas>
+<div class="skew-compare">
+<div class="skew-box">
+<span class="skew-label">偏差值的Top百分比</span>
+<span class="skew-val" id="skewNormPct">—</span><span class="skew-unit">%</span>
+</div>
+<div class="skew-vs">vs</div>
+<div class="skew-box">
+<span class="skew-label">在該分配中排在前百分之幾</span>
+<span class="skew-val skew-val-actual" id="skewActualPct">—</span><span class="skew-unit">%</span>
+</div>
+</div>
+<div class="skew-gap">
+    偏差幅度：<strong id="skewGap">—</strong><span class="skew-unit">要點</span>
+</div>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="skewCanvas" data-title="當偏差值撒謊時">💾 儲存圖片</button>
+<button class="share-btn" data-kind="url" data-share="skewCanvas" data-title="當偏差值撒謊時">🔗 複製連結</button>
+<button class="share-btn" data-kind="x" data-share="skewCanvas" data-title="當偏差值撒謊時">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="skewCanvas" data-title="當偏差值撒謊時">📤 分享</button>
+</div>
+</div>
+<!-- ═══ TAKEAWAY ═══ -->
+<div class="takeaway">
+<h3>// 要點</h3>
+<ul>
+<li>偏差值並非「分數」，<b style="color:var(--cyan)">在群體中的位置</b>表示</li>
+<li>計算的內容僅僅是「將平均數調整為50，標準差調整為10」而已。</li>
+<li>在常態分配下，偏差值為60的群體佔據約15.87%的頂端位置，偏差值為70的群體佔據約2.28%的頂端位置。<b style="color:var(--yellow)">較高比例約為7倍</b></li>
+<li>如果分配有偏，同一個偏差值對應的排名比例就會<b style="color:var(--magenta)">噓，閉嘴</b></li>
+</ul>
+</div>
+<div class="col-divider"><span class="divider-num">常見問題</span></div>
+<!-- ═══ FAQ ═══ -->
+<div class="col-section">
+<h2>// 常見問題</h2>
+<div class="faq-item">
+<button class="faq-q" type="button">偏差值的計算方法是？</button>
+<div class="faq-a">
+<p><b>偏差值 = 50 + 10 × （你的分數 − 平均分）÷ 標準差</b></p>
+<p>首先，從所有人的分數中求出平均分和標準差（離散程度），利用這兩個數值來換算自己的分數。如果是平均分，則為50分；如果比平均分高1個標準差，則變為60分。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">偏差值50是什麼意思？</button>
+<div class="faq-a">
+<p>偏差值50意味著「群體中的正中間＝平均水平」。無論測試分數是多少，只要達到平均水平，偏差值就為50。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">偏差值為 60，能排在前百分之幾？</button>
+<div class="faq-a">
+<p>偏差值60是<b style="color:var(--cyan)">占上位約15.87%</b>（約6人中有1人）。如果偏差值為65，則屬於前6.68%；如果偏差值為70，則屬於前2.28%。偏差值每提高10，稀有度就會急劇上升。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">偏差值與排名相同嗎？</button>
+<div class="faq-a">
+<p>不對。偏差值表示與平均數的差距大小。排名則是根據實際分數進行排序得出的。即使偏差值相同，如果分配形態不同，排名比例也會發生變化。你可以在本頁的「陷阱」部分體驗到這一點。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">是否存在偏差值超過100或低於0的情況？</button>
+<div class="faq-a">
+<p>從數學角度來看是可能的。偏差值為100意味著「比平均數高標準差5個單位」，在機率上幾乎不會發生，但在樣本數較少或存在異常值的情況下可能會出現。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">可以比較不同模擬考試的偏差值嗎？</button>
+<div class="faq-a">
+<p><b style="color:var(--magenta)">原則上無法進行比較。</b>偏差值指的是「在參加該模擬考試的群體中的位置」，因此即使都是60的偏差值，由於考生群體的不同，水平也會大相逕庭。如果是隻針對補習學校的模擬考試，50的偏差值可能意味著在全國性的模擬考試中可能達到65以上的水平。</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">可以直接取五門課偏差值的平均數嗎？</button>
+<div class="faq-a">
+<p><b style="color:var(--magenta)">可以作為參考指標使用，但從統計角度來看，這仍是一個不完整的指標。</b>數學的標準差為60，英語的標準差為55，這兩個數值分別來自不同的分數分配計算而來。由於標準差和離散程度在不同科目中也有所不同，實際上並非可以直接相加得到一個數值。</p>
+<p>不過，在模擬考試中被廣泛使用的還是這種方式：當同一考生群體參加所有科目考試時，各科目的偏差值範圍基本保持一致。這僅僅是一種「對整體水平的粗略判斷」，並非具有統計意義的精確合成值，瞭解這一點就能避免被誤導。</p>
+</div>
+</div>
+</div>
+<!-- ═══ CTA ═══ -->
+<div class="col-cta">
+<p class="cta-headline">其背後存在著「常態分配」。</p>
+<p class="cta-sub">
+    更深入地理解一下在這一頁中看到的貝爾曲線究竟是什麼。<br/>
+    作為StatPlay的互動式教材，可以「觸控」式地理解統計知識。
+  </p>
+</div>
+<aside id="col-relations">
+<div class="col-topic-cta">
+<h3>// 動手試試</h3>
+<a class="col-card-topic-cta" href="/zh-hant/topics/stdnorm.html">
+<span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
+<span class="col-card-topic-cta__body">
+<span class="col-card-topic-cta__title">在 N(0,1) 上執行偏差值翻譯器</span>
+<span class="col-card-topic-cta__desc">通過用滑桿移動作為偏差值來源的N(0,1)，可以在螢幕上追蹤到z × 10 + 50這一表達式形成的瞬間。</span>
+</span>
+<span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
+</a>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<ul>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 通過用滑桿移動產生偏差值 = z × 10 + 50的原始N(0,1分配，從而觀察這種轉換髮生的時刻</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 通常從常態的 N(μ, σ²)分配開始，以 z 尺度為基準向下流動，進而構成偏差值的前段。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 「平均數遵循規律」這一中央極限定理的保證持續發揮作用，為偏差值保持穩定運作提供了基礎。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什麼是標準化？用 z 分數比較不同單位的資料</span>
+<span class="fr-desc">那本作為「用於比較不同單位的翻譯器」的姐妹專欄，以降低一個抽象層次的偏差值來進行呈現</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+</aside>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/modules/deviation.js" type="module"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // Scroll button
+  const scrollBtn = document.getElementById('heroScroll');
+  scrollBtn?.addEventListener('click', () => {
+    const main = document.querySelector('main');
+    if (main) main.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.col-section, .takeaway').forEach(el => obs.observe(el));
+
+  // Cinematic hero animation
+  const hc = document.getElementById('heroCanvas');
+  if (hc) {
+    const TAU = Math.PI * 2;
+    const pdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(TAU);
+    const dpr = window.devicePixelRatio || 1;
+    let w, h, ctx;
+    const lt = () => document.body.classList.contains('theme-light');
+
+    function sizeCanvas() {
+      const rect = hc.parentElement.getBoundingClientRect();
+      hc.width = rect.width * dpr;
+      hc.height = rect.height * dpr;
+      w = rect.width; h = rect.height;
+      ctx = hc.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const toX = z => w / 2 + (z / 4.2) * (w * 0.42);
+    const toY = v => h * 0.92 - v / 0.42 * (h * 0.35);
+    const z60 = (60 - 50) / 10, z70 = (70 - 50) / 10;
+
+    function drawFrame(progress) {
+      ctx.clearRect(0, 0, w, h);
+      const curveP = Math.min(1, progress / 0.35);
+      const fillP  = Math.max(0, Math.min(1, (progress - 0.25) / 0.2));
+      const markP  = Math.max(0, Math.min(1, (progress - 0.4) / 0.15));
+      const impactP = Math.max(0, Math.min(1, (progress - 0.55) / 0.15));
+      const textP   = Math.max(0, Math.min(1, (progress - 0.65) / 0.2));
+
+      // grid pulse
+      const gridA = lt() ? 0.06 : 0.04;
+      ctx.strokeStyle = lt() ? `rgba(0,60,90,${gridA})` : `rgba(0,243,255,${gridA})`;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // bell curve draw-on
+      if (curveP > 0) {
+        const steps = Math.floor(400 * curveP);
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const z = -4 + (8 * i / 400);
+          pts.push([toX(z), toY(pdf(z))]);
+        }
+        ctx.save();
+        ctx.strokeStyle = lt() ? 'rgba(0,100,130,.3)' : 'rgba(0,243,255,.35)';
+        ctx.lineWidth = 2.5;
+        ctx.shadowBlur = lt() ? 0 : 16;
+        ctx.shadowColor = 'rgba(0,243,255,.5)';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // fill between 60 and 70
+      if (fillP > 0) {
+        const aFill = fillP * (lt() ? 0.08 : 0.12);
+        ctx.save();
+        ctx.fillStyle = lt() ? `rgba(180,0,120,${aFill})` : `rgba(255,43,214,${aFill})`;
+        ctx.beginPath();
+        ctx.moveTo(toX(z60), toY(0));
+        for (let z = z60; z <= z70; z += 0.02) {
+          ctx.lineTo(toX(z), toY(pdf(z)));
+        }
+        ctx.lineTo(toX(z70), toY(0));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // markers at 60 and 70
+      if (markP > 0) {
+        const a = markP;
+        [z60, z70].forEach((z, i) => {
+          const x = toX(z), yTop = toY(pdf(z)), yBot = toY(0);
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = lt() ? 'rgba(140,100,0,.4)' : 'rgba(255,230,0,.45)';
+          ctx.lineWidth = 2;
+          ctx.shadowBlur = lt() ? 0 : 10;
+          ctx.shadowColor = 'rgba(255,230,0,.5)';
+          ctx.beginPath();
+          ctx.moveTo(x, yTop);
+          ctx.lineTo(x, yBot);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = lt() ? 'rgba(140,100,0,.4)' : 'rgba(255,230,0,.45)';
+          ctx.font = 'bold 16px "Courier New", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(i === 0 ? '60' : '70', x, yBot + 20);
+          ctx.restore();
+        });
+
+        // area labels
+        if (markP > 0.5) {
+          const la = (markP - 0.5) * 2;
+          ctx.save();
+          ctx.globalAlpha = la;
+          ctx.fillStyle = lt() ? 'rgba(180,0,120,.35)' : 'rgba(255,43,214,.4)';
+          ctx.font = '12px "Courier New", monospace';
+          ctx.textAlign = 'center';
+          const midX = (toX(z60) + toX(z70)) / 2;
+          ctx.fillText('前 16% → 2%', midX, toY(pdf((z60 + z70) / 2)) - 12);
+          ctx.restore();
+        }
+      }
+
+      // impact number
+      const impactEl = document.getElementById('heroImpact');
+      if (impactP > 0 && !impactEl.classList.contains('hero-in')) {
+        impactEl.classList.add('hero-in');
+      }
+      // title
+      const titleEl = document.getElementById('heroTitle');
+      if (textP > 0 && !titleEl.classList.contains('hero-in')) {
+        titleEl.classList.add('hero-in');
+      }
+      // subtitle
+      const subEl = document.getElementById('heroSub');
+      if (textP > 0.5 && !subEl.classList.contains('hero-in')) {
+        subEl.classList.add('hero-in');
+      }
+      // meta
+      const metaEl = document.getElementById('heroMeta');
+      if (progress > 0.9) {
+        metaEl.style.opacity = '1';
+        metaEl.style.transition = 'opacity .8s ease';
+      }
+    }
+
+    sizeCanvas();
+
+    // run animation
+    const duration = 3000;
+    let start = null;
+    function animate(ts) {
+      if (!start) start = ts;
+      const p = Math.min(1, (ts - start) / duration);
+      drawFrame(p);
+      if (p < 1) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // redraw on resize/theme (final frame)
+    const redrawFinal = () => { sizeCanvas(); drawFrame(1); };
+    window.addEventListener('resize', redrawFinal);
+    new MutationObserver(redrawFinal).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+});
+</script>
+</body>
+</html>

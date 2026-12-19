@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: DESCRIPTIVE STATISTICS
 import { $, TAU, rng_normal, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, debouncedResize, isEn } from '../utils.js';
 
@@ -126,7 +127,7 @@ export function initDescriptive(){
       ctx.font = '14px "Courier New", monospace';
       const hint = isEn()
         ? 'Press Generate to create a sample'
-        : '「生成」ボタンでサンプルを作成';
+        : localize('「生成」ボタンでサンプルを作成', "点击“生成”创建样本", "點選“產生”建立樣本");
       ctx.fillText(hint, 20, h / 2);
       return;
     }
@@ -177,7 +178,7 @@ export function initDescriptive(){
     ctx.setLineDash([]);
     ctx.fillStyle = tc.yellow;
     ctx.font = '11px "Courier New", monospace';
-    const meanLabel = isEn() ? 'Mean' : '平均';
+    const meanLabel = isEn() ? 'Mean' : localize('平均', "均值", "平均數");
     ctx.fillText(meanLabel, xMean + 4, pad + 12);
 
     // Median line (magenta dashed)
@@ -191,7 +192,7 @@ export function initDescriptive(){
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = tc.magenta;
-    const medLabel = isEn() ? 'Median' : '中央値';
+    const medLabel = isEn() ? 'Median' : localize('中央値', "中位数", "中位數");
     ctx.fillText(medLabel, xMed + 4, pad + 26);
 
     // ----- Box plot -----
@@ -281,7 +282,7 @@ export function initDescriptive(){
     ctx.font = '10px "Courier New", monospace';
     const hintText = isEn()
       ? 'Drag: N / Shift+Drag: Skew'
-      : 'ドラッグ: N / Shift+ドラッグ: 歪度';
+      : localize('ドラッグ: N / Shift+ドラッグ: 歪度', "拖动调整 N / Shift + 拖动调整偏度", "拖曳調整 N / Shift + 拖曳調整偏態");
     ctx.fillText(hintText, pad + 4, h - 6);
   }
 

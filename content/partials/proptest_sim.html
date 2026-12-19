@@ -1,4 +1,4 @@
-<div class="panel">
+<div class="panel lesson-panel proportion-sim">
   <h3 data-lang="ja" class="cy-head">&#x25B6; &#x2460;-b 信頼区間シミュレーション</h3>
   <h3 data-lang="en" class="cy-head">&#x25B6; &#x2460;-b CI simulation</h3>
 
@@ -22,6 +22,11 @@
     <button class="btn magenta" id="ptCiSimReset"><span data-lang="ja">&#x21BA; リセット</span><span data-lang="en">&#x21BA; Reset</span></button>
   </div>
   <canvas id="ptCiSimCanvas" aria-label="信頼区間シミュレーション。200回の標本抽出で信頼区間が母比率を捕捉する割合を視覚化" data-aria-label-en="CI simulation. Visualize how often confidence intervals capture the true proportion across 200 samples" class="canvas-aspect-16-9" aria-busy="true"></canvas>
+  <div class="ctrl">
+    <label for="ptCiInspect"><span data-lang="ja">詳しく見る区間</span><span data-lang="en">Inspect interval</span> <span class="val" id="ptCiInspectVal">—</span></label>
+    <input type="range" id="ptCiInspect" min="1" max="1" value="1" step="1" disabled>
+  </div>
+  <output class="lesson-result" id="ptCiDetail" for="ptCiInspect"></output>
   <div class="info">
     <div><span data-lang="ja">生成数</span><span data-lang="en">Generated</span><strong id="ptCiSimMade">0</strong></div>
     <div><span data-lang="ja">捕捉率</span><span data-lang="en">Coverage rate</span><strong id="ptCiSimCov">&#x2014;</strong></div>

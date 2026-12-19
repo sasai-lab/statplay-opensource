@@ -7,27 +7,27 @@
 <!-- Google Analytics -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
-<meta content="Height of 5'3&quot; and a salary of $50k — which is further from 'normal'? Standardization Z=(X-μ)/σ translates any number into 'how many σ from the mean.' A 3-minute interactive explainer." name="description"/>
+<meta content="Standardization subtracts the mean and divides by the standard deviation to compare values on a shared scale. Try it with a height and a test score." name="description"/>
 <meta content="standardization, z-score, z-transform, normal distribution, statistics, standard deviation, standard normal" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>What Is Standardization? — The Universal Translator for "Normal" | StatPlay</title>
+<title>What Is Standardization? — Compare Values with Z-Scores | StatPlay</title>
 <link href="https://statplay.sasailab.com/en/columns/standardization.html" rel="canonical"/>
 <link href="https://statplay.sasailab.com/columns/standardization.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.sasailab.com/en/columns/standardization.html" hreflang="en" rel="alternate"/>
 <link href="https://statplay.sasailab.com/columns/standardization.html" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
-<meta content="Height vs. salary — which is further from 'normal'?" property="og:title"/>
-<meta content="Standardization Z=(X-μ)/σ translates any value into 'how many σ from the mean.' A 3-minute interactive explainer." property="og:description"/>
+<meta content="What Is Standardization? — Compare Values with Z-Scores" property="og:title"/>
+<meta content="Standardization subtracts the mean and divides by the standard deviation to compare values on a shared scale. Try it with a height and a test score." property="og:description"/>
 <meta content="https://statplay.sasailab.com/en/columns/standardization.html" property="og:url"/>
 <meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
 <meta content="StatPlay — What Is Standardization?" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="ja_JP" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Height vs. salary — which is further from 'normal'?" name="twitter:title"/>
-<meta content="Standardization Z=(X-μ)/σ translates any value into 'how many σ from the mean.'" name="twitter:description"/>
+<meta content="What Is Standardization? — Compare Values with Z-Scores" name="twitter:title"/>
+<meta content="Standardization subtracts the mean and divides by the standard deviation to compare values on a shared scale. Try it with a height and a test score." name="twitter:description"/>
 <meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
 <link href="../../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
@@ -314,8 +314,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   "@graph": [
     {
       "@type": "Article",
-      "headline": "What Is Standardization? — The Universal Translator for \"Normal\"",
-      "description": "Height of 5'3\" and a salary of $50k — which is further from 'normal'? Standardization Z=(X-μ)/σ translates any number into 'how many σ from the mean.'",
+      "headline": "What Is Standardization? — Compare Values with Z-Scores",
+      "description": "Standardization subtracts the mean and divides by the standard deviation to compare values on a shared scale. Try it with a height and a test score.",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -347,10 +347,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between a z-score and a percentile?",
+          "name": "How does a z-score relate to a T-score?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A z-score tells you how many standard deviations a value is from the mean (e.g., z=+1.5 means 1.5σ above average). A percentile tells you what percentage of the population falls below that value. They are related through the normal distribution: z=+1.0 corresponds to roughly the 84th percentile."
+            "text": "A z-score has mean 0 and standard deviation 1. The standard-score T scale has mean 50 and standard deviation 10: T = 50 + 10 × Z. Both express the same standardized distance."
           }
         },
         {
@@ -358,7 +358,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "Why does standardization make comparison possible?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standardization strips away the original units (cm, dollars, points) and converts everything into a dimensionless ratio: 'σ units from the mean.' This allows you to compare inherently different measurements — like height and income — on a single scale of 'how unusual is this?'"
+            "text": "Standardization removes the original units and expresses each value as standard deviations from its mean. This lets you compare standardized distances for height and test scores. Comparing how unlikely those values are also requires the shape of each distribution."
           }
         },
         {
@@ -367,6 +367,22 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Standardization is used in hypothesis testing (z-tests, t-tests), machine learning preprocessing (feature scaling), comparing different metrics, and anywhere you need to place data on a common scale. It is fundamental to nearly all of inferential statistics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does standardization change the shape of a distribution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standardization shifts and rescales a distribution, preserving its shape. A skewed distribution remains skewed; a normal distribution becomes the standard normal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is standardization different from normalization?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Here standardization means (X−μ)/σ. Depending on context, normalization can mean min–max scaling to [0, 1] or rescaling a vector to unit length. Check the formula and purpose."
           }
         }
       ]
@@ -396,16 +412,19 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   ]
 }
 </script>
-<script src="../../js/modules/column-shell.js" type="module"></script></head>
+<script src="../../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/columns/standardization.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/columns/standardization.html">
+</head>
 <body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
 <div class="progress-bar" id="progressBar"></div>
 <nav id="mainNav" class="site-nav column-nav" aria-label="StatPlay navigation">
-  <a class="logo" href="../index.html" aria-label="StatPlay home">StatPlay</a>
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns" aria-current="location">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="../index.html#columns">Overview</a><a href="deviation.html">What Is Hensachi?</a><a href="birthday.html">Birthday Paradox</a><a href="standardization.html" aria-current="page">What Is Standardization?</a><a href="income_prediction.html">Predicting Income</a><a href="error_types.html">Type I vs Type II</a><a href="se_vs_sd.html">SD vs SE</a><a href="multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="../index.html#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="../index.html#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="../index.html#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="../index.html#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../../math/index.html" class="site-experience">MathPlay (JA)</a><a href="../../bayesplay/index.html" class="site-experience">BayesPlay (JA)</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns" aria-current="location">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="deviation.html">What Is Hensachi?</a><a href="birthday.html">Birthday Paradox</a><a href="standardization.html" aria-current="page">What Is Standardization?</a><a href="income_prediction.html">Predicting Income</a><a href="error_types.html">Type I vs Type II</a><a href="se_vs_sd.html">SD vs SE</a><a href="multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
-    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">LIGHT</button>
-    <a href="../../columns/standardization.html" id="columnLangSwitch" class="lang-toggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/columns/standardization.html" id="columnLangSwitch" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/columns/standardization.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/columns/standardization.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 <!-- ═══ 1. CINEMATIC HERO ═══ -->
@@ -413,7 +432,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
-<h1 id="heroTitle">A height of 5'3" and a salary of $50k.<br/>Which is <em>further from "normal"</em>?</h1>
+<h1 id="heroTitle">What Is Standardization?<br/>6 ft and SAT Math 720: <em>which is farther from average?</em></h1>
 <p class="hook-sub" id="heroSub">
       Different units, different averages — yet comparable.<br/>
       The magic behind it is called <strong>standardization</strong>.
@@ -429,13 +448,13 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="chevron"></div>
 </button>
 </div>
-<div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="../index.html">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="../index.html#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">What Is Standardization?</span></div>
+<div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="/en/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/en/#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">What Is Standardization?</span></div>
 <main>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    A height of 5'3" and a salary of $50,000 — which is further from "normal"?<br/>
-    Comparing inches to dollars sounds meaningless at first glance.<br/>
+    Someone is 6 ft tall and scores 720 on SAT Math — which is farther from average?<br/>
+    Comparing inches to test points sounds meaningless at first glance.<br/>
     But statistics has a <b style="color:var(--cyan)">universal translator that puts any number on the same scale</b>.<br/>
     That translator is called "standardization."
   </p>
@@ -453,7 +472,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   </p>
 <p>
     Both sound impressive.<br/>
-    But <b style="color:var(--yellow)">"which one is rarer?"</b> can't be answered as-is.<br/>
+    But <b style="color:var(--yellow)">"which is farther from its own mean in standard deviations?"</b> can't be answered as-is.<br/>
     Why? Because —
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
@@ -548,7 +567,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
       A height of 6'0" is <strong>1.07σ</strong> above the mean.<br/>
       An SAT Math score of 720 is <strong>1.73σ</strong> above the mean.<br/>
 <span style="color:var(--magenta); margin-top:8px; display:inline-block;">
-        → Both are impressive, but statistically the SAT score is rarer.
+        → On the z-score scale, the SAT score is farther above its mean.
       </span>
 </div>
 </div>
@@ -568,8 +587,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <p style="padding:16px; border-left:2px solid var(--yellow); margin:20px 0; line-height:1.8;">
 <b style="color:var(--yellow)">What is "normal"?</b><br/>
 <span style="color:var(--dim)">
-      Standardization implicitly defines "the mean is normal, and distance from it is rarity."<br/>
-      In other words, standardization gives a <b style="color:var(--text)">mathematical definition of "normal."</b>
+      Standardization sets the mean at zero and measures distance in standard deviations.<br/>
+      But <b style="color:var(--text)">turning that distance into a probability also requires the distribution's shape.</b>
 </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--magenta); margin:20px 0; line-height:1.8;">
@@ -590,35 +609,58 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </p>
 </div>
 <div class="col-divider"><span class="divider-num">05</span></div>
-<!-- ═══ PERCENTILE CONNECTION ═══ -->
+<!-- ═══ STANDARD SCORE CONNECTION ═══ -->
 <div class="col-section">
-<h2>// Z-scores and percentiles</h2>
+<h2>// From z-scores to T-scores</h2>
 <p>
-    In everyday language people often say "top 5%" or "84th percentile."<br/>
-    These are just <b style="color:var(--yellow)">z-scores with a different coat of paint</b>.
+    Another common standardized scale sets the mean at 50 and the standard deviation at 10.<br/>
+    It is often called a <b style="color:var(--yellow)">T-score</b> — a rescaled z-score.
   </p>
+<div class="col-formula">T-score = 50 + 10 × Z</div>
 <p>
-    If data follows a normal distribution, every z-score maps to a percentile:
+    Multiply the z-score by 10 and add 50. Why change the scale?
+  </p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li>Z-scores such as <b style="color:var(--text)">-1.5 or +0.8 include decimals and negatives</b></li>
+<li>T-scores such as <b style="color:var(--text)">35 or 58 are easier to read at a glance</b></li>
+<li>A mean of 50 makes it easy to see <b style="color:var(--text)">which side of the mean a value lies on</b></li>
+</ul>
+<p>
+    The measurement has not changed: both scales describe distance from the mean in standard deviations.
+    Japan's <a href="../columns/deviation.html">hensachi score</a> uses this same 50 + 10 × Z conversion.
   </p>
 <table class="compare-table">
 <thead>
 <tr>
 <th></th>
 <th style="color:var(--cyan)">Z-score</th>
-<th style="color:var(--magenta)">Percentile (approx.)</th>
+<th style="color:var(--magenta)">T-score</th>
 </tr>
 </thead>
 <tbody>
-<tr><td style="color:var(--dim)">Mean</td><td>0</td><td>50th</td></tr>
-<tr><td style="color:var(--dim)">+1σ</td><td style="color:var(--cyan)">+1.0</td><td style="color:var(--magenta)">84th</td></tr>
-<tr><td style="color:var(--dim)">+2σ</td><td style="color:var(--cyan)">+2.0</td><td style="color:var(--magenta)">98th</td></tr>
-<tr><td style="color:var(--dim)">-1σ</td><td style="color:var(--cyan)">-1.0</td><td style="color:var(--magenta)">16th</td></tr>
-<tr><td style="color:var(--dim)">-2σ</td><td style="color:var(--cyan)">-2.0</td><td style="color:var(--magenta)">2nd</td></tr>
+<tr><td style="color:var(--dim)">Mean</td><td>0</td><td>50</td></tr>
+<tr><td style="color:var(--dim)">+1σ</td><td style="color:var(--cyan)">+1.0</td><td style="color:var(--magenta)">60</td></tr>
+<tr><td style="color:var(--dim)">+2σ</td><td style="color:var(--cyan)">+2.0</td><td style="color:var(--magenta)">70</td></tr>
+<tr><td style="color:var(--dim)">-1σ</td><td style="color:var(--cyan)">-1.0</td><td style="color:var(--magenta)">40</td></tr>
+<tr><td style="color:var(--dim)">-2σ</td><td style="color:var(--cyan)">-2.0</td><td style="color:var(--magenta)">30</td></tr>
 </tbody>
 </table>
-<p>
-    A z-score of +2 means you're in the top 2%. A z-score of -1 means about 84% of people scored higher.<br/>
-    The <b style="color:var(--cyan)">68-95-99.7 rule</b> is just this table in disguise.
+<figure style="margin:32px 0 16px; padding:20px 24px; border:1px solid rgba(255,0,170,.2); border-left:3px solid var(--magenta); background:rgba(255,0,170,.04);">
+<div style="font-family:'Courier New',monospace; font-size:11px; color:var(--magenta); letter-spacing:1px; margin-bottom:12px;">// UNDER A NORMAL DISTRIBUTION</div>
+<blockquote style="margin:0; padding:0; color:var(--text); line-height:1.85;">
+<p style="margin:0 0 10px; font-size:17px;">
+        A T-score of 60 corresponds to z = +1; a T-score of 70 corresponds to z = +2.
+      </p>
+<p style="margin:10px 0 0; font-size:13px; color:var(--dim);">
+        For a normal distribution, the upper-tail shares are about <b style="color:var(--text)">15.87%</b> and <b style="color:var(--text)">2.28%</b>, respectively.
+      </p>
+</blockquote>
+<figcaption style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,0,170,.15); font-family:'Courier New',monospace; font-size:12px; text-align:right;">
+<a href="./deviation.html" style="color:var(--cyan); text-decoration:none;">→ See the companion column on hensachi and percentiles</a>
+</figcaption>
+</figure>
+<p style="margin-top:16px;">
+    Under a normal distribution, z-scores also map to percentiles. If the distributions have different shapes, <b style="color:var(--yellow)">z alone does not determine how rare a value is</b>.
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">06</span></div>
@@ -672,15 +714,15 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <div class="faq-item">
-<button class="faq-q" type="button">What is the difference between a z-score and a percentile?</button>
+<button class="faq-q" type="button">How does a z-score relate to a T-score?</button>
 <div class="faq-a">
-<p>A z-score tells you how many standard deviations a value is from the mean (e.g., z = +1.5 means 1.5σ above average). A percentile tells you what share of the population falls below that value. Under a normal distribution, <b style="color:var(--cyan)">z = +1.0 ≈ 84th percentile</b>.</p>
+<p>A z-score has <b style="color:var(--cyan)">mean 0 and standard deviation 1</b>. The standard-score T scale has <b style="color:var(--magenta)">mean 50 and standard deviation 10</b>. Since T = 50 + 10 × Z, both express the same standardized distance.</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">Why does standardization make comparison possible?</button>
 <div class="faq-a">
-<p>Standardization strips away original units (inches, dollars, points) and converts everything into <b style="color:var(--cyan)">a dimensionless ratio: "σ units from the mean."</b> This lets you compare inherently different measurements — like height and test scores — on a single scale of "how unusual is this?"</p>
+<p>Standardization strips away original units (inches and points) and converts everything into <b style="color:var(--cyan)">a dimensionless ratio: "σ units from the mean."</b> This lets you compare distance from each mean for height and test scores. Comparing how unlikely the values are also requires the shape of each distribution.</p>
 </div>
 </div>
 <div class="faq-item">
@@ -693,6 +735,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <button class="faq-q" type="button">Does standardization change the shape of a distribution?</button>
 <div class="faq-a">
 <p>No. Standardization only shifts (subtract μ) and rescales (divide by σ), so the <b style="color:var(--yellow)">shape of the distribution is perfectly preserved</b>. A skewed distribution stays skewed after standardization. A normal distribution becomes the standard normal N(0,1).</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">How is standardization different from normalization?</button>
+<div class="faq-a">
+<p>Here standardization means <b>(X−μ)/σ</b>. Depending on context, normalization can mean min–max scaling to [0, 1] or rescaling a vector to unit length. Check the formula and purpose.</p>
 </div>
 </div>
 </div>
@@ -757,7 +805,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
-<p class="fr-more"><a href="../index.html#columns">&laquo; See all columns</a></p>
+<p class="fr-more"><a href="/en/#columns">&laquo; See all columns</a></p>
 </div>
 </aside>
 </main>
@@ -789,7 +837,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="foot-copy">
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
-<span>All code, design, and content of this site are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use is prohibited.</span>
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
 </span>
 </div>
 <div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>

@@ -129,7 +129,7 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="../../en/index.html" style="color:inherit;text-decoration:none">ANOVA — Feel What the F-Statistic Really Means</a></h1>
-  <p class="topic-lead">Run a hundred experiments and the reason you can't just repeat t-tests becomes visible: the false-positive rate jumps from 5% to 14.3%.</p>
+  <p class="topic-lead">Compare three groups drawn from the same population. Each test uses a 5% significance level. How often does at least one of the three comparisons give a false positive?</p>
   <section class="reveal in" id="anova">
 
 <div class="sec-tag">I.07 / ANOVA</div>
@@ -289,7 +289,7 @@ Check critical values in the <a class="ln-cyan" href="../../en/tables/index.html
 </div>
 <div class="misc-item">
 <b>"Why not just run multiple t-tests?"</b>
-<p>Check the simulation at the top of this page. With 3 groups and repeated t-tests, the false-positive rate jumps to about 14.3% even when no real difference exists. ANOVA keeps the overall α at 5%.</p>
+<p>Comparing A with B, A with C, and B with C uses each group twice. The tests are dependent, so the independent-tests formula 1 − 0.95³ does not give their joint false-positive rate. The graph counts experiments with at least one false positive. Under the assumptions used here, one ANOVA tests equality of all three means at the 5% level.</p>
 </div>
 <div class="misc-item">
 <b>"Bigger F = bigger effect" — careful</b>
@@ -303,7 +303,7 @@ Check critical values in the <a class="ln-cyan" href="../../en/tables/index.html
 <ul>
 <li><b>The shape of an ANOVA table</b> — once SS and df are lined up, MS and F fall into the next columns automatically. The worked example above traces this exact shape</li>
 <li><b>How degrees of freedom slot in</b> — between = k−1, within = N−k, total = N−1. These three always appear together</li>
-<li><b>Why repeated t-tests inflate</b> — the multiple-comparisons story. The 14.3% from the simulation reappears in this same shape</li>
+<li><b>Why repeated t-tests inflate</b> — the multiple-comparisons story. Distinguish the error rate of each test from the chance of at least one false positive across the comparisons</li>
 <li><b>The three assumptions in the background</b> — normality, homogeneity of variance, independence. The F-distribution picture above only takes shape when these three are in place</li>
 </ul>
 </div>
@@ -370,7 +370,7 @@ Check critical values in the <a class="ln-cyan" href="../../en/tables/index.html
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
 
-<span>All code, design, and content of this site are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use is prohibited.</span>
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
 </span>
 </div>
 

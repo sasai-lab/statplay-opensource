@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="用互動文氏圖觀察機率的加法公式、條件機率和獨立性。拖曳兩個圓，看看交集和並集如何變化。" name="description"/>
+<meta content="機率，條件機率，加法公式，文氏圖，獨立性，乘法公式" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>機率的基本法則 — 用文氏圖理解機率 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/prob.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/prob.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/prob.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/prob.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="機率的基本法則 — 用文氏圖理解機率" property="og:title"/>
+<meta content="用互動文氏圖觀察機率的加法公式、條件機率和獨立性。拖曳兩個圓，看看交集和並集如何變化。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/prob.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 機率的基本法則" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="機率的基本法則 — 用文氏圖理解機率" name="twitter:title"/>
+<meta content="用互動文氏圖觀察機率的加法公式、條件機率和獨立性。拖曳兩個圓，看看交集和並集如何變化。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 機率的基本法則" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "機率的基本法則 — 用文氏圖理解機率",
+      "description": "用互動文氏圖觀察機率的加法公式、條件機率和獨立性。拖曳兩個圓，看看交集和並集如何變化。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "加法定理",
+        "條件機率 P(A|B)",
+        "事件的獨立性"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/prob.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "機率的基本法則"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/prob.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/prob.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a aria-current="page" href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/prob.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/prob.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/prob.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">機率的基本法則 — 用文氏圖理解機率</a></h1>
+<p class="topic-lead">P(A∪B)和P(A|B)都不是需要死記硬背的，只要從面積的角度來看就能輕鬆解決。其實只是兩個圓重疊在一起的問題罷了。</p>
+<section class="reveal in" id="prob">
+<div class="sec-tag">P.03 / PROBABILITY RULES</div>
+<h2 class="sec-title">機率的基本法則 <span class="sec-sub">— 用文氏圖理解機率</span></h2>
+<div class="story-bridge">看過常態曲線後，來<b>退一步</b>，看看這些面積背後的<span class="next">機率的基本法則</span>。加法公式、乘法公式和條件機率，都可以從<b>面積</b>上看出來。</div>
+<p class="sec-desc">
+    先不急著記公式。看看兩個圓重疊的部分，能讀出幾個機率？<br/>
+<b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把兩個圓的面積相加，再減去重複計算的部分。條件機率 P(A∣B) 則是 B 圓中與 A 重疊的面積佔比。點選<br/>
+<b>「設為相互獨立」</b>，圖形會自動調整到 P(A∩B) = P(A)·P(B)。這就是相互獨立的情形。
+  </p>
+<div class="example-box">
+<b>來看個例子</b><br/>
+    從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/>
+    A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/>
+<span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span>
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1：</b> 設 P(A)=0.4，P(B)=0.3，P(A∩B)=0.12。看看圖下方的 <b>P(A∪B)</b> 是不是 <b>0.58</b> 。0.4+0.3−0.12 = 0.58，這就是加法公式。</li>
+<li><b>步驟 2：</b> 點選「設為相互獨立」，看看 P(A∩B) 怎樣自動變為 P(A)·P(B)。</li>
+<li><b>步驟 3：</b> P(A∩B) 的值 <b>0</b> 靠近一些 → 兩個圓會遠離。這就是「互斥」（不能同時發生）。</li>
+<li><b>步驟 4：</b> 讓 P(A∩B) 趨近於 P(B) → <b>P(A|B)</b> 欄位接近1。當B發生時，幾乎也會發生A。這就是這種關係。</li>
+</ol>
+</div>
+<!-- @panel:prob_venn -->
+<div class="panel">
+<h3 class="cy-head">▶ 互動文氏圖</h3>
+<div class="controls">
+<div class="ctrl"><label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
+<input aria-label="P(A)" id="probPA" max="0.95" min="0.05" step="0.01" type="range" value="0.4"/>
+</div>
+<div class="ctrl"><label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
+<input aria-label="P(B)" id="probPB" max="0.95" min="0.05" step="0.01" type="range" value="0.3"/>
+</div>
+<div class="ctrl"><label>P(A∩B) = <span class="val" id="probPABVal">0.12</span></label>
+<input aria-label="A 和 B 同時發生的機率" id="probPAB" max="0.30" min="0" step="0.0001" type="range" value="0.12"/>
+</div>
+<button class="btn yellow" id="probIndep"><span>設為相互獨立</span></button>
+</div>
+<canvas aria-busy="true" aria-label="機率法則的文氏圖" height="320" id="probCanvas"></canvas>
+<p class="hint"><span>圓是示意圖。可以通過右側的滑桿改變重疊程度。</span></p>
+<div class="info">
+<div>P(A∪B)<strong id="probUnion">—</strong></div>
+<div>P(A|B)<strong id="probCondAB">—</strong></div>
+<div>P(B|A)<strong id="probCondBA">—</strong></div>
+<div><span>獨立？</span><strong id="probIndepCheck">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="機率的基本法則"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:prob_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)</annotation></semantics></math></div>
+<p><b>左側公式：條件機率 P(A|B)</b><br/>
+・P(A∩B)：A和B同時發生的機率（即文氏圖中重疊的部分）<br/>
+・÷ P(B)：在「B 發生」這一條件下，限定了世界的範圍<br/>
+・含義：已知B發生了，且其中A也發生的機率</p>
+<p><b>右側公式：加法定理 P(A∪B)</b><br/>
+・P(A) + P(B)：簡單相加後，就會重複計算交集(A∩B)的情況。<br/>
+・− P(A∩B)：減去雙重計數部分，得到正確的數值。<br/>
+・如果排反（A∩B = ∅），只需簡單相加即可。</p>
+<p><b>與獨立的關係</b><br/>
+・A 與 B 獨立 ⇔ P(A|B) = P(A)（即使知道 B 的情況，A 的機率也不變）<br/>
+・此時 P(A∩B) = P(A)·P(B) 成立（由乘積關係得出）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「排反=獨立」←最常見的混淆點</b>
+<p>排反：A∩B = ∅（擲骰子時，1點和2點不能同時出現）<br/>
+獨立：P(A∩B) = P(A)P(B)（第一次出現1的情況下，第二次出現的機率也不變）<br/>
+兩個餘事件（P&gt;0）並非獨立。如果A和B不能同時發生，那麼當A發生時，B發生的機率就會降為0。</p>
+</div>
+<div class="misc-item">
+<b>❌「有條件的機率的分母為 P(A∪B)」</b>
+<p>P(A|B)的分母是P(B)。因為是在「B發生的情境」下進行計算，所以用B的機率來除。不是∪。</p>
+</div>
+<div class="misc-item">
+<b>❌「P(A∪B) = P(A) + P(B) 始終成立」</b>
+<p>只有在進行排反運算時才需要這樣做。通常情況下需要減去重疊區域 P(A∩B)。如果忘記這一步驟，就會出現重複計數，導致機率超過1的情況。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>做機率題時，經常會用到文氏圖的三個區域和幾個簡單的等式。</p>
+<ul>
+<li><b>文氏圖的三個區域</b>當出現A、B、A∩B這三個數字時，P(A|B)和P(A∪B)就可以按照這種排列形式來表示。</li>
+<li><b>獨立判定形式</b>當P(A)=0.3，P(B)=0.4，P(A∩B)=0.12時，0.3×0.4=0.12與結果一致。這種「通過乘積來恢復」的驗證方式，通常會出現在這一行中。</li>
+<li><b>餘事象的重寫</b>「至少會中一次的機率」可以表示為1 − （完全不中的機率）。當情況多種多樣時，翻轉後就能立即看到結果。</li>
+<li><b>排反與獨立的對比</b>「不會同時發生」與「即使瞭解其中一方，機率也不會改變」是兩種不同的結構。兩者常常被混淆，這也是一種常見的現象。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a> — 條件機率 P(A∣B) 與從先驗到後驗的更新，都以這些基本法則為基礎。</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 從文氏圖中的面積走向連續分配，看看標準化怎樣計算機率。</li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 若將獨立試驗與排斥現象的組合應用起來，二項·卜瓦松指數就會出現。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 作為計算機率的第一個工具，標準正規化方法之前就出現了。</li>
+<li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 當將餘事象與獨立試驗相結合時，會產生違背直覺的機率，這是典型的例子。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/birthday.html">
+<span aria-hidden="true" class="fr-icon">🎂</span>
+<span class="fr-body">
+<span class="fr-title">生日悖論 — 23人中超過50%</span>
+<span class="fr-desc">以事物現象的圖表，一次性解讀出「直覺被違背的機率」的經典專欄</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<!-- ═══ コラム ═══ -->
+<div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,0,128,.15);background:rgba(255,0,128,.03)">
+<h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--magenta);margin:0 0 8px;letter-spacing:1px">// 專欄</h3>
+<p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">「在23人的班級中，生日相同的機率超過50%」——通過模擬實驗，可以直觀感受到機率的基本法則與直覺有多麼矛盾。</p>
+<a href="/zh-hant/columns/birthday.html" style="color:var(--magenta);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📊 生日悖論 — 23人中超過50% →</a>
+</div>
+<div class="story-next"><span class="lbl">下一節 —</span>反轉條件 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/bayes.html">P4 貝氏定理</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/prob.html">機率的基本法則</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a class="current" href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/normal.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/bayes.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

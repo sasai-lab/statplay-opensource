@@ -230,6 +230,8 @@ npm run bump              # auto-detect level from commit messages
 npm run bump -- --level patch   # explicit level
 ```
 
+配布版の JS・CSS は `assets/<アプリ版>-<内容ハッシュ>/` に出力されます。公開時にはこのディレクトリを先に転送し、続いて HTML と Service Worker を更新します。過去のディレクトリは旧タブの遅延読み込みに使うため保持します。
+
 Requires Node >= 20 and Python 3 for builds and SEO checks. Dev dependencies: `eslint`, `jsdom`, `@playwright/test`, `@axe-core/playwright`, `terser`, `clean-css-cli`, `beautifulsoup4`, and `lxml`.
 
 ### Adding a lesson or column
@@ -248,4 +250,10 @@ The Service Worker cache key follows content. Its first install requires the hub
 
 © 2026 Sasai Lab
 
-Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+Sasai Lab’s original code, design, lessons, columns and illustrations are licensed under [CC BY-NC 4.0](LICENSE). You can show figures in noncommercial classes, adapt or translate lessons, and share them with students without asking permission. Credit Sasai Lab, link to the material and license, and indicate any changes. For commercial use, contact Sasai Lab.
+
+非営利の授業・勉強会では、図の転載、教材の翻訳・編集、受講者への配布ができます。出典とライセンスへのリンク、変更した場合はその旨を添えてください。営利目的の利用は個別にご相談ください。
+
+Third-party material retains its own terms. StatPlay loads [KaTeX](https://github.com/KaTeX/KaTeX/tree/v0.16.22) from a CDN. Its upstream notices apply to the renderer and fonts. Data and references have their own sources, including [Japan’s Basic Survey on Wage Structure](https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2023/) and [Anscombe’s quartet](https://doi.org/10.1080/00031305.1973.10478966). Development dependencies retain their package licenses.
+
+Created with AI assistance. Sasai Lab directed the educational design, selection of examples and review.

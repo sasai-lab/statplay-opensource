@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="反复投掷硬币时，出现正面的概率会如何变化？通过增加试验次数，用图表来验证大数定律。" name="description"/>
+<meta content="大数定律、大数定律、试验次数、样本均值、向期望值的收敛" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>大数定律 — 试验次数与总体均值 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/lln.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/lln.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/lln.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/lln.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="大数定律 — 试验次数与总体均值" property="og:title"/>
+<meta content="反复投掷硬币时，出现正面的概率会如何变化？通过增加试验次数，用图表来验证大数定律。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/lln.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 大数定律" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="大数定律 — 试验次数与总体均值" name="twitter:title"/>
+<meta content="反复投掷硬币时，出现正面的概率会如何变化？通过增加试验次数，用图表来验证大数定律。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 大数定律" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "大数定律 — 试验次数与总体均值",
+      "description": "反复投掷硬币时，出现正面的概率会如何变化？通过增加试验次数，用图表来验证大数定律。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "大数定律",
+        "样本均值的收敛",
+        "理论覆盖率"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/lln.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "大数定律"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/lln.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/lln.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a aria-current="page" href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/lln.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/lln.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/lln.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">大数定律 — 试验次数与总体均值</a></h1>
+<p class="topic-lead">抛硬币时可能连续 10 次出现正面。可要是把同一枚公平硬币抛 1 万次，正面的比例通常就很接近一半。为什么能用数据作为证据？这里有一条重要线索。</p>
+<section class="reveal in" id="lln">
+<div class="sec-tag">I.02 / LAW OF LARGE NUMBERS</div>
+<h2 class="sec-title">大数定律 <span class="sec-sub">— 试验次数越多，平均值越接近真值</span></h2>
+<div class="story-bridge">一枚硬币反复抛，正面朝上的比例会怎么变？抛得越多，这个比例就越接近正面朝上的概率。这就是<span class="next">大数定律</span>。</div>
+<p class="sec-desc">
+    抛一枚公平硬币，开头连续 10 次正面朝上，虽然少见，却有可能。可要是抛了 <b>1 万次</b>，正面朝上的比例通常就在 <b>0.5</b> 附近。<br/>
+    这就是<b>大数定律</b>随着独立试验次数增加，样本均值会趋近于总体均值。
+    <b>凭什么用样本来估计总体？</b>这就是一个理由。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 将 p 设为 0.5，点击“▶ 模拟”。曲线起初上下波动，越往右，通常就越接近 0.5。</li>
+<li><b>步骤 2：</b> 重置后再试一次。开头的轨迹每次都不一样，最后却越来越靠近同一个值。</li>
+<li><b>步骤 3：</b> 把 p 调到 <b>0.8</b> ，再模拟一次，看看红线怎样接近 0.8。</li>
+<li><b>步骤 4：</b> 把 p 调到 <b>0.05</b>（小概率事件）。开始时曲线可能一直贴着 0，继续抛下去，它还是会向 p 靠近。</li>
+</ol>
+</div>
+<!-- @panel:lln_main -->
+<div class="panel" data-autorun="llnRun">
+<div class="controls">
+<div class="ctrl"><label><span>概率 p</span> = <span class="val" id="llnPVal">0.5</span></label>
+<input aria-label="概率 p" id="llnP" max="0.95" min="0.05" step="0.01" type="range" value="0.5"/>
+</div>
+<button class="btn" id="llnRun"><span>▶ 模拟</span></button>
+<button class="btn magenta" id="llnReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="大数定律模拟" height="240" id="llnCanvas"></canvas>
+<div><span>最初的10次</span> <output id="llnFlips">—</output></div>
+<div class="controls" id="llnMarks"><span>正面次数 / 试验次数</span>
+<button class="btn" disabled="" type="button" value="10">10</button>
+<button class="btn" disabled="" type="button" value="100">100</button>
+<button class="btn" disabled="" type="button" value="1000">1,000</button>
+<output id="llnSnapshot"></output>
+</div>
+<div class="info">
+<div><span>试验次数</span><strong id="llnN">0</strong></div>
+<div><span>当前正面比例</span><strong id="llnCur">—</strong></div>
+<div><span>理论值</span><strong id="llnTrue">0.50</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="llnCanvas" data-title="大数定律"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:lln_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="P\!\left(|\bar{X}_n - \mu| \geq \varepsilon\right) \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo fence="true">)</mo></mrow><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mover><mo minsize="3.0em" stretchy="true">→</mo><mpadded lspace="0.3em" width="+0.6em"><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></mpadded></mover><mn>0</mn></mrow><annotation encoding="application/x-tex">P\!\left(|\bar{X}_n - \mu| \geq \varepsilon\right) \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0</annotation></semantics></math></div>
+<p><b>用日语表达左边部分</b><br/>
+・“n人的平均身高与日本人整体平均身高的差距超过ε厘米的概率”</p>
+<p><b>右侧的含义</b><br/>
+・σ²/nε²：这个概率<b>上限</b>实际上可能更小，但至少不会低于这个数值。<br/>
+・分母中有 n 这个因子 → 当 n 的值变大时，上限会越来越接近零<br/>
+・也就是说，“只要增加样本量，平均值就能被逐渐逼近真实值”←这就是大数定律。</p>
+<p><b>具体例子（抛硬币）</b><br/>
+・当p=0.5（表格概率）、σ²=0.25、ε=0.01（误差在1%以内）时——<br/>
+・n=100：P ≤ 0.25/(100×0.0001) = 25 → 上限为25，因此无法再说明其他内容（因为概率小于1）<br/>
+・n=100,000：P ≤ 0.025 → 可控制在2.5%以下<br/>
+・n=1,000,000：P ≤ 0.0025 → 低于0.25%。几乎与真实值一致。<br/>
+・切比舍夫不等式属于“宽松”的上限，因此实际上收敛速度会更快。</p>
+</div>
+<div class="detail-section">
+<h3>// 为什么有了这条定律，才敢用样本推断总体？</h3>
+<p>这看似简单的定理，若没有大数定律，就无法为“从样本推断整体”提供依据。换句话说，统计学的根基就会崩溃。</p>
+<ul>
+<li>根据社会调查对1000人进行询问后显示“支持率为48%”，但无法保证这一比例能代表整体情况。</li>
+<li>即使在新药试验中显示“改善率很高”，也可能是偶然现象。</li>
+<li>保险公司根据历史数据估算事故率来确定保费，那种方式也不行。</li>
+</ul>
+<p>大数定律保证“当 n 足够大时，样本均值会接近总体均值”，因此以上所有内容都是合理的。虽然很平凡，但如果没有这个定理就不行了。</p>
+<h3>// 注意“赌徒谬误”</h3>
+<p>即使连续5次出现正面，第6次出现反面的概率仍为0.5。大数定律并没有说“下一次就能猜对”，只是说“经过成千上万次的平均后，概率会接近0.5”。每次尝试仍然具有随机性。</p>
+<h3>// 大数定律与中心极限定理的区别——这里很容易混淆</h3>
+<div aria-label="大数定律与中心极限定理对比表" class="table-scroll" role="region" tabindex="0">
+<table>
+<tr><th></th><th>大数定律</th><th>中心极限定理</th></tr>
+<tr><td>说什么呢？</td><td>平均值<b>值</b>逐渐接近真值</td><td>平均值<b>分布形态</b>趋近于正态分布</td></tr>
+<tr><td>一句话概括</td><td>“走向何方”</td><td>“在途中如何分散”</td></tr>
+<tr><td>必要条件</td><td>存在平均值</td><td>存在均值和方差</td></tr>
+</table>
+</div>
+<p>大数定律说明样本均值往哪里靠拢，中心极限定理则描述标准化后的样本均值呈现什么分布。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“抛 100 次硬币，正面一定恰好出现 50 次。”</b>
+<p>大数定律所阐述的是“比例”接近0.5。次数则……<b>差</b>（|表格次数 - 50|）有时甚至会扩大。在100次中出现48次（比例为48%，相差2）；在10000次中出现4950次（比例为49.5%，相差50）。虽然比例逐渐接近，但差距却在扩大。</p>
+</div>
+<div class="misc-item">
+<b>❌“有大数定律，就不需要中心极限定理”</b>
+<p>大数定律只说“平均值会趋近于真实值”。它无法回答“达到多高的精度？”以及“误差分布如何？”等问题。能够解答这些问题的就是中心极限定理。这两种条件都是必需的。</p>
+</div>
+<div class="misc-item">
+<b>❌“无论何种分布，大数定律都适用”</b>
+<p>“存在平均值”是前提条件。对于无法定义平均值的分布，如柯西分布，无论增加多少样本量，平均值都不会收敛。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在大数定律方面，上限公式与“双子定理”的对比不断出现。</p>
+<ul>
+<li><b>切比舍夫的上限形态</b>：当σ²=4，n=100时，P(|X̄−μ|≥1) ≤ 4/(100×1) = 0.04。符合“方差 ÷（n × ε²）”的形式，且随着n增大，上限会逐渐降低。</li>
+<li><b>大数定律所解答的问题</b>：“样本均值会接近总体均值吗？”——对于这个问题，大数定律提供了答案。“走向何方”的保证，即所谓的定理。</li>
+<li><b>大数定律与中心极限定理的区分</b>“平均值逐渐接近真实值”是大数定律，而“平均值的分布形态趋于正态”则是中心极限定理。这两种现象在功能上有着明显的差异。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 多次计算基于大数定律的样本均值，并通过中心极限定理实验来验证其分布形态</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 正态分布的中心值 μ，也是根据大数定律，样本均值逐渐趋近于的总体均值。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 从有限个样本中，能以多宽的区间来估计总体均值，通过置信区间来验证这一点</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 对比具有总体均值的指数分布与没有总体均值的柯西分布在大数定律条件下的表现</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 用测量值减去总体均值，再除以标准差，就可以用统一的尺度来比较与平均值的差距。</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 如果从相同分布中独立抽取样本，将样本量扩大4倍后，样本均值的标准误就会减半。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什么是标准化？用 z 分数比较不同单位的数据</span>
+<span class="fr-desc">身高为182厘米，TOEIC分数为860，哪个更“偏离正常”呢？用z作为单位进行比较。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>样本有限，怎么表示估计的不确定性？ <span class="story-arrow">▸</span> <a href="/zh/topics/ci.html">I3 置信区间</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/lln.html">大数定律</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a class="current" href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/clt.html" rel="prev">← 向前</a>
+<a href="/zh/topics/ci.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

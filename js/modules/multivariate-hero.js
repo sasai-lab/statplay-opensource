@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 import { t as tr } from './multivariate-i18n.js';
 import { resizeCanvas } from '../utils.js';
 import { animate, stopMotion, ease, mix, onSceneVisible } from './multivariate-motion.js';
@@ -13,17 +14,17 @@ export function createHero(data, fit, palette) {
   const summary = document.getElementById('hero-summary');
   const caption = document.getElementById('hero-caption');
   const detail = document.getElementById('hero-detail');
-  const names = [tr("味", "Taste"), tr("接客", "Service"), tr("静かさ", "Quiet"), tr("席", "Seats"), tr("内装", "Décor"), tr("価格", "Value")];
+  const names = [tr(localize("味", "口味", "口味"), "Taste"), tr(localize("接客", "服务", "服務"), "Service"), tr(localize("静かさ", "安静程度", "安靜程度"), "Quiet"), tr(localize("席", "座位", "座位"), "Seats"), tr(localize("内装", "装修", "裝修"), "Décor"), tr(localize("価格", "价格", "價格"), "Value")];
   const sample = [0, 3, 1, 4, 2, 5];
   const points = standardizePair(data, 0, 1);
   const projected = projection(points, principalAngle(points)).scores;
   const grouping = cluster(data.map(d => [d.x[0], d.x[3]]), 3);
   const scenes = [
-    { duration:3500, name:tr("カフェのアンケートから", "Starting with a café survey"), text:tr("まずは、カフェのアンケートを並べてみます。", "First, let's lay out the café survey responses."), note:tr("架空のカフェアンケート90人分から、6人を表示", "Six responses from a fictional survey of 90 people"), target:'mv-1', link:tr("このデータを見る", "See the data") },
-    { duration:4500, name:tr("満足度を予測してみる · 重回帰分析", "Predicting satisfaction · Multiple regression"), text:tr("味の点数と一緒に、予測の数字も動いていきます。", "The taste score changes, and the prediction moves with it."), note:tr("味の評価だけを変え、ほかの5項目は平均値に固定", "Only taste changes; the other five ratings stay at their means"), target:'mv-2', link:tr("重回帰分析を試す", "Try multiple regression") },
-    { duration:6000, name:tr("一本の軸にまとめてみる · 主成分分析", "Two ratings, one axis · PCA"), text:tr("点が一本の軸に移る様子を、追ってみます。", "Follow the points as they move onto one axis."), note:tr("味・接客の2項目を標準化 → 一本の軸", "Standardized taste and service → one axis"), target:'mv-3', link:tr("主成分分析を試す", "Try PCA") },
-    { duration:4500, name:tr("共通するものがあるとしたら · 因子分析", "Something in common · Factor analysis"), text:tr("「居心地」という共通因子を、仮に置いてみます。", "Suppose there is a common factor called “comfort”."), note:tr("共通因子を仮定した模式図。データから推定した結果ではありません。", "An assumed factor model, not a result estimated from the data."), target:'mv-4', link:tr("因子分析を試す", "Try the factor model") },
-    { duration:4500, name:tr("似た回答をまとめてみる · クラスター分析", "Grouping similar responses · Cluster analysis"), text:tr("似た回答が、どんなふうにまとまるか見てみます。", "Let's see how similar responses form groups."), note:tr("味・席の2項目で分類。点の位置は変わりません。", "Grouped by taste and seating. The observed points stay put."), target:'mv-5', link:tr("クラスター分析を試す", "Try clustering") }
+    { duration:3500, name:tr(localize("カフェのアンケートから", "从一份咖啡馆问卷说起", "從一份咖啡館問卷說起"), "Starting with a café survey"), text:tr(localize("まずは、カフェのアンケートを並べてみます。", "先把咖啡馆的问卷结果排在一起。", "先把咖啡館的問卷結果排在一起。"), "First, let's lay out the café survey responses."), note:tr(localize("架空のカフェアンケート90人分から、6人を表示", "模拟了 90 人的回答，图中显示其中 6 人", "模擬了 90 人的回答，圖中顯示其中 6 人"), "Six responses from a fictional survey of 90 people"), target:'mv-1', link:tr(localize("このデータを見る", "查看数据", "查看資料"), "See the data") },
+    { duration:4500, name:tr(localize("満足度を予測してみる · 重回帰分析", "预测满意度 · 多元回归分析", "預測滿意度 · 多元迴歸分析"), "Predicting satisfaction · Multiple regression"), text:tr(localize("味の点数と一緒に、予測の数字も動いていきます。", "口味评分变了，预测值也跟着变。", "口味評分變了，預測值也跟著變。"), "The taste score changes, and the prediction moves with it."), note:tr(localize("味の評価だけを変え、ほかの5項目は平均値に固定", "只改变口味评分，其他 5 项固定在各自的均值", "只改變口味評分，其他 5 項固定在各自的平均數"), "Only taste changes; the other five ratings stay at their means"), target:'mv-2', link:tr(localize("重回帰分析を試す", "试试多元回归", "試試多元迴歸"), "Try multiple regression") },
+    { duration:6000, name:tr(localize("一本の軸にまとめてみる · 主成分分析", "把评分合并到一条轴上 · 主成分分析", "把評分合併到一條軸上 · 主成分分析"), "Two ratings, one axis · PCA"), text:tr(localize("点が一本の軸に移る様子を、追ってみます。", "看看这些点如何落到同一条轴上。", "看看這些點如何落到同一條軸上。"), "Follow the points as they move onto one axis."), note:tr(localize("味・接客の2項目を標準化 → 一本の軸", "将口味和服务评分标准化 → 合并到一条轴上", "將口味和服務評分標準化 → 合併到一條軸上"), "Standardized taste and service → one axis"), target:'mv-3', link:tr(localize("主成分分析を試す", "试试主成分分析", "試試主成分分析"), "Try PCA") },
+    { duration:4500, name:tr(localize("共通するものがあるとしたら · 因子分析", "评分背后有共同因素吗？ · 因子分析", "評分背後有共同因素嗎？ · 因素分析"), "Something in common · Factor analysis"), text:tr(localize("「居心地」という共通因子を、仮に置いてみます。", "先假设存在一个叫作“舒适感”的公共因子。", "先假設存在一個叫作“舒適感”的共同因素。"), "Suppose there is a common factor called “comfort”."), note:tr(localize("共通因子を仮定した模式図。データから推定した結果ではありません。", "这是对公共因子的假设，并非用数据估计的结果。", "這是對共同因素的假設，並非用資料估計的結果。"), "An assumed factor model, not a result estimated from the data."), target:'mv-4', link:tr(localize("因子分析を試す", "试试因子分析", "試試因素分析"), "Try the factor model") },
+    { duration:4500, name:tr(localize("似た回答をまとめてみる · クラスター分析", "把相似的回答分到一起 · 聚类分析", "把相似的回答分到一起 · 集群分析"), "Grouping similar responses · Cluster analysis"), text:tr(localize("似た回答が、どんなふうにまとまるか見てみます。", "看看相似的回答如何聚成一组。", "看看相似的回答如何聚成一組。"), "Let's see how similar responses form groups."), note:tr(localize("味・席の2項目で分類。点の位置は変わりません。", "按口味和座位两项分类。点的位置不变。", "按口味和座位兩項分類。點的位置不變。"), "Grouped by taste and seating. The observed points stay put."), target:'mv-5', link:tr(localize("クラスター分析を試す", "试试聚类分析", "試試集群分析"), "Try clustering") }
   ];
   const total = scenes.reduce((s, scene) => s + scene.duration, 0);
   let active = 0, progress = 1, running = false;
@@ -72,8 +73,8 @@ export function createHero(data, fit, palette) {
     line(ctx,cx-2.5*scale,cy,cx+2.5*scale,cy,C.grid);
     line(ctx,cx,cy-2.5*scale,cx,cy+2.5*scale,C.grid);
     line(ctx,targetX-3.1*targetScale,targetY,targetX+3.1*targetScale,targetY,C.narrative,1.5);
-    label(ctx,tr("味・接客の点数", "Taste and service"),cx,mobile?12:18,C.dim,12);
-    label(ctx,tr("一本の軸にまとめる", "One axis"),targetX,mobile?targetY+30:18,C.narrative,12);
+    label(ctx,tr(localize("味・接客の点数", "口味和服务评分", "口味和服務評分"), "Taste and service"),cx,mobile?12:18,C.dim,12);
+    label(ctx,tr(localize("一本の軸にまとめる", "合并到一条轴上", "合併到一條軸上"), "One axis"),targetX,mobile?targetY+30:18,C.narrative,12);
     points.forEach((p,i)=>{
       const ox=cx+p[0]*scale, oy=cy-p[1]*scale;
       const tx=targetX+projected[i]*targetScale;
@@ -91,7 +92,7 @@ export function createHero(data, fit, palette) {
     const px=v=>left+v/100*(right-left), py=v=>bottom-v/100*(bottom-top);
     const colors=[C.primary,C.narrative,C.third];
     line(ctx,left,bottom,right,bottom,C.dim);line(ctx,left,top,left,bottom,C.dim);
-    label(ctx,tr("味", "Taste"),(left+right)/2,bottom+29,C.dim,12);label(ctx,tr("席", "Seats"),left-14,top,C.dim,12);
+    label(ctx,tr(localize("味", "口味", "口味"), "Taste"),(left+right)/2,bottom+29,C.dim,12);label(ctx,tr(localize("席", "座位", "座位"), "Seats"),left-14,top,C.dim,12);
     [0,50,100].forEach(v=>{label(ctx,String(v),px(v),bottom+15,C.dim,10);if(v)line(ctx,left,py(v),right,py(v),C.grid);});
     const reveal=phase(t,.12,.78);
     data.forEach((d,i)=>{
@@ -124,25 +125,25 @@ export function createHero(data, fit, palette) {
     const numberLeft=result-ctx.measureText(prediction).width/2;
     const connectorEnd=numberLeft-14;
     if(connectorEnd>join) line(ctx,join,middle,connectorEnd,middle,C.primary,1.5);
-    label(ctx,tr("総合満足度の", "Satisfaction"),result,middle-49,C.dim,w<500?11:13);
-    label(ctx,tr("予測", "Prediction"),result,middle-29,C.dim,w<500?11:13);
+    label(ctx,tr(localize("総合満足度の", "总体满意度", "整體滿意度"), "Satisfaction"),result,middle-49,C.dim,w<500?11:13);
+    label(ctx,tr(localize("予測", "预测", "預測"), "Prediction"),result,middle-29,C.dim,w<500?11:13);
     label(ctx,prediction,result,middle+4,C.primary,fontSize);
-    label(ctx,tr("点", "points"),result,middle+39,C.dim,12);
+    label(ctx,tr(localize("点", " 分", " 分"), "points"),result,middle+39,C.dim,12);
   }
   function factor(ctx,w,h,C,t) {
     const values=factorValues(mix(-1.4,1.4,phase(t,.08,.90)));
     const x=w*.22, y=h*.45, radius=Math.min(48,w*.15), start=w*.58, span=w*.32;
     ctx.strokeStyle=C.narrative;ctx.lineWidth=1.5;ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    label(ctx,tr("共通因子", "Common factor"),x,y,C.narrative,w<500?12:16);
-    label(ctx,tr("「居心地」と仮定", "Assume “comfort”"),x,y+radius+23,C.dim,w<500?10:12);
+    label(ctx,tr(localize("共通因子", "公共因子", "共同因素"), "Common factor"),x,y,C.narrative,w<500?12:16);
+    label(ctx,tr(localize("「居心地」と仮定", "假设为“舒适感”", "假設為“舒適感”"), "Assume “comfort”"),x,y+radius+23,C.dim,w<500?10:12);
     values.forEach((v,j)=>{
       const yy=48+j*(h-92)/3;
       line(ctx,x+radius,y,start-10,yy,C.dim);
       const travel=clamp(t*1.8);dot(ctx,mix(x+radius,start-10,travel),mix(y,yy,travel),C.narrative,0,3);
-      label(ctx,[tr("静かさ", "Quiet"),tr("席", "Seats"),tr("内装", "Décor")][j],start,yy-22,C.dim,12,'left');
+      label(ctx,[tr(localize("静かさ", "安静程度", "安靜程度"), "Quiet"),tr(localize("席", "座位", "座位"), "Seats"),tr(localize("内装", "装修", "裝修"), "Décor")][j],start,yy-22,C.dim,12,'left');
       ctx.fillStyle=C.grid;ctx.fillRect(start,yy-7,span,14);
       ctx.fillStyle=C.narrative;ctx.fillRect(start,yy-7,span*v/100,14);
-      label(ctx,tr(`${v.toFixed(0)}点`, `${v.toFixed(0)} points`),start+span,yy+21,C.text,12,'right');
+      label(ctx,tr(`${v.toFixed(0)}${localize("点", " 分", " 分")}`, `${v.toFixed(0)} points`),start+span,yy+21,C.text,12,'right');
     });
   }
   const renderers=[table,regression,pca,factor,clusters];
@@ -159,9 +160,9 @@ export function createHero(data, fit, palette) {
     summary.textContent=scene.text;caption.textContent=scene.note;
     detail.textContent=`${scene.link} ↓`;detail.href=`#${scene.target}`;
   }
-  function done() {running=false;play.textContent=tr("はじめから見る", "Watch from the start");draw();}
+  function done() {running=false;play.textContent=tr(localize("はじめから見る", "从头播放", "從頭播放"), "Watch from the start");draw();}
   function start(index=null) {
-    stopMotion('hero');running=true;play.textContent=tr("一時停止", "Pause");
+    stopMotion('hero');running=true;play.textContent=tr(localize("一時停止", "暂停", "暫停"), "Pause");
     animate('hero',index===null?total:scenes[index].duration,t=>{
       t=clamp(t);
       let next=index, local=t;

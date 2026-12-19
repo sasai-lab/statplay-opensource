@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。" name="description"/>
+<meta content="方差分析，ANOVA，F值，单因素方差分析，组间方差，组内方差，多重比较" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>方差分析（ANOVA）— F 值比较的是什么？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/anova.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/anova.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/anova.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/anova.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="方差分析（ANOVA）— F 值比较的是什么？" property="og:title"/>
+<meta content="当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/anova.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 方差分析（ANOVA）— 把握F值的直觉" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="方差分析（ANOVA）— F 值比较的是什么？" name="twitter:title"/>
+<meta content="当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 方差分析（ANOVA）— 把握F值的直觉" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+
+
+
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "方差分析（ANOVA）— F 值比较的是什么？",
+      "description": "当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "方差分析",
+        "F值",
+        "群体方差与群体内方差",
+        "多重比较问题"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/anova.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "方差分析（ANOVA）— F 值比较的是什么？"
+        }
+      ]
+    }
+  ]
+}</script>
+<link href="https://statplay.sasailab.com/zh/topics/anova.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/anova.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a aria-current="page" href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/anova.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/anova.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/anova.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">方差分析（ANOVA）— F 值比较的是什么？</a></h1>
+<p class="topic-lead">将差异不大的3个组分成2组进行比较。如果一次检验的显著性水平为5%，那么3次检验中至少有一次出现“显著”结果的比例会如何变化呢？</p>
+<section class="reveal in" id="anova">
+<div class="sec-tag">I.07 / ANOVA</div>
+<h2 class="sec-title">方差分析（ANOVA） <span class="sec-sub">— F 值比较的是什么？</span></h2>
+<div class="story-bridge">卡方检验衡量分类频数的偏差。那要比较三组或更多组的<b>均值</b>，该怎么做？两两反复做 t 检验，出现假阳性的机会就多了。 <span class="next">方差分析（ANOVA）</span>可以一次检验所有组的总体均值是否相同。</div>
+<p class="sec-desc">
+    ANOVA用于比较“群体间的差异”与“群体内的差异”。<br/>
+    如果差异比波动更大，则判定为“有区别”。可以通过滑块来体验一下。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 多重比较</b>
+<ol>
+<li><b>步骤 1：</b> 点击“▶ 100 次”。每次从三个均值相同的总体中抽样，做三次两两 t 检验。</li>
+<li><b>步骤 2：</b> 方块表示至少一次检验出现了假阳性。数一数，它们占全部试验的百分之几？</li>
+<li><b>步骤 3：</b> ▶ 在1000次试验中增加更多试验次数。将实际测得的假阳性率与仅进行1组检验时的5%进行比较。</li>
+</ol>
+</div>
+<!-- @panel:anova_sim -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 为什么不能反复进行t检验？</h3>
+<div class="drag-hint drag-hint--tight">
+<span>首先体验“为什么需要ANOVA”。在没有差异的3个组（N(0,1)×20人）中重复进行3次t检验，假阳性会达到什么程度？</span>
+</div>
+<div class="controls controls--tight">
+<button class="btn" id="mcRun"><span>▶ 100次</span></button>
+<button class="btn" id="mcRun1000"><span>▶ 1000次</span></button>
+<button class="btn magenta" id="mcReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="多重比较模拟" class="canvas-block" height="260" id="mcSimCanvas"></canvas>
+<div class="info">
+<div><span>试验次数</span> <strong id="mcTotal">0</strong></div>
+<div><span>假阳性</span> <strong id="mcFP">0</strong></div>
+<div><span>假阳性率</span> <strong id="mcRate">0.0%</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="多重比较模拟"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<p class="sim-warning">这种检验能够避免上述模拟中出现的“假阳性现象”，也就是通过一次检验就能实现这一点。</p>
+<b>实验指南 — 体验F值</b>
+<ol>
+<li><b>步骤 1：</b> 将群体间的差异归零 → F值接近1。所有群体看起来像“同一个群体”。</li>
+<li><b>步骤 2：</b> 增加群体间的差异 → F值上升，p值下降。确认进入拒绝域的瞬间。</li>
+<li><b>步骤 3：</b> 群体内的离散程度增大 → 即使差异存在，F值也会降低。即“即使有差异也无法被检测到”的情况。</li>
+<li><b>步骤 4：</b> 增加样本量 → F值会升高。样本越大，就能检测到更小的差异（检验功效）。</li>
+</ol>
+</div>
+<!-- @panel:anova_main -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 群体方差 vs 个体方差 — 通过滑块感受F值</h3>
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>组间差异</span>
+
+          = <span class="val" id="anovaEffectVal">1.5</span>
+</label>
+<input aria-label="组间差异" id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>组内标准差 σ</span>
+
+          = <span class="val" id="anovaWithinVal">1.5</span>
+</label>
+<input aria-label="组内标准差 σ" id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>每组样本量 n</span>
+
+          = <span class="val" id="anovaNkVal">20</span>
+</label>
+<input aria-label="每组人数 n" id="anovaNk" max="80" min="5" step="1" type="range" value="20"/>
+</div>
+<button class="btn" id="anovaGen"><span>↻ 重新生成</span></button>
+</div>
+<canvas aria-busy="true" aria-label="方差分析的可视化。通过滑块调整不同组间的差异以及组内的离散程度，观察F值的变化。" class="canvas-block" height="320" id="anovaCanvas"></canvas>
+<div class="info">
+<div><span>F</span> <strong id="anovaF">—</strong></div>
+<div><span>群间 df</span> <strong id="anovaDfB">—</strong></div>
+<div><span>群内 df</span> <strong id="anovaDfW">—</strong></div>
+<div><span>p</span> <strong id="anovaP">—</strong></div>
+<div><span>SSB</span> <strong id="anovaSSB">—</strong></div>
+<div><span>SSW</span> <strong id="anovaSSW">—</strong></div>
+<div><span>η²</span> <strong id="anovaEta2">—</strong></div>
+<div><span>判定</span> <strong id="anovaResult">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="anovaCanvas" data-title="方差分析（ANOVA）"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:anova_text -->
+<div class="detail-section">
+<h3>// 方差分析表</h3>
+<div aria-label="方差分析" class="table-scroll" role="region" tabindex="0">
+<table class="anova-tbl" id="anovaTable">
+<thead><tr>
+<th><span>因素</span></th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th>
+</tr></thead>
+<tbody>
+<tr><td><span>群间（B）</span></td><td data-cell="ssb">—</td><td data-cell="dfb">—</td><td data-cell="msb">—</td><td data-cell="f">—</td><td data-cell="p">—</td></tr>
+<tr><td><span>群内（W）</span></td><td data-cell="ssw">—</td><td data-cell="dfw">—</td><td data-cell="msw">—</td><td></td><td></td></tr>
+<tr class="total"><td><span>全体</span></td><td data-cell="sst">—</td><td data-cell="dft">—</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="detail-section">
+<h3>// F值到底是用来做什么的？</h3>
+<p>假设想要比较三个班级的测试结果。<br/>
+“各班级的平均水平差异较大”＝教学方式可能存在差异。<br/>
+“但班级内每个人的差异也很大”＝ 也许只是偶然而已。</p>
+<p>F值就是比较这二者所得出的数字。<br/>
+<b>“各班级间的离散程度”÷“各班级内的离散程度”</b> —— 就这些。<br/>
+分子越大，就可以判断“各群体之间存在差异”。</p>
+<p>按照公式来说就是这样，不必一下子就记住。<br/>
+先拖动上面的图表，在拖动滑块的同时观察效果会更好。</p>
+<div class="formula" data-tex="F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mtext>MSB</mtext><mtext>MSW</mtext></mfrac><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}</annotation></semantics></math></div>
+<p>・SS<sub>B</sub>（群体变化）= 组均值与整体平均值的偏差程度<br/>
+・SS<sub>W</sub>（群内变化）= 各个组中数据分布得有多散乱<br/>
+・通过除以df，以“每自由度”为单位进行整理，即MS<br/>
+、<b>F ≈ 1</b> 那么“不能说有差距”<b>F 很大</b>似乎“差距很大”</p>
+<p>达到何种程度才算具有显著性，取决于自由度与显著性水平α。<br/>
+<a class="ln-cyan" href="/zh/tables/index.html?dist=f">交互式概率分布表</a>可以确认出临界值。</p>
+</div>
+<div class="detail-section">
+<h3>// 动手算一算 — 考试成绩的例子</h3>
+<p>假设由15人分别比较了三种教学方法A、B、C。</p>
+<p>① 首先看平均值。<br/>
+　群A = 65分，群B = 72分，群C = 73分，整体平均 = 70分</p>
+<p>② 群体间变化 SS<sub>B</sub> 进行计算<br/>
+　各群体的人数 × (群体均值 - 整体均值)² 相加<br/>
+　= 15×(65−70)² + 15×(72−70)² + 15×(73−70)² = 15×(25+4+9) = <b>570</b></p>
+<p>③ 群内波动 SS<sub>W</sub><br/>
+　各群中数据与平均值的偏差总和 = 假设如此 <b>2520</b></p>
+<p>④ 获得自由度<br/>
+　df<sub>B</sub> = 群体数量−1 = 3−1 = 2<br/>
+　df<sub>W</sub> = 总人数 - 群体数量 = 45 - 3 = 42</p>
+<p>⑤ 输出MS值至F值<br/>
+　MSB = 570÷2 = 285、MSW = 2520÷42 = 60<br/>
+　<b>F = 285÷60 = 4.75</b></p>
+<p>⑥ 判定<br/>
+　F(2, 42)的临界值（α=0.05）约为3.22。<br/>
+　4.75 &gt; 3.22 → <b>拒绝</b>（至少与其中一个群体存在差异）。<br/>
+　——不过，“属于哪一组与哪一组”目前还不清楚（→ 需要进行多重比较）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 容易卡住的地方</h3>
+<div class="misc-item">
+<b>“ANOVA分析有显著性 = 可以知道哪个组之间存在差异？”</b>
+<p>单凭这个结果还看不出来。方差分析只能告诉你，至少有一组的总体均值与其他组不同。<br/>
+要确定哪些组之间存在差异，就需要使用Tukey法或Bonferroni法等多重比较方法。</p>
+</div>
+<div class="misc-item">
+<b>“多次进行t检验不就好了？”</b>
+<p>对比A与B、A与C、B与C的情况，每个组的数据各被使用两次。由于三种检验结果之间存在关联，无法使用独立的3次检验公式1 - 0.95³，该公式无法用于至少一次出现“显著”结果的概率。图的实际值，即至少出现一次“显著”结果的频率。<br/>
+像这个实验那样，如果满足正态性、等方差和样本独立性条件，那么就可以在5%的显著性水平下，一次性对“整个群体均值相等”的假设进行检验。</p>
+</div>
+<div class="misc-item">
+<b>“F值大 = 效果也大”？</b>
+<p>样本量越大，即使差异很小，F值也会变大。<br/>
+“实际存在多大的差异”建议通过效应量（η²）来衡量。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>进行方差分析时，会看到一些重复出现的结构。</p>
+<ul>
+<li><b>方差分析表的结构</b> — 当SS和df并排排列时，MS和F会自动填充在它们的旁边。上面的具体例子就是这种模板的形式。</li>
+<li><b>自由度确定方式</b> — 群体数 = k−1，群体内数量 = N−k，总数量 = N−1。这三者必然成一组出现。</li>
+<li><b>t检验的重复次数增加的原因</b> — 关于多重比较的问题。在反复使用同一组样本时，需要区分各个检验以及整个实验的假阳性率。</li>
+<li><b>作为前提的3个条件</b> — 正定性、等方差性、独立性。当这三者都具备时，上述F分布的图像就成立。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/test.html">假设检验</a> — 当不重复进行3次，而是用1次F检验时，ANOVA便自然地扩展了检验的适用范围</li>
+<li><a href="/zh/topics/dists.html#dists-f">三种常用的检验分布</a> — 以F分布作为ANOVA的核心，从其中提取出MSB/MSW的临界值</li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 多元线性回归的F检验（整个模型的显著性）与ANOVA具有相同的模型结构。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 通过ANOVA检测到群间差异后，通过各群平均值的CI，以区间的形式来解读“各个群之间的差异有多大”。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 在多重比较导致 α 值膨胀的情况下，可以将效应量与检验功效的整理内容合并在一段中阅读理解</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一种和第二种错误以及检验功效，并非分开处理，而是可以在同一个2×2矩阵中同时解决。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>测量两个变量的“关联”程度 <span class="story-arrow">▸</span> <a href="/zh/topics/corr.html">M0 相关系数</a></div>
+</section>
+</main>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/chitest.html" rel="prev">← 向前</a>
+<a href="/zh/topics/corr.html" rel="next">下一页 →</a>
+</nav>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/anova.html">方差分析（ANOVA）</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a class="current" href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+</body>
+</html>

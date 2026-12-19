@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 /*!
  * StatPlay — se_vs_sd column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
@@ -10,7 +11,7 @@
  * Interactive B: parallel CI and test-statistic visuals sharing the same SE bar.
  */
 import {
-  $, rng_normal, normPDF,
+  $, rng_normal, normPDF, normCDF,
   resizeCanvas, drawGrid, neonLine, neonFill,
   themeColors, withAlpha, throttledDraw, debouncedResize, isEn, makeAxisMap
 } from '../utils.js';
@@ -202,7 +203,7 @@ function initInteractiveA() {
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
     ctx.fillText(
       en ? 'TIER 1 — individual heights (n=' + state.n + ')'
-         : 'TIER 1 — 個々の身長 (n=' + state.n + ')',
+         : localize('TIER 1 — 個々の身長 (n=', "第 1 层 — 每个人的身高 (n=", "第 1 層 — 每個人的身高 (n=") + state.n + ')',
       padL + 4, y0 - 8);
 
     // Population pdf as a faint reference curve.
@@ -278,31 +279,27 @@ function initInteractiveA() {
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
     ctx.fillText(
       en ? 'TIER 2 — sample means (' + state.drawCount + ' so far)'
-         : 'TIER 2 — 標本平均 (' + state.drawCount + '回ぶん)',
+         : localize('TIER 2 — 標本平均 (', "第 2 层 — 样本均值 (", "第 2 層 — 樣本平均數 (") + state.drawCount + localize('回ぶん)', " 次)", " 次)"),
       padL + 4, my0 - 8);
 
-    const xs = Math.max(...state.meanHist, 1);
+    const se = SIGMA / Math.sqrt(state.n);
+    const binWidth = (X_HI - X_LO) / BINS_MEAN;
+    const expected = state.meanHist.map((_, i) => {
+      const left = i === 0 ? 0 : normCDF((X_LO + i*binWidth - MU)/se);
+      const right = i === BINS_MEAN-1 ? 1 : normCDF((X_LO + (i+1)*binWidth - MU)/se);
+      return (right-left)*state.drawCount;
+    });
+    const heightPerCount = innerH * 0.78 / Math.max(1,...expected,...state.meanHist);
     const binW = innerW / BINS_MEAN;
     for (let i = 0; i < BINS_MEAN; i++) {
       const c = state.meanHist[i];
       if (c <= 0) continue;
-      const hgt = c / xs * (innerH * 0.78);
+      const hgt = c * heightPerCount;
       ctx.fillStyle = withAlpha(tc.cyan, .55);
       ctx.fillRect(padL + i * binW + 0.5, my1 - 4 - hgt, binW - 1, hgt);
     }
 
-    const se = SIGMA / Math.sqrt(state.n);
-    const peakMean = normPDF(MU, MU, se);
-    const total = Math.max(state.drawCount, 1);
-    const expectedPeakBin = peakMean * ((X_HI - X_LO) / BINS_MEAN) * total;
-    const overlayScale = (xs * 0.78) / Math.max(xs, expectedPeakBin);
-    const pts = [];
-    for (let px = 0; px <= innerW; px += 2) {
-      const x = X_LO + px / innerW * (X_HI - X_LO);
-      const expected = normPDF(x, MU, se) * ((X_HI - X_LO) / BINS_MEAN) * total;
-      const hgt = expected * overlayScale / xs * (innerH * 0.78);
-      pts.push([padL + px, my1 - 4 - hgt]);
-    }
+    const pts = expected.map((count,i) => [padL+(i+0.5)*binW, my1-4-count*heightPerCount]);
     neonLine(ctx, pts, tc.cyan, 12, 2);
 
     // μ marker.
@@ -457,7 +454,7 @@ function initInteractiveB() {
     // Title
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-    ctx.fillText(en ? '// CI : center ± 1.96 · SE' : '// 信頼区間 : 中心 ± 1.96 · SE',
+    ctx.fillText(en ? '// CI : center ± 1.96 · SE' : localize('// 信頼区間 : 中心 ± 1.96 · SE', "// 置信区间 · 中心 ± 1.96 · SE", "// 信賴區間 · 中心 ± 1.96 · SE"),
       padL, padT - 12);
 
     // μ axis tick + label
@@ -570,7 +567,7 @@ function initInteractiveB() {
     // Title
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-    ctx.fillText(en ? '// Test : (x̄ − μ₀) / SE' : '// 検定 : (x̄ − μ₀) / SE',
+    ctx.fillText(en ? '// Test : (x̄ − μ₀) / SE' : localize('// 検定 : (x̄ − μ₀) / SE', "// 检验 · (x̄ − μ₀) / SE", "// 檢定 · (x̄ − μ₀) / SE"),
       padL, padT - 12);
 
     // H₀ sampling distribution centered on μ₀ — the world the test lives in
@@ -655,7 +652,7 @@ function initInteractiveB() {
     ctx.font = '10px "Courier New"';
     const midX = (xToPx(mu0) + xToPx(xbar)) / 2;
     ctx.fillText(
-      (en ? 'gap = ' : 'ズレ = ') + Math.abs(xbar - mu0).toFixed(2) +
+      (en ? 'gap = ' : localize('ズレ = ', "偏差 = ", "偏差 = ")) + Math.abs(xbar - mu0).toFixed(2) +
         ' cm  (= ' + Math.abs(z).toFixed(2) + ' × SE)',
       Math.max(padL + 4, midX - 80), arrowY - 8);
 

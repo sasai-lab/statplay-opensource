@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MathPlay — Explore the Mathematics Behind Statistics</title>
+<meta content="Move a point on a surface to compare partial derivatives, then follow the slopes to the least-squares regression line." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/css/math-lab.css" rel="stylesheet"/>
+<script src="/js/modules/site-shell.js" type="module"></script>
+<script src="/js/modules/mathplay-preview.js" type="module"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.sasailab.com/en/math/">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/math/">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/math/">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/math/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MathPlay — Explore the Mathematics Behind Statistics">
+<meta property="og:description" content="Move a point on a surface to compare partial derivatives, then follow the slopes to the least-squares regression line.">
+<meta property="og:url" content="https://statplay.sasailab.com/en/math/">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MathPlay — Explore the Mathematics Behind Statistics">
+<meta name="twitter:description" content="Move a point on a surface to compare partial derivatives, then follow the slopes to the least-squares regression line.">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "MathPlay — Explore the Mathematics Behind Statistics", "description": "Move a point on a surface to compare partial derivatives, then follow the slopes to the least-squares regression line.", "url": "https://statplay.sasailab.com/en/math/", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "MathPlay", "item": "https://statplay.sasailab.com/en/math/"}]}]}</script>
+<!-- experience-meta:end -->
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/math/">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/math/">
+</head>
+<body class="topic-page mathplay-home-page mathplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="/en/math/#main-content">Skip to content</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="index.html" aria-current="page" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/math/" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/math/" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/math/" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+<!-- math-local:start --><div class="mp-local-nav" role="navigation" aria-label="MathPlay labs"><a href="index.html" aria-current="page">MathPlay</a><a href="partial-derivative.html">01 Partial derivatives</a></div><!-- math-local:end -->
+<main class="mp-home" id="main-content">
+<section aria-labelledby="mp-title" class="mp-hero">
+<div class="mp-intro">
+<p class="mp-eyebrow">SASAI LAB / INTERACTIVE MATHEMATICS</p>
+<h1 id="mp-title">MATH<span>PLAY</span></h1>
+<p class="mp-tagline">Before the formulas,<br/>try a moving picture.</p>
+<p class="mp-lead">A statistics textbook may suddenly say “take the partial derivatives and set them to zero.” What moves, and what stays fixed? Move a point first and compare the slopes in two directions.</p>
+<div class="mp-actions">
+<a class="mp-primary" href="/en/math/partial-derivative.html">Try Lab 01: Partial derivatives <span aria-hidden="true">→</span></a>
+<a class="mp-text-link" href="/en/math/#lab-index">See what the lab covers ↓</a>
+</div>
+<p class="mp-sister-note"><a href="/en/">StatPlay</a> is a mathematics lab. Explore the diagram, then return to the formulas in your textbook.</p>
+</div>
+<div aria-labelledby="mp-demo-title" class="mp-demo">
+<div class="mp-demo-head"><span class="mp-eyebrow">TRY MATH / MOVE THE POINT</span><span class="mp-live">INTERACTIVE</span></div>
+<h2 id="mp-demo-title">One point can have two slopes.</h2>
+<p>This surface has height f(x, y) = x² + xy + y². The slopes obtained by moving x alone and y alone have different colors.</p>
+<canvas aria-busy="true" aria-describedby="mp-demo-summary" aria-label="Point P on a surface with x- and y-direction cross-sections" id="mathplayPreview" role="img"></canvas>
+<div class="mp-controls">
+<label for="mp-x">Point P: x <input id="mp-x" max="1.5" min="-1.5" step="0.05" type="range" value="1"/><output for="mp-x" id="mp-x-value">1.00</output></label>
+<label for="mp-y">Point P: y <input id="mp-y" max="1.5" min="-1.5" step="0.05" type="range" value="-1"/><output for="mp-y" id="mp-y-value">−1.00</output></label>
+</div>
+<p aria-live="polite" class="mp-readout" id="mp-demo-summary"><span id="mp-demo-summary-lead">At P (1.00, −1.00), the x-slope is </span><strong class="mp-x" id="mp-fx">+1.00</strong>, and the y-slope is <strong class="mp-y" id="mp-fy">−1.00</strong>.</p>
+<p class="mp-demo-note">Move one coordinate and the other slope may change too. The lab's cross-sections show why.</p>
+</div>
+</section>
+<section aria-labelledby="mp-labs-title" class="mp-labs" id="lab-index">
+<div class="mp-section-head">
+<p class="mp-eyebrow">EXPLORE / MATH LAB 01</p>
+<h2 id="mp-labs-title">From partial derivatives to a regression line.</h2>
+<p>The current lab follows a moving surface and connects each diagram to the symbols in a textbook.</p>
+</div>
+<a class="mp-lab-card" href="/en/math/partial-derivative.html">
+<span class="mp-card-top"><span>LAB 01</span><span>Partial derivatives, gradient, and least squares</span><span aria-hidden="true">↗</span></span>
+<strong>What are we looking for when we set partial derivatives to zero?</strong>
+<span>Start with one tangent, then compare two directional slopes. Finally, see where both partial derivatives vanish at the minimum of the sum of squared residuals.</span>
+<span class="mp-card-model">PARTIAL DERIVATIVES × LEAST SQUARES</span>
+</a>
+<div class="mp-connections">
+<h3>// RELATED IDEAS IN STATPLAY</h3>
+<p><a href="/en/topics/reg.html">Simple regression</a> lets you move a fitted line through data.<a href="/en/topics/mreg.html">Multiple regression</a> shows how a coefficient changes when other variables are held fixed.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

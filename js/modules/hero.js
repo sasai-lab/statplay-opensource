@@ -34,7 +34,10 @@ export function initHero(){
   }
   fit();
   let resizeTimer=null;
-  addEventListener('resize',()=>{fit();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(typeof setTarget==='function'){phase--;setTarget();}},120);});
+  addEventListener('resize',()=>{
+    fit(); clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{phase--;setTarget();syncPlayback();},120);
+  });
 
   // --- floating formulas (the "rote memorization" layer) ---
   const FORMULAS=[
@@ -190,19 +193,19 @@ export function initHero(){
 
     if(running) rafId=requestAnimationFrame(loop);
   }
-  let running=true, rafId=0;
-  if(window.__REDUCED_MOTION){
-    setTarget();
-    pts.forEach(p=>{p.x=p.tx;p.y=p.ty;});
-    loop(performance.now());
-  } else {
-    rafId=requestAnimationFrame(loop);
+  let running=false, rafId=0;
+  function syncPlayback(){
+    cancelAnimationFrame(rafId);
+    running=!document.hidden && !window.__REDUCED_MOTION;
+    if(document.hidden) return;
+    t0=performance.now();
+    if(running) rafId=requestAnimationFrame(loop);
+    else{
+      pts.forEach(p=>{p.x=p.tx;p.y=p.ty;p.vx=0;p.vy=0;});
+      loop(t0+2530);
+    }
   }
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){running=false;cancelAnimationFrame(rafId);}
-    else{running=true;t0=performance.now();rafId=requestAnimationFrame(loop);}
-  });
-  window.addEventListener('prefs:change',()=>{
-    if(window.__REDUCED_MOTION){running=false;cancelAnimationFrame(rafId);}
-  });
+  document.addEventListener('visibilitychange',syncPlayback);
+  window.addEventListener('prefs:change',syncPlayback);
+  syncPlayback();
 }

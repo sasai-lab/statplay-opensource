@@ -19,7 +19,7 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="Hensachi is just a rescaled z-score — and seeing that shows you what standardization does" property="og:title"/>
-<meta content="Japan's school-ranking score (hensachi) is 50 + 10·z. Drag the slider to see where a score sits on the normal curve, and watch a 10-point gap turn into ~5× the rarity." property="og:description"/>
+<meta content="Japan's school-ranking score (hensachi) is 50 + 10·z. Drag the slider to see where a score sits on the normal curve, and watch upper-tail shares differ by about 7× across 10 points." property="og:description"/>
 <meta content="https://statplay.sasailab.com/en/columns/deviation.html" property="og:url"/>
 <meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
 <meta content="StatPlay — What Is Hensachi?" property="og:image:alt"/>
@@ -27,7 +27,7 @@
 <meta content="ja_JP" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Hensachi is just a rescaled z-score — and seeing that shows you what standardization does" name="twitter:title"/>
-<meta content="Japan's school-ranking score (hensachi) is 50 + 10·z. Drag the slider to see where a score sits on the normal curve, and watch a 10-point gap turn into ~5× the rarity." name="twitter:description"/>
+<meta content="Japan's school-ranking score (hensachi) is 50 + 10·z. Drag the slider to see where a score sits on the normal curve, and watch upper-tail shares differ by about 7× across 10 points." name="twitter:description"/>
 <meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
 <link href="../../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
@@ -478,7 +478,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "Is hensachi the same as rank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Hensachi assumes a normal distribution and gives a relative position; rank is an absolute ordering taken directly from the data. If the distribution isn't normal, the rank implied by hensachi can differ noticeably from the real rank."
+            "text": "No. Hensachi measures distance from the mean in standard deviations. Rank comes from ordering the actual scores. Converting a hensachi score to a percentile also requires the shape of the distribution."
           }
         },
         {
@@ -524,24 +524,27 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   ]
 }
 </script>
-<script src="../../js/modules/column-shell.js" type="module"></script></head>
+<script src="../../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/columns/deviation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/columns/deviation.html">
+</head>
 <body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
 <div class="progress-bar" id="progressBar"></div>
 <nav id="mainNav" class="site-nav column-nav" aria-label="StatPlay navigation">
-  <a class="logo" href="../index.html" aria-label="StatPlay home">StatPlay</a>
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns" aria-current="location">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="../index.html#columns">Overview</a><a href="deviation.html" aria-current="page">What Is Hensachi?</a><a href="birthday.html">Birthday Paradox</a><a href="standardization.html">What Is Standardization?</a><a href="income_prediction.html">Predicting Income</a><a href="error_types.html">Type I vs Type II</a><a href="se_vs_sd.html">SD vs SE</a><a href="multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="../index.html#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="../index.html#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="../index.html#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="../index.html#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../../math/index.html" class="site-experience">MathPlay (JA)</a><a href="../../bayesplay/index.html" class="site-experience">BayesPlay (JA)</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns" aria-current="location">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="deviation.html" aria-current="page">What Is Hensachi?</a><a href="birthday.html">Birthday Paradox</a><a href="standardization.html">What Is Standardization?</a><a href="income_prediction.html">Predicting Income</a><a href="error_types.html">Type I vs Type II</a><a href="se_vs_sd.html">SD vs SE</a><a href="multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
-    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">LIGHT</button>
-    <a href="../../columns/deviation.html" id="columnLangSwitch" class="lang-toggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/columns/deviation.html" id="columnLangSwitch" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/columns/deviation.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/columns/deviation.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 <!-- ═══ 1. CINEMATIC HERO ═══ -->
 <div class="hero-cinema" id="heroCinema">
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
-<div class="hero-impact" id="heroImpact">5x</div>
-<h1 id="heroTitle">Hensachi 60 vs. 70 —<br/>just 10 points apart.<br/>But one is <em>about 5× rarer</em>.</h1>
+<div class="hero-impact" id="heroImpact">7x</div>
+<h1 id="heroTitle">Hensachi 60 vs. 70 —<br/>just 10 points apart.<br/>But the upper-tail shares <em>differ by about 7×</em>.</h1>
 <p class="hook-sub" id="heroSub">
       Japan's school-ranking score isn't a "smartness number."<br/>
       It's <strong>a position on a normal curve</strong> — a z-score in different clothes.
@@ -557,7 +560,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="chevron"></div>
 </button>
 </div>
-<div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="../index.html">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="../index.html#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">What Is Hensachi?</span></div>
+<div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="/en/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/en/#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">What Is Hensachi?</span></div>
 <main>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
@@ -681,7 +684,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <p>
     Hensachi is computed as if scores follow a normal distribution.<br/>
     Real exam results rarely form a clean bell curve, though.<br/>
-<b style="color:var(--yellow)">Drag the skewness slider to the right</b> and watch the "top %" drift away from what the same hensachi claims.
+<b style="color:var(--yellow)">Drag the skewness slider to the right</b> to compare the upper tails. Both distributions have the same mean and standard deviation.
   </p>
 <div class="skew-controls">
 <div class="sim-ctrl">
@@ -690,7 +693,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <span class="val" id="skewDevVal">65</span>
 </div>
 <div class="sim-ctrl">
-<label>Skewness</label>
+<label>Skew strength</label>
 <input aria-label="Skewness" id="skewAmount" max="2" min="0" step="0.1" type="range" value="1.0"/>
 <span class="val" id="skewAmountVal">1.0</span>
 </div>
@@ -703,7 +706,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <div class="skew-vs">vs</div>
 <div class="skew-box">
-<span class="skew-label">Actual top %</span>
+<span class="skew-label">Top % in this model</span>
 <span class="skew-val skew-val-actual" id="skewActualPct">—</span><span class="skew-unit">%</span>
 </div>
 </div>
@@ -723,7 +726,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <ul>
 <li>Hensachi is Japan's school-ranking score — not a mark, but <b style="color:var(--cyan)">a position within a group</b></li>
 <li>It's a z-score rescaled: mean → 50, one standard deviation → 10 points</li>
-<li>Hensachi 60 → top 16%. Hensachi 70 → top 2%. <b style="color:var(--yellow)">10 points ≈ 5× the rarity</b></li>
+<li>Under a normal model, Hensachi 60 → top 15.87%; Hensachi 70 → top 2.28%. <b style="color:var(--yellow)">The upper-tail shares differ by about 7×</b></li>
 <li>When the real distribution is skewed, the "top %" that hensachi implies <b style="color:var(--magenta)">can be off</b></li>
 </ul>
 </div>
@@ -759,7 +762,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">Is hensachi the same as rank?</button>
 <div class="faq-a">
-<p>No. Hensachi is a relative position computed as if scores were normal; rank is an absolute ordering taken straight from the data. When scores aren't normally distributed, the rank hensachi implies can differ noticeably from the real rank. The "Pitfall" section above shows this in action.</p>
+<p>No. Hensachi measures distance from the mean in standard deviations. Rank comes from ordering the actual scores. The same hensachi can correspond to different percentiles in distributions with different shapes. The "Pitfall" section above shows this in action.</p>
 </div>
 </div>
 <div class="faq-item">
@@ -819,12 +822,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="./standardization.html" class="fr-card">
   <span class="fr-icon" aria-hidden="true">🌍</span>
   <span class="fr-body">
-    <span class="fr-title">What Is Standardization? — The Universal Translator for "Normal"</span>
+    <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
     <span class="fr-desc">puts the same z-score to work as a translator across units — the sister column to hensachi, one level more general</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
-<p class="fr-more"><a href="../index.html#columns">&laquo; See all columns</a></p>
+<p class="fr-more"><a href="/en/#columns">&laquo; See all columns</a></p>
 </div>
 </aside>
 </main>
@@ -856,7 +859,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="foot-copy">
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
-<span>All code, design, and content of this site are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use is prohibited.</span>
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
 </span>
 </div>
 <div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>

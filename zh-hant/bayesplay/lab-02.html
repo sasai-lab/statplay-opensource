@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="下一個結果也存在不確定性。即使知道了更新後的平均數，下一次觀測結果是否符合該數值也不可確定。將估計的不確定性以及接下來出現的離散程度都作為預測分配來考慮。" name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay 實驗 02 — 下一次會發生什麼？</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-02.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-02.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/bayesplay/lab-02.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-02.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="BayesPlay 實驗 02 — 下一次會發生什麼？" property="og:title"/>
+<meta content="下一個結果也存在不確定性。即使知道了更新後的平均數，下一次觀測結果是否符合該數值也不可確定。將估計的不確定性以及接下來出現的離散程度都作為預測分配來考慮。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/bayesplay/lab-02.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="BayesPlay 實驗 02 — 下一次會發生什麼？" name="twitter:title"/>
+<meta content="下一個結果也存在不確定性。即使知道了更新後的平均數，下一次觀測結果是否符合該數值也不可確定。將估計的不確定性以及接下來出現的離散程度都作為預測分配來考慮。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "BayesPlay 實驗 02 — 下一次會發生什麼？",
+      "description": "下一個結果也存在不確定性。即使知道了更新後的平均數，下一次觀測結果是否符合該數值也不可確定。將估計的不確定性以及接下來出現的離散程度都作為預測分配來考慮。",
+      "url": "https://statplay.sasailab.com/zh-hant/bayesplay/lab-02.html",
+      "inLanguage": "zh-Hant",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Interactive visualization",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BayesPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/bayesplay/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BayesPlay 實驗 02 — 下一次會發生什麼？",
+          "item": "https://statplay.sasailab.com/zh-hant/bayesplay/lab-02.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- experience-meta:end -->
+<link href="https://statplay.sasailab.com/zh/bayesplay/lab-02.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-02.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a aria-current="location" class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/bayesplay/lab-02.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/bayesplay/lab-02.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/bayesplay/lab-02.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<!-- bayes-local:start --><div aria-label="BayesPlay 實驗室" class="bp-local-nav" role="navigation"><a href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/bayesplay/lab-01.html">01 更新</a><a aria-current="page" href="/zh-hant/bayesplay/lab-02.html">02 預測</a><a href="/zh-hant/bayesplay/lab-03.html">03 觀測強度</a><a href="/zh-hant/bayesplay/lab-04.html">04 平均</a><a href="/zh-hant/bayesplay/lab-05.html">05 事件次數</a><a href="/zh-hant/bayesplay/lab-06.html">06 收縮估計</a><a href="/zh-hant/bayesplay/lab-07.html">07 分層模型</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-02" class="lab-page-header reveal in">
+<div class="sec-tag">實驗 02 / 後驗預測</div>
+<h1 class="sec-title" id="page-title-02">下一次會發生什麼？</h1>
+<p>在接下來的5次、20次、50次中，大概能成功多少次呢？根據成功率估算，可以對未來的結果進行預測。</p>
+<a class="bp-breadcrumb" href="/zh-hant/bayesplay/#lab-index">← 7個實驗室 / LAB 02</a>
+</section>
+<details class="bp-reading">
+<summary>預測中的兩種不確定性</summary>
+<section aria-labelledby="column-note-02" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-02">成功率的不確定性和試驗本身的隨機性</h2>
+<div class="column-note-prose">
+<p>成功率本身還不確定。即使知道了成功率，每一次試驗的結果也有隨機性。</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="predictive-title" class="predictive-section reveal in" id="posterior-predictive">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="predictive-title">改變未來試驗次數，比較預測結果</h2></div>
+<div class="predictive-panel">
+<div aria-label="預測分配的操作" class="mini-guide predictive-guide">
+<span class="mini-guide__label">對比來看的話</span>
+<p class="mini-guide__prompt" id="predictionConditions">使用先驗分配 Beta(5, 5)，以及從7次成功和3次失敗中得到的Beta(12, 8)。</p>
+<p class="mini-guide__prompt">改變未來的試驗次數，比較成功次數的範圍。</p>
+<p aria-live="polite" class="mini-guide__readout" id="predictiveGuideText">後驗平均數的成功率為60.0%。將預測接下來的20次嘗試中的成功次數。</p>
+</div>
+<div aria-label="預測分配預設定" class="preset-row preset-row--thirds">
+<button class="preset-btn" data-future-preset="short" type="button">5次</button>
+<button class="preset-btn" data-future-preset="middle" type="button">20次</button>
+<button class="preset-btn" data-future-preset="long" type="button">50次</button>
+</div>
+<label class="control predictive-control">
+<span>未來的試驗次數 <output for="futureTrials" id="futureTrialsValue">20</output></span>
+<input id="futureTrials" max="60" min="1" step="1" type="range" value="20"/>
+</label>
+<canvas aria-busy="true" aria-describedby="predictiveGuideText predictiveRange predictionScaleNote predictiveComparisonTable" aria-label="後驗預測分配的長條圖" class="predictive-canvas" id="predictiveCanvas" role="img"></canvas>
+<div class="legend-row">
+<span><i class="legend-swatch legend-predictive"></i>未來成功次數的預測機率</span>
+<span><i class="legend-swatch legend-prior"></i>破線：若成功率已知</span>
+<span><i class="legend-band"></i>80%預測範圍</span>
+</div>
+<p class="canvas-note" id="predictionScaleNote">橫軸始終代表0到60次的成功次數。上方的長條圖展示了包含成功率不確定性的預測結果，虛線則代表以後驗平均數固定的二項分配。兩者之間的差異無法作為機率的詳細內容相加。下方的橫條圖則展示了以相同刻度對比的80%預測範圍。由於屬於離散分配，該範圍內出現的機率可能超過80%。</p>
+<details class="bp-table-details"><summary>比較 5 次、20 次與 50 次試驗的預測</summary><table class="bp-data-table" id="predictiveComparisonTable"></table></details>
+<div class="metrics-grid metrics-grid--compact predictive-metrics">
+<div class="metric"><span>最有可能達到的成功數量</span><strong id="predictiveMode">-</strong></div>
+<div class="metric"><span>80%預測範圍</span><strong id="predictiveRange">-</strong></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="learn-after-02" class="learning-section learning-section--after reveal in">
+<h2 class="sec-title" id="learn-after-02">如果只預測下一次呢？</h2>
+<div class="column-note-prose">
+<p>如果未來的試驗次數為1次，則會有0次和1次的兩種結果；如果為20次，則會顯示0到20次各自的預測機率。</p>
+</div>
+</section>
+<nav aria-label="實驗室頁面跳轉" class="lab-page-nav"><a href="/zh-hant/bayesplay/lab-01.html">← 實驗 01</a><a href="/zh-hant/bayesplay/">回到目錄</a><a href="/zh-hant/bayesplay/lab-03.html">實驗 03 →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+</body>
+</html>

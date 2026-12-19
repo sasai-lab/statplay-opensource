@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="平均值取决于观测的强度。对于测试点、反应时间、测量值这类连续量，需要估算出未知的平均值。事先平均值与观测平均值，各自的可信度如何，这便成了需要解决的问题。" name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay 实验 04 — 有了新数据，均值往哪边移？</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link href="https://statplay.sasailab.com/zh/bayesplay/lab-04.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-04.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/bayesplay/lab-04.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-04.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="BayesPlay 实验 04 — 有了新数据，均值往哪边移？" property="og:title"/>
+<meta content="平均值取决于观测的强度。对于测试点、反应时间、测量值这类连续量，需要估算出未知的平均值。事先平均值与观测平均值，各自的可信度如何，这便成了需要解决的问题。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/bayesplay/lab-04.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="BayesPlay 实验 04 — 有了新数据，均值往哪边移？" name="twitter:title"/>
+<meta content="平均值取决于观测的强度。对于测试点、反应时间、测量值这类连续量，需要估算出未知的平均值。事先平均值与观测平均值，各自的可信度如何，这便成了需要解决的问题。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "BayesPlay 实验 04 — 有了新数据，均值往哪边移？",
+      "description": "平均值取决于观测的强度。对于测试点、反应时间、测量值这类连续量，需要估算出未知的平均值。事先平均值与观测平均值，各自的可信度如何，这便成了需要解决的问题。",
+      "url": "https://statplay.sasailab.com/zh/bayesplay/lab-04.html",
+      "inLanguage": "zh-Hans",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Interactive visualization",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BayesPlay",
+          "item": "https://statplay.sasailab.com/zh/bayesplay/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BayesPlay 实验 04 — 有了新数据，均值往哪边移？",
+          "item": "https://statplay.sasailab.com/zh/bayesplay/lab-04.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- experience-meta:end -->
+<link href="https://statplay.sasailab.com/zh/bayesplay/lab-04.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-04.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a aria-current="location" class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/bayesplay/lab-04.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/bayesplay/lab-04.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/bayesplay/lab-04.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<!-- bayes-local:start --><div aria-label="BayesPlay 实验室" class="bp-local-nav" role="navigation"><a href="/zh/bayesplay/">BayesPlay</a><a href="/zh/bayesplay/lab-01.html">01 更新</a><a href="/zh/bayesplay/lab-02.html">02 预测</a><a href="/zh/bayesplay/lab-03.html">03 观测强度</a><a aria-current="page" href="/zh/bayesplay/lab-04.html">04 平均</a><a href="/zh/bayesplay/lab-05.html">05 事件次数</a><a href="/zh/bayesplay/lab-06.html">06 收缩估计</a><a href="/zh/bayesplay/lab-07.html">07 分层模型</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-04" class="lab-page-header reveal in">
+<div class="sec-tag">实验 04 / 正态分布的更新</div>
+<h1 class="sec-title" id="page-title-04">有了新数据，均值往哪边移？</h1>
+<p>当估算测量值的平均值时，如果观测次数或离散程度不同，结果会如何变化呢？</p>
+<a class="bp-breadcrumb" href="/zh/bayesplay/#lab-index">← 7个实验室 / LAB 04</a>
+</section>
+<details class="bp-reading">
+<summary>均值的权重怎么分？</summary>
+<section aria-labelledby="column-note-04" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-04">对于离散程度较小的那一方，给予更大的权重。</h2>
+<div class="column-note-prose">
+<p>在正态先验和正态观测模型中，先验均值和观测均值按各自的精度加权。精度是方差的倒数。观测次数越多、测量值的波动越小，观测均值的权重就越大。</p>
+<p>黄色的山的宽度，并非各个测量值的离散程度，而是对平均值进行估算时所存在的不确定性。</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="normal-normal-title" class="mini-lab-section reveal in" id="normal-normal">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="normal-normal-title">改变观测强度，然后比较平均值</h2></div>
+<div class="mini-lab-card bp-compact-lab">
+<div class="bp-lab-figure"><div class="mini-lab-viz">
+<canvas aria-busy="true" aria-describedby="nnGuideText nnPosteriorSd" aria-label="通过正常更新得到的平均估计值" class="mini-lab-canvas" id="normalCanvas" role="img"></canvas>
+<div class="legend-row">
+<span><i class="legend-swatch legend-prior"></i>出发点（先验分布）</span>
+<span><i class="legend-swatch legend-likelihood"></i>破线：观测所支持的平均值（相对似然）</span>
+<span><i class="legend-swatch legend-posterior"></i>更新后（后验分布）</span>
+</div>
+</div><p class="canvas-note">观测的离散程度（SD）属于已知参数。似然曲线为了比较其形状，将面积统一调整为1。</p><div class="metrics-grid metrics-grid--compact mini-lab-metrics">
+<div class="metric"><span>更新后的均值（后验均值）</span><strong id="nnPosteriorMean">-</strong></div>
+<div class="metric"><span>更新后的标准差（后验标准差）</span><strong id="nnPosteriorSd">-</strong></div>
+<div class="metric"><span>观测的权重</span><strong id="nnDataWeight">-</strong></div>
+</div></div><aside aria-label="实验条件" class="bp-lab-controls"><div aria-label="实验室04 操作流程" class="mini-guide">
+<span class="mini-guide__label">对比来看的话</span>
+<p class="mini-guide__prompt">当观测数量增加时，黄色的山峰会向观测平均值靠拢，宽度也会变窄。</p>
+<p aria-live="polite" class="mini-guide__readout" id="nnGuideText">黄色山丘出现在西恩的出发点和马泽塔的观测点之间。</p>
+</div><div aria-label="观测强度 预设定" class="preset-row preset-row--thirds control-preset">
+<button class="preset-btn" data-nn-preset="low" type="button">弱</button>
+<button class="preset-btn" data-nn-preset="middle" type="button">标准</button>
+<button class="preset-btn" data-nn-preset="high" type="button">强</button>
+</div><div class="mini-controls">
+<label class="control">
+<span>先验均值 <output for="nnPriorMean" id="nnPriorMeanValue">0.0</output></span>
+<input id="nnPriorMean" max="5" min="-5" step="0.1" type="range" value="0"/>
+</label>
+<label class="control">
+<span>先验标准差（SD） <output for="nnPriorSd" id="nnPriorSdValue">2.0</output></span>
+<input id="nnPriorSd" max="5" min="0.4" step="0.1" type="range" value="2"/>
+</label>
+<label class="control">
+<span>观测均值 <output for="nnObservedMean" id="nnObservedMeanValue">1.8</output></span>
+<input id="nnObservedMean" max="5" min="-5" step="0.1" type="range" value="1.8"/>
+</label>
+<label class="control">
+<span>观测标准差（SD） <output for="nnNoiseSd" id="nnNoiseSdValue">1.5</output></span>
+<input id="nnNoiseSd" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
+</label>
+<label class="control">
+<span>观测数 <output for="nnN" id="nnNValue">8</output></span>
+<input id="nnN" max="80" min="1" step="1" type="range" value="8"/>
+</label>
+</div></aside></div>
+</section>
+<nav aria-label="实验室页面跳转" class="lab-page-nav"><a href="/zh/bayesplay/lab-03.html">← 实验 03</a><a href="/zh/bayesplay/">返回目录</a><a href="/zh/bayesplay/lab-05.html">实验 05 →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+</body>
+</html>

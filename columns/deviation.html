@@ -472,7 +472,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "偏差値と順位は同じ？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "違う。偏差値は正規分布を前提にした相対的な位置であり、順位は実際のデータに基づく絶対的な並び。分布が正規分布でない場合、偏差値から予測される順位と実際の順位にはズレが生じる。"
+            "text": "違う。偏差値は平均から標準偏差何個分離れているかを表す。順位は実際の点数を並べて決まる。偏差値から上位割合を読むには、分布の形も必要。"
           }
         },
         {
@@ -518,24 +518,27 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   ]
 }
 </script>
-<script src="../js/modules/column-shell.js" type="module"></script></head>
+<script src="../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/columns/deviation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/columns/deviation.html">
+</head>
 <body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
 <div class="progress-bar" id="progressBar"></div>
 <nav id="mainNav" class="site-nav column-nav" aria-label="StatPlay ナビゲーション">
-  <a class="logo" href="../index.html" aria-label="StatPlay ホーム">StatPlay</a>
+  <a class="logo" href="/ja.html" aria-label="StatPlay ホーム">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns" aria-current="location">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="../index.html#columns">一覧へ</a><a href="deviation.html" aria-current="page">偏差値って何？</a><a href="birthday.html">誕生日のパラドックス</a><a href="standardization.html">標準化って何？</a><a href="income_prediction.html">年収と統計</a><a href="error_types.html">過誤の2×2</a><a href="se_vs_sd.html">標準偏差と標準誤差</a><a href="multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="../index.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="../index.html#cat-probability">一覧へ</a><a href="../topics/stdnorm.html">標準正規分布</a><a href="../topics/normal.html">正規分布と標準化</a><a href="../topics/prob.html">確率の基本法則</a><a href="../topics/bayes.html">ベイズの定理</a><a href="../topics/morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="../index.html#cat-inference">一覧へ</a><a href="../topics/clt.html">中心極限定理</a><a href="../topics/lln.html">大数の法則</a><a href="../topics/ci.html">信頼区間</a><a href="../topics/test.html">仮説検定</a><a href="../topics/proptest.html">母比率の検定と推定</a><a href="../topics/dists.html">三大検定分布</a><a href="../topics/chitest.html">カイ二乗検定</a><a href="../topics/anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="../index.html#cat-modeling">一覧へ</a><a href="../topics/corr.html">相関係数</a><a href="../topics/reg.html">単回帰分析</a><a href="../topics/mreg.html">重回帰分析</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns" aria-current="location">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/ja.html#columns">一覧へ</a><a href="deviation.html" aria-current="page">偏差値って何？</a><a href="birthday.html">誕生日のパラドックス</a><a href="standardization.html">標準化とは？</a><a href="income_prediction.html">年収と統計</a><a href="error_types.html">過誤の2×2</a><a href="se_vs_sd.html">標準偏差と標準誤差</a><a href="multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/ja.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/ja.html#cat-probability">一覧へ</a><a href="../topics/stdnorm.html">標準正規分布</a><a href="../topics/normal.html">正規分布と標準化</a><a href="../topics/prob.html">確率の基本法則</a><a href="../topics/bayes.html">ベイズの定理</a><a href="../topics/morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/ja.html#cat-inference">一覧へ</a><a href="../topics/clt.html">中心極限定理</a><a href="../topics/lln.html">大数の法則</a><a href="../topics/ci.html">信頼区間</a><a href="../topics/test.html">仮説検定</a><a href="../topics/proptest.html">母比率の検定と推定</a><a href="../topics/dists.html">三大検定分布</a><a href="../topics/chitest.html">カイ二乗検定</a><a href="../topics/anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/ja.html#cat-modeling">一覧へ</a><a href="../topics/corr.html">相関係数</a><a href="../topics/reg.html">単回帰分析</a><a href="../topics/mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
-    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="明るいテーマに切り替える" aria-pressed="false">LIGHT</button>
-    <a href="../en/columns/deviation.html" id="columnLangSwitch" class="lang-toggle" data-site-lang="en" hreflang="en" lang="en">EN</a>
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/columns/deviation.html" id="columnLangSwitch" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/columns/deviation.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/columns/deviation.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 <!-- ═══ 1. CINEMATIC HERO ═══ -->
 <div class="hero-cinema" id="heroCinema">
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
-<div class="hero-impact" id="heroImpact">5x</div>
-<h1 id="heroTitle">偏差値60と偏差値70、<br/>差はたった10。<br/>でも<em>"レア度"は5倍</em>違う。</h1>
+<div class="hero-impact" id="heroImpact">7x</div>
+<h1 id="heroTitle">偏差値60と偏差値70、<br/>差はたった10。<br/>でも<em>上位割合は約7倍</em>違う。</h1>
 <p class="hook-sub" id="heroSub">
       偏差値は「頭の良さの点数」じゃない。<br/>
       その正体は、<strong>正規分布の上での「あなたの位置」</strong>だ。
@@ -551,7 +554,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="chevron"></div>
 </button>
 </div>
-<div aria-label="パンくず" class="col-breadcrumb" style="margin-top:16px"><a href="../index.html">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="../index.html#columns">コラム</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">偏差値って何？</span></div>
+<div aria-label="パンくず" class="col-breadcrumb" style="margin-top:16px"><a href="/ja.html">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/ja.html#columns">コラム</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">偏差値って何？</span></div>
 <main>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
@@ -676,7 +679,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <p>
     偏差値って、実は「点数がきれいな正規分布になっている」前提で計算してる。<br/>
     でも現実のテスト結果、そんなきれいなベルカーブにならないことの方が多い。<br/>
-<b style="color:var(--yellow)">歪みスライダーを右に動かして</b>、同じ偏差値でも上位%がどれだけズレるか体感してみよう。
+<b style="color:var(--yellow)">歪みスライダーを右に動かして</b>、平均と標準偏差をそろえたまま、分布の形で上位割合がどう変わるか比べてみよう。
   </p>
 <div class="skew-controls">
 <div class="sim-ctrl">
@@ -698,7 +701,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <div class="skew-vs">vs</div>
 <div class="skew-box">
-<span class="skew-label">実際の上位%</span>
+<span class="skew-label">この分布の上位%</span>
 <span class="skew-val skew-val-actual" id="skewActualPct">—</span><span class="skew-unit">%</span>
 </div>
 </div>
@@ -718,7 +721,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <ul>
 <li>偏差値は「点数」ではなく、<b style="color:var(--cyan)">集団の中での位置</b>を表す</li>
 <li>計算の中身は「平均を50、標準偏差を10にスケール変換」しているだけ</li>
-<li>偏差値60→上位16%、偏差値70→上位2%。<b style="color:var(--yellow)">たった10の差がレア度5倍</b></li>
+<li>正規分布のもとで偏差値60→上位約15.87%、偏差値70→上位約2.28%。<b style="color:var(--yellow)">上位割合は約7倍違う</b></li>
 <li>分布が歪んでいると、偏差値の「上位%」は<b style="color:var(--magenta)">嘘をつく</b></li>
 </ul>
 </div>
@@ -748,7 +751,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">偏差値と順位は同じ？</button>
 <div class="faq-a">
-<p>違う。偏差値は「正規分布を前提にした相対的な位置」であり、順位は実際のデータに基づく絶対的な並び。点数の分布が正規分布でない場合、偏差値から予測される順位と実際の順位にはズレが生じる。このページの「落とし穴」セクションで体感できる。</p>
+<p>違う。偏差値は平均から標準偏差何個分離れているかを表す。順位は実際の点数を並べて決まる。同じ偏差値でも、分布の形が違えば上位割合は変わる。このページの「落とし穴」セクションで体感できる。</p>
 </div>
 </div>
 <div class="faq-item">
@@ -808,12 +811,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="./standardization.html" class="fr-card">
   <span class="fr-icon" aria-hidden="true">🌍</span>
   <span class="fr-body">
-    <span class="fr-title">標準化って何？ — 世界中の「ふつう」を比べる翻訳機</span>
+    <span class="fr-title">標準化とは？ — zスコアで異なる単位を比べる</span>
     <span class="fr-desc">同じ z スコアを「単位の違うものを比べる翻訳機」として動かす姉妹コラム、偏差値を一段抽象化した姿で扱う</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
-<p class="fr-more"><a href="../index.html#columns">&laquo; 全コラム一覧を見る</a></p>
+<p class="fr-more"><a href="/ja.html#columns">&laquo; 全コラム一覧を見る</a></p>
 </div>
 </aside>
 </main>
@@ -845,7 +848,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="foot-copy">
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
-<span>本サイトのコード・デザイン・コンテンツは Creative Commons 表示-非営利 4.0 国際 (CC BY-NC 4.0) ライセンスで提供されています。商用利用はできません。</span>
+<span>笹井研究所の教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
 </span>
 </div>
 <div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/privacy.html">プライバシーポリシー</a></div>

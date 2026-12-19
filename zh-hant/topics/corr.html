@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="自由繪製散佈圖，感受相關係數 r 在 -1 到 +1 之間的變化。通過四個象限的顏色劃分，就能理解公式的含義。以 Anscombe的例子為例，就能體會到「僅憑數字是無法理解的」這一道理。" name="description"/>
+<meta content="相關係數、皮爾遜、散佈圖、共變異數、安斯康姆、R²" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>相關係數 — 從散佈圖看懂 r — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/corr.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/corr.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/corr.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/corr.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="相關係數 — 從散佈圖看懂 r" property="og:title"/>
+<meta content="自由繪製散佈圖，感受相關係數 r 在 -1 到 +1 之間的變化。通過四個象限的顏色劃分，就能理解公式的含義。以 Anscombe的例子為例，就能體會到「僅憑數字是無法理解的」這一道理。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/corr.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 相關係數" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="相關係數 — 從散佈圖看懂 r" name="twitter:title"/>
+<meta content="自由繪製散佈圖，感受相關係數 r 在 -1 到 +1 之間的變化。通過四個象限的顏色劃分，就能理解公式的含義。以 Anscombe的例子為例，就能體會到「僅憑數字是無法理解的」這一道理。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 相關係數" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "相關係數 — 從散佈圖看懂 r",
+      "description": "自由繪製散佈圖，感受相關係數 r 在 -1 到 +1 之間的變化。通過四個象限的顏色劃分，就能理解公式的含義。以 Anscombe的例子為例，就能體會到「僅憑數字是無法理解的」這一道理。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "相關係數",
+        "共變異數",
+        "R²",
+        "安斯康姆四重奏"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/corr.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-modeling"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "相關係數"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/corr.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/corr.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a aria-current="page" href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/corr.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/corr.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/corr.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">相關係數 — 從散佈圖看懂 r</a></h1>
+<p class="topic-lead">安斯科姆的4組資料雖然呈現完全不同的散佈圖，但相關係數卻相同。這就是「僅憑相關係數無法看清的世界」能夠一目瞭然的例子。</p>
+<section class="reveal in" id="corr">
+<div class="sec-tag">M.00 / CORRELATION</div>
+<h2 class="sec-title">相關係數 <span class="sec-sub">— 測量兩個變數的「關聯」程度</span></h2>
+<div class="story-bridge">卡方檢定能分析兩個分類變數之間的關係。身高與體重、學習時間與考試成績都是<b>連續變數</b>，它們之間的線性關係又該怎樣衡量？ <span class="next">相關係數 r</span> 把這種關係的方向和強弱濃縮成 <b>−1 〜 +1</b> 之間的一個數。</div>
+<p class="sec-desc">
+    衡量兩個變數如何一起變化，可以看<b>相關係數 r</b>+1時，存在完全的正向直線關係；-1時，存在完全的負向直線關係；0時，則不存在直線關係。畫布<b>點選</b>於是點數會增加，r值會即時變化。黃色的虛線就是平均線，會分成四個象限——<b>綠色象限</b>點數越多，正相關性越強。<b>赤色象限</b>相關性越強，負值就越大。這種顏色分類，實際上就是公式 Σ(x−x̄)(y−ȳ) 中的「符號調整」過程。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — 體驗相關係數</b>
+<ol>
+<li><b>步驟 1：</b> 當r = 0.80時，會產生向右上方向的帶形圖案。<b>綠色象限</b>分數集中在某一點上。</li>
+<li><b>步驟 2：</b> 將r改為−0.60，然後選擇「產生」→ 右下傾斜。<b>赤色象限</b>得分較多。</li>
+<li><b>步驟 3：</b> 當r=0.00時，資料「產生」後幾乎均勻分配在四象限中。不是帶狀分配，而是「雲狀」分配。</li>
+<li><b>步驟 4：</b> 清理乾淨，<b>U型</b>用手放置點 → r ≈ 0，顯然存在關聯！<br/>→ r只能理解「線性關係」。請前往第2個面板。</li>
+</ol>
+</div>
+<!-- @panel:corr_main -->
+<div class="panel" data-autorun="corrGen">
+<div class="controls">
+<div class="ctrl">
+<label><span>目標 r</span>
+          = <span class="val" id="corrTargetR">0.80</span>
+</label>
+<input aria-label="目標相關係數 r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
+</div>
+<div class="ctrl">
+<label><span>點數 n</span>
+          = <span class="val" id="corrTargetN">50</span>
+</label>
+<input aria-label="點數 n" id="corrN" max="200" min="10" step="1" type="range" value="50"/>
+</div>
+<button class="btn" id="corrGen"><span>▶ 產生</span></button>
+<button class="btn magenta" id="corrClear"><span>↺ 重設</span></button>
+<button class="btn" disabled="" id="corrUndo" type="button"><span>撤銷上一個點</span></button>
+<span class="click-hint"><span>↑ 點選畫布即可新增點。</span></span>
+</div>
+<canvas aria-busy="true" aria-label="散佈圖與相關係數。點選即可新增點，觀察相關係數r的變化。" class="canvas-crosshair" height="320" id="corrCanvas"></canvas>
+<div class="info">
+<div>n<strong id="corrNval">0</strong></div>
+<div><span>相關係數 r</span><strong id="corrRval">—</strong><output id="corrChange"></output></div>
+<div>R²<strong id="corrR2val">—</strong></div>
+<div><span>共變異數 Cov</span><strong id="corrCov">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相關係數"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:corr_detail_formula -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><msqrt><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}</annotation></semantics></math></div>
+<p><b>分子分解——四象限的含義</b><br/>
+・(xᵢ − x̄)：各點的x值與平均數相差多少。<br/>
+・(yᵢ − ȳ)：各點的 y 值與平均數的偏差程度<br/>
+・相乘：如果向同一方向偏移，則……<b>正</b>（綠色象限），若反向則<b>負</b>（紅色象限）<br/>
+・總計：正貢獻與負貢獻<b>拔河</b>如果為正，則 r &gt; 0；如果為負，則 r &lt; 0。</p>
+<p><b>分母的作用</b><br/>
+・將 x 和 y 的標準差分別除以該值，然後進行歸一化，使得 -1 ≤ r ≤ 1。<br/>
+・不依賴於單位（無論是釐米還是英寸，都會產生相同的r）</p>
+<div class="formula" data-tex="R^2 = r^2"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2 = r^2</annotation></semantics></math></div>
+<p><b>R² 的含義</b><br/>
+・「y的變化中，可以用與x的線性關係來解釋的比例」<br/>
+・R² = 0.64 → y的離散程度的64%可以通過x來解釋<br/>
+・剩餘的36%則由其他因素或隨機離散程度導致</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — 揭示數字背後的真相</b>
+<ol>
+<li><b>步驟 1：</b> 觀看動畫。點按順序出現，但模式卻完全不同……</li>
+<li><b>步驟 2：</b> 確認各情節的 r ≈ 0.816。幾乎都一致！</li>
+<li><b>步驟 3：</b> 出現迴歸線 → 直線部分也大致相同。但 II 是曲線，III 是異常值，IV 則由一個點主導。</li>
+<li><b>步驟 4：</b> 可以在「再生」中反覆查看。有些內容僅用數字無法顯示出來。</li>
+</ol>
+</div>
+<!-- @panel:corr_anscombe -->
+<div class="panel" data-autorun="anscombeReplay">
+<h3 class="cy-head cy-head--compact"><span>▶ r 的陷阱 — 安斯康姆四重奏</span></h3>
+<div class="controls controls--tight">
+<button class="btn" id="anscombeReplay"><span>▶ 播放</span></button>
+</div>
+<canvas aria-busy="true" aria-label="安斯科姆的4個例子。表明即使相關係數相同，模式也截然不同。" class="canvas-block" height="360" id="anscombeCanvas"></canvas>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="安斯康姆四重奏"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:corr_text -->
+<div class="detail-section">
+<h3>// 安斯康姆四重奏說明什麼？</h3>
+<p>1973年，統計學家弗朗西斯·安斯科姆建立了這個資料集，旨在證明「相同的彙總統計指標，其資料形態可能截然不同」。</p>
+<ul>
+<li><b>I</b>理想的直線關係。r 能夠正常地發揮作用。</li>
+<li><b>II</b>：一種二次函數式的關係。由於只能看到「作為直線的關聯」，因此無法把握曲線特徵。</li>
+<li><b>III</b>一個異常值導致了 r 的下降。對這種異常值來說，系統非常脆弱。</li>
+<li><b>IV</b>x僅偏離1點，而這一1點就構成了r的「構成」。槓桿率很高。</li>
+</ul>
+<p><b>教訓</b>：計算 r 或迴歸方程<b>之前</b>必須繪製散佈圖。這是統計分析的基本原則。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「相關性高 = 存在因果關係」</b>
+<p>冰塊的銷量與溺水事故之間存在較強的正相關關係。不過，冰塊並非導致人們溺水的原因。共同的因素——「氣溫」——才是驅動這兩種現象的要素（混雜因素）。這種相關性只能說「兩者相互關聯」，而不能說「原因導致結果」。</p>
+</div>
+<div class="misc-item">
+<b>❌「r = 0時則無關緊要」</b>
+<p>U型資料即使在r ≈ 0的情況下也存在較強的關聯。r僅僅用於衡量「線性關聯的強度」，而非線性關係則被忽視了。在第四步中已經有過相關體驗。</p>
+</div>
+<div class="misc-item">
+<b>❌「只要看到 r 的值就足夠了」</b>
+<p>正如安斯康姆的例子所表明的，即使 r 相同，資料的結構也可能截然不同。「首先繪製散佈圖」是統計分析的基本原則。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>在相關係數方面，一些固定的模式會反覆出現。</p>
+<ul>
+<li><b>r的組裝形式</b>：Σ(xᵢ−x̄)(yᵢ−ȳ) / √{Σ(xᵢ−x̄)² · Σ(yᵢ−ȳ)²}。這種表達方式「以各變數的幾何平均數來除以共變數」，與上面的散佈圖的斜率相呼應而變動。</li>
+<li><b>r與R²的對應關係</b>當R² = 0.49時，r = ±0.7。符號與散佈圖的斜率方向一致。</li>
+<li><b>無相關性的檢定形式</b>：t = r√(n−2) / √(1−r²)，df = n−2。符合「r 越大、n 越大，t 也越大的」這一規律。</li>
+<li><b>共變異數與相關係數的關係</b>：r = Cov(X,Y) / (s<sub>x</sub>·s<sub>y</sub>）。將各共變異數除以相應的標準差後，就會出現沒有單位的情況。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 將相關係數 r 與迴歸係數 β₁ 聯絡為 r = β₁(s_x/s_y)，從另一個角度來看同一關係。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 無相關性的檢定以 t = r√(n−2)/√(1−r²)的形式落在 t 分配上，進而可以進行相關性的檢定判定。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 解釋變數之間的相關性，與簡單迴歸的β₁和多元迴歸的β₁產生差異，對相關性的理解便成為理解混淆的橋梁。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將「r = 0」納入假設檢定的框架中進行判斷，以相關係數為檢定工具來使用。</li>
+<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 將相關性和迴歸模型應用於實際資料，從資料分析中解讀變數之間的關聯如何影響模型執行。</li>
+<li><a href="/zh-hant/columns/multivariate_analysis.html">《多變量分析能實現的事情》專欄</a> — 從同一份問卷中，可以通過動態圖表來查看對結果的預測以及各項內容的彙總情況。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">年收入預測 — 統計學能猜多準？</span>
+<span class="fr-desc">通過年齡、性別、都道府縣這3個變數來反映年收入的差異，即多元線性迴歸分析的故事版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>將關係轉化為「預測」。 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/reg.html">M1 簡單線性迴歸分析</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/corr.html">相關係數</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a class="current" href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/anova.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/reg.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

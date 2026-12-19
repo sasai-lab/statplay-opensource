@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="从一般的正态分布 N(μ,σ²)出发，计算任意区间 [a,b]内的概率，并直观地理解其与标准化值 Z=(X-μ)/σ之间的关系。从而理解日常计算背后的原理。" name="description"/>
+<meta content="正态分布，标准化，Z变换，区间概率，μ σ，概率计算" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>正态分布与标准化 — 看看 μ 和 σ 各管什么 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/normal.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/normal.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/normal.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/normal.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="正态分布与标准化 — 看看 μ 和 σ 各管什么" property="og:title"/>
+<meta content="从一般的正态分布 N(μ,σ²)出发，计算任意区间 [a,b]内的概率，并直观地理解其与标准化值 Z=(X-μ)/σ之间的关系。从而理解日常计算背后的原理。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/normal.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 正态分布与标准化" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="正态分布与标准化 — 看看 μ 和 σ 各管什么" name="twitter:title"/>
+<meta content="从一般的正态分布 N(μ,σ²)出发，计算任意区间 [a,b]内的概率，并直观地理解其与标准化值 Z=(X-μ)/σ之间的关系。从而理解日常计算背后的原理。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 正态分布与标准化" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "正态分布与标准化 — 看看 μ 和 σ 各管什么",
+      "description": "从一般的正态分布 N(μ,σ²)出发，计算任意区间 [a,b]内的概率，并直观地理解其与标准化值 Z=(X-μ)/σ之间的关系。从而理解日常计算背后的原理。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "正态分布 N(μ,σ²)",
+        "标准化值 Z=(X-μ)/σ",
+        "区间概率 P(a≤X≤b)"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/normal.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "正态分布与标准化"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/normal.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/normal.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a aria-current="page" href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/normal.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/normal.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/normal.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">正态分布与标准化 — 看看 μ 和 σ 各管什么</a></h1>
+<p class="topic-lead">身高在165〜175厘米的男性占百分比是多少？答案是约59.6%。只需调整μ和σ，就能让“比例”以面积的形式清晰可见。</p>
+<section class="reveal in" id="normal">
+<div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
+<h2 class="sec-title">正态分布与标准化 <span class="sec-sub">— 调整均值和离散程度</span></h2>
+<div class="story-bridge">标准正态分布的 μ=0、σ=1。现实数据的<b>均值和离散程度则各不相同</b>。<span class="next">调一调 μ 和 σ</span> ，试着用正态分布描述数据。<b>再通过标准化</b>得到 Z，就能在任意正态分布和标准正态分布之间转换。</div>
+<p class="sec-desc">
+    刚才那条标准正态曲线的 <b>一般形式</b>就是正态分布 <code>N(μ, σ²)</code>。
+    <code>μ</code> 决定中心的位置，<code>σ</code> 决定曲线的宽窄。拖动滑块，曲线会跟着变化。落在区间 <code>[a, b]</code> 内的概率就是实时显示的粉色面积。<br/>
+<b>这片面积代表了落在区间内的比例。</b>
+    比如，假设成年男性的身高服从 <code>N(170, 36)</code>（均值 170 cm，σ=6 cm），那么
+    <b>身高在 165～175 cm 之间的有多少人？</b> → 标准化后算出两个端点的 z 值，就能得到答案： <b>约 59.6%</b> 。偏差值、考试成绩、测量误差……只要可以用正态分布近似，<b>都能用同样的方法算面积</b>，求出落在某个范围内的比例。先在下图中把 μ、σ 设在 0 和 1 附近试试。
+    <br/><i class="tip-line">提示：直接在图上拖动，离手指更近的 <code>a</code>/<code>b</code> 边界会跟着移动。</i>
+</p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 保持 μ=0、σ=1，把 a 设为 −1、b 设为 1。面积约为 68.3%，也就是大约七成。</li>
+<li><b>步骤 2：</b> 把 σ 设为 <b>0.5</b> 。还是 [−1, 1] 这个区间，粉色面积却大了很多。数据更集中，几乎全落在里面了。</li>
+<li><b>步骤 3：</b> 把 μ 设为 <b>2</b> 。曲线整体移动。a、b 都没变，面积却变了很多。</li>
+<li><b>步骤 4：</b> 直接拖动图形，较近的边界 a 或 b 会跟着移动。</li>
+</ol>
+</div>
+<!-- @panel:normal_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl"><label><span>μ（平均）</span> = <span class="val" id="nMuVal">0</span></label>
+<input aria-label="μ（均值）" id="nMu" max="4" min="-4" step="0.1" type="range" value="0"/>
+</div>
+<div class="ctrl"><label><span>σ（标准差）</span> = <span class="val" id="nSdVal">1</span></label>
+<input aria-label="σ（标准差）" id="nSd" max="3" min="0.3" step="0.1" type="range" value="1"/>
+</div>
+<div class="ctrl"><label><span>区间 [a,b] : a</span> = <span class="val" id="nAVal">-1</span></label>
+<input aria-label="区间端点 a" id="nA" max="5" min="-5" step="0.1" type="range" value="-1"/>
+</div>
+<div class="ctrl"><label>b = <span class="val" id="nBVal">1</span></label>
+<input aria-label="区间端点 b" id="nB" max="5" min="-5" step="0.1" type="range" value="1"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="正态分布 N(μ,σ²) 的概率密度函数" height="260" id="normalCanvas"></canvas>
+<div class="info">
+<div>P(a ≤ X ≤ b)<strong id="nProb">—</strong></div>
+<div>z-score (a)<strong id="nZa">—</strong></div>
+<div>z-score (b)<strong id="nZb">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="正态分布"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:normal_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mtext> </mtext><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)</annotation></semantics></math></div>
+<p><b>各部件的作用</b><br/>
+・(x − μ)²：距离均值 μ 的平方 → 形成左右对称的钟形曲线<br/>
+・÷ 2σ²：σ值越大，指数的衰减越平缓 → 曲线越宽，山峰越低。<br/>
+・exp(…)：距离增加后会迅速趋近于零 → 表示“极端数值很少出现”<br/>
+・1/√(2πσ²)：根据σ值调整高度，使面积总和始终为1的常数。</p>
+<p><b>与标准正态的关系</b><br/>
+将μ=0，σ=1代入后，就得到φ(z) = e。<sup>−z²/2</sup>等于 √(2π)<br/>
+・也就是说，一般正态就是“将标准正态在水平方向上拉伸为σ倍，再进行μ的平行移动”的结果。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“σ值较大 = 估计结果不稳定”</b>
+<p>σ表示“每个数据点的波动程度”。估计的稳定性可通过SE = σ/√n来表示。即使σ=100，且n=10000，那么SE=1，估计结果也相当稳定。</p>
+</div>
+<div class="misc-item">
+<b>❌“现实数据大致呈正态分布”</b>
+<p>身高和测量误差接近正态分布，但收入分布（向右偏斜）、点击率（接近0的区间）、故障时间（指数分布）等许多数据并不遵循正态分布。</p>
+</div>
+<div class="misc-item">
+<b>❌“平均值 = 众数 = 中位数是正态分布的证明”</b>
+<p>如果是正态分布，这三者是一致的。但反之则不成立。例如对称的Beta分布Beta(2,2)也符合这三点。另外，均匀分布虽然均值和中位数一致，但由于所有值出现的概率相同，因此没有特定的最高值。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在正态分布的周围，以标准化和统计推断为轴的相关过程会反复出现。</p>
+<ul>
+<li><b>从Z变换到信号提取的流程</b>当N(50, 10²)且X ≥ 65时，需将z调整为z = (65−50)/10 = 1.5的形式。处理概率问题时，同样会反复出现“一般正态 → z尺度转换”这一过程。</li>
+<li><b>上侧与下侧的α%点形状</b>：x = μ + z_α·σ。这种“中心值 + 倍数 × 离散程度”的三层结构，在这里也显现出来。</li>
+<li><b>正态分布的加法性</b>：将独立的 X～N(μ₁,σ₁²) 和 Y～N(μ₂,σ₂²) 相加后，X+Y～N(μ₁+μ₂, σ₁²+σ₂²)。平均值直接相加，方差也直接相加（标准差则不是直接相加）。</li>
+<li><b>标准化图案</b>：z = (x−μ)/σ。那种“以离散程度为单位来衡量与中心点的偏差”的概念，也体现在t统计量与检验统计量中。</li>
+</ul>
+<p class="pattern-companion">当只想单独处理 N(0,1) 的基础时 <a class="pattern-companion-link" href="/zh/topics/stdnorm.html">标准正态分布</a>。</p></div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — z = (x−μ)/σ 是实现一般正则性的起点。此处通过表格提取概率值。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 无论何种分布的均值，只要能趋近于正态分布，就能大幅拓展正态分布的适用范围。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 在无法判断σ的情况下，会出现t / χ² / F这种形式，而不是常规形式。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 当n变大时，二项或指数项上会重叠出现正态近似，从而将离散与连续连接起来。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 当对正态分布进行重复观测时，样本均值会趋近于正态分布的中心点，即总体均值 μ。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 作为正态分布的应用，将身高和TOEIC分数用z值进行相同处理后进行比较。</li>
+<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 用 z 来表示10点差的含义，将偏差值转化为正态分布的近似形态</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什么是标准化？用 z 分数比较不同单位的数据</span>
+<span class="fr-desc">身高为182厘米，TOEIC分数为860，哪个更“偏离正常”呢？用z作为单位进行比较。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh/columns/deviation.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">什么是偏差值？——3秒内就能看到“处于什么比例水平”。</span>
+<span class="fr-desc">偏差值60和70的差仅为10，但稀有度是5倍。z = (X−μ)/σ 是最为常见的应用案例。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<!-- ═══ コラム ═══ -->
+<div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,230,0,.2);background:rgba(255,230,0,.03)">
+<h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--yellow);margin:0 0 8px;letter-spacing:1px">// 专栏</h3>
+<p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">偏差值实际上是一种利用正态分布和标准化手段来快速了解“处于什么比例位置”的机制。这里所学的知识就能真正发挥作用。</p>
+<a href="/zh/columns/deviation.html" style="color:var(--yellow);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📊 偏差值是什么？——瞬间就能明白“排名前○%”的含义 →</a>
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>用维恩图理解概率的基本法则 <span class="story-arrow">▸</span> <a href="/zh/topics/prob.html">P3 概率的基本法则</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/normal.html">正态分布与标准化</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a class="current" href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/stdnorm.html" rel="prev">← 向前</a>
+<a href="/zh/topics/prob.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

@@ -6,11 +6,11 @@
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
-<meta name="description" content="「95%信頼区間」がよく誤解される本当の意味を、100本の区間を並べて可視化。信頼水準を動かし、被覆確率がどう変わるかを実験的に理解する。">
+<meta name="description" content="95%信頼区間の意味を、繰り返し標本から作る300本の区間で確認。信頼水準と標本サイズを動かし、真の平均を含む割合と区間の幅を観察する。">
 <meta name="keywords" content="信頼区間, 95%信頼区間, 被覆確率, 信頼水準, 推測統計, 誤解">
 <meta name="author" content="Sasai Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>信頼区間 — 95%の意味を誤解なく掴む — StatPlay</title>
+<title>信頼区間の被覆率 — 95%の意味を可視化 — StatPlay</title>
 
 <link rel="canonical" href="https://statplay.sasailab.com/topics/ci.html">
 <link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/topics/ci.html">
@@ -19,18 +19,18 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="StatPlay">
-<meta property="og:title" content="信頼区間 — 95%の意味を誤解なく掴む">
-<meta property="og:description" content="「95%信頼区間」がよく誤解される本当の意味を、100本の区間を並べて可視化。信頼水準を動かし、被覆確率がどう変わるかを実験的に理解する。">
+<meta property="og:title" content="信頼区間の被覆率 — 95%の意味を可視化">
+<meta property="og:description" content="95%信頼区間の意味を、繰り返し標本から作る300本の区間で確認。信頼水準と標本サイズを動かし、真の平均を含む割合と区間の幅を観察する。">
 <meta property="og:url" content="https://statplay.sasailab.com/topics/ci.html">
 <meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
 <meta property="og:image:alt" content="StatPlay — 信頼区間">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="信頼区間 — 95%の意味を誤解なく掴む">
-<meta name="twitter:description" content="「95%信頼区間」がよく誤解される本当の意味を、100本の区間を並べて可視化。信頼水準を動かし、被覆確率がどう変わるかを実験的に理解する。">
+<meta name="twitter:title" content="信頼区間の被覆率 — 95%の意味を可視化">
+<meta name="twitter:description" content="95%信頼区間の意味を、繰り返し標本から作る300本の区間で確認。信頼水準と標本サイズを動かし、真の平均を含む割合と区間の幅を観察する。">
 <meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 信頼区間">
+<meta name="twitter:image:alt" content="StatPlay — 信頼区間の被覆率">
 
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
@@ -47,8 +47,8 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "信頼区間 — 95%の意味を誤解なく掴む",
-      "description": "「95%信頼区間」がよく誤解される本当の意味を、100本の区間を並べて可視化。信頼水準を動かし、被覆確率がどう変わるかを実験的に理解する。",
+      "name": "信頼区間の被覆率 — 95%の意味を可視化",
+      "description": "95%信頼区間の意味を、繰り返し標本から作る300本の区間で確認。信頼水準と標本サイズを動かし、真の平均を含む割合と区間の幅を観察する。",
       "inLanguage": "ja",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
@@ -101,17 +101,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="../js/katex-render.js"></script>
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/topics/ci.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/topics/ci.html">
 </head>
 <body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
 <a href="#main-content" class="skip-to-main">メインコンテンツへスキップ</a>
 
 <nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
-  <a class="logo" href="../index.html" aria-label="StatPlay ホーム">StatPlay</a>
+  <a class="logo" href="/ja.html" aria-label="StatPlay ホーム">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="../index.html#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化って何？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="../index.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="../index.html#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference" aria-current="location">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="../index.html#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html">大数の法則</a><a href="ci.html" aria-current="page">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="../index.html#cat-modeling">一覧へ</a><a href="corr.html">相関係数</a><a href="reg.html">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/ja.html#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/ja.html#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/ja.html#cat-probability">一覧へ</a><a href="stdnorm.html">標準正規分布</a><a href="normal.html">正規分布と標準化</a><a href="prob.html">確率の基本法則</a><a href="bayes.html">ベイズの定理</a><a href="morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference" aria-current="location">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/ja.html#cat-inference">一覧へ</a><a href="clt.html">中心極限定理</a><a href="lln.html">大数の法則</a><a href="ci.html" aria-current="page">信頼区間</a><a href="test.html">仮説検定</a><a href="proptest.html">母比率の検定と推定</a><a href="dists.html">三大検定分布</a><a href="chitest.html">カイ二乗検定</a><a href="anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/ja.html#cat-modeling">一覧へ</a><a href="corr.html">相関係数</a><a href="reg.html">単回帰分析</a><a href="mreg.html">重回帰分析</a></div></div><a href="/math/" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
-    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="明るいテーマに切り替える" aria-pressed="false">LIGHT</button>
-    <a href="../en/topics/ci.html" id="langToggle" class="lang-toggle" data-site-lang="en" hreflang="en" lang="en">EN</a>
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/topics/ci.html" id="langToggle" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/topics/ci.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/topics/ci.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 
@@ -129,36 +132,35 @@
 
 
 <main id="main-content">
-  <h1 class="topic-h1"><a href="../index.html" style="color:inherit;text-decoration:none">信頼区間 — 95%の意味を誤解なく掴む</a></h1>
-  <p class="topic-lead">「95%の確率で真の値が入る」── 実はこれ、誤り。100本の区間を並べたとき、初めて本当の意味が見えてくる。</p>
+  <h1 class="topic-h1"><a href="/ja.html" style="color:inherit;text-decoration:none">信頼区間の被覆率 — 95%の意味を可視化</a></h1>
+  <p class="topic-lead">95%は1本の区間についての確率ではなく、同じ手順を繰り返したときの被覆率。300本を作り、真の平均を含む割合がどうばらつくか見てみよう。</p>
   <section class="reveal in" id="ci">
 
 <div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
 <h2 class="sec-title">信頼区間 <span class="sec-sub">— 95%の本当の意味</span></h2>
 
-<div class="story-bridge">LLN は「∞なら当たる」と言う。でも我々はいつも<b>有限サンプル</b>しか持っていない。なら<span class="term-gloss" title="点推定：1つの数値で母数を推定すること（例：標本平均で母平均を推定）">点推定</span>の<b>周りに網を張って</b>真値を捕まえよう——これが<span class="next">信頼区間</span>。幅を広げれば当たりやすい、狭めれば精密。このトレードオフを目で見て掴む。</div>
+<div class="story-bridge">この実験では、母平均が0の正規分布から値を独立に取ります。大数の法則によると、観測を重ねるにつれて標本平均は0に近づきます。手元に30個の値しかないとき、母平均をどのくらいの幅で推定できるでしょうか。標本平均を中心に<span class="next">信頼区間</span>を作ってみましょう。</div>
 
 <p class="sec-desc">
 <b>95% 信頼区間</b>って実は<b>よく誤解される</b>概念。<br/>
     「真の値が95%の確率でここに入る」 <b>…ではなくて</b>、
     「同じサンプリングを何百回も繰り返すと、そのうち約95%の区間が真の値を掴む」が正しい。<br/>
     下のラボではそれをゴリ押しで実演する。ピンクの細い線が"捕まえられなかった不運な区間"。
-    全体のピンク比率が <b>ちゃんと5%前後</b>に落ち着くのを確認できたら、もう信頼区間は分かったも同然。
+    300本では、全体のピンク比率が <b>5%前後でばらつく</b>のを確認してみよう。
   </p>
 
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド</b>
 <ol>
-<li><b>Step 1:</b> 信頼度95%, n=30 で ▶ 300回生成 → ピンク（外した区間）がちょうど5%前後になることを確認。</li>
-<li><b>Step 2:</b> 信頼度を <b>80%</b> に下げて再生成 → ピンクが増える。幅を狭めた分、当たりにくい。</li>
-<li><b>Step 3:</b> 信頼度95%に戻し、n を <b>200</b> にする → 区間の幅がグッと狭くなる。サンプル数の力。</li>
-<li><b>Step 4:</b> n を <b>5</b> にする → 幅がめちゃ広い。少ないサンプルでは"掴む網"が大きくないと当たらない。</li>
+<li>縦の破線は母平均です。何本の区間がそこまで届くか見てください。</li>
+<li>「外れた区間をたどる」で1本を選びます。区間の端と母平均の間に、どれだけ隙間がありますか？</li>
+<li>300本つくって捕捉率を確認します。信頼度や標本サイズを変えて繰り返せます。</li>
 </ol>
 </div>
 
 <!-- @panel:ci_main -->
-<div class="panel" data-autorun="ciRun">
+<div class="panel lesson-panel ci-panel">
 <div class="controls">
 <div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
 <input aria-label="Sample size n" id="ciN" max="200" min="5" step="1" type="range" value="30"/>
@@ -166,10 +168,16 @@
 <div class="ctrl"><label><span>信頼度</span> = <span class="val" id="ciLvlVal">95%</span></label>
 <input aria-label="Confidence level" id="ciLvl" max="99" min="80" step="1" type="range" value="95"/>
 </div>
+</div>
+<canvas aria-busy="true" aria-describedby="ciResult" aria-label="標本平均と区間の両端、真の平均の位置を示した信頼区間" aria-valuemax="1" aria-valuemin="1" aria-valuenow="1" height="240" id="ciCanvas" role="slider" tabindex="0"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="ciOne" type="button"><span>区間を1本つくる</span></button>
 <button class="btn" id="ciRun"><span>▶ 300回 生成</span></button>
+<button class="btn" id="ciCompare" type="button"><span>同じ標本で 80% → 95%</span></button>
+<button class="btn" disabled="" id="ciMiss" type="button"><span>外れた区間をたどる</span></button>
 <button class="btn magenta" id="ciReset"><span>↺ リセット</span></button>
 </div>
-<canvas aria-busy="true" aria-label="信頼区間のシミュレーション。繰り返し標本を取ると95%の区間が母平均を含む" height="240" id="ciCanvas"></canvas>
+<p class="lesson-result" id="ciResult" role="status"></p>
 <div class="info">
 <div><span>作成した区間</span><strong id="ciMade">0</strong></div>
 <div><span>捕捉率</span><strong id="ciCov">—</strong></div>
@@ -234,9 +242,9 @@
 <li><a href="./clt.html">中心極限定理</a> &mdash; CI の根拠になる「平均が正規に近づく」場面を CLT が用意して、SE = σ/√n の幅を保証する</li>
 <li><a href="./proptest.html">母比率の検定と推定</a> &mdash; 「中心 ± 倍率 × SE」という三層の組み立てが、比率の CI と検定でもそのまま動く</li>
 <li><a href="./stdnorm.html">標準正規分布</a> &mdash; 「中心 ± 1.96 × SE」の倍率を標準正規の表から取り出して、CI の幅を確定させる</li>
-<li><a href="./lln.html">大数の法則</a> &mdash; 「サンプルから母数を推定できる」根拠を LLN が立てて、その上に CI の構造が建つ</li>
+<li><a href="./lln.html">大数の法則</a> &mdash; 標本平均を推定に使う理由を、大数の法則の実験で確かめる</li>
 <li><a href="../columns/error_types.html">『過誤の2×2』コラム</a> &mdash; 信頼度 95% が「外す確率 5%」と同じ確率空間に並ぶ、α と CI を一枚で読み解くコラム</li>
-<li><a href="../columns/standardization.html">『標準化って何？』コラム</a> &mdash; CI の倍率 1.96 を生み出す z スケールを「単位を揃える翻訳機」として扱うコラム</li>
+<li><a href="../columns/standardization.html">『標準化とは？』コラム</a> &mdash; CI の倍率 1.96 を生み出す z スケールを「単位を揃える翻訳機」として扱うコラム</li>
 <li><a href="../columns/income_prediction.html">『年収と統計』コラム</a> &mdash; 回帰の予測区間と信頼区間の違いを実データで体感できる、CI の二段構えが生きる現場</li>
 <li><a href="../columns/se_vs_sd.html">『標準偏差と標準誤差』コラム</a> &mdash; 「中心 ± 1.96 × SE」の SE が SD と別物として整理し直されるコラム、CI の幅の出所が SE 側のフロアにあることが確かめられる</li>
 </ul>
@@ -252,7 +260,7 @@
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
-<p class="fr-more"><a href="../index.html#columns">&laquo; 全コラム一覧を見る</a></p>
+<p class="fr-more"><a href="/ja.html#columns">&laquo; 全コラム一覧を見る</a></p>
 </div>
 <!-- /@panel -->
 <div class="story-next"><span class="lbl">次は —</span>幅から YES/NO へ <span class="story-arrow">▸</span> <a href="./test.html">I4 仮説検定</a></div>
@@ -288,7 +296,7 @@
 <div class="foot-copy">
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
-<span>本サイトのコード・デザイン・コンテンツは Creative Commons 表示-非営利 4.0 国際 (CC BY-NC 4.0) ライセンスで提供されています。商用利用はできません。</span>
+<span>笹井研究所の教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
 
 </span>
 </div>

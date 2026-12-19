@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 /*!
  * StatPlay — deviation column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
@@ -131,7 +132,7 @@ function initSimulator() {
     ctx.fillStyle = tc.magenta;
     ctx.font = 'bold 13px "Courier New", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(L(`上位 ${pctText}%`, `Top ${pctText}%`), annoX, pad.t + 14);
+    ctx.fillText(L(`${localize("上位 ", "前 ", "前 ")}${pctText}%`, `Top ${pctText}%`), annoX, pad.t + 14);
 
     // axis labels (deviation scale)
     for (let d = 25; d <= 75; d += 5) {
@@ -150,7 +151,7 @@ function initSimulator() {
     ctx.fillStyle = tc.dim;
     ctx.font = '11px "Courier New", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(L('偏差値', 'Deviation'), pad.l + plotW / 2, pad.t + plotH + 32);
+    ctx.fillText(L(localize('偏差値', "偏差值", "偏差值"), 'Deviation'), pad.l + plotW / 2, pad.t + plotH + 32);
   }
 
   // slider → draw
@@ -189,26 +190,14 @@ function initSkewDemo() {
   const vGap   = $('skewGap');
   if (!canvas) return;
 
-  // skewed PDF: log-normal mapped to z-space, parameterized by skewness
-  function skewPDF(z, skew) {
-    if (skew < 0.05) return normPDF(z);
-    const shift = 1.0 + skew * 1.5;
-    const x = z + 3.5;
-    if (x <= 0) return 0;
-    const mu = Math.log(shift) + 0.3, sigma = 0.4 + skew * 0.35;
-    return Math.exp(-0.5 * ((Math.log(x) - mu) / sigma) ** 2) / (x * sigma * Math.sqrt(2 * Math.PI));
-  }
-
-  // numerical integration of skewed PDF above z
-  function skewUpperTail(z, skew) {
-    const step = 0.01;
-    let total = 0, above = 0;
-    for (let v = -4; v <= 5; v += step) {
-      const y = skewPDF(v, skew);
-      total += y;
-      if (v >= z) above += y;
-    }
-    return total > 0 ? above / total : 0;
+  // Standardize the lognormal before comparing scores on the common z axis.
+  function skewAt(z, skew) {
+    if (skew === 0) return {density:normPDF(z), tail:normCDF(-z)};
+    const s = skew / 2;
+    const sd = Math.sqrt(Math.expm1(s*s));
+    if (z*sd <= -1) return {density:0, tail:1};
+    const u = (Math.log1p(z*sd) + s*s/2) / s;
+    return {density:normPDF(u)*sd/(s*(1+z*sd)), tail:normCDF(-u)};
   }
 
   function draw() {
@@ -219,7 +208,7 @@ function initSkewDemo() {
     vSkew.textContent = skew.toFixed(1);
 
     const normalPct = (1 - normCDF(z)) * 100;
-    const actualPct = skewUpperTail(z, skew) * 100;
+    const actualPct = skewAt(z, skew).tail * 100;
     const gap = Math.abs(normalPct - actualPct);
 
     vNorm.textContent   = normalPct < 0.1 ? normalPct.toFixed(2) : normalPct.toFixed(1);
@@ -298,24 +287,24 @@ function initSkewDemo() {
       ctx.fillStyle = tc.magenta;
       ctx.font = 'bold 12px "Courier New", monospace';
       const pctX = Math.min(sx + 40, offsetX + halfW - 30);
-      ctx.fillText(L('上位 ', 'Top ') + pctText, pctX, pad.t + 6);
+      ctx.fillText(L(localize('上位 ', "前 ", "前 "), 'Top ') + pctText, pctX, pad.t + 6);
 
       // deviation label
       ctx.fillStyle = tc.dim;
       ctx.font = '10px "Courier New", monospace';
-      ctx.fillText(L('偏差値 ', 'Dev ') + dev, sx, pad.t + plotH + 14);
+      ctx.fillText(L(localize('偏差値 ', "偏差值 ", "偏差值 "), 'Dev ') + dev, sx, pad.t + plotH + 14);
     }
 
     // find max Y for consistent scaling
     let maxNorm = 0.42;
     let maxSkew = 0;
     for (let v = -4; v <= 4; v += 0.05) {
-      maxSkew = Math.max(maxSkew, skewPDF(v, skew));
+      maxSkew = Math.max(maxSkew, skewAt(v, skew).density);
     }
     const maxY = Math.max(maxNorm, maxSkew) * 1.08;
 
-    drawPanel(pad.l, v => normPDF(v), L('正規分布（理想）', 'Normal (ideal)'), normalPct, maxY);
-    drawPanel(pad.l + halfW + gap2, v => skewPDF(v, skew), L('歪んだ分布（現実）', 'Skewed (real)'), actualPct, maxY);
+    drawPanel(pad.l, v => normPDF(v), L(localize('正規分布', "正态分布", "常態分配"), 'Normal'), normalPct, maxY);
+    drawPanel(pad.l + halfW + gap2, v => skewAt(v, skew).density, L(localize('歪みを変えた分布', "调整偏度后的分布", "調整偏態後的分配"), 'Skew model'), actualPct, maxY);
   }
 
   const schedDraw2=throttledDraw(draw);
@@ -343,22 +332,12 @@ function pushURL() {
 function restoreURL() {
   const params = new URLSearchParams(location.search);
   if ([...params.keys()].length === 0) return;
-  const pending = [];
-  params.forEach((v, k) => {
-    const el = $(k);
-    if (!el) return;
-    el.value = v;
-    pending.push(el);
-  });
-  setTimeout(() => {
-    pending.forEach(el => {
-      try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (_) {}
-    });
-    if (location.hash) {
-      const target = document.querySelector(location.hash);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, 100);
+  for(const id of SYNC_IDS){
+    const value=params.get(id);
+    if(value===null || !value.trim() || !Number.isFinite(Number(value))) continue;
+    const el=$(id);
+    if(el) el.value=value;
+  }
 }
 
 /* ── URL sync on slider change ── */
@@ -383,11 +362,11 @@ function initFAQ() {
 
 /* ── Boot ── */
 document.addEventListener('DOMContentLoaded', () => {
+  restoreURL();
   initQuiz();
   initSimulator();
   initSkewDemo();
   initShare();
   initFAQ();
   initURLSync();
-  restoreURL();
 });

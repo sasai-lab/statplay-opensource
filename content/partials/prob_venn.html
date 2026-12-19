@@ -9,11 +9,12 @@
         <input id="probPB" min="0.05" max="0.95" step="0.01" type="range" value="0.3" aria-label="P(B)">
       </div>
       <div class="ctrl"><label>P(A&#x2229;B) = <span class="val" id="probPABVal">0.12</span></label>
-        <input id="probPAB" min="0" max="0.30" step="0.01" type="range" value="0.12" aria-label="P(A intersect B)">
+        <input id="probPAB" min="0" max="0.30" step="0.0001" type="range" value="0.12" aria-label="P(A intersect B)">
       </div>
       <button class="btn yellow" id="probIndep"><span data-lang="ja">独立にする</span><span data-lang="en">Set Independent</span></button>
     </div>
     <canvas id="probCanvas" aria-label="Probability rules: Venn diagram visualization" aria-busy="true" height="320"></canvas>
+    <p class="hint"><span data-lang="ja">円は模式図です。右端のつまみで重なりを変えられます。</span><span data-lang="en">The circles are schematic. Drag the right handle to change the overlap.</span></p>
     <div class="info">
       <div>P(A&#x222A;B)<strong id="probUnion">&#x2014;</strong></div>
       <div>P(A|B)<strong id="probCondAB">&#x2014;</strong></div>

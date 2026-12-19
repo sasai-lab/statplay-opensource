@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通過滑桿操作，直觀理解雙尾/單尾檢定、顯著水準α、拒絕域以及p值的概念。還能通過圖表快速理解z檢定的基本結構。" name="description"/>
+<meta content="假設檢定、p值、顯著水準、拒絕域、雙尾檢定、單尾檢定、z檢定" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>假設檢定 — p值、α、拒絕域的視覺化 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/test.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/test.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/test.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/test.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="假設檢定 — p值、α、拒絕域的視覺化" property="og:title"/>
+<meta content="通過滑桿操作，直觀理解雙尾/單尾檢定、顯著水準α、拒絕域以及p值的概念。還能通過圖表快速理解z檢定的基本結構。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/test.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 假設檢定" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="假設檢定 — p值、α、拒絕域的視覺化" name="twitter:title"/>
+<meta content="通過滑桿操作，直觀理解雙尾/單尾檢定、顯著水準α、拒絕域以及p值的概念。還能通過圖表快速理解z檢定的基本結構。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 假設檢定" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "假設檢定 — p值、α、拒絕域的視覺化",
+      "description": "通過滑桿操作，直觀理解雙尾/單尾檢定、顯著水準α、拒絕域以及p值的概念。還能通過圖表快速理解z檢定的基本結構。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "假設檢定",
+        "p值與顯著水準",
+        "拒絕域"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/test.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "假設檢定"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/test.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/test.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a aria-current="page" href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/test.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/test.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/test.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">假設檢定 — p值、α、拒絕域的視覺化</a></h1>
+<p class="topic-lead">檢定決定了審判的架構。H₀代表「無罪推定」，拒絕域則代表「有罪判決線」。判決結果取決於z值處於哪一方。</p>
+<section class="reveal in" id="test">
+<div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
+<h2 class="sec-title">假設檢定 <span class="sec-sub">— 拒絕還是不拒絕？</span></h2>
+<div class="story-bridge">信賴區間用一段範圍表示估計的不確定性，<span class="next">假設檢定</span>則幫助判斷，是否有足夠證據拒絕一個假設。<b>如果虛無假設成立</b>，看到這麼極端或更極端的資料有多大可能？機率足夠小，就拒絕虛無假設。同一組資料，<b>問法變了</b>。</div>
+<p class="sec-desc">
+<b>把檢定想像成一場庭審</b>，就容易理解了。<br/>
+    「<code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）是「這種藥沒有效果」（相當於無罪推定）。根據資料算出 <b>檢定統計量 z</b> ，如果它落在
+    <b>事先劃定的拒絕域</b> ，就相當於判定有罪，也就是 <b>拒絕 H₀</b> 。<br/>
+    分兩幅圖來看。<b>① z 值與拒絕域的位置（雙尾、右側、左側）</b>、
+    <b>② 冤罪(α)與疏漏(β)的權衡關係</b>。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1：</b> ① 當 z=1.96，α=0.05，雙尾檢定時，屬於拒絕域的邊界。p值≈0.05。這就是一個分水嶺。<br/><span class="inline-dim">α（顯著水準）＝「若超出此範圍則視為非偶然」的基準線。α決定了拒絕域的寬度。</span></li>
+<li><b>步驟 2：</b> 把 z 調到 <b>2.5</b> 進入拒絕域後，p值會變小，屬於「有力的證據」。</li>
+<li><b>步驟 3：</b> 將檢定型別切換至「右側」 → 即使z=1.96，拒絕域也集中在一側，p值也減半。</li>
+</ol>
+</div>
+<!-- @panel:test_main -->
+<div class="panel">
+<h3 class="cy-head">▶ ① 基礎：z值與拒絕域</h3>
+<div class="controls">
+<div class="ctrl"><label><span>觀測 z</span> = <span class="val" id="tZVal">1.96</span></label>
+<input aria-label="觀測到的 z 值" id="tZ" max="4" min="-4" step="0.01" type="range" value="1.96"/>
+</div>
+<div class="ctrl"><label>α = <span class="val" id="tAVal">0.05</span></label>
+<input aria-label="顯著水準 α" id="tA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl"><label><span>檢定型別</span></label>
+<select aria-label="檢定型別" id="tType">
+<option data-en="Two-sided" data-ja="雙尾" value="two">雙尾</option>
+<option data-en="Right" data-ja="右側" value="right">右側</option>
+<option data-en="Left" data-ja="左側" value="left">左側</option>
+</select>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="假設檢定的視覺化。可以互動式地查看檢定統計量與拒絕域之間的關係。" height="260" id="testCanvas"></canvas>
+<p class="click-hint"><span>斜線表示拒絕域，塗色表示p值。可以在圖上方移動觀測值。</span></p>
+<div class="info">
+<div><span>檢定統計量 z</span><strong id="tZstat">—</strong></div>
+<div><span>臨界值</span><strong id="tCrit">—</strong></div>
+<div><span>p值</span><strong id="tPval">—</strong></div>
+<div><span>判定</span><strong id="tDecision">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="假設檢定"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — α・β・檢定力</b>
+<ol>
+<li><b>步驟 1：</b> 效應量δ <b>0</b> H₁ 與 H₀ 重合。檢定力並非為零，其數值與 α 相同。即使沒有差異，也會以一定的比例進行拒絕。</li>
+<li><b>步驟 2：</b> 把 δ 調到 <b>2→3</b> 幻燈片內容 → 紫色曲線(H₁)向右偏移，檢定力提升。</li>
+<li><b>步驟 3：</b> 把 α 調到 <b>0.01</b> 下降 → 冤案數量減少，但被忽視的情況卻增加。這便是權衡的代價。</li>
+</ol>
+</div>
+<!-- @panel:test_err -->
+<div class="panel" id="test_err">
+<h3 class="cy-head">▶ ② 兩類錯誤與檢定力</h3>
+<p class="sec-desc sec-desc--tight">
+      這裡存在α（第一類錯誤）/β（第二類錯誤）/檢定力的權衡關係<b>可以觸控並感知的場域</b>。<br/>
+      如果感興趣就回來吧，沒問題。對概念的深入梳理（2×2矩陣中α和β為何是「另一個世界」的機率等）也是可以的。 <a class="ln-cyan" href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a>就在這裡彙總了。
+      <br/><i class="tip-line">提示：在圖表上左右拖曳，可以直接移動臨界值（α的邊界）。</i>
+</p>
+<div class="controls">
+<div class="ctrl"><label><span>效應量 δ</span> = <span class="val" id="eDVal">2.0</span></label>
+<input aria-label="效應量 δ" id="eD" max="5" min="0" step="0.1" type="range" value="2"/>
+</div>
+<div class="ctrl"><label>α = <span class="val" id="eAVal">0.050</span></label>
+<input aria-label="顯著水準 α" id="eA" max="0.3" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="第一類錯誤、第二類錯誤與檢定力的關係" height="260" id="errCanvas"></canvas>
+<div class="info">
+<div><span>α（第一種錯誤）</span><strong id="eAlpha">—</strong></div>
+<div><span>臨界值</span><strong id="eCrit">—</strong></div>
+<div><span>β（第二種錯誤）</span><strong id="eBeta">—</strong></div>
+<div><span>檢定力 1−β</span><strong id="ePower">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="errCanvas" data-title="α、β 與檢定力"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:test_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}\,,\quad \text{p值} = P\!\left(|Z| \geq |z_{\text{obs}}|\;\middle|\;H_0\right)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mtext>p值</mtext><mo>=</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><mi>Z</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi mathvariant="normal">∣</mi><msub><mi>z</mi><mtext>obs</mtext></msub><mi mathvariant="normal">∣</mi><mtext>  </mtext><mo fence="true" lspace="0.05em" rspace="0.05em">|</mo><mtext>  </mtext><msub><mi>H</mi><mn>0</mn></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}\,,\quad \text{p值} = P\!\left(|Z| \geq |z_{\text{obs}}|\;\middle|\;H_0\right)</annotation></semantics></math></div>
+<p><b>用日語表達左邊的公式</b><br/>
+・「如果這種藥物實際上沒有效果（H₀: μ=μ₀），那麼當前資料平均數與μ₀的偏差，相當於多少個標準誤？」</p>
+<p><b>各部件的作用</b><br/>
+・X̄ − μ₀：實驗結果與「無效應」的偏差程度 ← 這個偏差越大，就越值得懷疑<br/>
+・÷ σ/√n：「這種偏差是標準誤的幾個倍？」← 如果是標準誤1倍的話很常見，如果是3倍的話則極為罕見</p>
+<p><b>右側公式：p值（雙尾檢定）</b><br/>
+· 如果 H₀ 成立，出現至少像這次的 |z| 這麼極端的結果，機率有多大？這就是雙尾 p 值。<br/>
+・p值 ≤ α（顯著水準）→ 拒絕。無法將這種極端結果視為偶然現象。<br/>
+・p值 &gt; α → 無法拒絕。「即使是偶然發生，也屬於可能的範圍」</p>
+<p><b>⚠️ 樣本值 ≠ 「H₀正確的機率」</b><br/>
+・p值是在「假設H₀是正確的」情況下計算得出的。無法確定H₀的真假。<br/>
+・這裡是容易出錯的地方</p>
+</div>
+<div class="detail-section">
+<h3>// 檢定的5個步驟——每次都按這個順序來思考</h3>
+<ol>
+<li><b>提出假設</b>：H₀：「沒有差異」 vs H₁：「有差異」</li>
+<li><b>確定顯著水準 α</b>：實驗前確定的數量（例如：0.05）</li>
+<li><b>計算檢定統計量</b>：z, t, χ² 等。將「資料與 H₀ 的偏差程度」合併為一個數字。</li>
+<li><b>計算p值</b>：用統計量減去機率</li>
+<li><b>判定</b>：若 p ≤ α，則拒絕。若 p &gt; α，則無法拒絕。</li>
+</ol>
+<h3>// 再想想庭審的例子</h3>
+<ul>
+<li>H₀ =「被告無罪」，H₁ =「被告有罪」</li>
+<li>H₀ 拒絕 = 有罪判決：「明明無罪，卻出現這樣的證據，實在太不自然了」</li>
+<li>無法拒絕 = 證據不足：「證明無罪」而非「缺乏證明有罪的證據」</li>
+<li>因此，不要說「選擇H₀」，而要說「無法拒絕H₀」。</li>
+</ul>
+<h3>// 與信賴區間的對應</h3>
+<p>當μ₀落在95%信賴區間內時，即α=0.05時，無法拒絕H₀。這種計算方式與以「寬度」或「是/否」來進行分析的方式有所不同，但最終結論必然一致。</p>
+<h3>// α與β的權衡關係</h3>
+<p>α・β・檢定力的整理 <a class="ln-cyan" href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a>中有更詳細的說明。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「p值較小 = 效果顯著」</b>
+<p>p值反映的是「資料是否罕見」，而非「效果的大小」。如果樣本數n為100萬，即使差異很小，也可能會使p&lt;0.001。效果的大小則需要單獨進行驗證。</p>
+</div>
+<p class="mt-10">與檢定力相關的誤解（如「沒有差異=無差異」「降低α值越好」等） <a class="ln-cyan" href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a>在FAQ中進行了整理彙總。</p>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>在假設檢定方面，p值與α值的比較、雙尾/單尾選擇的確定方式，以及兩種錯誤型別的梳理，這些重複出現的要點始終存在。</p>
+<ul>
+<li><b>p值與α值的比較形式</b>：當p=0.03，α=0.01時，0.03大於0.01，因此屬於無法被拒絕的一側。這種「所觀測到的p值是否低於α」的判定方式，在每次檢定中都會出現。</li>
+<li><b>區分兩側和單尾使用</b>「想要看平均數是否上升」的情況只出現在單尾，而「想要看是否會在上下兩側發生變化」的情況則出現在雙尾，因此問題的方向也有所不同。</li>
+<li><b>錯誤以2×2的形式呈現</b>：H₀ 成立時卻拒絕它，犯的是第一類錯誤。H₀ 不成立時卻沒能拒絕它，犯的是第二類錯誤。任何假設檢定都可以用這張 2×2 表來理解。</li>
+<li><b>檢定力的定位</b>：1 − β =「在確實存在差異時，能夠被準確檢測到的機率」。作為第二種情況的對應形式，這種形態總是會出現。</li>
+</ul>
+<p class="pattern-companion pattern-companion--mt">臨界值的確認<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=norm">互動式機率分配表</a>因此，可以將z值與t值與圖表同步起來進行查看。</p>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> ——檢定和CI是同一判斷，通過不同的影像呈現出來，最終結論必然一致。</li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a> — 從檢定的統計量中讀取 t/χ²/F的臨界值，從而確定判斷的界限</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 母體比例的檢定中，SE的含義會從p̂變為p₀，從而呈現出檢定特有的結構。</li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 通過3個以上群體的平均比較，不再重複使用t值，而是將結果統一為F值，這就是檢定自然擴充套件的情況。</li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 在分類資料中，檢定統計量轉變為卡方值，從而進入家庭的另一個分支。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 檢定的臨界值與拒絕域均位於標準正域之上，這就是該檢定的故鄉。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 關於錯誤率的2×2、檢定力以及α與β的權衡關係，將相關內容排列成一篇專欄來解讀。</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> ——關於將產生檢定臨界值的標準常態文本，作為「統一單位的翻譯器」的專欄，以及檢定倍率的來源</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 在螢幕上可以確認，檢定統計量（x̄−μ₀)/SE 的分母所使用的 SE 元件與 CI 的 SE 元件相同。這便是重新構建檢定核心的要點所在，屬於一個專欄。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一種和第二種錯誤以及檢定力，並非分開處理，而是可以在同一個2×2矩陣中同時解決。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>從平均數到比例 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/proptest.html">I5 母體比例的檢定與估計</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/test.html">假設檢定</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a class="current" href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/ci.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/proptest.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

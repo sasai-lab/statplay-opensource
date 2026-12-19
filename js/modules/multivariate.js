@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 import { t as tr, labels } from './multivariate-i18n.js';
 import { createPCA } from './multivariate-pca.js';
 import { createHero } from './multivariate-hero.js';
@@ -38,23 +39,23 @@ function arrow(ctx,x1,y1,x2,y2,color) {
   line(ctx,x2,y2,x2-7*Math.cos(a+.5),y2-7*Math.sin(a+.5),color,1.5);
 }
 function heatmap() {
-  const short=[tr("味", "Taste"),tr("接客", "Service"),tr("静かさ", "Quiet"),tr("席", "Seats"),tr("内装", "Décor"),tr("価格", "Value")];
+  const short=[tr(localize("味", "口味", "口味"), "Taste"),tr(localize("接客", "服务", "服務"), "Service"),tr(localize("静かさ", "安静程度", "安靜程度"), "Quiet"),tr(localize("席", "座位", "座位"), "Seats"),tr(localize("内装", "装修", "裝修"), "Décor"),tr(localize("価格", "价格", "價格"), "Value")];
   const samples=[0,3,1,4,2,5];
-  $('heatmap').innerHTML=`<thead><tr><th scope="col">${tr("回答者", "ID")}</th>${short.map((s,i)=>`<th scope="col"><abbr title="${labels[i]}">${s}</abbr></th>`).join('')}</tr></thead><tbody>${samples.map(i=>`<tr><th scope="row">${String(data[i].id).padStart(2,'0')}</th>${data[i].x.map(v=>`<td style="--intensity:${(v*.4).toFixed(1)}%">${Math.round(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('heatmap').innerHTML=`<thead><tr><th scope="col">${tr(localize("回答者", "受访者", "受訪者"), "ID")}</th>${short.map((s,i)=>`<th scope="col"><abbr title="${labels[i]}">${s}</abbr></th>`).join('')}</tr></thead><tbody>${samples.map(i=>`<tr><th scope="row">${String(data[i].id).padStart(2,'0')}</th>${data[i].x.map(v=>`<td style="--intensity:${(v*.4).toFixed(1)}%">${Math.round(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 function drawRegression() {
   const values=[...fit.means]; values[0]=+$('reg-taste').value; values[3]=+$('reg-seat').value;
-  $('reg-taste-value').textContent=tr(`${values[0]} 点`, `${values[0]} points`); $('reg-seat-value').textContent=tr(`${values[3]} 点`, `${values[3]} points`);
+  $('reg-taste-value').textContent=tr(`${values[0]}${localize(" 点", " 分", " 分")}`, `${values[0]} points`); $('reg-seat-value').textContent=tr(`${values[3]}${localize(" 点", " 分", " 分")}`, `${values[3]} points`);
   const contributions=values.map((v,j)=>(v-fit.means[j])*fit.coefficients[j]);
   const prediction=fit.predict(values);
-  $('reg-output').textContent=tr(`${prediction.toFixed(1)} 点`, `${prediction.toFixed(1)} points`);
-  $('reg-base').textContent=tr(`平均的な回答の予測 ${fit.baseline.toFixed(1)} 点 ＋ 各項目の棒`, `Average-response prediction ${fit.baseline.toFixed(1)} points + contributions`);
-  $('reg-summary').textContent=tr(`味を${values[0]}点、席を${values[3]}点に設定。他の4項目は、それぞれの平均値で固定しています。予測値は${prediction.toFixed(1)}点です。`, `Taste ${values[0]}, seating ${values[3]}. The other four ratings stay at their means. Predicted satisfaction: ${prediction.toFixed(1)} points.`);
+  $('reg-output').textContent=tr(`${prediction.toFixed(1)}${localize(" 点", " 分", " 分")}`, `${prediction.toFixed(1)} points`);
+  $('reg-base').textContent=tr(`${localize("平均的な回答の予測 ", "各项均为平均分时的预测值 ", "各項均為平均分時的預測值 ")}${fit.baseline.toFixed(1)}${localize(" 点 ＋ 各項目の棒", " 分 ＋ 各项的贡献", " 分 ＋ 各項的貢獻")}`, `Average-response prediction ${fit.baseline.toFixed(1)} points + contributions`);
+  $('reg-summary').textContent=tr(`${localize("味を", "口味设为 ", "口味設為 ")}${values[0]}${localize("点、席を", " 分，座位设为 ", " 分，座位設為 ")}${values[3]}${localize("点に設定。他の4項目は、それぞれの平均値で固定しています。予測値は", " 分，其他 4 项固定在各自的均值。预测值为 ", " 分，其他 4 項固定在各自的平均數。預測值為 ")}${prediction.toFixed(1)}${localize("点です。", " 分。", " 分。")}`, `Taste ${values[0]}, seating ${values[3]}. The other four ratings stay at their means. Predicted satisfaction: ${prediction.toFixed(1)} points.`);
   const {ctx,w,h}=resizeCanvas($('reg-canvas'));
   const left=w<500?96:128, right=w-44, mid=(left+right)/2;
   const bound=Math.max(10,Math.ceil(Math.max(...contributions.map(Math.abs))/5)*5);
   const {xToPx:axis}=makeAxisMap({w,h,lo:-bound,hi:bound,peak:1,marginLeft:left,marginRight:w-right});
-  text(ctx,tr("平均的な回答からの予測値の差（点）", "Change from the average prediction (points)"),w/2,20,C.dim,w<400?11:12,'center');
+  text(ctx,tr(localize("平均的な回答からの予測値の差（点）", "相对于平均评分的预测差值（分）", "相對於平均評分的預測差值（分）"), "Change from the average prediction (points)"),w/2,20,C.dim,w<400?11:12,'center');
   [-bound,0,bound].forEach(v=>{line(ctx,axis(v),43,axis(v),h-46,v===0?C.dim:C.grid,1,v===0?[4,4]:[]);text(ctx,`${v>0?'+':''}${v}`,axis(v),h-26,C.dim,12,'center');});
   [0,3].forEach((j,row)=>{
     const label=labels[j],y=80+row*85, value=contributions[j];
@@ -68,13 +69,13 @@ function drawRegression() {
 function drawFactor() {
   const f=+$('factor-score').value, values=factorValues(f);
   $('factor-value').textContent=f.toFixed(1); $('factor-output').textContent=`${f>=0?'+':''}${f.toFixed(1)}`;
-  $('factor-summary').textContent=tr(`共通因子を${f.toFixed(1)}に設定。静かさ ${values[0].toFixed(1)}点、席 ${values[1].toFixed(1)}点、内装 ${values[2].toFixed(1)}点。各項目の固有部分は固定しています。`, `Common factor ${f.toFixed(1)}. Quietness ${values[0].toFixed(1)}, seating ${values[1].toFixed(1)}, décor ${values[2].toFixed(1)} points. Unique components are held fixed.`);
+  $('factor-summary').textContent=tr(`${localize("共通因子を", "公共因子设为 ", "共同因素設為 ")}${f.toFixed(1)}${localize("に設定。静かさ ", "。安静程度 ", "。安靜程度 ")}${values[0].toFixed(1)}${localize("点、席 ", " 分，座位 ", " 分，座位 ")}${values[1].toFixed(1)}${localize("点、内装 ", " 分，装修 ", " 分，裝修 ")}${values[2].toFixed(1)}${localize("点。各項目の固有部分は固定しています。", " 分。各项的特有成分保持不变。", " 分。各項的特有成分保持不變。")}`, `Common factor ${f.toFixed(1)}. Quietness ${values[0].toFixed(1)}, seating ${values[1].toFixed(1)}, décor ${values[2].toFixed(1)} points. Unique components are held fixed.`);
   const {ctx,w,h}=resizeCanvas($('factor-canvas')), mobile=w<500;
   const cx=mobile?54:120, cy=h/2, radius=mobile?35:51, bx=mobile?143:w*.45, ex=w-17;
   ctx.strokeStyle=C.narrative;ctx.lineWidth=1.7;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(cx,cy,radius,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
-  text(ctx,tr("居心地", "Comfort"),cx,cy-10,C.text,mobile?12:16,'center'); text(ctx,tr("（仮定）", "(assumed)"),cx,cy+12,C.dim,11,'center');
-  text(ctx,tr("共通因子", "Common factor"),cx,cy-radius-24,C.narrative,12,'center');
-  const names=[tr("静かさ", "Quiet"),tr("席の快適さ", "Seating"),tr("内装", "Décor")], loadings=[.85,.75,.65], residual=[-3,4,-1];
+  text(ctx,tr(localize("居心地", "舒适感", "舒適感"), "Comfort"),cx,cy-10,C.text,mobile?12:16,'center'); text(ctx,tr(localize("（仮定）", "（假设）", "（假設）"), "(assumed)"),cx,cy+12,C.dim,11,'center');
+  text(ctx,tr(localize("共通因子", "公共因子", "共同因素"), "Common factor"),cx,cy-radius-24,C.narrative,12,'center');
+  const names=[tr(localize("静かさ", "安静程度", "安靜程度"), "Quiet"),tr(localize("席の快適さ", "座位舒适度", "座位舒適度"), "Seating"),tr(localize("内装", "装修", "裝修"), "Décor")], loadings=[.85,.75,.65], residual=[-3,4,-1];
   names.forEach((label,j)=>{
     const yy=56+j*(h-112)/2;
     arrow(ctx,cx+radius+3,cy,bx-11,yy+4,C.dim);
@@ -88,19 +89,19 @@ function drawFactor() {
     ctx.fillStyle=C.primary;ctx.fillRect(bx,yy-9,Math.max(1,scoreX(values[j])-bx),21);
     line(ctx,scoreX(60),yy-13,scoreX(60),yy+15,C.narrative,1.5,[3,3]);
     text(ctx,values[j].toFixed(1),ex,yy-23,C.text,mobile?12:15,'right');
-    text(ctx,tr(`重み ${loadings[j]} ／ 固有 ${residual[j]>0?'+':''}${residual[j]}`, `Weight ${loadings[j]} / unique ${residual[j]>0?'+':''}${residual[j]}`),bx,yy+29,C.dim,mobile?10:12);
+    text(ctx,tr(`${localize("重み ", "权重 ", "權重 ")}${loadings[j]}${localize(" ／ 固有 ", " ／ 特有成分 ", " ／ 特有成分 ")}${residual[j]>0?'+':''}${residual[j]}`, `Weight ${loadings[j]} / unique ${residual[j]>0?'+':''}${residual[j]}`),bx,yy+29,C.dim,mobile?10:12);
   });
-  text(ctx,tr("点線：基準の60点", "Dashed line: 60-point baseline"),w-18,h-13,C.dim,11,'right');
+  text(ctx,tr(localize("点線：基準の60点", "虚线为基准分 60 分", "虛線為基準分 60 分"), "Dashed line: 60-point baseline"),w-18,h-13,C.dim,11,'right');
 }
 function drawCluster() {
   const k=+document.querySelector('input[name="cluster-k"]:checked').value, model=clusterFrame || cluster(clusterPoints,k);
   const colors=[C.primary,C.narrative,C.third,C.fourth], shapes=['●','■','▲','◆'];
   const counts=model.centers.map((_,j)=>model.groups.filter(g=>g===j).length);
-  $('cluster-legend').innerHTML=counts.map((n,j)=>`<span style="color:${colors[j]}">${shapes[j]} G${j+1}: ${tr(`${n}人`, `${n} people`)}</span>`).join('');
-  $('cluster-summary').textContent=tr(`${k}グループに分けています。${counts.map((n,j)=>`G${j+1}は${n}人`).join('、')}。${clusterFrame?'十字は現在の中心です。':'十字は各グループの平均位置です。'}`, `${k} groups: ${counts.map((n,j)=>`G${j+1}: ${n} people`).join(', ')}. ${clusterFrame?'Crosses show current centers.':'Crosses show each group’s mean position.'}`);
+  $('cluster-legend').innerHTML=counts.map((n,j)=>`<span style="color:${colors[j]}">${shapes[j]} G${j+1}: ${tr(`${n}${localize("人", "人", "人")}`, `${n} people`)}</span>`).join('');
+  $('cluster-summary').textContent=tr(`${k}${localize("グループに分けています。", "正在分组。", "正在分組。")}${counts.map((n,j)=>`G${j+1}${localize("は", "为", "為")}${n}${localize("人", "人", "人")}`).join('、')}。${clusterFrame?localize('十字は現在の中心です。', "十字表示当前中心。", "十字表示當前中心。"):localize('十字は各グループの平均位置です。', "十字表示各组的平均位置。", "十字表示各組的平均位置。")}`, `${k} groups: ${counts.map((n,j)=>`G${j+1}: ${n} people`).join(', ')}. ${clusterFrame?'Crosses show current centers.':'Crosses show each group’s mean position.'}`);
   const {ctx,w,h}=resizeCanvas($('cluster-canvas')), side=Math.min(w-78,h-84), ox=(w-side)/2+9, oy=33;
   const {xToPx:x,yToPx:y}=makeAxisMap({w,h,lo:0,hi:100,peak:100,marginLeft:ox,marginRight:w-ox-side,marginTop:oy,marginBottom:h-oy-side});
-  text(ctx,tr("席の快適さ（点）", "Seating score"),ox,16,C.dim,12);
+  text(ctx,tr(localize("席の快適さ（点）", "座位舒适度（分）", "座位舒適度（分）"), "Seating score"),ox,16,C.dim,12);
   [0,25,50,75,100].forEach(v=>{line(ctx,x(v),oy,x(v),oy+side);line(ctx,ox,y(v),ox+side,y(v));text(ctx,String(v),x(v),oy+side+17,C.dim,11,'center');text(ctx,String(v),ox-10,y(v),C.dim,11,'right');});
   if(clusterFrame) clusterPoints.forEach((p,i)=>{
     const center=model.centers[model.groups[i]];ctx.globalAlpha=.18;
@@ -113,7 +114,7 @@ function drawCluster() {
     line(ctx,xx-7,yy,xx+7,yy,C.text,2);line(ctx,xx,yy-7,xx,yy+7,C.text,2);
     text(ctx,`G${j+1}`,xx+12,yy-11,C.text,12);
   });
-  text(ctx,tr("味の評価（点）", "Taste score"),ox+side/2,h-9,C.dim,12,'center');
+  text(ctx,tr(localize("味の評価（点）", "口味评分（分）", "口味評分（分）"), "Taste score"),ox+side/2,h-9,C.dim,12,'center');
 }
 function drawAll() { C=palette(); drawRegression(); pca?.draw(); drawFactor(); drawCluster(); }
 heatmap();
@@ -127,29 +128,29 @@ $('reg-reset').addEventListener('click',()=>{stopMotion('reg');$('reg-taste').va
 $('reg-demo').addEventListener('click',()=>{
   if($('fig-regression').dataset.animating==='true'){stopMotion('reg');return;}
   const from=50,to=70;$('reg-taste').value=from;drawAll();
-  $('reg-demo').textContent=tr("■ 停止", "■ Stop");
-  animate('reg',2400,t=>{$('reg-taste').value=Math.round(mix(from,to,ease(Math.min(1,t/.8))));drawRegression();},()=>{$('reg-demo').textContent=tr("▶ 味を50→70点に", "▶ Change taste from 50 to 70");drawRegression();});
+  $('reg-demo').textContent=tr(localize("■ 停止", "■ 停止", "■ 停止"), "■ Stop");
+  animate('reg',2400,t=>{$('reg-taste').value=Math.round(mix(from,to,ease(Math.min(1,t/.8))));drawRegression();},()=>{$('reg-demo').textContent=tr(localize("▶ 味を50→70点に", "▶ 将口味从 50 分调到 70 分", "▶ 將口味從 50 分調到 70 分"), "▶ Change taste from 50 to 70");drawRegression();});
 });
 $('factor-demo').addEventListener('click',()=>{
   if($('fig-factor').dataset.animating==='true'){stopMotion('factor');return;}
-  $('factor-demo').textContent=tr("■ 停止", "■ Stop");
+  $('factor-demo').textContent=tr(localize("■ 停止", "■ 停止", "■ 停止"), "■ Stop");
   animate('factor',3600,t=>{
     const f=t<.5?mix(-1.5,1.5,ease(t*2)):mix(1.5,-1.5,ease(t*2-1));
     $('factor-score').value=f.toFixed(1);factorPulse=t;drawFactor();
-  },()=>{factorPulse=1;$('factor-demo').textContent=tr("▶ 共通の動きを見る", "▶ Watch the shared movement");drawFactor();});
+  },()=>{factorPulse=1;$('factor-demo').textContent=tr(localize("▶ 共通の動きを見る", "▶ 观察共同变化", "▶ 觀察共同變化"), "▶ Watch the shared movement");drawFactor();});
 });
 $('cluster-demo').addEventListener('click',()=>{
   if($('fig-cluster').dataset.animating==='true'){stopMotion('cluster');return;}
   const k=+document.querySelector('input[name="cluster-k"]:checked').value;
   const model=cluster(clusterPoints,k),trace=model.trace;
-  $('cluster-demo').textContent=tr("■ 停止", "■ Stop");
+  $('cluster-demo').textContent=tr(localize("■ 停止", "■ 停止", "■ 停止"), "■ Stop");
   animate('cluster',Math.min(6500,trace.length*900),t=>{
     const position=t*(trace.length-1),i=Math.min(trace.length-1,Math.floor(position)),from=trace[i],to=trace[Math.min(i+1,trace.length-1)],f=ease(position-i);
     const centers=from.centers.map((p,j)=>p.map((v,d)=>mix(v,to.centers[j][d],f)));
     clusterFrame={centers,groups:from.groups};
-    $('cluster-step').textContent=to.stage==='move'?tr("中心を、その組の平均位置へ。", "Move each center to its group average."):tr("近い中心の組に分ける。", "Assign points to the nearest center.");
+    $('cluster-step').textContent=to.stage==='move'?tr(localize("中心を、その組の平均位置へ。", "把中心移到组内各点的平均位置。", "把中心移到組內各點的平均位置。"), "Move each center to its group average."):tr(localize("近い中心の組に分ける。", "把每个点分到最近的中心。", "把每個點分到最近的中心。"), "Assign points to the nearest center.");
     drawCluster();
-  },()=>{clusterFrame=null;$('cluster-demo').textContent=tr("▶ 分かれる過程を見る", "▶ Watch the grouping");$('cluster-step').textContent=tr("中心と所属が変わらなくなったら、完了。", "Done: centers and memberships no longer change.");drawCluster();});
+  },()=>{clusterFrame=null;$('cluster-demo').textContent=tr(localize("▶ 分かれる過程を見る", "▶ 观察分组过程", "▶ 觀察分組過程"), "▶ Watch the grouping");$('cluster-step').textContent=tr(localize("中心と所属が変わらなくなったら、完了。", "当中心和各点的分组都不再变化时，分组完成。", "當中心和各點的分組都不再變化時，分組完成。"), "Done: centers and memberships no longer change.");drawCluster();});
 });
 window.addEventListener('resize',drawAll);
 C=palette();pca=createPCA(pcaPoints,palette);

@@ -117,7 +117,7 @@
         },
         {
           "slug": "lln",
-          "ja_why": "標本平均が真値に近づいていく LLN の収束先と、正規分布の中心 μ が同じ場所に重なる",
+          "ja_why": "正規分布から観測を重ねると、標本平均は分布の中心にある母平均 μ に近づく",
           "en_why": "the LLN's convergence target meets the normal's center — both point to the true mean μ"
         }
       ],
@@ -217,7 +217,7 @@
         {
           "slug": "bayesplay",
           "ja_label": "BayesPlay：更新・予測をグラフで試す",
-          "en_label": "BayesPlay: explore updating and prediction (Japanese)",
+          "en_label": "BayesPlay: explore updating and prediction",
           "ja_why": "観測を加えると、分布や次の結果の予測はどう変わるか。7つのラボで比べられます",
           "en_why": "compare how observations change distributions and predictions across seven interactive labs"
         }
@@ -314,7 +314,7 @@
         },
         {
           "slug": "lln",
-          "ja_why": "指数の無記憶性やコーシー分布の収束問題を考えるとき、LLN の前提（有限期待値）が効いてくる",
+          "ja_why": "指数分布には母平均があり、コーシー分布にはない。大数の法則の条件を分布ごとに確かめる",
           "en_why": "when you confront the exponential's memorylessness or the Cauchy's failure to converge, the LLN's finite-mean prerequisite starts to bite"
         }
       ],
@@ -360,7 +360,7 @@
         },
         {
           "slug": "lln",
-          "ja_why": "LLN が示す収束の上に CLT が分布の形を載せる、双子の定理",
+          "ja_why": "大数の法則は標本平均がどこに近づくかを、中心極限定理は標本平均が母平均の周りにどう散らばるかを説明する",
           "en_why": "CLT lays the distribution shape on top of the convergence LLN guarantees — twin theorems working together"
         },
         {
@@ -413,7 +413,7 @@
       "en_sidebar": "Law of Large Numbers",
       "ja_title": "大数の法則 — 試行回数と真の平均",
       "en_title": "The Law of Large Numbers",
-      "ja_desc": "コインや乱数の試行を重ねるほど、標本平均が理論平均に収束していく様子を可視化。大数の法則 (LLN) がなぜ成立するか、アニメーションで体感する。",
+      "ja_desc": "コインを何度も投げると、表が出た割合はどう変わるか。試行回数を増やしながら、大数の法則をグラフで確かめる。",
       "en_desc": "See sample averages march toward the true mean as the trial count grows. A live animation that shows the Law of Large Numbers in action — no formulas required.",
       "ja_lead": "コインで10連続の表が出ても珍しくない。1万回投げれば必ず半々に近づく。データが「証拠」になり得る根拠がここにある。",
       "en_lead": "Ten heads in a row? Not weird. Ten thousand flips? Almost exactly half. The reason data can ever count as evidence sits right here.",
@@ -433,34 +433,34 @@
       "related_topics": [
         {
           "slug": "clt",
-          "ja_why": "LLN が収束の目的地を指し、CLT がその道筋に分布の形を載せる、双子の定理",
+          "ja_why": "大数の法則で見た標本平均を何度も作り、その分布の形を中心極限定理の実験で確かめる",
           "en_why": "LLN points to the destination of convergence, CLT lays the distribution shape along that road — twin theorems"
         },
         {
           "slug": "normal",
-          "ja_why": "標本平均が真値に向かって動いていく LLN の終点と、正規分布の中心 μ が同じ場所で重なる",
+          "ja_why": "正規分布の中心 μ は、大数の法則で標本平均が近づいていく母平均でもある",
           "en_why": "the sample mean walks toward the truth and lands where the normal's center μ sits — both meet at the true mean"
         },
         {
           "slug": "ci",
-          "ja_why": "LLN が「サンプルから母数を推定できる」根拠を立て、その上に CI の幅を組み上げる",
+          "ja_why": "有限個の標本から母平均をどのくらいの幅で推定できるか、信頼区間を作って確かめる",
           "en_why": "LLN supplies the justification for inferring a population from a sample, and CIs build the interval width on top"
         },
         {
           "slug": "morep",
-          "ja_why": "指数分布の無記憶性やコーシー分布の収束失敗を扱う場面で、LLN の前提（有限期待値）が前に出てくる",
+          "ja_why": "母平均を持つ指数分布と、母平均を持たないコーシー分布で、大数の法則の条件を比べる",
           "en_why": "facing the exponential's memorylessness or Cauchy's failure to converge, LLN's finite-mean prerequisite steps forward"
         }
       ],
       "related_columns": [
         {
           "slug": "standardization",
-          "ja_why": "LLN が保証する「平均が真値に近づく」上に、z スコアが単位を揃えて働き始める",
+          "ja_why": "測定値から母平均を引き、標準偏差で割ると、平均からの距離を共通の尺度で比べられる",
           "en_why": "on top of LLN's guarantee that sample means converge to truth, z-scores start unifying units across measurements"
         },
         {
           "slug": "se_vs_sd",
-          "ja_why": "n が増えると SE が √n で縮む現象を絵にすると、LLN が言う「真値への収束」がどの速さで起きているかが見える、LLN の量的な姉妹コラム",
+          "ja_why": "同じ分布から独立に取る場合、標本サイズを4倍にすると標本平均の標準誤差は半分になる",
           "en_why": "draws the SE shrinking with √n on screen — the quantitative companion to LLN, showing how fast convergence to the truth actually happens"
         }
       ],
@@ -472,12 +472,12 @@
       "slug": "ci",
       "ja_sidebar": "信頼区間",
       "en_sidebar": "Confidence Interval",
-      "ja_title": "信頼区間 — 95%の意味を誤解なく掴む",
-      "en_title": "Confidence Intervals — What 95% Really Means",
-      "ja_desc": "「95%信頼区間」がよく誤解される本当の意味を、100本の区間を並べて可視化。信頼水準を動かし、被覆確率がどう変わるかを実験的に理解する。",
-      "en_desc": "Display 100 confidence intervals to clear up the classic 95% misreading. Slide the confidence level and watch the coverage rate change — experimentally, not just in theory.",
-      "ja_lead": "「95%の確率で真の値が入る」── 実はこれ、誤り。100本の区間を並べたとき、初めて本当の意味が見えてくる。",
-      "en_lead": "\"There's a 95% chance the true value is inside\" — actually wrong. Stack a hundred intervals side by side and the real definition becomes visible.",
+      "ja_title": "信頼区間の被覆率 — 95%の意味を可視化",
+      "en_title": "95% Confidence Interval Coverage — Visualized",
+      "ja_desc": "95%信頼区間の意味を、繰り返し標本から作る300本の区間で確認。信頼水準と標本サイズを動かし、真の平均を含む割合と区間の幅を観察する。",
+      "en_desc": "Explore 95% confidence interval coverage by generating 300 intervals from repeated samples. Change the confidence level and sample size to observe coverage and interval width.",
+      "ja_lead": "95%は1本の区間についての確率ではなく、同じ手順を繰り返したときの被覆率。300本を作り、真の平均を含む割合がどうばらつくか見てみよう。",
+      "en_lead": "The 95% describes the long-run coverage of the procedure, not a probability assigned to one realized interval. Generate 300 intervals and see how the observed coverage varies.",
       "ja_kw": "信頼区間, 95%信頼区間, 被覆確率, 信頼水準, 推測統計, 誤解",
       "en_kw": "confidence interval, coverage probability, 95 percent, inferential statistics, common misreading",
       "teaches": [
@@ -520,7 +520,7 @@
         },
         {
           "slug": "lln",
-          "ja_why": "「サンプルから母数を推定できる」根拠を LLN が立てて、その上に CI の構造が建つ",
+          "ja_why": "標本平均を推定に使う理由を、大数の法則の実験で確かめる",
           "en_why": "LLN supplies the right to infer a population from a sample, and the CI structure rises on top"
         }
       ],
@@ -630,10 +630,10 @@
       "slug": "proptest",
       "ja_sidebar": "母比率の検定と推定",
       "en_sidebar": "Proportion Test",
-      "ja_title": "母比率の検定と推定 — 比率のz検定を可視化",
-      "en_title": "Proportion Testing & Estimation — Visualize the z-test for Proportions",
-      "ja_desc": "「100人中60人が賛成」── この60%は本当に過半数？ 標本比率から信頼区間を構築し、1標本・2標本のz検定をスライダーで直感的に体験する。",
-      "en_desc": "\"60 out of 100 agree\" — is that really a majority? Build confidence intervals from sample proportions and experience one-sample and two-sample z-tests with interactive sliders.",
+      "ja_title": "母比率の信頼区間とz検定 — 1標本・2標本を可視化",
+      "en_title": "Proportion Confidence Intervals and Z-Tests — One and Two Samples",
+      "ja_desc": "標本比率から信頼区間を作り、1標本・2標本の比率のz検定をスライダーで確かめる。正規近似が使える条件も確認できる。",
+      "en_desc": "Build a confidence interval for a sample proportion, then explore one-sample and two-proportion z-tests with sliders. Check when the normal approximation applies.",
       "ja_lead": "推定では p̂、検定では p₀。一文字違いが標準誤差の式を変える——比率の検定の急所はここに尽きる。",
       "en_lead": "Estimation uses p̂; testing uses p₀. A single character swaps the standard-error formula — and the whole proportion test pivots on that one letter.",
       "ja_kw": "母比率, 比率の検定, 比率の推定, 信頼区間, z検定, 標本比率, プール比率",
@@ -849,8 +849,8 @@
       "en_title": "ANOVA — Feel What the F-Statistic Really Means",
       "ja_desc": "3群以上の平均を比較するとき、なぜt検定を繰り返してはいけないのか。群間分散と群内分散の比がF値になる構造を、スライダーで動かして体感する。",
       "en_desc": "Why can't you just repeat t-tests for three or more groups? Move the sliders to see how the ratio of between-group to within-group variance becomes the F-statistic — and feel when it crosses the rejection threshold.",
-      "ja_lead": "t検定を3回繰り返してはいけない理由が、100回のシミュレーションで目に見える。誤検出率は 5% ではなく、なぜか 14.3% になる。",
-      "en_lead": "Run a hundred experiments and the reason you can't just repeat t-tests becomes visible: the false-positive rate jumps from 5% to 14.3%.",
+      "ja_lead": "差のない3群を2群ずつ比べます。1回の検定の有意水準を5%にすると、3回のうち少なくとも1回「有意」になる割合はどう変わるでしょうか。",
+      "en_lead": "Compare three groups drawn from the same population. Each test uses a 5% significance level. How often does at least one of the three comparisons give a false positive?",
       "ja_kw": "分散分析, ANOVA, F値, 一元配置分散分析, 群間分散, 群内分散, 多重比較",
       "en_kw": "ANOVA, analysis of variance, F-statistic, one-way ANOVA, between-group variance, within-group variance, multiple comparisons",
       "teaches": [
@@ -1031,7 +1031,7 @@
         {
           "slug": "mathplay",
           "ja_label": "MathPlay：偏微分から最小二乗法の谷底へ",
-          "en_label": "MathPlay: partial derivatives and least squares (Japanese)",
+          "en_label": "MathPlay: partial derivatives and least squares",
           "ja_why": "切片と傾きを動かし、残差の2乗和が小さくなる場所を曲面で確かめる",
           "en_why": "See how changing the intercept and slope moves the sum of squared residuals on a surface"
         }
@@ -1105,7 +1105,7 @@
         {
           "slug": "mathplay",
           "ja_label": "MathPlay：2つの入力と偏微分を図で追う",
-          "en_label": "MathPlay: two inputs and partial derivatives (Japanese)",
+          "en_label": "MathPlay: two inputs and partial derivatives",
           "ja_why": "ほかの入力を止めて1つだけ動かすときの傾きを、3D曲面の切り口で見る",
           "en_why": "See the slope of one input while holding the other fixed on a 3D surface"
         }
@@ -1201,15 +1201,15 @@
     },
     {
       "slug": "standardization",
-      "ja_title": "標準化って何？ — 世界中の「ふつう」を比べる翻訳機",
-      "en_title": "What Is Standardization? — The Universal Translator for \"Normal\"",
+      "ja_title": "標準化とは？ — zスコアで異なる単位を比べる",
+      "en_title": "What Is Standardization? — Compare Values with Z-Scores",
       "ja_path": "/columns/standardization.html",
       "en_path": "/en/columns/standardization.html",
-      "ja_nav": "標準化って何？",
+      "ja_nav": "標準化とは？",
       "en_nav": "What Is Standardization?",
       "icon": "🌍",
       "ja_lead": "身長 182cm と TOEIC 860、どっちが「ふつう」から遠い？ z で単位を超えて比べる",
-      "en_lead": "182 cm vs. TOEIC 860 — which is further from \"average\"? Compare across units via z",
+      "en_lead": "6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z",
       "related_topics": [
         {
           "slug": "stdnorm",
@@ -1228,7 +1228,7 @@
         },
         {
           "slug": "lln",
-          "ja_why": "LLN が「標本平均が真値に近づく」を保証して、標準化の前提を支え続ける",
+          "ja_why": "大数の法則の実験で、観測を重ねたときに標本平均が母平均に近づく様子を見る",
           "en_why": "LLN holds the \"sample mean approaches truth\" guarantee in place — the prerequisite that standardization stands on"
         },
         {
@@ -1413,7 +1413,7 @@
         },
         {
           "slug": "lln",
-          "ja_why": "n を増やすと標本平均が真値に近づく LLN の保証が、SE が n とともに縮む現象の根拠になる",
+          "ja_why": "大数の法則で標本平均が近づく先を確かめ、標準誤差でそのばらつきを測る",
           "en_why": "LLN's guarantee that sample means approach truth is exactly why SE shrinks with n"
         },
         {
@@ -1593,6 +1593,7 @@
       "slug": "mathplay",
       "name": "MathPlay",
       "path": "/math/index.html",
+      "en_path": "/en/math/index.html",
       "published": true,
       "assets": [
         "/css/math-lab.css",
@@ -1605,6 +1606,7 @@
           "slug": "partial-derivative",
           "path": "partial-derivative.html",
           "en_path": "/en/math/partial-derivative.html",
+          "manual_meta": true,
           "label": "01 偏微分",
           "en_label": "01 Partial derivatives"
         }
@@ -1614,35 +1616,50 @@
       "slug": "bayesplay",
       "name": "BayesPlay",
       "path": "/bayesplay/index.html",
+      "en_path": "/en/bayesplay/index.html",
       "published": true,
       "labs": [
         {
           "path": "lab-01.html",
-          "label": "01 更新"
-        },
-        {
-          "path": "lab-03.html",
-          "label": "03 観測の強さ"
+          "en_path": "/en/bayesplay/lab-01.html",
+          "label": "01 更新",
+          "en_label": "01 Updating"
         },
         {
           "path": "lab-02.html",
-          "label": "02 予測"
+          "en_path": "/en/bayesplay/lab-02.html",
+          "label": "02 予測",
+          "en_label": "02 Prediction"
+        },
+        {
+          "path": "lab-03.html",
+          "en_path": "/en/bayesplay/lab-03.html",
+          "label": "03 観測の強さ",
+          "en_label": "03 Evidence strength"
         },
         {
           "path": "lab-04.html",
-          "label": "04 平均"
+          "en_path": "/en/bayesplay/lab-04.html",
+          "label": "04 平均",
+          "en_label": "04 Means"
         },
         {
           "path": "lab-05.html",
-          "label": "05 件数"
+          "en_path": "/en/bayesplay/lab-05.html",
+          "label": "05 件数",
+          "en_label": "05 Counts"
         },
         {
           "path": "lab-06.html",
-          "label": "06 縮約"
+          "en_path": "/en/bayesplay/lab-06.html",
+          "label": "06 縮約",
+          "en_label": "06 Shrinkage"
         },
         {
           "path": "lab-07.html",
-          "label": "07 階層"
+          "en_path": "/en/bayesplay/lab-07.html",
+          "label": "07 階層",
+          "en_label": "07 Partial pooling"
         }
       ]
     }

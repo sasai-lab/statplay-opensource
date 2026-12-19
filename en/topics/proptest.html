@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="&quot;60 out of 100 agree&quot; — is that really a majority? Build confidence intervals from sample proportions and experience one-sample and two-sample z-tests with interactive sliders.">
+<meta name="description" content="Build a confidence interval for a sample proportion, then explore one-sample and two-proportion z-tests with sliders. Check when the normal approximation applies.">
 <meta name="keywords" content="proportion test, proportion estimation, confidence interval, z-test, sample proportion, pooled proportion">
 <meta name="author" content="Sasai Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>Proportion Testing & Estimation — Visualize the z-test for Proportions — StatPlay</title>
+<title>Proportion Confidence Intervals and Z-Tests — One and Two Samples — StatPlay</title>
 
 <link rel="canonical" href="https://statplay.sasailab.com/en/topics/proptest.html">
 <link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/topics/proptest.html">
@@ -16,18 +16,18 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="StatPlay">
-<meta property="og:title" content="Proportion Testing &amp; Estimation — Visualize the z-test for Proportions">
-<meta property="og:description" content="&quot;60 out of 100 agree&quot; — is that really a majority? Build confidence intervals from sample proportions and experience one-sample and two-sample z-tests with interactive sliders.">
+<meta property="og:title" content="Proportion Confidence Intervals and Z-Tests — One and Two Samples">
+<meta property="og:description" content="Build a confidence interval for a sample proportion, then explore one-sample and two-proportion z-tests with sliders. Check when the normal approximation applies.">
 <meta property="og:url" content="https://statplay.sasailab.com/en/topics/proptest.html">
 <meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
 <meta property="og:image:alt" content="StatPlay — Proportion Testing &amp; Estimation">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Proportion Testing &amp; Estimation — Visualize the z-test for Proportions">
-<meta name="twitter:description" content="&quot;60 out of 100 agree&quot; — is that really a majority? Build confidence intervals from sample proportions and experience one-sample and two-sample z-tests with interactive sliders.">
+<meta name="twitter:title" content="Proportion Confidence Intervals and Z-Tests — One and Two Samples">
+<meta name="twitter:description" content="Build a confidence interval for a sample proportion, then explore one-sample and two-proportion z-tests with sliders. Check when the normal approximation applies.">
 <meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — Proportion Testing &amp; Estimation">
+<meta name="twitter:image:alt" content="StatPlay — Proportion Confidence Intervals and Z-Tests">
 
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
@@ -44,8 +44,8 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "Proportion Testing & Estimation — Visualize the z-test for Proportions",
-      "description": "\"60 out of 100 agree\" — is that really a majority? Build confidence intervals from sample proportions and experience one-sample and two-sample z-tests with interactive sliders.",
+      "name": "Proportion Confidence Intervals and Z-Tests — One and Two Samples",
+      "description": "Build a confidence interval for a sample proportion, then explore one-sample and two-proportion z-tests with sliders. Check when the normal approximation applies.",
       "inLanguage": "en",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
@@ -98,17 +98,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="../../js/katex-render.js"></script>
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/topics/proptest.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/topics/proptest.html">
 </head>
 <body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
 <a href="#main-content" class="skip-to-main">Skip to main content</a>
 
 <nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
-  <a class="logo" href="../index.html" aria-label="StatPlay home">StatPlay</a>
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="../index.html#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="../index.html#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="../index.html#cat-probability">Overview</a><a href="stdnorm.html">Standard Normal</a><a href="normal.html">Normal Distribution</a><a href="prob.html">Probability Rules</a><a href="bayes.html">Bayes&#x27; Theorem</a><a href="morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference" aria-current="location">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="../index.html#cat-inference">Overview</a><a href="clt.html">Central Limit Theorem</a><a href="lln.html">Law of Large Numbers</a><a href="ci.html">Confidence Interval</a><a href="test.html">Hypothesis Testing</a><a href="proptest.html" aria-current="page">Proportion Test</a><a href="dists.html">Three Test Distributions</a><a href="chitest.html">Chi-Squared Test</a><a href="anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="../index.html#cat-modeling">Overview</a><a href="corr.html">Correlation</a><a href="reg.html">Simple Regression</a><a href="mreg.html">Multiple Regression</a></div></div><a href="../../math/index.html" class="site-experience">MathPlay (JA)</a><a href="../../bayesplay/index.html" class="site-experience">BayesPlay (JA)</a><a href="../about.html">About</a></div>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="stdnorm.html">Standard Normal</a><a href="normal.html">Normal Distribution</a><a href="prob.html">Probability Rules</a><a href="bayes.html">Bayes&#x27; Theorem</a><a href="morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference" aria-current="location">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="clt.html">Central Limit Theorem</a><a href="lln.html">Law of Large Numbers</a><a href="ci.html">Confidence Interval</a><a href="test.html">Hypothesis Testing</a><a href="proptest.html" aria-current="page">Proportion Test</a><a href="dists.html">Three Test Distributions</a><a href="chitest.html">Chi-Squared Test</a><a href="anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="corr.html">Correlation</a><a href="reg.html">Simple Regression</a><a href="mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="../bayesplay/index.html" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
   <div class="site-utilities">
-    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">LIGHT</button>
-    <a href="../../topics/proptest.html" id="langToggle" class="lang-toggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/topics/proptest.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/topics/proptest.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/topics/proptest.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
   </div>
 </nav>
 
@@ -125,7 +128,7 @@
 
 
 <main id="main-content">
-  <h1 class="topic-h1"><a href="../../en/index.html" style="color:inherit;text-decoration:none">Proportion Testing & Estimation — Visualize the z-test for Proportions</a></h1>
+  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Proportion Confidence Intervals and Z-Tests — One and Two Samples</a></h1>
   <p class="topic-lead">Estimation uses p̂; testing uses p₀. A single character swaps the standard-error formula — and the whole proportion test pivots on that one letter.</p>
 
   <section class="reveal in" id="proptest">
@@ -145,10 +148,10 @@
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> n=15, p̂=0.50, 95% → the interval is really wide. Just 15 people isn't enough precision.</li>
-<li><b>Step 2:</b> Push n to 100 → the interval tightens up fast. Feel the power of sample size.</li>
-<li><b>Step 3:</b> Set p̂ to 0.90 → variance p(1−p) shrinks, so the CI narrows. p̂=0.50 gives the widest interval.</li>
-<li><b>Step 4:</b> Keep p̂=0.90, drop n to 10 → if ⚠ appears, the normal approximation conditions aren't met.</li>
+<li><b>Step 1:</b> With 8 of 15 people in favour, the sample proportion is 53.3%. Read the endpoints of the 95% interval.</li>
+<li><b>Step 2:</b> Set the sample size to 150, then the count to 80. How does the width change at the same proportion?</li>
+<li><b>Step 3:</b> Set the count to 135 of 150. Compare the proportion and the width at the same sample size.</li>
+<li><b>Step 4:</b> Try 9 of 10. Only one person is against. Look for the note about the normal approximation.</li>
 </ol>
 </div>
 
@@ -160,8 +163,8 @@
 <div class="ctrl"><label><span>Sample size n</span> = <span class="val" id="ptCiNVal">15</span></label>
 <input aria-label="Sample size n" id="ptCiN" max="200" min="10" step="1" type="range" value="15"/>
 </div>
-<div class="ctrl"><label><span>Sample proportion p̂</span> = <span class="val" id="ptCiPVal">0.50</span></label>
-<input aria-label="Sample proportion" id="ptCiP" max="0.99" min="0.01" step="0.01" type="range" value="0.50"/>
+<div class="ctrl"><label for="ptCiX"><span>People in favour</span> = <span class="val" id="ptCiXVal">8</span></label>
+<input id="ptCiX" max="15" min="0" step="1" type="range" value="8"/>
 </div>
 <div class="ctrl"><label><span>Confidence level</span></label>
 <select aria-label="Confidence level" id="ptCiLvl">
@@ -171,6 +174,7 @@
 </select>
 </div>
 </div>
+<p class="lesson-result" id="ptCiPVal"><span>8 of 15 (53.3%)</span></p>
 <canvas aria-busy="true" aria-label="Confidence interval for a proportion. Interactively see how the interval widens or narrows around the sample proportion" class="canvas-aspect-16-9" id="ptCiCanvas"></canvas>
 <div class="info">
 <div><span>Standard error SE</span><strong id="ptCiSE">—</strong></div>
@@ -178,6 +182,7 @@
 <div><span>CI upper bound</span><strong id="ptCiHi">—</strong></div>
 <div><span>Margin of error E</span><strong id="ptCiMoe">—</strong></div>
 </div>
+<p class="lesson-result" id="ptCiApprox"></p>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="Proportion CI"><span>💾 Save image</span></button>
 </div>
@@ -194,7 +199,7 @@ Run it 200 times and see whether that 95% claim holds up.</p>
 </div>
 
 <!-- @panel:proptest_sim -->
-<div class="panel">
+<div class="panel lesson-panel proportion-sim">
 
 <h3 class="cy-head">▶ ①-b CI simulation</h3>
 <div class="controls">
@@ -217,6 +222,11 @@ Run it 200 times and see whether that 95% claim holds up.</p>
 <button class="btn magenta" id="ptCiSimReset"><span>↺ Reset</span></button>
 </div>
 <canvas aria-busy="true" aria-label="CI simulation. Visualize how often confidence intervals capture the true proportion across 200 samples" class="canvas-aspect-16-9" id="ptCiSimCanvas"></canvas>
+<div class="ctrl">
+<label for="ptCiInspect"><span>Inspect interval</span> <span class="val" id="ptCiInspectVal">—</span></label>
+<input disabled="" id="ptCiInspect" max="1" min="1" step="1" type="range" value="1"/>
+</div>
+<output class="lesson-result" for="ptCiInspect" id="ptCiDetail"></output>
 <div class="info">
 <div><span>Generated</span><strong id="ptCiSimMade">0</strong></div>
 <div><span>Coverage rate</span><strong id="ptCiSimCov">—</strong></div>
@@ -449,7 +459,7 @@ Flip between panels ① and ② with the same n and p̂ to see this relationship
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
-<p class="fr-more"><a href="../../en/index.html#columns">&laquo; See all columns</a></p>
+<p class="fr-more"><a href="/en/#columns">&laquo; See all columns</a></p>
 </div>
 <!-- /@panel -->
 <div class="story-next"><span class="lbl">UP NEXT —</span>into the world where σ is unknown <span class="story-arrow">▸</span> <a href="./dists.html">I6 t, χ², F</a></div>
@@ -485,7 +495,7 @@ Flip between panels ① and ② with the same n and p̂ to see this relationship
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
 
-<span>All code, design, and content of this site are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use is prohibited.</span>
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
 </span>
 </div>
 

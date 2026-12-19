@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: ANOVA (one-way analysis of variance)
 import { $, TAU, rng_normal, fPDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, fPval, fCritVal, tCDF, isEn, makeAxisMap } from '../utils.js';
 
@@ -31,6 +32,9 @@ function initAnovaMain(){
     const effect=parseFloat(slEff.value);
     const withinSD=parseFloat(slW.value);
     const nk=parseInt(slNk.value);
+    $('anovaEffectVal').textContent=effect.toFixed(1);
+    $('anovaWithinVal').textContent=withinSD.toFixed(1);
+    $('anovaNkVal').textContent=nk;
     data=[];
     for(let i=0;i<K;i++){
       const gm=(i-(K-1)/2)*effect;
@@ -84,7 +88,7 @@ function initAnovaMain(){
     if($('anovaEta2')) $('anovaEta2').textContent=eta2.toFixed(3);
     const reject=pval<0.05;
     const en = isEn();
-    $('anovaResult').textContent=en?(reject?'Reject H₀':'Fail to reject H₀'):(reject?'H₀ 棄却':'H₀ 採択');
+    $('anovaResult').textContent=en?(reject?'Reject H₀':'Fail to reject H₀'):(reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 採択', "不拒绝 H₀", "不拒絕 H₀"));
     $('anovaResult').style.color=reject?'var(--magenta)':'var(--green)';
 
     const tbl=document.getElementById('anovaTable');
@@ -133,13 +137,13 @@ function initAnovaMain(){
 
     // panel titles
     ctx.fillStyle=withAlpha(tc.text,.7);ctx.font='11px "Courier New"';
-    ctx.fillText(isEn()?'Strip Chart':'ストリップチャート',pad,14);
+    ctx.fillText(isEn()?'Strip Chart':localize('ストリップチャート', "条带图", "條帶圖"),pad,14);
 
     // group labels (always visible)
     for(let i=0;i<k;i++){
       const cx=pad+colW*(i+0.5);
       ctx.fillStyle=colors[i%colors.length];ctx.font='bold 11px "Courier New"';
-      const label=(isEn()?'G':'群')+String(i+1);
+      const label=(isEn()?'G':localize('群', "组", "組"))+String(i+1);
       ctx.fillText(label,cx-ctx.measureText(label).width/2,h-4);
     }
     // y-axis ticks
@@ -216,7 +220,7 @@ function initAnovaMain(){
 
     // F panel title
     ctx.fillStyle=withAlpha(tc.text,.7);ctx.font='11px "Courier New"';
-    ctx.fillText(isEn()?'F Distribution':'F 分布',rx,14);
+    ctx.fillText(isEn()?'F Distribution':localize('F 分布', "F 分布", "F 分配"),rx,14);
 
     // ===== Overlays — appear only after all dots are placed =====
     if(complete){
@@ -271,24 +275,25 @@ function initAnovaMain(){
       ctx.strokeStyle=tc.cyan;ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(lx,ly+4);ctx.lineTo(lx+14,ly+4);ctx.stroke();
       ctx.fillStyle=withAlpha(tc.text,.6);
-      ctx.fillText(en?'group mean':'群平均',lx+17,ly+7);
+      ctx.fillText(en?'group mean':localize('群平均', "组均值", "組平均數"),lx+17,ly+7);
       ctx.strokeStyle=withAlpha(tc.cyan,.3);ctx.lineWidth=1;ctx.setLineDash([3,3]);
       ctx.strokeRect(lx,ly+11,14,8);ctx.setLineDash([]);
       ctx.fillText('±1σ',lx+17,ly+20);
       ctx.strokeStyle=withAlpha(tc.yellow,.85);ctx.setLineDash([6,4]);ctx.lineWidth=1.5;
       ctx.beginPath();ctx.moveTo(lx,ly+27);ctx.lineTo(lx+14,ly+27);ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillText(en?'grand mean':'全体平均',lx+17,ly+30);
+      ctx.fillText(en?'grand mean':localize('全体平均', "总均值", "總平均數"),lx+17,ly+30);
       ctx.strokeStyle=withAlpha(tc.yellow,.5);ctx.lineWidth=1.5;
       ctx.beginPath();ctx.moveTo(lx+7,ly+34);ctx.lineTo(lx+7,ly+44);ctx.stroke();
       ctx.fillStyle=withAlpha(tc.yellow,.5);
       ctx.beginPath();ctx.moveTo(lx+7,ly+44);ctx.lineTo(lx+3,ly+39);ctx.lineTo(lx+11,ly+39);ctx.fill();
       ctx.fillStyle=withAlpha(tc.text,.6);
-      ctx.fillText(en?'between diff':'群間差',lx+17,ly+43);
+      ctx.fillText(en?'between diff':localize('群間差', "组间差异", "組間差異"),lx+17,ly+43);
     }
   }
 
   // --- event bindings ---
+  window.addEventListener('resize',()=>draw(dotOrder.length));
   const schedGen=throttledDraw(generate);
   slEff.oninput=()=>{if($('anovaEffectVal'))$('anovaEffectVal').textContent=parseFloat(slEff.value).toFixed(1);schedGen();};
   slW.oninput=()=>{if($('anovaWithinVal'))$('anovaWithinVal').textContent=parseFloat(slW.value).toFixed(1);schedGen();};
@@ -432,16 +437,16 @@ function initAnovaSim(){
     ctx.font='11px "Courier New"';
     const en = isEn();
     ctx.fillStyle=tc.cyan;
-    ctx.fillText(en?'● No false positive':'● 偽陽性なし',pad,14);
+    ctx.fillText(en?'● No false positive':localize('● 偽陽性なし', "● 无假阳性", "● 無偽陽性"),pad,14);
     ctx.fillStyle=tc.magenta;
-    const fpLabel=en?'■ False positive (≥1 test significant)':'■ 偽陽性あり（1回以上「有意」）';
+    const fpLabel=en?'■ False positive (≥1 test significant)':localize('■ 偽陽性あり（1回以上「有意」）', "■ 有假阳性（至少一次“显著”）", "■ 有偽陽性（至少一次“顯著”）");
     ctx.fillText(fpLabel,pad+140,14);
 
-    // theoretical line
+    // Compare the family-wise observation with the level of a single test.
     const shownRate=visibleTrials>0?((function(){let c=0;for(let i=0;i<visibleTrials;i++)if(trials[i])c++;return c/visibleTrials*100;})()):0;
     ctx.fillStyle=tc.dim;ctx.font='10px "Courier New"';
-    const theoLabel=en?'Theory: 14.3%  |  Observed: ':'理論値: 14.3%  |  実測値: ';
-    ctx.fillText(theoLabel+shownRate.toFixed(1)+'%',pad,h-4);
+    const rateLabel=en?'Single test: 5%  |  Any pair (observed): ':localize('1検定の水準: 5%  |  3組の実測: ', "单次检验水平 5%　｜　三组实测 ", "單次檢定水平 5%　｜　三組實測 ");
+    ctx.fillText(rateLabel+shownRate.toFixed(1)+'%',pad,h-4);
   }
 
   function reset(){
@@ -452,6 +457,7 @@ function initAnovaSim(){
     if(ctx) drawGrid(ctx,w,h);
   }
 
+  window.addEventListener('resize',drawSim);
   btnRun.onclick=()=>{runTrials(100);window.__notifyDone&&window.__notifyDone('mcRun');};
   if(btnRun1000) btnRun1000.onclick=()=>{runTrials(1000);window.__notifyDone&&window.__notifyDone('mcRun1000');};
   btnReset.onclick=()=>{reset();window.__notifyDone&&window.__notifyDone('mcReset');};

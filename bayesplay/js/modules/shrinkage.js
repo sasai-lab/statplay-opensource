@@ -1,9 +1,11 @@
+import { localize } from '../../../js/modules/localize.js';
 import { drawGroupPlot, renderGroupTable } from '../ui/group-plot.js';
 import {
   $, debouncedResize, throttledDraw
 } from '../../../js/utils.js';
 import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.js';
 import { withPooledMeans } from '../math/pooling.js';
+import { text } from '../i18n.js';
 
 const els = {};
 const state = {
@@ -76,8 +78,9 @@ function syncOutputs() {
   els.shAvgPull.textContent = `${(stats.avgPull * 100).toFixed(1)}pt`;
   els.shCenterReadout.textContent = pct(state.overallMean, 1);
   if (els.shGuideText) {
-    els.shGuideText.textContent =
-      `全体の中心は ${pct(state.overallMean)}。共有する強さは ${Math.round(state.priorStrength)} 件分です。`;
+    els.shGuideText.textContent = text(
+      `${localize("全体の中心は ", "总体中心为 ", "整體中心為 ")}${pct(state.overallMean)}${localize("。共有する強さは ", "。共享信息的强度相当于 ", "。共享資訊的強度相當於 ")}${Math.round(state.priorStrength)}${localize(" 件分です。", " 条观测。", " 筆觀測。")}`,
+      `The shared center is ${pct(state.overallMean)}. Prior strength is equivalent to ${Math.round(state.priorStrength)} trials.`);
   }
 }
 

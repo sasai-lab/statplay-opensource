@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通過從樣本中反覆產生的300個區間，確認95%信賴區間的含義。改變信賴水準和樣本數，觀察包含真實平均數的比例以及區間寬度。" name="description"/>
+<meta content="信賴區間，95%信賴區間，覆蓋機率，信賴水準，推論統計，誤解" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>信賴區間的涵蓋率 — 95% 到底指什麼？ — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/ci.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/ci.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/ci.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/ci.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="信賴區間的涵蓋率 — 95% 到底指什麼？" property="og:title"/>
+<meta content="通過從樣本中反覆產生的300個區間，確認95%信賴區間的含義。改變信賴水準和樣本數，觀察包含真實平均數的比例以及區間寬度。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/ci.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 信賴區間" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="信賴區間的涵蓋率 — 95% 到底指什麼？" name="twitter:title"/>
+<meta content="通過從樣本中反覆產生的300個區間，確認95%信賴區間的含義。改變信賴水準和樣本數，觀察包含真實平均數的比例以及區間寬度。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 信賴區間的涵蓋率" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "信賴區間的涵蓋率 — 95% 到底指什麼？",
+      "description": "通過從樣本中反覆產生的300個區間，確認95%信賴區間的含義。改變信賴水準和樣本數，觀察包含真實平均數的比例以及區間寬度。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "信賴區間",
+        "覆蓋機率",
+        "95%的正確解讀"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/ci.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-inference"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "信賴區間"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/ci.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/ci.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a aria-current="page" href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/ci.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/ci.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/ci.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">信賴區間的涵蓋率 — 95% 到底指什麼？</a></h1>
+<p class="topic-lead">95% 描述的是反覆抽樣時的長期涵蓋率。產生 300 個區間，看看有幾個碰到了母體平均數。</p>
+<section class="reveal in" id="ci">
+<div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
+<h2 class="sec-title">信賴區間 <span class="sec-sub">— 95% 到底指什麼？</span></h2>
+<div class="story-bridge">從平均數為 0 的常態母體中獨立抽樣。根據大數法則，抽得越多，樣本平均數越接近 0。可要是手頭只有 30 個數，能把母體平均數估計到多窄的範圍？試著以樣本平均數為中心，構造一個<span class="next">信賴區間</span>看看。</div>
+<p class="sec-desc">
+<b>95% 信賴區間</b>裡的 95%，是個<b>很容易被誤解</b>的數字。<br/>
+    「母體平均數有 95% 的機率落在這個區間裡。」 <b>這句話錯在哪兒？</b>一旦區間算出來，它要麼包含母體平均數，要麼不包含。95% 說的是同樣的抽樣和計算過程重複很多次，長期來看約有 95% 的區間能覆蓋母體平均數。<br/>
+    動手產生 300 個區間。粉色的線就是沒能覆蓋母體平均數的區間。每次重做，它們的比例會 <b>在 5% 上下波動</b>。不妨多試幾次。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試</b>
+<ol>
+<li>豎虛線標出母體平均數。產生幾個區間，看看哪些線段碰到了它。</li>
+<li>點選「逐個查看未涵蓋的區間」。區間端點離母體平均數還差多少？</li>
+<li>產生 300 個區間，查看涵蓋率。再改變信賴水準或樣本數，看看結果有什麼變化。</li>
+</ol>
+</div>
+<!-- @panel:ci_main -->
+<div class="panel lesson-panel ci-panel">
+<div class="controls">
+<div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
+<input aria-label="樣本數 n" id="ciN" max="200" min="5" step="1" type="range" value="30"/>
+</div>
+<div class="ctrl"><label><span>信賴水準</span> = <span class="val" id="ciLvlVal">95%</span></label>
+<input aria-label="信賴水準" id="ciLvl" max="99" min="80" step="1" type="range" value="95"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-describedby="ciResult" aria-label="顯示樣本平均數、區間兩端和母體平均數位置的信賴區間圖" aria-valuemax="1" aria-valuemin="1" aria-valuenow="1" height="240" id="ciCanvas" role="slider" tabindex="0"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="ciOne" type="button"><span>產生一個區間</span></button>
+<button class="btn" id="ciRun"><span>▶ 產生 300 個區間</span></button>
+<button class="btn" id="ciCompare" type="button"><span>同一批樣本，80% → 95%</span></button>
+<button class="btn" disabled="" id="ciMiss" type="button"><span>逐個查看未涵蓋的區間</span></button>
+<button class="btn magenta" id="ciReset"><span>↺ 重設</span></button>
+</div>
+<p class="lesson-result" id="ciResult" role="status"></p>
+<div class="info">
+<div><span>區間總數</span><strong id="ciMade">0</strong></div>
+<div><span>涵蓋率</span><strong id="ciCov">—</strong></div>
+<div><span>理論涵蓋率</span><strong id="ciExp">95%</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="ciCanvas" data-title="信賴區間"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:ci_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>±</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msub><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}</annotation></semantics></math></div>
+<p><b>各部件的作用</b><br/>
+・x̄（樣本平均數）：區間的中心值。即「本次調查結果中最可信的數值」。<br/>
+・z<sub>α/2</sub>：與信賴水準相關的「寬度倍率」。95%時為1.96，99%時為2.576<br/>
+・σ/√n（標準誤）：估計值的波動幅度。σ越大，波動越明顯；n越大，波動則越小。</p>
+<p><b>信賴區間是怎樣構造的？</b><br/>
+· 以樣本平均數為中心，向左右各延伸「臨界值 × 標準誤」的距離。<br/>
+· 其餘條件不變時，樣本數 n 增加到 4 倍，√n 就增大到 2 倍，區間寬度減半。<br/>
+· 提高信賴水準，臨界值 z<sub>α/2</sub> 也會增大。區間更寬，長期涵蓋率也更高。</p>
+<p><b>如果不知道 σ 呢？</b><br/>
+上面的公式假設知道母體標準差 σ。可現實中通常只知道樣本標準差 s。對於來自常態母體的獨立樣本，可用 s 代替 σ，再用 <b>t 分配</b>的臨界值代替 z。樣本數越大，t 分配越接近標準常態分配，兩個臨界值的差距也越小。詳情可在<a class="ln-cyan" href="/zh-hant/topics/dists.html#dists-t">t 分配一節</a>查看。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「母體平均數有 95% 的機率落在這個已算出的區間裡。」</b>
+<p>母體平均數 μ 是固定的。算出的區間要麼包含 μ，要麼不包含。95% 描述的是反覆抽樣並用同一方法構造區間時的長期涵蓋率。</p>
+</div>
+<div class="misc-item">
+<b>❌「區間越窄就越準確。」</b>
+<p>窄區間看起來更精確，卻未必包含真值。降低信賴水準就能讓區間變窄，代價是漏掉真值的機會也變大了。</p>
+</div>
+<div class="misc-item">
+<b>❌「只有平均數才有信賴區間。」</b>
+<p>母體比例、變異數、迴歸係數和兩個平均數之差都可以構造信賴區間。很多常見區間採用「估計值 ± 臨界值 × 標準誤」的形式，也有不對稱的區間。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>留意下面幾個反覆出現的關係。</p>
+<ul>
+<li><b>中心 ± 臨界值 × 標準誤</b>：x̄=50，σ=10，n=25 時，95% 信賴區間為 50 ± 1.96×(10/5) = [46.08, 53.92]。</li>
+<li><b>寬度與樣本數</b>：其他條件不變，寬度與 √n 成反比。要讓寬度減半，樣本數就得增加到 4 倍。</li>
+<li><b>信賴區間與檢定的關係</b>：如果 95% 信賴區間為 [2.1, 4.3]，μ₀=2 不在區間內，那麼相應的雙尾檢定在 α=0.05 時會拒絕該虛無假設。</li>
+<li><b>信賴水準與倍率對應關係</b>：將信賴水準從95%提升至99%，倍數也會從1.96擴大至2.576，這一變化會直接體現在幅度上。</li>
+</ul>
+<p class="pattern-companion pattern-companion--mt">z = 1.96或2.576的依據是<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=norm&amp;mode=twosided">互動式機率分配表</a>可以通過兩側模式來確認</p>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — CI與檢定用不同的影像呈現相同的判斷結果，當μ₀從CI中逸出時，以及以α=0.05進行拒絕時，這兩個時刻會重合。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 當 σ 未知，用 t 臨界值代替 z 臨界值。樣本數越小，t 分配的尾部越厚，相同信賴水準下所需的倍數也越大。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 中央極限定理提供了作為CI依據「平均數趨於正常」的情況，並確保了SE = σ/√n的波動範圍。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 「中心值 ± 倍數 × SE」這三層結構，在比率的CI和檢定中同樣適用。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 從標準常態表中提取「中心 ± 1.96 × SE」的倍率，以此確定信賴區間的寬度。</li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 利用樣本平均數進行估計的理由，可以通過大數法則的實驗來驗證。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 信賴水準為95%時，與「排除機率為5%」的信賴區間處於同一機率空間內，通過單一的α和CI即可解讀該專欄</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> ——產生1.96倍CI比例的z刻度，被作為「統一單位的翻譯工具」的專欄</li>
+<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 可以通過實際資料感受出迴歸預測區間與信賴區間之間的差異，正是CI的雙重結構在實際工作中發揮著作用</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 在專欄中，將「中心 ± 1.96 × SE」中的SE與標準差區分開，可以確認信賴區間的範圍來自SE這一領域。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">第一種和第二種錯誤以及檢定力，並非分開處理，而是可以在同一個2×2矩陣中同時解決。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>從區間到判斷 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/test.html">I4 假設檢定</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/ci.html">信賴區間</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a class="current" href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/lln.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/test.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

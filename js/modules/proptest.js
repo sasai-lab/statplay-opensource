@@ -1,5 +1,8 @@
+import { localize } from './localize.js';
 // StatPlay — module: PROPORTION TEST & ESTIMATION
-import { $, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap } from '../utils.js';
+import { $, isEn, normCDF, normPDF, zCritical, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, makeAxisMap } from '../utils.js';
+
+import { initProportionSimulation } from './proportion-simulation.js';
 
 // ── shared drag helper ──
 function bindDrag(canvasId, pxToSlider){
@@ -37,14 +40,13 @@ export function initProptest(){
   // ── Panel ① 母比率の区間推定 ──
   if(document.getElementById('ptCiCanvas')){
     const canvas=$('ptCiCanvas');
-    const nS=$('ptCiN'), pS=$('ptCiP'), lvl=$('ptCiLvl');
-    const sched=throttledDraw(()=>drawCi());
-    [nS,pS].forEach(s=>s.oninput=()=>{
-      $('ptCiNVal').textContent=nS.value;
-      $('ptCiPVal').textContent=parseFloat(pS.value).toFixed(2);
+    const nS=$('ptCiN'), count=$('ptCiX'), lvl=$('ptCiLvl');
+    const sched=throttledDraw(drawCi);
+    [nS,count].forEach(slider=>slider.oninput=()=>{
+      count.max=nS.value;
       sched();
     });
-    lvl.onchange=()=>drawCi();
+    lvl.onchange=drawCi;
 
     // drag: horizontal → n（標本サイズ）
     bindDrag('ptCiCanvas',(px,py,w)=>{
@@ -58,7 +60,13 @@ export function initProptest(){
       drawGrid(ctx,w,h);
       const tc=themeColors();
       const n=parseInt(nS.value);
-      const p=parseFloat(pS.value);
+      count.max=nS.value;
+      const x=Number(count.value);
+      const p=x/n;
+      const en=isEn(), percent=(100*p).toFixed(1)+'%';
+      $('ptCiNVal').textContent=n;
+      $('ptCiXVal').textContent=x;
+      $('ptCiPVal').textContent=en?x+' of '+n+' ('+percent+')':n+localize('人中', " 人中有 ", " 人中有 ")+x+localize('人（', "人（", "人（")+percent+'）';
       const conf=parseFloat(lvl.value)/100;
       const sigLevel=1-conf;
       const z=zCritical(sigLevel);
@@ -89,7 +97,7 @@ export function initProptest(){
       }
 
       // sampling distribution curve
-      const peak=normPDF(p,p,se);
+      const peak=se>0?normPDF(p,p,se):0;
       if(se>0&&peak>0){
         const pts=[];
         const step=1/plotW;
@@ -150,111 +158,26 @@ export function initProptest(){
 
       // drag hint
       ctx.fillStyle=withAlpha(tc.dim,.5);ctx.font='10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText('← ドラッグ: n →',w-100,h-10);
+      ctx.fillText(en?'← Drag: n →':localize('← ドラッグ: n →', "← 拖动调整 n →", "← 拖曳調整 n →"),w-100,h-10);
 
-      // normal approximation warning
-      const npOk=n*p>=5&&n*(1-p)>=5;
-      if(!npOk){
-        ctx.fillStyle=tc.magenta;ctx.font='bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-        ctx.fillText('⚠ np < 5 or n(1−p) < 5: 正規近似の条件を満たさない',8,topPad);
+      let note='';
+      if(x===0 || x===n){
+        note=en?'All responses are the same. This normal approximation gives zero width even though the population proportion is still uncertain.':localize('全員が同じ回答なので、この正規近似では幅が0になります。母比率が確定したわけではありません。', "所有人的回答都一样，所以用这个正态近似得到的区间宽度为 0。总体比例仍不确定。", "所有人的回答都一樣，所以用這個常態近似得到的區間寬度為 0。母體比例仍不確定。");
+      }else if(Math.min(x,n-x)<5){
+        note=en?'Fewer than five responses in one group. The normal approximation can give an unreliable interval.':localize('賛成・それ以外のどちらかが5人未満のため、正規近似で求めた区間は不正確になることがあります。', "赞成或不赞成的人数少于 5 人，用正态近似算出的区间可能不准确。", "贊成或不贊成的人數少於 5 人，用常態近似算出的區間可能不準確。");
       }
+      $('ptCiApprox').textContent=note;
 
       $('ptCiSE').textContent=se.toFixed(4);
       $('ptCiLo').textContent=lo.toFixed(4);
       $('ptCiHi').textContent=hi.toFixed(4);
       $('ptCiMoe').textContent=moe.toFixed(4);
     }
+    window.addEventListener('resize',drawCi);
     drawCi();
   }
 
-  // ── Panel ①-b 信頼区間シミュレーション ──
-  if(document.getElementById('ptCiSimCanvas')){
-    const simCanvas=$('ptCiSimCanvas');
-    const ciIntervals=[];
-    const pTrueS=$('ptCiSimP'),nSimS=$('ptCiSimN'),lvlSimS=$('ptCiSimLvl');
-    pTrueS.oninput=()=>{$('ptCiSimPVal').textContent=parseFloat(pTrueS.value).toFixed(2);resetSim();};
-    nSimS.oninput=()=>{$('ptCiSimNVal').textContent=nSimS.value;resetSim();};
-    lvlSimS.onchange=()=>resetSim();
-    const SIM_MAX=200;
-    $('ptCiSimRun').onclick=()=>{if(simRunning)return;if(ciIntervals.length>=SIM_MAX)resetSim();runSim();};
-    $('ptCiSimReset').onclick=resetSim;
-    function resetSim(){ciIntervals.length=0;simFired=false;$('ptCiSimMade').textContent='0';$('ptCiSimCov').textContent='—';drawSim();}
-    let simRunning=false;
-    let simFired=false;
-    const simObs=new IntersectionObserver(entries=>{
-      if(entries[0].isIntersecting&&!simFired&&!simRunning&&ciIntervals.length===0){
-        simFired=true;runSim();
-      }
-    },{threshold:0.4});
-    simObs.observe(simCanvas);
-    function runSim(){
-      if(simRunning)return;simRunning=true;
-      const n=parseInt(nSimS.value);
-      const pTrue=parseFloat(pTrueS.value);
-      const conf=parseFloat(lvlSimS.value)/100;
-      const z=zCritical(1-conf);
-      const t0=performance.now();
-      const TARGET_MS=4200;
-      let i=0;
-      function frame(){
-        const elapsed=performance.now()-t0;
-        const frac=Math.min(1,elapsed/TARGET_MS);
-        const eased=frac*frac*(1.6-0.6*frac);
-        const targetI=Math.min(SIM_MAX,Math.ceil(eased*SIM_MAX));
-        while(i<targetI){
-          let x=0;for(let j=0;j<n;j++){if(Math.random()<pTrue)x++;}
-          const ph=x/n;
-          const se=Math.sqrt(ph*(1-ph)/n);
-          ciIntervals.push({ph,lo:ph-z*se,hi:ph+z*se});i++;
-        }
-        drawSim();updateSimCov(pTrue);
-        if(i<SIM_MAX||frac<1)requestAnimationFrame(frame);else simRunning=false;
-      }
-      frame();
-    }
-    function updateSimCov(pTrue){
-      const hits=ciIntervals.filter(iv=>iv.lo<=pTrue&&iv.hi>=pTrue).length;
-      $('ptCiSimMade').textContent=ciIntervals.length;
-      $('ptCiSimCov').textContent=ciIntervals.length?(hits/ciIntervals.length*100).toFixed(1)+'%':'—';
-    }
-    function drawSim(){
-      const {ctx,w,h}=resizeCanvas(simCanvas);
-      if(!ctx)return;
-      drawGrid(ctx,w,h);
-      const tc=themeColors();
-      const pTrue=parseFloat(pTrueS.value);
-      const margin=30;
-      const { xToPx } = makeAxisMap({ w, h, lo: 0, hi: 1, peak: 1, marginLeft: margin, marginRight: margin });
-
-      ctx.strokeStyle=withAlpha(tc.yellow,.8);ctx.setLineDash([4,4]);
-      const pLine=xToPx(pTrue);
-      ctx.beginPath();ctx.moveTo(pLine,0);ctx.lineTo(pLine,h);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle=tc.yellow;ctx.font='11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText('p = '+pTrue.toFixed(2),pLine+4,14);
-
-      const rowH=Math.max(1,(h-30)/Math.max(SIM_MAX,ciIntervals.length));
-      ciIntervals.forEach((iv,idx)=>{
-        const y=10+idx*rowH;
-        const hit=iv.lo<=pTrue&&iv.hi>=pTrue;
-        const color=hit?tc.cyan:tc.magenta;
-        ctx.strokeStyle=color;ctx.shadowBlur=hit?4:8;ctx.shadowColor=color;
-        ctx.lineWidth=Math.max(.7,rowH-.5);
-        ctx.beginPath();ctx.moveTo(xToPx(Math.max(0,iv.lo)),y);ctx.lineTo(xToPx(Math.min(1,iv.hi)),y);ctx.stroke();
-        ctx.shadowBlur=0;
-      });
-
-      if(ciIntervals.length>0){
-        const hits=ciIntervals.filter(iv=>iv.lo<=pTrue&&iv.hi>=pTrue).length;
-        const cov=(hits/ciIntervals.length*100).toFixed(1);
-        ctx.font='bold 12px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-        ctx.fillStyle=tc.cyan;ctx.fillText('── 捕捉（pを含む）',8,h-26);
-        ctx.fillStyle=tc.magenta;ctx.fillText('── 外れ',8,h-12);
-        ctx.fillStyle=tc.text;ctx.font='bold 13px "Courier New"';
-        ctx.fillText('捕捉率: '+cov+'%',w-160,h-12);
-      }
-    }
-    drawSim();
-  }
+  initProportionSimulation();
 
   // ── Panel ② 母比率の検定（1標本z検定） ──
   if(document.getElementById('ptTestCanvas')){
@@ -328,12 +251,12 @@ export function initProptest(){
       ctx.fillStyle=withAlpha(tc.magenta,.85);
       ctx.font='bold 10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
       if(t==='two'){
-        ctx.fillText('棄却域',xToPx(-4.2),axisY-6);
-        ctx.fillText('棄却域',xToPx(2.8),axisY-6);
+        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);
+        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);
       }else if(t==='right'){
-        ctx.fillText('棄却域',xToPx(2.8),axisY-6);
+        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);
       }else{
-        ctx.fillText('棄却域',xToPx(-4.2),axisY-6);
+        ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);
       }
 
       const curve=[];
@@ -392,7 +315,7 @@ export function initProptest(){
 
       // drag hint
       ctx.fillStyle=withAlpha(tc.dim,.5);ctx.font='10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText('← ドラッグ: p̂ →',w-110,h-8);
+      ctx.fillText(localize('← ドラッグ: p̂ →', "← 拖动调整 p̂ →", "← 拖曳調整 p̂ →"),w-110,h-8);
 
       const npOk=n*p0>=5&&n*(1-p0)>=5;
       if(!npOk){
@@ -409,9 +332,10 @@ export function initProptest(){
       $('ptTCrit').textContent=(t==='two'?'±':'')+Math.abs(crit).toFixed(3);
       $('ptTPval').textContent=pval.toFixed(4);
       $('ptTPval').style.color=pval<sigLevel?'var(--magenta)':'var(--green)';
-      $('ptTDecision').textContent=reject?'H₀ 棄却':'H₀ 棄却できず';
+      $('ptTDecision').textContent=reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 棄却できず', "未能拒绝 H₀", "未能拒絕 H₀");
       $('ptTDecision').style.color=reject?'var(--magenta)':'var(--green)';
     }
+    window.addEventListener('resize',drawTest);
     drawTest();
   }
 
@@ -489,9 +413,9 @@ export function initProptest(){
       });
       ctx.fillStyle=withAlpha(tc.magenta,.85);
       ctx.font='bold 10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      if(t==='two'){ctx.fillText('棄却域',xToPx(-4.2),axisY-6);ctx.fillText('棄却域',xToPx(2.8),axisY-6);}
-      else if(t==='right'){ctx.fillText('棄却域',xToPx(2.8),axisY-6);}
-      else{ctx.fillText('棄却域',xToPx(-4.2),axisY-6);}
+      if(t==='two'){ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);}
+      else if(t==='right'){ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(2.8),axisY-6);}
+      else{ctx.fillText(localize('棄却域', "拒绝域", "拒絕域"),xToPx(-4.2),axisY-6);}
 
       const curve=[];
       for(let px=0;px<=w;px+=1){const x=lo+(px-margin)/(w-margin*2)*(hi-lo);curve.push([px,yToPx(normPDF(x))]);}
@@ -555,7 +479,7 @@ export function initProptest(){
       $('ptTwoZstat').textContent=zObs.toFixed(3);
       $('ptTwoPval').textContent=pval.toFixed(4);
       $('ptTwoPval').style.color=pval<sigLevel?'var(--magenta)':'var(--green)';
-      $('ptTwoDecision').textContent=reject?'H₀ 棄却':'H₀ 棄却できず';
+      $('ptTwoDecision').textContent=reject?localize('H₀ 棄却', "拒绝 H₀", "拒絕 H₀"):localize('H₀ 棄却できず', "未能拒绝 H₀", "未能拒絕 H₀");
       $('ptTwoDecision').style.color=reject?'var(--magenta)':'var(--green)';
 
       // ── Proportion comparison bars (below axis, center-aligned) ──
@@ -593,8 +517,9 @@ export function initProptest(){
 
       // drag hint
       ctx.fillStyle=withAlpha(tc.dim,.5);ctx.font='10px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-      ctx.fillText('← ドラッグ: p̂₁ →',w-110,h-4);
+      ctx.fillText(localize('← ドラッグ: p̂₁ →', "← 拖动调整 p̂₁ →", "← 拖曳調整 p̂₁ →"),w-110,h-4);
     }
+    window.addEventListener('resize',drawTwo);
     drawTwo();
   }
 }

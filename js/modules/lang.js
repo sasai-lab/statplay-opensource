@@ -17,7 +17,7 @@ function persistLangChoice(lang){
 const langInitialized = new WeakSet();
 export function initLang(){
   const htmlLang = document.documentElement.lang || 'ja';
-  window.__LANG = htmlLang === 'en' ? 'en' : 'ja';
+  window.__LANG = htmlLang === 'zh-Hant' ? 'zh-hant' : htmlLang === 'zh-Hans' ? 'zh' : htmlLang === 'en' ? 'en' : 'ja';
 
   // Apply option text for current language
   document.querySelectorAll('option[data-ja][data-en]').forEach(op=>{
@@ -46,7 +46,7 @@ export function initLang(){
   btn.addEventListener('click',()=>{
     if(htmlLang==='en'){
       persistLangChoice('ja');
-      window.location.href='../index.html';
+      window.location.href='../ja.html';
     } else {
       persistLangChoice('en');
       window.location.href='en/index.html';

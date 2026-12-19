@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="在画布上放置点，体验基于最小二乘法的回归直线的变化过程。直观理解残差、斜率β₁、截距β₀以及决定系数R²之间的关系。" name="description"/>
+<meta content="一元线性回归分析，最小二乘法，OLS，决定系数，残差，β₁、β₀，线性回归" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>一元线性回归 — 用最小二乘法拟合直线 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/reg.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/reg.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/reg.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/reg.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="一元线性回归 — 用最小二乘法拟合直线" property="og:title"/>
+<meta content="在画布上放置点，体验基于最小二乘法的回归直线的变化过程。直观理解残差、斜率β₁、截距β₀以及决定系数R²之间的关系。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/reg.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 一元线性回归分析" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="一元线性回归 — 用最小二乘法拟合直线" name="twitter:title"/>
+<meta content="在画布上放置点，体验基于最小二乘法的回归直线的变化过程。直观理解残差、斜率β₁、截距β₀以及决定系数R²之间的关系。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 一元线性回归分析" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "一元线性回归 — 用最小二乘法拟合直线",
+      "description": "在画布上放置点，体验基于最小二乘法的回归直线的变化过程。直观理解残差、斜率β₁、截距β₀以及决定系数R²之间的关系。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "一元线性回归",
+        "最小二乘法",
+        "决定系数 R²",
+        "残差"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/reg.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-modeling"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "一元线性回归"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/reg.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/reg.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a aria-current="page" href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/reg.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/reg.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/reg.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">一元线性回归 — 用最小二乘法拟合直线</a></h1>
+<p class="topic-lead">只需增加一点点，直线就能完美地移动。当从几何学的角度理解最小二乘法时，β₁和R²就不再属于密码范畴了。</p>
+<section class="reveal in" id="reg">
+<div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
+<h2 class="sec-title">一元线性回归 <span class="sec-sub">— 使用最小二乘法画直线</span></h2>
+<div class="story-bridge">至此为止 <b>一个变量</b>关于这个问题。现实中的问题就像“身高与体重”以及“广告费用与销售额”那样。<b>关系</b>来听一下。<span class="next">一元线性回归</span>只是在两个变量上画一条直线而已——不过，其斜率β̂背后，其实还有之前所做的事情。 <b>t 检验和置信区间</b> 又派上了用场。</div>
+<p class="sec-desc">
+    只有一个解释变量的线性回归叫作<b>一元线性回归</b>假设当x增加1时，y仅会按β₁的规律变化。
+    <b>最小二乘法</b>这是一种选择能够最小化所有点与该直线在垂直方向上的差值（残差）平方和的直线的方法。画布<b>点击</b>于是会新增一点，回归直线就会“咔咔”地移动。绿色线条代表残差。R²则是衡量“直线能解释多少数据”的指标（0~1）。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>增加1个偏差点，比较虚线与实线的倾斜度。</li>
+<li>从新增点到直线之间的纵向线条即为残差。点击其他位置即可看到差异。</li>
+<li>也可以随机选择20个点来测试。重置后，可以把点添加到任意位置。</li>
+</ol>
+</div>
+<!-- @panel:reg_main -->
+<div class="panel lesson-panel">
+<canvas aria-busy="true" aria-label="一元线性回归的散点图和回归直线。点击添加数据点。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="regExample" type="button"><span>添加一个离群点</span></button>
+<button class="btn" id="regRandom"><span>▶ 独立生成 20 个点</span></button>
+<button class="btn magenta" id="regClear"><span>↺ 重置</span></button>
+</div>
+<p class="lesson-result" id="regResult" role="status"></p>
+<div class="info">
+<div>n<strong id="regN">0</strong></div>
+<div><span>倾斜度 β₁</span><strong id="regB1">—</strong></div>
+<div><span>切片 β₀</span><strong id="regB0">—</strong></div>
+<div>R²<strong id="regR2">—</strong></div>
+<div><span>相关系数 r</span><strong id="regR">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="一元线性回归"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:reg_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}</annotation></semantics></math></div>
+<p><b>ŷ = β₀ + β₁x（预测公式）</b><br/>
+・β₁（倾斜度）：当x增加1单位时，y平均会变化多少？<br/>
+・β₀（切片）：x = 0时y的预测值。与图表及y轴交点的坐标。</p>
+<p><b>分解β₁的计算公式</b><br/>
+・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x与y的同步程度（共变性）。若该值大于两者平均值，则为正数；若仅某一方有较高值，则为负数。<br/>
+・分母 Σ(xᵢ − x̄)²：x本身的离散程度（波动）<br/>
+· 这个比值就是斜率。它表示 x 每增加 1 个单位，预测的 y 会改变多少。<br/>
+・x的离散程度越大，对倾角的估计就越稳定（分母越大，即波动越小）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“相关性高 = 存在因果关系”</b>
+<p>冰的销量与溺水人数之间存在较强的正相关性。但“冰导致人们溺水”并非事实。共同的因素“气温”对两者都有影响（混杂因素）。这种相关性只能说明“两者相互关联”，并不能说其中一方是原因。</p>
+</div>
+<div class="misc-item">
+<b>❌“如果R²值高，那么模型就是正确的”</b>
+<p>当增加解释变量时，R²值一定会上升（不会下降）。即使加入无关变量，R²值也会上升。因此，仅通过R²值来判断模型的优劣是危险的。应使用经过自由度调整的R²值。</p>
+</div>
+<div class="misc-item">
+<b>❌“能画出回归直线 = 数据存在线性关系”</b>
+<p>任何数据都可以通过最小二乘法画出直线。即使数据呈圆形分布，也依然可以画出直线。在上面的模拟实验中，多次尝试“独立生成的20个数据点”后会发现，即便只是随机的离散程度，直线的斜率和R²值也会发生变化。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>在一元线性回归方面，斜率的构建以及R²的读取方法，总是作为一个固定组合出现。</p>
+<ul>
+<li><b>β₁的组装形式</b>：β₁ = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² = 共变离散程度 / x 的离散程度。其中包含了“x的离散程度越大，分母越大，斜率的估计就越稳定”这一规律。</li>
+<li><b>R² 读法的形式</b>：当R² = 0.64时，可以理解为“y的方差中有64%可以通过x来解释”</li>
+<li><b>r与R²的对应关系</b>当R² = 0.64时，r = ±0.8。符号与β₁的方向一致，这种对应关系始终成立。</li>
+<li><b>残差的三条件</b>：等分散性、正态性、独立性。当这三者同时满足时，上述最小二乘图便可作为置信区间或检验的依据。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/math/">MathPlay：从偏导数走向最小二乘法的最低点</a> — 移动切片和倾斜度，找出残差平方和较小的位置，用曲面来确认该位置。</li>
+<li><a href="/zh/topics/corr.html">相关系数</a> — r = β₁(s_x/s_y)，R² = r²，通过这种关系将 r 与 β₁联系起来，从而统一倾斜方向与相关性的符号。</li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 增加解释变量数量会导致β₁出现偏移，为了从统计上消除变量间的相关性，需要对回归模型进行扩展。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 回归系数的检验结果服从 t 分布，由此可以构建 t 值、p 值及置信区间</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 以“β₁ = 0”作为H₀假设，在拒绝域中进行判断的假设检验框架，决定了回归系数的显著性。</li>
+<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — “仅通过年龄就能解释收入水平吗？”通过实际数据来验证这一假设，从而凸显出一元线性回归的局限性以及多元线性回归的必要性。</li>
+<li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能实现的事情》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">年收入预测 — 统计学能猜多准？</span>
+<span class="fr-desc">通过年龄、性别、都道府县这3个变量来反映年收入的差异，即多元线性回归分析的故事版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一节 —</span>消除其他影响 <span class="story-arrow">▸</span> <a href="/zh/topics/mreg.html">M2 多元线性回归分析</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/reg.html">一元线性回归</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a class="current" href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/corr.html" rel="prev">← 向前</a>
+<a href="/zh/topics/mreg.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

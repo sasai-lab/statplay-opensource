@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>为什么要让偏导数等于 0？切开曲面看一看 </title>
+<meta content="教材上常说“求偏导数，令其等于 0”。这一步究竟在做什么？动一动三维曲面，从截线的切线、切平面和梯度，一路看到最小二乘法的正规方程。" name="description"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="https://statplay.sasailab.com/zh/math/partial-derivative.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/math/partial-derivative.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/math/partial-derivative.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/math/partial-derivative.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="为什么要让偏导数等于 0？切开曲面看一看" property="og:title"/>
+<meta content="向下滚动，观察同一曲面的不同视角。从截线的切线到切平面、梯度，再到最小二乘法的谷底。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/math/partial-derivative.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="MathPlay · 为什么要让偏导数等于 0？" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="为什么要让偏导数等于 0？切开曲面看一看" name="twitter:title"/>
+<meta content="从一条切线出发，在同一张三维曲面上看懂偏导数、切平面、梯度和最小二乘法。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/css/math-lab.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://statplay.sasailab.com/zh/math/partial-derivative.html#resource",
+      "url": "https://statplay.sasailab.com/zh/math/partial-derivative.html",
+      "name": "为什么要让偏导数等于 0？切开曲面看一看",
+      "description": "动手旋转曲面，观察偏导数、切平面、全微分和梯度，再看看它们和最小二乘法的正规方程有什么关系。",
+      "inLanguage": "zh-Hans",
+      "learningResourceType": "Interactive explanation",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "偏导数",
+        "偏导函数",
+        "切平面",
+        "全微分",
+        "方向微分",
+        "梯度向量",
+        "最小二乘法",
+        "正规方程"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "datePublished": "2026-09-23",
+      "dateModified": "2026-09-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MathPlay",
+          "item": "https://statplay.sasailab.com/zh/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "所谓对偏导数设为0呢？",
+          "item": "https://statplay.sasailab.com/zh/math/partial-derivative.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<link href="https://statplay.sasailab.com/zh/math/partial-derivative.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/math/partial-derivative.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="column-page math-lab-page mathplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main"> StatPlay</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a aria-current="location" class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/math/partial-derivative.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/math/partial-derivative.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/math/partial-derivative.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<!-- math-local:start --><div aria-label="MathPlay 实验" class="mp-local-nav" role="navigation"><a href="/zh/math/">MathPlay</a><a aria-current="page" href="/zh/math/partial-derivative.html">01 偏导数</a></div><!-- math-local:end -->
+<div aria-label="当前位置" class="col-breadcrumb">
+<a href="/zh/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh/math/">MathPlay</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">偏导数</span>
+</div>
+<main class="pd" id="main">
+<div class="pd-scrolly">
+<div class="pd-stage-wrap">
+<div class="pd-stage">
+<canvas aria-busy="true" aria-describedby="partialSummary" aria-roledescription="交互图" id="partialSurface" role="img" tabindex="0"> MathPlay</canvas>
+<dl aria-hidden="true" class="pd-hud" id="pdHud"></dl>
+<div aria-hidden="true" class="pd-counter" id="pdCounter">00 / 12</div>
+<ol aria-label="步骤列表" class="pd-progress" id="pdProgress"></ol>
+<p aria-hidden="true" class="pd-caption" id="pdCaption"></p>
+<p aria-hidden="true" class="pd-gesture" id="partialInteraction"></p>
+</div>
+</div>
+<div class="pd-steps">
+<section aria-labelledby="pd-title" class="pd-step pd-hero" data-label="首先" data-step="intro">
+<div class="pd-card">
+<div class="pd-eyebrow">// MATHPLAY 01 · 偏导数</div>
+<h1 id="pd-title"><span class="pd-kicker">“求偏导数并令其等于0”的含义</span>在这个点，<em>坡度有几个？</em></h1>
+<p class="pd-lead">该图是一个曲面，通过两个输入值 x 和 y，就能确定高度 f(x, y)。<b class="c-point">点 P</b> 即使被问及倾斜度，也无法用一个数字来回答。因为前进的方向决定了坡度的变化。</p>
+<p>从一条曲线的切线开始，在移动相同图形的过程中，追踪到最小二乘法的谷底。</p>
+<ol aria-label="此页面的流程" class="pd-map">
+<li><a href="#pd-s1"><span>01</span>1段斜坡</a></li>
+<li><a href="#pd-s3"><span>03</span>切开测量</a></li>
+<li><a href="#pd-s6"><span>06</span>切平面</a></li>
+<li><a href="#pd-s7"><span>07</span>梯度</a></li>
+<li><a href="#pd-s8"><span>08</span>谷底</a></li>
+<li><a href="#pd-s9"><span>09</span>最小二乘法</a></li>
+</ol>
+<p class="pd-scroll-hint"><span aria-hidden="true">↓</span> 滚动后，图像会变为下图所示状态。点P可以通过拖动来移动。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s1" class="pd-step" data-label="01 1段斜坡" data-step="single">
+<div class="pd-card">
+<span class="pd-no">01</span>
+<h2 id="pd-s1">如果只有一条路，那斜坡就只有一条。</h2>
+<p>首先，当输入为1个时。只能向右侧或左侧移动。</p>
+<p>从P点向右移动Δx距离后，取两点作为目标点。<b class="c-orange">橙子直线</b>就此结束。该倾斜度Δf/Δx，就是该区间的平均斜率。如果减小Δx，则直线就会在P点处<b class="c-x">接线</b>接近后，这种倾斜就变成了导数 f′(x)。</p>
+<div class="pd-formula">f′(x) = lim<sub>Δx→0</sub> <span class="pd-frac"><span>f(x + Δx) − f(x)</span><span>Δx</span></span></div>
+<div class="pd-control"><label for="pd-h"><span>缩小Δx</span><input data-bind="h" id="pd-h" max="1" min="0.02" step="0.01" type="range" value="1"/><output data-out="h" for="pd-h">1.00</output></label></div>
+<p class="pd-watch"><span>查看这里</span>Δx 越小，图中的左上方的 Δf/Δx 就越接近切线斜率。 <b class="c-x" data-read="fx">+1.00</b> 正在接近。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s2" class="pd-step" data-label="02 方向会变的斜坡" data-step="directions">
+<div class="pd-card">
+<span class="pd-no">02</span>
+<h2 id="pd-s2">在曲面上，方向变了，坡度也会变。</h2>
+<p>刚才的曲线，就是这个曲面。 <b class="c-x">y = <span data-read="py">−1.00</span></b> 这就是切割后的断面。当输入为两个时，图表就会呈现为类似地形的曲面。</p>
+<p>从P点向θ方向前进时，既有上坡路也有下坡路，也有平坦的路段。请让θ（以x轴方向为基准，向左测量的角度）旋转一周。</p>
+<div class="pd-control"><label for="pd-theta1"><span>方向 θ</span><input data-bind="theta" id="pd-theta1" max="359" min="0" step="1" type="range" value="0"/><output data-out="theta" for="pd-theta1">0°</output></label></div>
+<p class="pd-question">有无数种方向，无法一一测量。那么，究竟应该测量哪种方向才够呢？</p>
+</div>
+</section>
+<section aria-labelledby="pd-s3" class="pd-step" data-label="03 切开后测量" data-step="cut-x">
+<div class="pd-card">
+<span class="pd-no">03</span>
+<h2 id="pd-s3">固定 y，就能从曲面上看到一条曲线。</h2>
+<p>要回到01的“一条坡道”状态，只需将y的值固定为1，只移动x。前进的路径就是……<b class="c-x">西恩层面</b>就变成一条被切开的曲线了。</p>
+<div class="pd-control"><label for="pd-y3"><span>固定 y</span><input data-bind="py" id="pd-y3" max="2" min="-2" step="0.01" type="range" value="-1"/><output data-out="py" for="pd-y3">−1.00</output></label></div>
+<p class="pd-watch"><span>查看这里</span>改变y的停止点会改变曲线形态，但无论在哪里停止，都仍是一条曲线。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s4" class="pd-step" data-label="04 ∂f/∂x" data-step="partial-x">
+<div class="pd-card pd-card--x">
+<span class="pd-no">04</span>
+<h2 id="pd-s4">截线的切线斜率就是 ∂f/∂x</h2>
+<p>从正横方向看去，与01号一样，都是一条曲线。P点处切线的倾斜度也是如此。 <b class="c-x">∂f/∂x</b> 写作“关于x的偏导数”，其中∂读作“轮”“部分”等，相关书籍中称为f<sub>x</sub> 也写作。</p>
+<div class="pd-formula">∂f/∂x = lim<sub>Δx→0</sub> <span class="pd-frac"><span>f(x + Δx, <u>y</u>) − f(x, <u>y</u>)</span><span>Δx</span></span></div>
+<p>与01式不同的地方仅在于，两个项中y的值保持不变。在计算中，y被当作一个普通数字来处理。</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">函数</span><span class="pd-calc-v">f(x, y) = x² + xy + y²</span></div>
+<div><span class="pd-calc-k">将y计入总数中</span><span class="pd-calc-v">y = <span data-read="py">−1.00</span> 那么<br/>f = x² + (<span data-read="py">−1.00</span>)x + (<span data-read="py">−1.00</span>)²</span></div>
+<div><span class="pd-calc-k">在x处求导</span><span class="pd-calc-v">2x + (<span data-read="py">−1.00</span>)　<span class="pd-calc-note">※ (<span data-read="py">−1.00</span>对 x 求导后，结果为 (x)。<span data-read="py">−1.00</span>）、固定项为0</span></span></div>
+<div><span class="pd-calc-k">回到 y</span><span class="pd-calc-v"><b class="c-x">∂f/∂x = 2x + y</b></span></div>
+<div><span class="pd-calc-k">P 方面</span><span class="pd-calc-v">2 × (<span data-read="px">1.00</span>) + (<span data-read="py">−1.00</span>) = <b class="c-x" data-read="fx">+1.00</b></span></div>
+</div>
+<div class="pd-control"><label for="pd-x4"><span>P 向 x 方向移动</span><input data-bind="px" id="pd-x4" max="2" min="-2" step="0.01" type="range" value="1"/><output data-out="px" for="pd-x4">1.00</output></label></div>
+<p class="pd-watch"><span>查看这里</span>在表达式2x + y中保留y，是因为该函数包含xy项。改变y的停止点后，切口不仅会上下移动，倾斜方式也会改变。如果f = x² + y²，那么∂f/∂x = 2x，无论将y停在何处，结果都不会改变。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s5" class="pd-step" data-label="05 ∂f/∂y" data-step="partial-y">
+<div class="pd-card pd-card--y">
+<span class="pd-no">05</span>
+<h2 id="pd-s5">固定 x，就能求出 ∂f/∂y</h2>
+<p>这次停止 x 的移动，只让 y 动起来。图显示了90°的转动。<b class="c-y">马泽坦的切割口</b>从侧面看。这条界面线的倾斜度 <b class="c-y">∂f/∂y</b> 。</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">将x计入数字中</span><span class="pd-calc-v">x = <span data-read="px">1.00</span> 那么<br/>f = (<span data-read="px">1.00</span>)² + (<span data-read="px">1.00</span>)y + y²</span></div>
+<div><span class="pd-calc-k">用 y 进行微分</span><span class="pd-calc-v">(<span data-read="px">1.00</span>) + 2y</span></div>
+<div><span class="pd-calc-k">回到 x</span><span class="pd-calc-v"><b class="c-y">∂f/∂y = x + 2y</b></span></div>
+<div><span class="pd-calc-k">P 方面</span><span class="pd-calc-v">(<span data-read="px">1.00</span>) + 2 × (<span data-read="py">−1.00</span>) = <b class="c-y" data-read="fy">−1.00</b></span></div>
+</div>
+<div class="pd-control"><label for="pd-y5"><span>将P沿y方向移动</span><input data-bind="py" id="pd-y5" max="2" min="-2" step="0.01" type="range" value="-1"/><output data-out="py" for="pd-y5">−1.00</output></label></div>
+<p class="pd-watch"><span>查看这里</span>即使是相同的点P，x方向的斜坡也是一样的。 <b class="c-x" data-read="fx">+1.00</b>y方向的斜坡 <b class="c-y" data-read="fy">−1.00</b>偏导数所衡量的是，在停止其他输入，仅改变部分输入时所产生的变化。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s6" class="pd-step" data-label="06 切平面" data-step="tangent-plane">
+<div class="pd-card pd-card--point">
+<span class="pd-no">06</span>
+<h2 id="pd-s6">两条切线决定了一个平面。</h2>
+<p>包含经过P点的两条切线的平面<b class="c-point">切平面</b>是的。在切平面非常接近P的平滑曲面时，曲面与切平面的偏差就会变小。</p>
+<p>当在 x 方向上移动 Δx，在 y 方向上移动 Δy 时，高度的变化 Δf 可以通过两条坡道的加法来近似。图中的楼梯就是如此。<b class="c-x">x 方向</b>和<b class="c-y">y方向</b>是上下两部分的累加结果。</p>
+<div class="pd-formula">Δf ≈ (∂f/∂x) Δx + (∂f/∂y) Δy</div>
+<p class="pd-small">当前的一步：Δx = <span data-read="dx">0.40</span>、Δy = <span data-read="dy">−0.20</span></p>
+<dl class="pd-compare pd-compare--3">
+<div><dt>切平面上的变化</dt><dd class="c-point" data-read="pred">+0.600</dd></div>
+<div><dt>实际变化 Δf</dt><dd data-read="actual">+0.720</dd></div>
+<div><dt>偏差</dt><dd class="c-orange" data-read="err">+0.120</dd></div>
+</dl>
+<div class="pd-actions">
+<button class="pd-btn" data-action="halve" type="button">步长减半</button>
+<button class="pd-btn pd-btn--ghost" data-action="delta-reset" type="button">复原</button>
+</div>
+<p class="pd-watch"><span>查看这里</span>点击“将一步分为一半”后，预测值会变为一半，偏差则缩小到1/4（针对此函数而言）。由于偏差的缩小速度更快，当接近P时，切平面所给出的近似就更加准确。参考书中全微分df = (∂f/∂x)dx + (∂f/∂y)dy，就是表示切平面上变化的公式。因此，应写作=而不是≈。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s7" class="pd-step" data-label="07 梯度" data-step="gradient">
+<div class="pd-card pd-card--green">
+<span class="pd-no">07</span>
+<h2 id="pd-s7">知道两个偏导数，就能求任意方向的坡度</h2>
+<p>这是从上方看到的等高线地图（中心为谷底）。在切平面上，沿着方向θ移动1个单位时，会在x方向上前进cosθ的距离，在y方向上前进sinθ的距离，因此高度会随之变化相应的数值。这就是该坡度的变化规律，相关教材中称之为方向导数。</p>
+<div class="pd-formula">(∂f/∂x) cos θ + (∂f/∂y) sin θ</div>
+<p>在02中，可以观察到无数种斜坡的方向。在这里，将x和y两个方向的偏导数结合起来，就可以计算出其他方向的斜坡。</p>
+<figure class="pd-wave">
+<canvas aria-busy="true" aria-label="表示不同角度θ对应的斜坡的波形。由青色和洋红色这两种波叠加而成。" id="pdWave" role="img"></canvas>
+<figcaption><b>粗大的实线</b>：按类型分类的坡道　<b class="c-x">西恩点线</b>：(∂f/∂x) cos θ　<b class="c-y">马泽坦虚线</b>：(∂f/∂y) sin θ　<b class="c-green">绿色点</b>：最大的斜坡</figcaption>
+</figure>
+<div class="pd-control"><label for="pd-theta2"><span>方向 θ</span><input data-bind="theta" id="pd-theta2" max="359" min="0" step="1" type="range" value="0"/><output data-out="theta" for="pd-theta2">0°</output></label></div>
+<div class="pd-actions"><button class="pd-btn" data-action="steepest" type="button">朝着最急的上升方向</button></div>
+<p>排列了两个偏导数 <b class="c-green">∇f = (∂f/∂x, ∂f/∂y)</b>（∇ 是纳布拉）<b class="c-green">梯度</b>称之为它。最急上升方向就是这个，那个斜坡满足 |∇f| = <b class="c-green" data-read="grad">1.41</b> 。</p>
+<p class="pd-watch"><span>查看这里</span>绿色箭头表示经过P点的等高线。<b class="c-point">点线</b>）与直角线相交。沿着等高线方向，坡度为0；而与等高线相反的方向则是最陡峭的下坡。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s8" class="pd-step" data-label="08 谷底" data-step="zero">
+<div class="pd-card pd-card--green">
+<span class="pd-no">08</span>
+<h2 id="pd-s8">两个偏导数都为零的地方</h2>
+<p>当∂f/∂x和∂f/∂y均为0时，根据07公式可知任何方向的斜坡值都为0，此时切平面为水平面。</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k c-x">x 方向</span><span class="pd-calc-v">∂f/∂x = 2x + y = 0</span></div>
+<div><span class="pd-calc-k c-y">y方向</span><span class="pd-calc-v">∂f/∂y = x + 2y = 0</span></div>
+<div><span class="pd-calc-k c-green">交点</span><span class="pd-calc-v">(x, y) = (0, 0)</span></div>
+</div>
+<p>图中的<b class="c-x">青色</b>和<b class="c-y">马泽坦色</b>那些虚线表示各个偏导数为零的位置。只有两条线相交的那一点，两个偏导数才会同时为零。</p>
+<div class="pd-actions">
+<button class="pd-btn" data-action="descend" type="button">沿下坡前进</button>
+<button class="pd-btn pd-btn--ghost" data-action="restart" type="button">换个起点</button>
+</div>
+<p class="pd-watch"><span>查看这里</span>沿着梯度相反的方向逐步移动，就会逐渐接近交点。这就是梯度下降法的原理。两个均为0的点，根据形状可能成为山顶或鞍点（就像马鞍一样，根据方向可能既向上也向下），而在这个曲面上，则属于谷底。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s9" class="pd-step" data-label="09 最小二乘法" data-step="least-squares">
+<div class="pd-card">
+<span class="pd-no">09</span>
+<h2 id="pd-s9">回到统计学：拟合直线也能画出一个山谷</h2>
+<p>在5个点上画出直线y = a + bx。点与直线的垂直偏差（残差）为e。<sub>i</sub> = y<sub>i</sub> − (a + bx<sub>i</sub>将其平方后相加的结果就是 S。</p>
+<div class="pd-formula">S(a, b) = Σ e<sub>i</sub>² = Σ ( y<sub>i</sub> − a − bx<sub>i</sub> )²</div>
+<p>这里的输入不是 x，而是用来确定直线。 <b class="c-x">a（截距）</b>和 <b class="c-y">b（斜率）</b>如此。将a和b放在横向与底部位置时，S就会形成图中的那种凹陷状。</p>
+<div class="pd-control"><label for="pd-a9"><span>a（截距）</span><input data-bind="a" id="pd-a9" max="2.5" min="-0.5" step="0.01" type="range" value="2"/><output data-out="a" for="pd-a9">2.00</output></label></div>
+<div class="pd-control"><label for="pd-b9"><span>b（斜率）</span><input data-bind="b" id="pd-b9" max="1.7" min="0.2" step="0.01" type="range" value="0.3"/><output data-out="b" for="pd-b9">0.30</output></label></div>
+<p class="pd-watch"><span>查看这里</span>当直线趋近于点时，S的值会变小，山谷顶端的点(a, b)也会向下移动。最小二乘法就是寻找这个山谷底部的方法。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s10" class="pd-step" data-label="10 ∂S/∂a" data-step="ls-a">
+<div class="pd-card pd-card--x">
+<span class="pd-no">10</span>
+<h2 id="pd-s10">固定 b，只改变 a：看残差之和</h2>
+<p>与03~04期相同，停止b的移动，只让a移动。切过山谷。<b class="c-x">西恩的曲线</b>该倾斜度即为 ∂S/∂a。</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">在a处求导</span><span class="pd-calc-v">∂S/∂a = Σ 2( y<sub>i</sub> − a − bx<sub>i</sub> ) × (−1)<br/>= <b class="c-x">−2 Σ e<sub>i</sub></b></span></div>
+<div><span class="pd-calc-k">当前值</span><span class="pd-calc-v">Σ e<sub>i</sub> = <span data-read="sumE">+2.00</span><br/>∂S/∂a = <b class="c-x" data-read="dSa">−4.00</b></span></div>
+</div>
+<p class="pd-small">卡库之中 ( y<sub>i</sub> − a − bx<sub>i</sub> ) 当a增加1时，就会减少1。因此，对平方函数求导后得到的2( … )会加上-1（在参考书中，这种计算被称为“合成函数的导数计算”）。</p>
+<p>∂S/∂a = 0 表示“残差总和为0”。当直线在点的上下两端保持平衡时，此时该直线就是<b class="c-x">平均点<span class="pd-bar">x</span>, <span class="pd-bar">y</span>) = (2, 3)</b> 通过它。</p>
+<div class="pd-control"><label for="pd-a10"><span>a（截距）</span><input data-bind="a" id="pd-a10" max="2.5" min="-0.5" step="0.01" type="range" value="2"/><output data-out="a" for="pd-a10">2.00</output></label></div>
+<div class="pd-actions"><button class="pd-btn" data-action="best-a" type="button">固定当前 b，让 ∂S/∂a = 0</button></div>
+</div>
+</section>
+<section aria-labelledby="pd-s11" class="pd-step" data-label="11 ∂S/∂b" data-step="ls-b">
+<div class="pd-card pd-card--y">
+<span class="pd-no">11</span>
+<h2 id="pd-s11">固定 a，只改变 b：看残差与 x</h2>
+<p>这次停止 a 的变动，只让 b 移动。<b class="c-y">马泽坦的切割口</b>该倾斜度即为 ∂S/∂b。</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">对b求导</span><span class="pd-calc-v">∂S/∂b = Σ 2( y<sub>i</sub> − a − bx<sub>i</sub> ) × (−x<sub>i</sub>)<br/>= <b class="c-y">−2 Σ x<sub>i</sub>e<sub>i</sub></b></span></div>
+<div><span class="pd-calc-k">当前值</span><span class="pd-calc-v">Σ x<sub>i</sub>e<sub>i</sub> = <span data-read="sumXE">+10.40</span><br/>∂S/∂b = <b class="c-y" data-read="dSb">−20.80</b></span></div>
+</div>
+<p>∂S/∂b = 0 意味着将残差乘以 x 后再相加结果为0。结合第10个条件来看，即残差与 x 的共方差为0，也就是说残差中不再存在与 x 的线性关系。</p>
+<div class="pd-control"><label for="pd-b11"><span>b（斜率）</span><input data-bind="b" id="pd-b11" max="1.7" min="0.2" step="0.01" type="range" value="0.3"/><output data-out="b" for="pd-b11">0.30</output></label></div>
+<p class="pd-watch"><span>查看这里</span>如果 b 的值过大，直线会向右偏移，此时 ∂S/∂b 会变为正数。</p>
+</div>
+</section>
+<section aria-labelledby="pd-s12" class="pd-step" data-label="12 回归直线" data-step="ls-solve">
+<div class="pd-card pd-card--green">
+<span class="pd-no">12</span>
+<h2 id="pd-s12">让两个偏导数都等于 0，求出回归直线</h2>
+<p>与08相同，在谷底处两个偏导数均为0。这两个条件组成的方程组，在参考书中被称作“正规方程”。</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k c-x">∂S/∂a = 0</span><span class="pd-calc-v">Σ( y<sub>i</sub> − a − bx<sub>i</sub> ) = 0<br/>→ Σy<sub>i</sub> − n·a − b Σx<sub>i</sub> = 0<br/>→ n·a + b Σx<sub>i</sub> = Σy<sub>i</sub></span></div>
+<div><span class="pd-calc-k c-y">∂S/∂b = 0</span><span class="pd-calc-v">Σx<sub>i</sub>( y<sub>i</sub> − a − bx<sub>i</sub> ) = 0<br/>→ a Σx<sub>i</sub> + b Σx<sub>i</sub>² = Σx<sub>i</sub>y<sub>i</sub></span></div>
+<div><span class="pd-calc-k">这5点</span><span class="pd-calc-v">5a + 10b = 15<br/>10a + 30b = 39.4</span></div>
+<div><span class="pd-calc-k c-green">解</span><span class="pd-calc-v">b = <b data-read="lsB">0.94</b>、a = <b data-read="lsA">1.12</b></span></div>
+</div>
+<p class="pd-small">S(a, b) 是 a 与 b 的二次式，x<sub>i</sub> 除非所有数值相同，否则都是碗状结构。没有山峰或鞍点，两个均为0的点只有一个，那就是谷底。</p>
+<div class="pd-actions">
+<button class="pd-btn" data-action="solve" type="button">解正规方程，直达谷底</button>
+<button class="pd-btn pd-btn--ghost" data-action="reg-reset" type="button">恢复初始直线</button>
+</div>
+<p>解联立方程后可得，b = Σ(x<sub>i</sub> − <span class="pd-bar">x</span>)(y<sub>i</sub> − <span class="pd-bar">y</span>) ⁄ Σ(x<sub>i</sub> − <span class="pd-bar">x</span>)²、a = <span class="pd-bar">y</span> − b <span class="pd-bar">x</span> 即成为回归系数的公式。在这5个数据中，b = 9.4 / 10 = 0.94。</p>
+<p>参考书籍中“用a和b对S进行偏导数并令其等于0”这一行，就是描述了这个谷底条件。</p>
+<p class="pd-watch"><span>查看这里</span><b class="c-x">青色</b>和<b class="c-y">马泽坦色</b>那些虚线（各偏导数为零的线）的交点，就是回归直线上的(a, b)点。</p>
+</div>
+</section>
+</div>
+</div>
+<p aria-live="polite" class="sr-only" id="partialSummary"></p>
+<section aria-labelledby="pd-outro-title" class="pd-outro">
+<div class="pd-eyebrow">// 回到教材</div>
+<h2 id="pd-outro-title">回到教材之前</h2>
+<p>本页中变动的内容与参考书中出现的符号对应关系。</p>
+<div class="pd-table-wrap">
+<table class="pd-table">
+<thead><tr><th scope="col">符号</th><th scope="col">称呼方式</th><th scope="col">在这一页看到的内容</th></tr></thead>
+<tbody>
+<tr><td class="c-x">∂f/∂x</td><td>关于x的偏导数</td><td>停止y时的切线斜率（04）</td></tr>
+<tr><td class="c-y">∂f/∂y</td><td>关于 y 的偏导数</td><td>停止x时的切线斜率（05）</td></tr>
+<tr><td class="c-point">df = f<sub>x</sub>dx + f<sub>y</sub>dy</td><td>全微分</td><td>切平面所导致的高度变化预测（06）</td></tr>
+<tr><td class="c-green">(∂f/∂x) cos θ + (∂f/∂y) sin θ</td><td>方向微分</td><td>角度θ的斜坡（07）</td></tr>
+<tr><td class="c-green">∇f</td><td>梯度</td><td>最急的上升方向，以及该坡度的大小（07）</td></tr>
+<tr><td>∂S/∂a = ∂S/∂b = 0</td><td>正规方程</td><td>最小二乘法中的低谷，即回归直线（12）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="pd-next">
+<a class="pd-next-card" href="/zh/topics/reg.html"><span class="pd-next-k">一元线性回归</span><span>移动直线，找到残差平方和最小的位置。</span><span aria-hidden="true" class="pd-next-go">→</span></a>
+<a class="pd-next-card" href="/zh/topics/mreg.html"><span class="pd-next-k">多元线性回归</span><span>偏回归系数是指，在其他解释变量保持不变的情况下，仅该变量发生变化时预测值的差值。</span><span aria-hidden="true" class="pd-next-go">→</span></a>
+</div>
+<p class="pd-caveat">多元线性回归的偏回归系数，是指固定其他解释变量后，仅该变量增加1时预测值的变化。它相当于预测式ŷ对该变量的偏导数（在09~12中，对a和b进行偏导数时，其微分对象不同）。要将其理解为因果效应，就需要分别探讨混杂因素（同时影响该变量和结果的其他因素）的选择、测量方式以及模型的假设条件。</p>
+<aside class="pd-verify"><strong>数值验证方法：</strong>图中使用的偏导数公式，在若干点上与中心差分法得到的数值导数相符合。回归直线的a和b值，也通过验证直接求解正规方程的结果与回归系数的公式是否一致来加以检验。</aside>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</br></div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br>
+<span class="foot-dim">Anthropic · 2026</span>
+</br></div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</br></div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</br></div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/modules/column-shell.js" type="module"></script>
+<script src="/js/modules/partial-derivative.js" type="module"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 /*!
  * StatPlay — error_types column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
@@ -85,8 +86,8 @@ function drawTwoWorldFrame(ctx, w, h, opts){
 
   // World-declaration labels (cyan for H₀, magenta for H₁), echoing errs.js
   const labelFont = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-  const h0Label = isEn() ? 'H₀: TRUE WORLD' : 'H₀: 真の世界';
-  const h1Label = (isEn() ? 'H₁: TRUE WORLD (δ=' : 'H₁: 真の世界 (δ=') + delta.toFixed(2) + ')';
+  const h0Label = isEn() ? 'H₀: TRUE WORLD' : localize('H₀: 真の世界', "H₀ 成立时", "H₀ 成立時");
+  const h1Label = (isEn() ? 'H₁: TRUE WORLD (δ=' : localize('H₁: 真の世界 (δ=', "H₁ 成立时 (δ=", "H₁ 成立時 (δ=")) + delta.toFixed(2) + ')';
   ctx.save(); ctx.globalAlpha = h0Alpha;
   ctx.fillStyle = tc.cyan; ctx.font = labelFont;
   ctx.fillText(h0Label, xToPx(0) - 8, yToPx(peak) - 6);
@@ -178,19 +179,19 @@ function initInteractive1() {
 
   const NARRATIONS = {
     '00': {
-      ja: '正解（信頼度 1−α）：H₀ が真の世界で、棄却しなかった確率。青の山の中央域。',
+      ja: localize('正解（信頼度 1−α）：H₀ が真の世界で、棄却しなかった確率。青の山の中央域。', "正确判断（置信水平 1−α）：当 H₀ 成立时，未拒绝它的概率。图中为蓝色曲线中间的区域。", "正確判斷（信賴水準 1−α）：當 H₀ 成立時，未拒絕它的機率。圖中為藍色曲線中間的區域。"),
       en: 'Correct (confidence 1−α): in the H₀-true world, the probability you do NOT reject. Central area of the blue mountain.'
     },
     '01': {
-      ja: '第一種の過誤 α：H₀ が真の世界で、誤って棄却してしまう確率。青の山の両尾。',
+      ja: localize('第一種の過誤 α：H₀ が真の世界で、誤って棄却してしまう確率。青の山の両尾。', "第一类错误 α：当 H₀ 成立时，错误地拒绝它的概率。图中为蓝色曲线的两端。", "第一類錯誤 α：當 H₀ 成立時，錯誤地拒絕它的機率。圖中為藍色曲線的兩端。"),
       en: 'Type I error α: in the H₀-true world, the probability you reject by mistake. Both tails of the blue mountain.'
     },
     '10': {
-      ja: '第二種の過誤 β：H₁ が真の世界で、棄却し損ねる確率。紫の山の臨界値の内側。',
+      ja: localize('第二種の過誤 β：H₁ が真の世界で、棄却し損ねる確率。紫の山の臨界値の内側。', "第二类错误 β：当 H₁ 成立时，没能拒绝 H₀ 的概率。图中为紫色曲线在两个临界值之间的区域。", "第二類錯誤 β：當 H₁ 成立時，沒能拒絕 H₀ 的機率。圖中為紫色曲線在兩個臨界值之間的區域。"),
       en: 'Type II error β: in the H₁-true world, the probability you fail to reject. Area between critical values under the purple mountain.'
     },
     '11': {
-      ja: '検出力 1−β：H₁ が真の世界で、ちゃんと棄却できる確率。紫の山の両裾。',
+      ja: localize('検出力 1−β：H₁ が真の世界で、ちゃんと棄却できる確率。紫の山の両裾。', "检验功效 1−β：当 H₁ 成立时，正确拒绝 H₀ 的概率。图中为紫色曲线在两个临界值以外的区域。", "檢定力 1−β：當 H₁ 成立時，正確拒絕 H₀ 的機率。圖中為紫色曲線在兩個臨界值以外的區域。"),
       en: 'Power 1−β: in the H₁-true world, the probability you correctly reject. Both tails of the purple mountain.'
     }
   };

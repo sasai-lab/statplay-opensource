@@ -4,9 +4,9 @@
 //   window.__REDUCED_MOTION : boolean   (live - reflects current OS setting)
 //   window.__OS_PREFERS_LIGHT : boolean (live - reflects prefers-color-scheme)
 //
-// theme.js consumes __OS_PREFERS_LIGHT to pick an initial theme when no URL
-// ?theme= override is present. Animation modules (hero, CLT, LLN, etc.) can
-// consult __REDUCED_MOTION to shortcut long animations.
+// The site theme defaults to light independently of the OS color scheme.
+// Animation modules (hero, CLT, LLN, etc.) can consult __REDUCED_MOTION
+// to shortcut long animations.
 
 export function initPrefs(){
   const mqMotion = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')) || null;
@@ -19,7 +19,7 @@ export function initPrefs(){
   update();
 
   const htmlLang = document.documentElement.lang || 'ja';
-  window.__LANG = htmlLang === 'en' ? 'en' : 'ja';
+  window.__LANG = htmlLang === 'zh-Hant' ? 'zh-hant' : htmlLang === 'zh-Hans' ? 'zh' : htmlLang === 'en' ? 'en' : 'ja';
 
   // Keep flags in sync if the user changes OS preferences mid-session.
   if(mqMotion && mqMotion.addEventListener){
@@ -31,11 +31,7 @@ export function initPrefs(){
   if(mqLight && mqLight.addEventListener){
     mqLight.addEventListener('change', ()=>{
       update();
-      // Only auto-apply if user hasn't chosen a theme explicitly via URL.
-      const urlTheme = new URLSearchParams(location.search).get('theme');
-      if(!urlTheme){
-        window.dispatchEvent(new CustomEvent('prefs:colorscheme', {detail:{osPrefersLight:window.__OS_PREFERS_LIGHT}}));
-      }
+      window.dispatchEvent(new CustomEvent('prefs:colorscheme', {detail:{osPrefersLight:window.__OS_PREFERS_LIGHT}}));
     });
   }
 }

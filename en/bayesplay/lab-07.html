@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Explore a conceptual view of sharing information across groups while retaining their differences." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay Lab 07 — Partial Pooling</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.sasailab.com/en/bayesplay/lab-07.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/bayesplay/lab-07.html">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/bayesplay/lab-07.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/bayesplay/lab-07.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BayesPlay Lab 07 — Partial Pooling">
+<meta property="og:description" content="Explore a conceptual view of sharing information across groups while retaining their differences.">
+<meta property="og:url" content="https://statplay.sasailab.com/en/bayesplay/lab-07.html">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BayesPlay Lab 07 — Partial Pooling">
+<meta name="twitter:description" content="Explore a conceptual view of sharing information across groups while retaining their differences.">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "BayesPlay Lab 07 — Partial Pooling", "description": "Explore a conceptual view of sharing information across groups while retaining their differences.", "url": "https://statplay.sasailab.com/en/bayesplay/lab-07.html", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "BayesPlay", "item": "https://statplay.sasailab.com/en/bayesplay/"}, {"@type": "ListItem", "position": 3, "name": "BayesPlay Lab 07 — Partial Pooling", "item": "https://statplay.sasailab.com/en/bayesplay/lab-07.html"}]}]}</script>
+<!-- experience-meta:end -->
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/bayesplay/lab-07.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-07.html">
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">Skip to content</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="index.html" class="site-experience" aria-current="location">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/bayesplay/lab-07.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/bayesplay/lab-07.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/bayesplay/lab-07.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+<!-- bayes-local:start --><div class="bp-local-nav" role="navigation" aria-label="BayesPlay labs"><a href="index.html">BayesPlay</a><a href="lab-01.html">01 Updating</a><a href="lab-02.html">02 Prediction</a><a href="lab-03.html">03 Evidence strength</a><a href="lab-04.html">04 Means</a><a href="lab-05.html">05 Counts</a><a href="lab-06.html">06 Shrinkage</a><a href="lab-07.html" aria-current="page">07 Partial pooling</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-07" class="lab-page-header reveal in">
+<div class="sec-tag">LAB 07 / HIERARCHICAL BAYES ENTRY</div>
+<h1 class="sec-title" id="page-title-07">Borrow information while preserving group differences</h1>
+<p>How far do group estimates move toward the center when they share information? Change the between-group spread and compare.</p>
+<a class="bp-breadcrumb" href="/en/bayesplay/#lab-index">← Seven labs / LAB 07</a>
+</section>
+<details class="bp-reading">
+<summary>About partial pooling</summary>
+<section aria-labelledby="column-note-07" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-07">Share information while retaining differences</h2>
+<div class="column-note-prose">
+<p>Separate estimates can vary widely for groups with few observations. A single pooled estimate, however, cannot show differences among groups.</p>
+<p>Partial pooling uses both each group's observations and the overall pattern. Estimates move toward the shared center while retaining differences among groups.</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="hierarchical-title" class="mini-lab-section reveal in" id="hierarchical-bayes">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="hierarchical-title">See group differences and shared information</h2></div>
+<div class="mini-lab-card bp-compact-lab">
+<div class="bp-lab-figure"><div class="mini-lab-viz">
+<canvas aria-busy="true" aria-describedby="hbGuideText poolingModelNote groupDataTable" aria-label="Visualization of partial pooling in a hierarchical Bayes setting" class="mini-lab-canvas" id="hierarchicalCanvas" role="img"></canvas>
+<p class="canvas-note" id="poolingModelNote">This is a conceptual view of partial pooling. A slider rule sets the sharing strength; the chart does not calculate a hierarchical model's posterior distribution.</p>
+<details class="bp-table-details"><summary>Read the graph values</summary><table class="bp-data-table" id="groupDataTable"></table></details>
+<div class="legend-row">
+<span><i class="legend-swatch legend-likelihood"></i>Group observations</span>
+<span><i class="legend-swatch legend-posterior"></i>After partial pooling</span>
+<span><i class="legend-swatch legend-prior"></i>Data-based overall center</span>
+</div>
+</div><div class="metrics-grid metrics-grid--compact mini-lab-metrics">
+<div class="metric"><span>Shared center</span><strong id="hbGlobalMean">-</strong></div>
+<div class="metric"><span>Sharing strength</span><strong id="hbPoolingStrength">-</strong></div>
+<div class="metric"><span>Small-sample shift</span><strong id="hbSmallGroupPull">-</strong></div>
+</div></div><aside aria-label="Experiment settings" class="bp-lab-controls"><div aria-label="Lab 07 activity steps" class="mini-guide">
+<span class="mini-guide__label">What to compare</span>
+<p class="mini-guide__prompt">Change the between-group spread and compare the yellow markers.</p>
+<p aria-live="polite" class="mini-guide__readout" id="hbGuideText">The current overall center and sharing strength are being calculated.</p>
+</div><div aria-label="Between-group spread presets" class="preset-row preset-row--thirds control-preset">
+<button class="preset-btn" data-hb-preset="tight" type="button">Similar</button>
+<button class="preset-btn" data-hb-preset="middle" type="button">Default</button>
+<button class="preset-btn" data-hb-preset="wide" type="button">More different</button>
+</div><div class="mini-controls">
+<label class="control">
+<span>Between-group spread <output for="hbSpread" id="hbSpreadValue">0.45</output></span>
+<input id="hbSpread" max="0.95" min="0.05" step="0.01" type="range" value="0.45"/>
+</label>
+<label class="control">
+<span>Sample-size multiplier <output for="hbSampleScale" id="hbSampleScaleValue">1.0</output></span>
+<input id="hbSampleScale" max="3" min="0.5" step="0.1" type="range" value="1"/>
+</label>
+<label class="control">
+<span>Number of groups <output for="hbGroupCount" id="hbGroupCountValue">6</output></span>
+<input id="hbGroupCount" max="8" min="4" step="1" type="range" value="6"/>
+</label>
+</div></aside></div>
+</section>
+<nav aria-label="Lab navigation" class="lab-page-nav"><a href="/en/bayesplay/lab-06.html">← Lab 06</a><a href="/en/bayesplay/">Back to labs</a><a href="/en/bayesplay/">BayesPlay →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

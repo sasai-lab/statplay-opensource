@@ -1,8 +1,10 @@
+import { localize } from '../../../js/modules/localize.js';
 import {
   $, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize, throttledDraw
 } from '../../../js/utils.js';
 import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.js';
 import { sampleNormalCurves } from '../math/normal.js';
+import { text } from '../i18n.js';
 
 const els = {};
 const state = {
@@ -49,9 +51,11 @@ function syncOutputs() {
   els.nnPosteriorSd.textContent = fixed(m.posteriorSd, 2);
   els.nnDataWeight.textContent = `${(m.dataWeight * 100).toFixed(0)}%`;
   if (els.nnGuideText) {
-    const side = m.dataWeight >= 0.5 ? 'マゼンタの観測側' : 'シアンの出発点側';
-    els.nnGuideText.textContent =
-      `観測の重みは ${(m.dataWeight * 100).toFixed(0)}%。黄色の平均は ${fixed(m.posteriorMean, 2)} で、${side}へ寄っている。`;
+    const sideJa = m.dataWeight >= 0.5 ? localize('マゼンタの観測側', "品红色的观测结果", "品紅色的觀測結果") : localize('シアンの出発点側', "青色的先验", "青色的先驗");
+    const sideEn = m.dataWeight >= 0.5 ? 'the magenta observation' : 'the cyan prior';
+    els.nnGuideText.textContent = text(
+      `${localize("観測の重みは ", "观测权重为 ", "觀測權重為 ")}${(m.dataWeight * 100).toFixed(0)}${localize("%。黄色の平均は ", "%。黄色标记的均值为 ", "%。黃色標記的平均數為 ")}${fixed(m.posteriorMean, 2)}${localize(" で、", "，更接近", "，更接近")}${sideJa}${localize("へ寄っている。", "。", "。")}`,
+      `The observations receive ${(m.dataWeight * 100).toFixed(0)}% of the weight. The yellow posterior mean is ${fixed(m.posteriorMean, 2)}, closer to ${sideEn}.`);
   }
 }
 
@@ -89,9 +93,9 @@ function draw(viewState = visualState) {
   ctx.setLineDash([]);
   neonLine(ctx, toPath('posterior'), tc.yellow, 14, mobile ? 2.1 : 2.8);
   [
-    { x: viewState.priorMean, label: '出発点', color: tc.cyan },
-    { x: viewState.observedMean, label: '観測', color: tc.magenta },
-    { x: m.posteriorMean, label: '更新後', color: tc.yellow }
+    { x: viewState.priorMean, label: text(localize('出発点', "起点", "起點"), 'Prior'), color: tc.cyan },
+    { x: viewState.observedMean, label: text(localize('観測', "观测", "觀測"), 'Data'), color: tc.magenta },
+    { x: m.posteriorMean, label: text(localize('更新後', "更新后", "更新後"), 'Posterior'), color: tc.yellow }
   ].forEach((line, index) => {
     const px = toPx(line.x);
     ctx.strokeStyle = withAlpha(line.color, 0.65);
@@ -109,7 +113,7 @@ function draw(viewState = visualState) {
   });
   ctx.fillStyle = tc.dim;
   ctx.font = `${mobile ? 10 : 12}px ${jpFont}`;
-  ctx.fillText('平均', right - 28, bottom - 8);
+  ctx.fillText(text(localize('平均', "均值", "平均數"), 'Mean'), right - 36, bottom - 8);
   ctx.fillText(fixed(lo, 1), left, bottom + 16);
   ctx.textAlign = 'right';
   ctx.fillText(fixed(hi, 1), right, bottom + 16);

@@ -1,8 +1,10 @@
+import { localize } from '../../../js/modules/localize.js';
 import {
   $, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha, debouncedResize, throttledDraw
 } from '../../../js/utils.js';
 import { gammaPdf, gammaPoissonUpdate, gammaQuantile } from '../math/gamma.js';
 import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.js';
+import { text } from '../i18n.js';
 
 const els = {};
 const state = {
@@ -39,7 +41,9 @@ function syncOutputs() {
   els.gpObservedRate.textContent = fixed(state.events / state.exposure, 2);
   const events = document.getElementById('gpEventMarks');
   if (events) {
-    events.textContent = `${state.events}件 / 観測時間 ${fixed(state.exposure, 1)}（●1つが1件。配置は件数表示用）`;
+    events.textContent = text(
+      `${state.events}${localize("件 / 観測時間 ", " 件 / 观测时间 ", " 件 / 觀測時間 ")}${fixed(state.exposure, 1)}${localize("（●1つが1件。配置は件数表示用）", "（每个 ● 表示一次事件，位置仅用于展示数量）", "（每個 ● 表示一次事件，位置僅用於展示數量）")}`,
+      `${state.events} events / observation time ${fixed(state.exposure, 1)} (each dot is one event; placement only displays the count)`);
     const marks = document.createElement('span');
     marks.className = 'bp-observations'; marks.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < state.events; i++) {
@@ -48,8 +52,9 @@ function syncOutputs() {
     events.append(marks);
   }
   if (els.gpGuideText) {
-    els.gpGuideText.textContent =
-      `${state.events}件を ${fixed(state.exposure, 1)} の時間で観測。観測された発生率は ${fixed(state.events / state.exposure, 2)}、更新後の平均は ${fixed(m.posteriorMean, 2)}。`;
+    els.gpGuideText.textContent = text(
+      `${state.events}${localize("件を ", " 件，观测时长为 ", " 件，觀測時長為 ")}${fixed(state.exposure, 1)}${localize(" の時間で観測。観測された発生率は ", "。观测发生率为 ", "。觀測發生率為 ")}${fixed(state.events / state.exposure, 2)}${localize("、更新後の平均は ", "，更新后的均值为 ", "，更新後的平均數為 ")}${fixed(m.posteriorMean, 2)}。`,
+      `${state.events} events over ${fixed(state.exposure, 1)} hours. The observed rate is ${fixed(state.events / state.exposure, 2)} per hour; the posterior mean is ${fixed(m.posteriorMean, 2)} per hour.`);
   }
 }
 
@@ -102,9 +107,9 @@ function draw(viewState = visualState) {
   neonLine(ctx, toPath('posterior'), tc.yellow, 14, mobile ? 2.2 : 2.8);
 
   [
-    { x: m.priorMean, color: tc.cyan, label: '出発点', y: 8 },
-    { x: observedRate, color: tc.magenta, label: '観測', y: 24 },
-    { x: m.posteriorMean, color: tc.yellow, label: '更新後', y: 40 }
+    { x: m.priorMean, color: tc.cyan, label: text(localize('出発点', "起点", "起點"), 'Prior'), y: 8 },
+    { x: observedRate, color: tc.magenta, label: text(localize('観測', "观测", "觀測"), 'Data'), y: 24 },
+    { x: m.posteriorMean, color: tc.yellow, label: text(localize('更新後', "更新后", "更新後"), 'Posterior'), y: 40 }
   ].forEach((line) => {
     const px = toPx(line.x);
     ctx.strokeStyle = withAlpha(line.color, 0.7);
@@ -123,7 +128,7 @@ function draw(viewState = visualState) {
 
   ctx.fillStyle = tc.dim;
   ctx.font = `${mobile ? 10 : 12}px ${jpFont}`;
-  ctx.fillText('発生率', right - 42, bottom - 8);
+  ctx.fillText(text(localize('発生率', "发生率", "發生率"), 'Event rate'), right - 62, bottom - 8);
   ctx.fillText('0', left, bottom + 16);
   ctx.textAlign = 'right';
   ctx.fillText(fixed(hi, 1), right, bottom + 16);

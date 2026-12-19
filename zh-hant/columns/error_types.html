@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="第一類錯誤、第二類錯誤、檢定力。即使知道公式，面對具體問題時，標籤卻會出現偏差。若將情況分為「H₀真/假」和「拒絕/不拒絕」兩個維度下的四種情形，那麼α、β、檢定力和效應量就都能被整合到一張圖表中。" name="description"/>
+<meta content="第一類錯誤、第二類錯誤，型別1錯誤、型別2錯誤，檢定力，顯著水準，α，β，假設檢定" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>第一類錯誤和第二類錯誤差在哪兒？看一張 2×2 表 </title>
+<link href="https://statplay.sasailab.com/zh-hant/columns/error_types.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/columns/error_types.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/columns/error_types.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/columns/error_types.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="第一類錯誤和第二類錯誤有什麼區別？" property="og:title"/>
+<meta content="α・β・檢定力・效應量・樣本數。按情況分類後重新排列成2×2表格，就能更輕鬆地整理混亂的資料。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/columns/error_types.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 錯誤2×2" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="第一類錯誤和第二類錯誤有什麼區別？" name="twitter:title"/>
+<meta content="α・β・檢定力・效應量・樣本數。按情況分類後重新排列成2×2表格，就能更輕鬆地整理混亂的資料。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<style>
+body.column-page section { padding-top: 0; }
+body.column-page .col-breadcrumb {
+  max-width: 800px; margin: 48px auto 4px; padding: 0 24px;
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+}
+body.column-page .col-breadcrumb a { color: var(--cyan); text-decoration: none; }
+body.column-page .col-breadcrumb a:hover { text-decoration: underline; }
+body.column-page .col-breadcrumb .sep { margin: 0 8px; opacity: .5; }
+body.column-page main { padding-top: 4px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* ── Cinematic hero (no Canvas; pure typography + grid) ── */
+.hero-cinema {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; z-index: 2;
+  background:
+    radial-gradient(ellipse at center, rgba(0,243,255,.05) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0,243,255,.04) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(0,243,255,.04) 0 1px, transparent 1px 40px);
+}
+body.theme-light .hero-cinema {
+  background:
+    radial-gradient(ellipse at center, rgba(0,140,180,.06) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0,140,180,.05) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(0,140,180,.05) 0 1px, transparent 1px 40px);
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  max-width: 760px; padding: 0 24px;
+  text-shadow: 0 0 30px var(--bg), 0 0 60px var(--bg);
+}
+body.theme-light .hero-content {
+  text-shadow: 0 0 30px rgba(240,243,250,.9), 0 0 60px rgba(240,243,250,.8);
+}
+.hero-eyebrow {
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+  letter-spacing: 3px; margin-bottom: 18px; opacity: 0;
+}
+.hero-eyebrow.hero-in { opacity: 1; transition: opacity .8s ease; }
+.hero-impact {
+  font-family:'Courier New', monospace;
+  font-size: clamp(48px, 12vw, 96px); font-weight: 900;
+  color: var(--yellow); letter-spacing: -2px;
+  text-shadow: 0 0 40px rgba(255,230,0,.6), 0 0 80px rgba(255,230,0,.3);
+  opacity: 0; transform: scale(2);
+  margin-bottom: 12px;
+}
+.hero-impact.hero-in {
+  opacity: 1; transform: scale(1);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.17,.67,.3,1.3);
+}
+.hero-impact .hi-alpha { color: var(--cyan); margin-right: 18px; }
+.hero-impact .hi-beta  { color: var(--magenta); }
+body.theme-light .hero-impact { text-shadow: 0 0 20px rgba(180,140,0,.3); }
+
+.hero-content h1 {
+  font-family:'Courier New', monospace; font-size: clamp(22px, 4.5vw, 36px);
+  line-height: 1.4; color: var(--text); margin-bottom: 16px;
+  opacity: 0; transform: translateY(20px);
+}
+.hero-content h1.hero-in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.hero-content h1 em {
+  font-style: normal; color: var(--yellow);
+  text-shadow: 0 0 24px rgba(255,230,0,.5);
+}
+body.theme-light .hero-content h1 em { text-shadow: none; }
+.hero-content .hook-sub {
+  color: var(--dim); font-size: 15px; line-height: 1.7; opacity: 0;
+}
+.hero-content .hook-sub.hero-in {
+  opacity: 1; transition: opacity .8s ease .3s;
+}
+.hero-content .hook-sub strong { color: var(--magenta); }
+
+/* ── Hero 2×2 mini-matrix that reveals stepwise ── */
+.hero-mat {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  width: min(420px, 88vw); margin: 0 auto 28px;
+  border: 1px solid rgba(0,243,255,.25);
+  background: rgba(0,243,255,.05);
+  font-family:'Courier New', monospace;
+}
+.hero-mat-cell {
+  background: var(--bg);
+  padding: 18px 12px;
+  min-height: 90px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  opacity: .15; transition: opacity .6s ease, box-shadow .6s ease, color .6s ease;
+}
+.hero-mat-cell.cell-revealed { opacity: 1; }
+.hero-mat-cell .hm-tag { font-size: 10px; color: var(--dim); letter-spacing: 1.5px; }
+.hero-mat-cell .hm-prob { font-size: clamp(20px, 4vw, 28px); font-weight: 700; line-height: 1.1; margin: 4px 0; }
+.hero-mat-cell .hm-note { font-size: 10px; color: var(--dim); }
+.hero-mat-cell.phase-1 .hm-prob { color: var(--yellow); text-shadow: 0 0 14px rgba(255,230,0,.45); }
+.hero-mat-cell.phase-1.cell-revealed { box-shadow: inset 0 0 0 1px rgba(255,230,0,.45); }
+.hero-mat-cell.phase-2 .hm-prob { color: var(--text); }
+.hero-mat-cell.phase-2 .hm-prob .hm-power { color: var(--green); }
+body.theme-light .hero-mat-cell.phase-1 .hm-prob { text-shadow: 0 0 8px rgba(180,140,0,.3); }
+
+.hero-scroll {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: none; border: none; cursor: pointer;
+  font-family:'Courier New', monospace; font-size: 10px; color: var(--dim);
+  letter-spacing: 3px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  opacity: 0; animation: fadeIn 1s ease 2s forwards;
+}
+.hero-scroll .chevron {
+  width: 12px; height: 12px; border-right: 1.5px solid var(--dim);
+  border-bottom: 1.5px solid var(--dim); transform: rotate(45deg);
+  animation: bounce 1.5s ease infinite;
+}
+@keyframes fadeIn { to { opacity: .5; } }
+@keyframes bounce { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(4px); } }
+body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
+
+/* ── Article meta ── */
+.article-meta {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  margin-top: 14px;
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+  opacity: 0;
+}
+.article-meta.hero-in { opacity: 1; transition: opacity .8s ease .6s; }
+.article-meta span::before {
+  content: ''; display: inline-block;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--cyan); margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ── Scroll reveal ── */
+.col-section {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.col-section.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Section divider ── */
+.col-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 56px 0 32px; position: relative; z-index: 2;
+}
+.col-divider::before, .col-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,243,255,.2), transparent);
+}
+.col-divider .divider-num {
+  font-family:'Courier New', monospace; font-size: 11px; color: var(--cyan);
+  letter-spacing: 2px; white-space: nowrap; opacity: .6;
+}
+
+/* ── Formula / inline code ── */
+.col-formula {
+  font-family:'Courier New', monospace; font-size: clamp(15px, 3vw, 19px);
+  text-align: center; padding: 18px 16px; margin: 18px 0;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  color: var(--cyan); line-height: 1.6;
+}
+code, .inline-code {
+  font-family:'Courier New', monospace; font-size: 13px;
+  padding: 2px 6px; border: 1px solid rgba(0,243,255,.15);
+  background: rgba(0,243,255,.04); color: var(--cyan); border-radius: 2px;
+}
+
+/* ── Quote box ── */
+blockquote.col-quote {
+  margin: 20px 0; padding: 14px 20px;
+  border-left: 3px solid var(--magenta);
+  background: rgba(255,43,214,.04);
+  font-family:'Courier New', monospace; color: var(--text);
+  font-size: 15px; line-height: 1.7;
+}
+
+/* ── Small aside note (independent from main flow) ── */
+aside.col-aside {
+  margin: 18px 0; padding: 10px 14px;
+  border: 1px dashed rgba(0,243,255,.25);
+  background: rgba(0,243,255,.02);
+  font-family:'Courier New', monospace;
+  font-size: 12px; line-height: 1.7; color: var(--dim);
+}
+aside.col-aside .col-aside-tag {
+  display: inline-block; margin-right: 8px;
+  font-size: 11px; letter-spacing: 1.5px; color: var(--cyan);
+}
+
+/* ── 2×2 error matrix (Section 03 spine) ── */
+.error-matrix {
+  width: 100%; border-collapse: collapse; margin: 24px 0 8px;
+  font-family:'Courier New', monospace; table-layout: fixed;
+}
+.error-matrix th, .error-matrix td {
+  border: 1px solid rgba(0,243,255,.18);
+  padding: 18px 14px; vertical-align: middle; text-align: center;
+}
+.error-matrix thead th {
+  font-size: 12px; color: var(--dim); letter-spacing: 1px;
+  background: rgba(0,243,255,.04);
+}
+.error-matrix tbody th {
+  font-size: 13px; color: var(--text); text-align: left; width: 30%;
+  background: rgba(0,243,255,.03);
+}
+.error-matrix tbody th .row-sub { color: var(--dim); font-size: 11px; }
+.error-matrix td .cell-tag  { font-size: 11px; color: var(--dim); letter-spacing: 1px; margin-bottom: 6px; }
+.error-matrix td .cell-prob { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.error-matrix td .cell-note { font-size: 11px; color: var(--dim); margin-top: 6px; }
+.cell-correct .cell-prob { color: var(--text); }
+.cell-power   .cell-prob { color: var(--green); }
+.cell-error {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(255,230,0,.06) 0 6px,
+      transparent 6px 12px),
+    rgba(255,230,0,.04);
+  border-color: rgba(255,230,0,.35) !important;
+}
+.cell-error .cell-prob { color: var(--yellow); text-shadow: 0 0 12px rgba(255,230,0,.35); }
+.error-alpha .cell-tag::before, .error-beta .cell-tag::before { content: '⚠ '; color: var(--yellow); }
+.row-h0 { box-shadow: inset 3px 0 0 var(--cyan); }
+.row-h1 { box-shadow: inset 3px 0 0 var(--magenta); }
+body.theme-light .cell-error {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(140,100,0,.10) 0 6px,
+      transparent 6px 12px),
+    rgba(255,230,0,.06);
+  border-color: rgba(140,100,0,.5) !important;
+}
+body.theme-light .cell-error .cell-prob { text-shadow: 0 0 6px rgba(140,100,0,.3); }
+
+@media (max-width: 560px) {
+  .error-matrix, .error-matrix thead, .error-matrix tbody,
+  .error-matrix tr, .error-matrix th, .error-matrix td { display: block; width: 100% !important; }
+  .error-matrix thead { display: none; }
+  .error-matrix tbody th {
+    border: none; padding: 16px 0 4px;
+    font-size: 12px; color: var(--cyan); letter-spacing: 2px;
+    box-shadow: none;
+  }
+  .error-matrix tbody th::before { content: '// '; }
+  .error-matrix td {
+    margin: 0 0 8px; padding: 16px;
+    border: 1px solid rgba(0,243,255,.18);
+  }
+  .error-matrix td .cell-tag { display: inline-block; margin-right: 8px; }
+  .error-matrix td .cell-prob { display: inline-block; font-size: 20px; }
+  .error-matrix td .cell-note { display: block; }
+}
+
+/* ── Interactive ① ── */
+.judge-block { margin: 16px 0; }
+.judge-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: start;
+}
+@media (max-width: 720px) {
+  .judge-grid { grid-template-columns: 1fr; }
+}
+.judge-mat {
+  width: 100%; border-collapse: collapse;
+  font-family:'Courier New', monospace; table-layout: fixed;
+}
+.judge-mat th, .judge-mat td {
+  border: 1px solid rgba(0,243,255,.18);
+  padding: 12px 8px; text-align: center; font-size: 13px;
+}
+.judge-mat thead th { font-size: 10px; color: var(--dim); letter-spacing: 1px; background: rgba(0,243,255,.04); }
+.judge-mat tbody th { font-size: 11px; color: var(--text); text-align: left; width: 32%; background: rgba(0,243,255,.03); }
+.cell-clickable {
+  cursor: pointer; transition: background .2s, box-shadow .2s, transform .1s;
+}
+.cell-clickable:hover { background-color: rgba(0,243,255,.08); }
+.cell-clickable:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.cell-clickable.cell-active {
+  background-color: rgba(255,230,0,.10);
+  box-shadow: inset 0 0 0 2px var(--yellow), 0 0 16px rgba(255,230,0,.25);
+  transform: scale(1.01);
+}
+.cell-clickable.cell-active .cb-prob { text-shadow: 0 0 16px rgba(255,230,0,.6); }
+.cb-tag { font-size: 10px; color: var(--dim); letter-spacing: 1px; }
+.cb-prob { font-size: 18px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
+.judge-cell-error .cb-prob { color: var(--yellow); }
+.judge-cell-power .cb-prob { color: var(--green); }
+#judgeCanvas {
+  width: 100%; height: 280px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+}
+@media (max-width: 720px) {
+  #judgeCanvas { height: 240px; }
+}
+.judge-narration {
+  margin-top: 14px; padding: 14px 16px;
+  border-left: 3px solid var(--cyan);
+  background: rgba(0,243,255,.04);
+  color: var(--text); font-size: 14px; line-height: 1.7;
+  font-family:'Courier New', monospace;
+}
+.judge-narration::before { content: '// '; color: var(--cyan); }
+
+/* ── Interactive ② (slider pair) ── */
+.slider-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+}
+@media (max-width: 600px) { .slider-pair { grid-template-columns: 1fr; } }
+.slider-cell {
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  padding: 12px 16px; transition: opacity .3s, border-color .3s;
+}
+.slider-cell .slider-status {
+  font-size: 10px; letter-spacing: 2px; font-family:'Courier New', monospace;
+  color: var(--cyan); margin-bottom: 6px;
+}
+.slider-cell .slider-label {
+  font-size: 13px; color: var(--text); margin-bottom: 8px;
+  font-family:'Courier New', monospace;
+}
+.slider-cell .slider-label .slider-val { color: var(--yellow); margin-left: 6px; }
+.slider-cell input[type="range"] { width: 100%; }
+.slider-cell.is-fixed { opacity: .55; border-color: rgba(148,163,187,.25); }
+.slider-cell.is-fixed .slider-status::before { content: 'FIXED · '; color: var(--dim); }
+.slider-cell.is-fixed .slider-status { color: var(--dim); }
+.slider-cell.is-active .slider-status::before { content: 'ACTIVE · '; color: var(--magenta); }
+.slider-cell.is-active { border-color: rgba(255,43,214,.30); }
+#deltaAlphaCanvas, #nCanvas {
+  width: 100%; height: 280px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+}
+.iso-buttons {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px;
+}
+.iso-buttons button {
+  padding: 8px 14px; border: 1px solid rgba(0,243,255,.3); background: transparent;
+  color: var(--cyan); cursor: pointer;
+  font-family:'Courier New', monospace; font-size: 12px; transition: .2s;
+}
+.iso-buttons button:hover { background: rgba(0,243,255,.08); }
+
+/* ── Live stats (Interactive ②) ── */
+.live-stats {
+  display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  padding: 14px 16px; margin-top: 16px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  font-family:'Courier New', monospace;
+}
+.live-stats .stat { text-align: center; min-width: 80px; }
+.live-stats .stat-label { font-size: 11px; color: var(--dim); letter-spacing: 1px; }
+.live-stats .stat-val { font-size: 22px; font-weight: 700; color: var(--cyan); display: block; margin-top: 4px; }
+.live-stats .stat-val.is-locked { color: var(--dim); }
+.live-stats .stat-val.is-changing { color: var(--yellow); animation: statPulse .25s ease; }
+@keyframes statPulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* ── Interactive ③ (n cards) ── */
+.n-slider-row {
+  margin-top: 16px;
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+  padding: 12px 16px;
+}
+.n-slider-row label {
+  display: block; font-family:'Courier New', monospace;
+  font-size: 13px; color: var(--text); margin-bottom: 8px;
+}
+.n-slider-row .slider-val { color: var(--yellow); margin-left: 6px; }
+.n-slider-row input[type="range"] { width: 100%; }
+.n-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px;
+}
+@media (max-width: 600px) {
+  .n-cards { grid-template-columns: 1fr; }
+}
+.n-card {
+  border: 1px solid rgba(0,243,255,.15); padding: 12px 14px;
+  font-family:'Courier New', monospace; text-align: center;
+  background: rgba(0,243,255,.03);
+}
+.n-card[data-card="alpha"] { border-color: rgba(148,163,187,.30); }
+.n-card[data-card="beta"]  { border-color: rgba(255,230,0,.30); }
+.n-card[data-card="power"] { border-color: rgba(0,255,156,.30); }
+.n-card-label { font-size: 11px; color: var(--dim); letter-spacing: 1px; }
+.n-card-val { font-size: 22px; font-weight: 700; display: block; margin: 4px 0; }
+.n-card[data-card="alpha"] .n-card-val { color: var(--dim); }
+.n-card[data-card="beta"]  .n-card-val { color: var(--yellow); }
+.n-card[data-card="power"] .n-card-val { color: var(--green); }
+.n-card-arrow { font-size: 12px; color: var(--dim); letter-spacing: 1px; }
+.n-card-arrow.arrow-active { animation: arrowPulse .8s ease infinite; }
+@keyframes arrowPulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+.n-card.is-changing { animation: cardPulse .25s ease; }
+@keyframes cardPulse { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.n-takeaway {
+  margin-top: 16px; padding: 14px 18px;
+  border-left: 3px solid var(--magenta);
+  background: rgba(255,43,214,.04);
+  font-size: 14px; line-height: 1.7; color: var(--text);
+  font-family:'Courier New', monospace;
+}
+.n-takeaway::before { content: '// '; color: var(--magenta); }
+
+/* ── Takeaway box ── */
+.takeaway {
+  position: relative; z-index: 2;
+  border: 1px solid rgba(255,230,0,.2);
+  background: rgba(255,230,0,.03);
+  padding: 24px 28px; margin: 48px 0 32px;
+}
+.takeaway h3 {
+  font-family:'Courier New', monospace; font-size: 14px;
+  color: var(--yellow); margin-bottom: 12px; letter-spacing: 1px;
+}
+.takeaway ul { list-style: none; padding: 0; }
+.takeaway li {
+  color: var(--text); font-size: 14px; line-height: 1.8;
+  padding-left: 16px; position: relative; margin-bottom: 6px;
+}
+.takeaway li::before { content: '▸'; position: absolute; left: 0; color: var(--yellow); }
+body.theme-light .takeaway { border-color: rgba(140,100,0,.2); background: rgba(255,230,0,.05); }
+
+/* ── FAQ ── */
+.faq-item { margin-bottom: 12px; }
+.faq-q {
+  display: block; width: 100%; text-align: left; padding: 12px 16px;
+  background: rgba(0,243,255,.03); border: 1px solid rgba(0,243,255,.1);
+  color: var(--text); font-size: 14px; cursor: pointer;
+  font-family:'Courier New', monospace; transition: .2s;
+}
+.faq-q:hover { background: rgba(0,243,255,.06); }
+.faq-q::before { content: '▸ '; color: var(--cyan); }
+.faq-q.open::before { content: '▾ '; }
+.faq-a {
+  display: none; padding: 12px 16px; font-size: 14px;
+  line-height: 1.8; color: var(--text);
+  border: 1px solid rgba(0,243,255,.06); border-top: none;
+}
+.faq-a p:last-child { margin-bottom: 0; }
+
+/* ── CTA ── */
+.col-cta { text-align: center; padding: 32px 0 48px; padding-bottom: 16px; }
+.cta-headline {
+  font-family:'Courier New', monospace; font-size: 18px;
+  color: var(--text); margin-bottom: 8px;
+}
+.cta-sub { color: var(--dim); font-size: 14px; margin-bottom: 0; }
+.col-cta .cta-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+.col-cta .cta-links a {
+  padding: 10px 20px; border: 1px solid rgba(0,243,255,.3);
+  color: var(--cyan); text-decoration: none;
+  font-family:'Courier New', monospace; font-size: 13px; transition: .2s;
+}
+.col-cta .cta-links a:hover { background: rgba(0,243,255,.08); }
+.share-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  width: 0%; transition: width .1s linear;
+  box-shadow: 0 0 8px var(--cyan);
+}
+body.theme-light .progress-bar { box-shadow: none; }
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。",
+      "description": "第一類錯誤、第二類錯誤、檢定力。當面對問題時，人們常會出現標籤偏差現象，於是嘗試以「H₀真/假」和「拒絕/不拒絕」這兩個維度，將這三者分為四種情況來進行整理。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/columns/error_types.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "α和β相加後會是多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分情況看就清楚了。α 是 H₀ 成立時拒絕 H₀ 的機率，β 是在給定的對立假設下未能拒絕 H₀ 的機率。兩者的條件不同，相加沒有直接的機率解釋。表格中，每一行的「拒絕」和「不拒絕」加起來才是 1。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "樣本數較少會如何影響誤差呢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "從不同情況來看，便於整理。α是預先確定的固定值，不會變化。變化的只有β，當樣本數n較小時，標準誤σ/√n會變大，H₀分配與H₁分配的重疊程度增加，導致β上升。結果就是檢定力1−β降低。這就是「當樣本數較少時，即使真正有效的藥物，也難以出現顯著差異」的實際情況。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼不能說「無意為之=沒有差異」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按情況分類來看，就能更輕鬆地進行整理。所謂「無顯著差異」的結果，既可能真的沒有差異，也可能存在差異，但由於檢定力不足而無法被檢測到（即β值較大=檢定力不足）。同一個「無法被拒絕」的結果，可能由兩種原因導致。因此，若要聲稱「沒有差異」，就必須另行證明檢定力是足夠的。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "專欄",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第一類錯誤和第二類錯誤有什麼區別？"
+        }
+      ]
+    }
+  ]
+}</script>
+<script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.sasailab.com/zh/columns/error_types.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/columns/error_types.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<div class="progress-bar" id="progressBar"></div>
+<nav aria-label="StatPlay 導覽" class="site-nav column-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a aria-current="page" href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/error_types.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/error_types.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><a data-site-lang="zh" href="/zh/columns/error_types.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<!-- ═══ 1. CINEMATIC HERO ═══ -->
+<div class="hero-cinema" id="etHero">
+<div class="hero-content">
+<div class="hero-eyebrow hero-in-target">// 第一類錯誤與第二類錯誤</div>
+<div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-alpha">α</span><span class="hi-beta">β</span></div>
+<div aria-hidden="true" class="hero-mat">
+<div class="hero-mat-cell phase-2"><span class="hm-tag">1−α</span><span class="hm-prob"> StatPlay</span><span class="hm-note">信賴水準</span></div>
+<div class="hero-mat-cell phase-1"><span class="hm-tag">α</span><span class="hm-prob">錯判無辜</span><span class="hm-note">第一種</span></div>
+<div class="hero-mat-cell phase-1"><span class="hm-tag">β</span><span class="hm-prob">真兇逃走了</span><span class="hm-note">第二種</span></div>
+<div class="hero-mat-cell phase-2"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">檢定力</span></span><span class="hm-note">檢定力</span></div>
+</div>
+<h1 class="hero-in-target" id="heroTitle">「冤枉好人」和「放過真兇」<br/><em>是兩種不同的錯誤</em>。</h1>
+<p class="hook-sub hero-in-target" id="heroSub">
+「第一類錯誤」「第二類錯誤」。知道這些名稱，也看過相關公式。<br/>
+然而，<strong>一旦面對問題，每次都會出現標籤錯誤。</strong>。<br/>
+這個專欄記錄了那種波動。 <strong>按情況分類，2×2的表格1張</strong>是一種重新放置的嘗試。
+</p>
+<div class="article-meta hero-in-target" id="heroMeta">
+<span>5分鐘就能讀完</span>
+<span>3個互動式元素</span>
+<span>Sasai Lab</span>
+</div>
+</div>
+<button aria-label="對內容進行滾動瀏覽" class="hero-scroll" id="heroScroll" type="button">
+<span>向下滾動</span>
+<div class="chevron"></div>
+</button>
+<!-- IntersectionObserver sentinel for Phase 2 cell reveal -->
+<div id="heroMatrixSentinel" style="position:absolute;bottom:-1px;width:1px;height:1px"></div>
+</div>
+<div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">用 2×2 表看兩類錯誤</span></div>
+<main>
+<!-- ═══ 01. INTRO ═══ -->
+<div class="col-divider"><span class="divider-num">01</span></div>
+<div class="col-section">
+<h2>// α、β 和檢定力，你分得清嗎？</h2>
+<p>
+第一類錯誤、第二類錯誤、檢定力。雖然知道公式，但面對問題時，α、β以及「拒絕/不拒絕」和「真/假」這些因素就紛紛出現，讓人難以分辨哪個是哪種。<b style="color:var(--yellow)">那樣的時刻，沒有嗎？</b>。
+</p>
+<p>
+StatPlay中也有處理錯誤問題的部分，但如果只是簡單地標註「α在這裡，β在這裡，然後就會發生變化」，那其實並沒有揭示出波動的真正原因。<b style="color:var(--cyan)">看也看不過去，就從眼前溜走了</b>這是容易發生事情的地方。
+</p>
+<p>
+這個專欄記錄了那種波動。 <b style="color:var(--text)">「按情況分類整理」</b> 這是一種從方向上進行重新審視的嘗試。以「H₀為真/假」和「拒絕/不拒絕」兩個維度來看待所發生的情況。 <b style="color:var(--magenta)">將分為4種情況來討論</b>。先這樣分一分，再看 α 和 β，是不是清楚多了？
+</p>
+</div>
+<!-- ═══ 02. ONE AXIS ═══ -->
+<div class="col-divider"><span class="divider-num">02</span></div>
+<div class="col-section">
+<h2>// 從一軸的角度來考慮，肯定會出現偏差</h2>
+<p>
+錯誤問題容易引發波動，原因很簡單。<b style="color:var(--cyan)">將錯誤當作「一個機率」來討論</b>因此。
+</p>
+<p>
+例如，可能會說「第二類錯誤是進入拒絕域的機率」。雖然這沒有錯誤，但這種表述方式缺乏至關重要的資訊。<b style="color:var(--magenta)">「是當H₀為真時的情形，還是當H₁為真時的情形？」</b>它漏出了。
+</p>
+<p>實際上，當面對待這個問題時，會發現正確答案是以如下方式成對出現的。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--text)">第一類錯誤</b>：H₀在真實世界中「被拒絕」的機率</li>
+<li><b style="color:var(--text)">第二類錯誤</b>：H₁ 在真實世界中「無法拒絕」的機率</li>
+</ul>
+<p>
+也就是說，錯誤是 <b style="color:var(--yellow)">「世界（H₀ 真／H₁ 真）」與「判定（拒絕／不拒絕）」的組合</b>由它決定的數量。如果僅從「進入拒絕域/不進入拒絕域」的角度來談論，就相當於忽略了其中一個軸，必然會在某個地方產生波動。
+</p>
+<p>為了從軸的角度來看，將在下一節中重新整理成表格。</p>
+</div>
+<!-- ═══ 03. 2x2 MATRIX ═══ -->
+<div class="col-divider"><span class="divider-num">03</span></div>
+<div class="col-section">
+<h2>// 重新放入 2×2 矩陣中 — 這個專欄的「脊梁」</h2>
+<p>關於錯誤的內容，最終都集中在這張表格上。</p>
+<table aria-label="第一類與第二類錯誤2×2矩陣" class="error-matrix">
+<thead>
+<tr>
+<th></th>
+<th scope="col">拒絕 H₀<u>不拒絕</u></th>
+<th scope="col">拒絕 H₀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="row-h0" scope="row">H₀為真<br/><span class="row-sub">（差異不大）</span></th>
+<td class="cell-correct">
+<div class="cell-tag"> StatPlay</div>
+<div class="cell-prob">1 − α</div>
+<div class="cell-note">信賴水準</div>
+</td>
+<td class="cell-error error-alpha">
+<div class="cell-tag">第一類錯誤</div>
+<div class="cell-prob">α</div>
+<div class="cell-note">≈ 冤枉好人</div>
+</td>
+</tr>
+<tr>
+<th class="row-h1" scope="row">H₀為假<br/><span class="row-sub">（有差距）</span></th>
+<td class="cell-error error-beta">
+<div class="cell-tag">第二類錯誤</div>
+<div class="cell-prob">β</div>
+<div class="cell-note">≒ 真兇逃走了</div>
+</td>
+<td class="cell-correct cell-power">
+<div class="cell-tag"> StatPlay</div>
+<div class="cell-prob">1 − β</div>
+<div class="cell-note">檢定力</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>縱軸代表「實際上身處哪個世界」，橫軸代表「做出的判斷」。4個格子中，2個是正確的，2個則是錯誤的。</p>
+<p>
+請在這裡稍作停頓，仔細看看錶格。重點在於……<b style="color:var(--cyan)">這4個格子的機率，並非是加上了另一個世界的數值。</b>即如此。從橫看的話，第一行表示「在真實世界中，拒絕不發生 + 拒絕發生＝1」；另一行則表示「在虛假世界中，拒絕不發生 + 拒絕發生＝1」。也就是說<b style="color:var(--text)">每一步相加等於1</b>在表格中，α和β位於不同的行。
+</p>
+<p>這種「行不同」的事實，就是下一個螺旋結構的本質。</p>
+</div>
+<!-- ═══ 04. INTERACTIVE 1 ═══ -->
+<div class="col-divider"><span class="divider-num">04 · 動手試試</span></div>
+<div class="col-section">
+<h2>// 嘗試觸控一下——4個格子分別位於分配的哪個位置？</h2>
+<p>
+至此，「錯誤是2×2」這一框架已經形成。但僅看錶格的話，無法知道這4個位置對應著分配中的哪個區域。在下面的迷你視覺化中，點選表格上的4個位置後，對應的分配區域會被高亮顯示。<b style="color:var(--cyan)">首先進行預測。</b>請點選一下吧。「這裡可能是α」「這裡可能是β」這種猜測的感覺，之後會派上用場。
+</p>
+<div class="judge-block">
+<div class="judge-grid">
+<div aria-label="從2×2矩陣中選擇一個格子" id="judgeMatrix" role="radiogroup">
+<table class="judge-mat">
+<thead>
+<tr><th></th><th>不會拒絕</th><th>拒絕</th></tr>
+</thead>
+<tbody>
+<tr>
+<th class="row-h0" scope="row">H₀ 真實</th>
+<td aria-pressed="true" class="cell-clickable judge-cell-correct" data-cell="00" role="button" tabindex="0">
+<div class="cb-tag">1−α</div><div class="cb-prob"> StatPlay</div>
+</td>
+<td aria-pressed="false" class="cell-clickable judge-cell-error" data-cell="01" role="button" tabindex="0">
+<div class="cb-tag">α</div><div class="cb-prob">錯判無辜</div>
+</td>
+</tr>
+<tr>
+<th class="row-h1" scope="row">H₀ 假</th>
+<td aria-pressed="false" class="cell-clickable judge-cell-error" data-cell="10" role="button" tabindex="0">
+<div class="cb-tag">β</div><div class="cb-prob">真兇逃走了</div>
+</td>
+<td aria-pressed="false" class="cell-clickable judge-cell-power" data-cell="11" role="button" tabindex="0">
+<div class="cb-tag">1−β</div><div class="cb-prob">檢定力</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<canvas aria-busy="true" aria-label="在分配上視覺化所選的錯誤區域" id="judgeCanvas"></canvas>
+</div>
+<p aria-live="polite" class="judge-narration" id="judgeNarration"></p>
+</div>
+<p>觸控之後，大概可以看到以下兩件事。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--text)">α 對應藍色曲線（H₀ 成立時）兩端的尾部</b>H₁ 的峰值與無關。</li>
+<li><b style="color:var(--text)">β位於紫色之山（H₁ 真實世界）中，青色之山的臨界值內部區域。</b>是在與H₀曲線不同的曲線上進行的測量。</li>
+</ul>
+<p>這個「<b style="color:var(--magenta)">α和β位於不同的山峰上。</b>「」這種視角，正是下一節的主題。</p>
+</div>
+<!-- ═══ 05. DIFFERENT WORLDS ═══ -->
+<div class="col-divider"><span class="divider-num">05</span></div>
+<div class="col-section">
+<h2>// α和β代表「另一個世界」的機率</h2>
+<p>這是這個專欄最值得關注的部分。也是最能發揮不同情況作用的環節。</p>
+<p>α和β是，<b style="color:var(--yellow)">原本是在其他前提條件下定義的機率</b>。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--cyan)">α</b> 即「H₀為真實世界」時，產生拒絕的機率。</li>
+<li><b style="color:var(--magenta)">β</b> 即「H₁是真實世界」中無法被拒絕的機率。</li>
+</ul>
+<p>也就是說，兩者是<b style="color:var(--text)">不在相同的機率空間裡</b>在文章中就能輕鬆表述出來，但這其實具有相當重要的意義，例如以下這類問題就可以被清晰地梳理出來。</p>
+<blockquote class="col-quote">「α + β 代表什麼？」</blockquote>
+<p>
+答案：<b style="color:var(--yellow)">什麼也不表示</b>本來，2×2的表格是<b style="color:var(--text)">這不是縱向相加的表格。</b>通過每一步相加等於1的構造方式，在真實世界中H₀為0。 <code>(1−α) + α = 1</code>、H₁ 在真實的世界中 <code>β + (1−β) = 1</code>。把不同行的機率加起來，沒有直接的機率解釋。表中每一行的條件相同，「拒絕」和「不拒絕」的機率相加才等於 1。
+</p>
+<p>還有一點，經常被提及的是<b style="color:var(--cyan)">非對稱性</b>從這裡就可以自然地進行整理。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--text)">α</b> 為<b style="color:var(--cyan)">只要確定H₀值，就能畫出。</b>（分配形態已確定）。因此，在實驗開始之前就可以確定「α為0.05」。</li>
+<li><b style="color:var(--text)">β</b> 為<b style="color:var(--magenta)">如果不確定H₁在何處，就無法進行繪製。</b>如果不假設H₁ 的峰與H₀ 的間距有多大（即後續出現的效應量δ），就無法提取出該區域的面積。</li>
+</ul>
+<p>α的確定順序決定了β的運作方式。這種非對稱性可以視為「只有一方世界被具體化」這一分類直接結果。</p>
+</div>
+<!-- ═══ 06. INTERACTIVE 2 ═══ -->
+<div class="col-divider"><span class="divider-num">06 · 動手試試</span></div>
+<div class="col-section">
+<h2>// 嘗試觸控一下——只有加入δ後，才能畫出β。</h2>
+<p>
+「如果無法確定H₁的位置，就無法畫出β」這是最易觸及的部分。在下面的圖中，α和效應量δ可以獨立變化。當改變其中一個時，另一個則保持不動。<b style="color:var(--cyan)">FIXED 表示是「正在固定中」的訊號</b>是的（它並沒有被鎖定，因此隨時可以移動另一側）。<b style="color:var(--magenta)">首先只移動α部分。</b> 請看看β會如何變化。接下來是 <b style="color:var(--magenta)">α固定不變，只有δ可以移動。</b> 請觀察β的變化情況。通過兩者的行為差異，就能明白在「H₀世界量」和「H₁世界量」之間有什麼不同。
+</p>
+<canvas aria-busy="true" aria-label="α・δ獨立滑桿聯動分配" id="deltaAlphaCanvas"></canvas>
+<div class="slider-pair">
+<div class="slider-cell" data-param="alpha">
+<div class="slider-status">α（顯著水準）</div>
+<label class="slider-label">α = <span class="slider-val" id="etAlphaVal">0.050</span></label>
+<input aria-label="α（顯著水準）" id="etAlphaSlider" max="0.10" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="slider-cell is-active" data-param="delta">
+<div class="slider-status">δ（效度）</div>
+<label class="slider-label">δ = <span class="slider-val" id="etDeltaVal">2.00</span></label>
+<input aria-label="δ（效度）" id="etDeltaSlider" max="4" min="0" step="0.05" type="range" value="2.0"/>
+</div>
+</div>
+<div class="live-stats">
+<div class="stat"><span class="stat-label">α</span><span class="stat-val" data-stat="alpha">0.050</span></div>
+<div class="stat"><span class="stat-label">β</span><span class="stat-val" data-stat="beta">—</span></div>
+<div class="stat"><span class="stat-label">檢定力 1−β</span><span class="stat-val" data-stat="檢定力">—</span></div>
+<div class="stat"><span class="stat-label">臨界值</span><span class="stat-val" data-stat="crit">—</span></div>
+</div>
+<div class="iso-buttons">
+<button id="etIsoAlpha" type="button">先只改變 α</button>
+<button id="etIsoDelta" type="button">再只改變 δ</button>
+</div>
+<p style="margin-top:24px">把圖裡看到的變化用一句話說出來。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--cyan)">只讓α移動</b>這樣一來，藍色山丘的填塗面積就會發生變化。<b style="color:var(--text)">主角是α</b>可以認為β基本不會發生變化。</li>
+<li><b style="color:var(--magenta)">只讓δ移動</b>此時，紫色山丘在左右滑動，β（紫色山丘的臨界值區間面積）則發生顯著變化。α則完全不動。</li>
+</ul>
+<p>也就是說，<b style="color:var(--yellow)">α是H₀世界的工具，β是H₁世界的工具。</b>只是將它們排列在同一個螢幕上，但所處的世界卻截然不同。各種不同的主張也直接顯示在螢幕上。</p>
+<aside aria-label="補充" class="col-aside">
+<span class="col-aside-tag">// 提示</span>嚴格來說，調整α值會導致臨界值發生變化，從而也會對β產生二次影響。不過在此，先專注於「主要變化」方面。包含檢定力在內的整體情況將在第07節中討論。
+</aside>
+</div>
+<!-- ═══ 07. POWER ═══ -->
+<div class="col-divider"><span class="divider-num">07</span></div>
+<div class="col-section">
+<h2>// 檢定力就是 1−β</h2>
+<p>「除了α和β之外，還有第三個特徵——檢定力。」起初可能會這樣認為。但經過分類分析後就會發現，檢定力並非新特徵。</p>
+<div class="col-formula">1 − β = 檢定力</div>
+<p>這是<b style="color:var(--green)">在相同的H₁世界裡，能夠被拒絕的機率</b>即β的背面。那是表格右下角的那個格子。區別僅在於是用「被遺漏的比例」來描述這一事實，還是用「能夠被準確檢測到的比例」來描述。</p>
+<p>那麼，為什麼專門有「檢定力」這個詞呢？<b style="color:var(--cyan)">易於作為樣本尺寸設計的輸入使用</b>因此。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li>「希望將β值控制在0.2以下」不如「希望確保檢定力達到0.8以上」作為目標更為積極，也更容易直接投入到計算所需n值的公式中。</li>
+<li>在StatPlay中調整α和n的數值，就能直接看到檢定力1−β是如何相互關聯的（後續的互動式介面會展示這一點）。</li>
+</ul>
+<p>因此，不需要將「α、β和檢定力」這三者並列來記憶。<b style="color:var(--yellow)">實體仍然是2×2的4個格子。</b>將「檢定力」重新定義為「β的另一種表述」，這樣就更清晰了。</p>
+</div>
+<!-- ═══ 08. INTERACTIVE 3 ═══ -->
+<div class="col-divider"><span class="divider-num">08 · 動手試試</span></div>
+<div class="col-section">
+<h2>// 嘗試觸控一下——將 n 增加後，會發生什麼變化？</h2>
+<p>
+最後還有一點，想要提及的數量。樣本數 <code>n</code> 是的。經常聽到「α和β是相互制約的，降低其中一個，另一個就會上升」這樣的說法，但其中也有其背後的機制。<b style="color:var(--magenta)">增加n值後，這種權衡關係本身就會變得寬鬆。</b>在下面的圖中，請只移動n這個位置。<b style="color:var(--cyan)">α為固定值（0.05）</b>。
+</p>
+<canvas aria-busy="true" aria-label="根據樣本數n的分配情況" id="nCanvas"></canvas>
+<div class="n-slider-row">
+<label>樣本數 n = <span class="slider-val" id="etNVal">30</span></label>
+<input aria-label="樣本數 n" id="etNSlider" max="500" min="10" step="10" type="range" value="30"/>
+</div>
+<div class="n-cards">
+<div class="n-card" data-card="alpha">
+<div class="n-card-label">α（固定）</div>
+<span class="n-card-val">0.050</span>
+<div class="n-card-arrow">━━━━</div>
+</div>
+<div class="n-card" data-card="beta">
+<div class="n-card-label">β</div>
+<span class="n-card-val">—</span>
+<div class="n-card-arrow">↓↓↓</div>
+</div>
+<div class="n-card" data-card="檢定力">
+<div class="n-card-label">檢定力 1−β</div>
+<span class="n-card-val">—</span>
+<div class="n-card-arrow">↑↑↑</div>
+</div>
+</div>
+<p class="n-takeaway">
+當n=30時，即使效果大小相同，被判定為「無效果」的風險（β）也很大。如果n=300，這一風險就會大幅降低。這就是原因。<b style="color:var(--magenta)">「把n的取值調大一些吧」</b>當被問到時，究竟發生了什麼。<b style="color:var(--text)">唯一能減少β值而不犧牲α的方法，就是避免它（而不是犧牲α）。</b>。
+</p>
+<p style="margin-top:24px">將移動到的狀態用語言表達出來吧。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--cyan)">α不會移動</b>青色的面積佔5%。</li>
+<li><b style="color:var(--yellow)">只有β在下降</b>因為山體變瘦了，重疊度也減少了。</li>
+<li>結果如下<b style="color:var(--green)">檢定力 1−β 提高</b>。</li>
+</ul>
+<p>「α和β是蹺蹺板」這一解釋有半分是真實的，蹺蹺板的支點就是…… <code>n</code> 所謂「可以操作」，從分類的角度來看，就是整體情況。</p>
+</div>
+<!-- ═══ 09. SEND-OFF ═══ -->
+<div class="col-divider"><span class="divider-num">09</span></div>
+<div class="col-section">
+<h2>// 如果還想更深入地探討一下的話</h2>
+<p>至此，錯誤率的2×2、α與β的差異、與檢定力的關係，以及n的作用方式都已經明確。</p>
+<p>在實際的檢定流程中，α、β、檢定力、效應量以及樣本數等參數也至關重要。 <b style="color:var(--yellow)">同時</b> 如果想要嘗試瞭解其執行方式，在檢定主題的「兩個錯誤」部分，有完整的 Canvas 版本可供參考。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><a href="/zh-hant/topics/test.html#test_err" style="color:var(--cyan)">檢定主題 / 2個錯誤章節 →</a></li>
+<li>帶預設定值效應連結：</li>
+<li style="margin-left:1em"><a href="/zh-hant/topics/test.html?eD=0.5&amp;eA=0.05#test_err" style="color:var(--cyan)">以較弱的效果量（δ=0.5）展開 →</a></li>
+<li style="margin-left:1em"><a href="/zh-hant/topics/test.html?eD=2.0&amp;eA=0.05#test_err" style="color:var(--cyan)">以中等效果量（δ=2.0）展開 →</a></li>
+</ul>
+<p>這個專欄扮演的是「整理的場所」的角色，而另一方的視覺化功能則承擔「互動玩耍的場所」的功能。請按照先整理、再玩耍的順序來操作。</p>
+</div>
+<!-- ═══ KEY TAKEAWAY ═══ -->
+<div class="takeaway">
+<h3>// 要點</h3>
+<ul>
+<li><b style="color:var(--cyan)">錯誤在 2×2的矩陣中更容易梳理清楚</b> — H₀真/假 × 拒絕/不拒絕的分類。如果以1軸作為軸，必然會出現波動。</li>
+<li><b style="color:var(--magenta)">α和β可以視為不同世界中的機率，並進行整理。</b> — α代表H₀世界，β代表H₁世界。將兩者相加則無法成為具有意義的量。</li>
+<li><b style="color:var(--green)">檢定力 = 1 − β，即 β的反方向值</b> — 同一事實的正反兩面。可以直接用於樣本數設計中的積極表述方式，並非新的概念。</li>
+<li><b style="color:var(--yellow)">n 不犧牲 α，只降低 β</b> — 可以整理為：能夠移動交易交換的支點本身所允許的幅度。</li>
+</ul>
+</div>
+<!-- ═══ FAQ ═══ -->
+<div class="col-divider"><span class="divider-num">常見問題</span></div>
+<div class="col-section">
+<h2>// 常見問題</h2>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">α和β相加後會是多少？</button>
+<div class="faq-a">
+<p>按不同情況分類來看，就是容易整理的問題。α則是 <b style="color:var(--cyan)">H₀在真實世界中的拒絕率</b>、β 是 <b style="color:var(--magenta)">H₁在真實世界中的拒絕率</b>，兩者的前提不同，相加沒有直接的機率解釋。表中每一行的「拒絕」和「不拒絕」兩項相加才等於 1。</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">樣本數較少會如何影響誤差呢？</button>
+<div class="faq-a">
+<p>按不同情況分類的話，就更容易整理。α是<b style="color:var(--cyan)">不動</b>（以事先確定的數值固定）。會動的。<b style="color:var(--yellow)">β</b>因此，當樣本數較小時，標準誤 σ/√n 會變大，H₀ 分配與 H₁ 分配的重疊程度增加，導致 β 值上升。結果就是檢定力 1−β 降低。這就是「樣本數較少時，即使真正有效的藥物也難以出現顯著差異」的情況。</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">為什麼不能說「無意為之=沒有差異」？</button>
+<div class="faq-a">
+<p>按情況分類後就能更方便地整理。「無意義」的結果。<b style="color:var(--text)">如果實際上沒有差異的話</b>以及，<b style="color:var(--magenta)">雖然存在差異，但當 n 不足導致無法被檢測時（β值較大=檢定力不足）</b>在兩者身上都會出現這種情況。相同的「無法被拒絕」這一結果，包含了兩種不同的原因。因此，要聲稱「沒有差異」是不成立的。<b style="color:var(--text)">需要單獨說明檢定力是否足夠。</b>（事先的功率分析、信賴區間的寬度確認等）。</p>
+</div>
+</div>
+</div>
+<!-- ═══ CTA ═══ -->
+<div class="col-cta">
+<p class="cta-headline">理解了 2×2 表，再回到圖上試一試。</p>
+<p class="cta-sub">
+如果能夠將α和β整理為不同的變數，那麼下一步就是探討它們在實際檢定（z檢定、t檢定）中如何同時發揮作用。<br/>
+與信賴區間的對應關係，從錯誤表中來看也呈現出不同的景象。
+</p>
+</div>
+<aside id="col-relations">
+<div class="col-topic-cta">
+<h3>// 動手試試</h3>
+<a class="col-card-topic-cta" href="/zh-hant/topics/test.html#test_err">
+<span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
+<span class="col-card-topic-cta__body">
+<span class="col-card-topic-cta__title">確保α和β在2×2矩陣中不會被混淆。</span>
+<span class="col-card-topic-cta__desc">同時調整效應量δ・α・n後，整理後的2×2表格會作為α和β的面積在螢幕上持續顯示。</span>
+</span>
+<span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
+</a>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<ul>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 在假設檢定的5個步驟以及拒絕域變動的情況下，會產生第一類和第二類的錯誤。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 信賴水準為95%與「排除機率5%」處於同一機率空間中，α與CI被並排顯示在同一頁上</li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a> — 在貝氏模型的分母上，會觀察到偽陽性（接近第一種量）實際上會降低PPV的情況。</li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> ——選取了在多重比較中α值不斷擴大的情況，以此構建出錯誤的一種擴充套件形式。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 無論是比率檢定，α、β、檢定力的框架都保持不變，錯誤2×2的情況也適用於比率領域。</li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a> — 在計算檢定力 1 - β 時，需要將 t / F / χ² 分配作為 H₁ 的分配來使用。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/birthday.html">
+<span aria-hidden="true" class="fr-icon">🎂</span>
+<span class="fr-body">
+<span class="fr-title">生日悖論 — 23人中超過50%</span>
+<span class="fr-desc">違背機率直覺的經典專欄開始運作，與第一類、第二類混亂現象屬於同一脈絡。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh-hant/columns/se_vs_sd.html">
+<span aria-hidden="true" class="fr-icon">🎯</span>
+<span class="fr-body">
+<span class="fr-title">標準差與標準誤的區別——通過一張圖區分SD和SE</span>
+<span class="fr-desc">檢定統計量（x̄−μ₀)/SE 的分母中包含了 SE 因素，而誤差的 2×2 結構以及 SD/SE 的二階結構都採用了「通過增加軸來提升效果」相同的整理策略。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+</aside>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/modules/error_types.js" type="module"></script>
+</body>
+</html>

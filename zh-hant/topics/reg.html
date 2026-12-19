@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="在畫布上放置點，體驗基於最小平方法的迴歸線的變化過程。直觀理解殘差、斜率β₁、截距β₀以及決定係數R²之間的關係。" name="description"/>
+<meta content="簡單線性迴歸分析，最小平方法，OLS，決定係數，殘差，β₁、β₀，線性迴歸" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>簡單線性迴歸 — 用最小平方法擬合直線 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/reg.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/reg.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/reg.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/reg.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="簡單線性迴歸 — 用最小平方法擬合直線" property="og:title"/>
+<meta content="在畫布上放置點，體驗基於最小平方法的迴歸線的變化過程。直觀理解殘差、斜率β₁、截距β₀以及決定係數R²之間的關係。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/reg.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 簡單線性迴歸分析" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="簡單線性迴歸 — 用最小平方法擬合直線" name="twitter:title"/>
+<meta content="在畫布上放置點，體驗基於最小平方法的迴歸線的變化過程。直觀理解殘差、斜率β₁、截距β₀以及決定係數R²之間的關係。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 簡單線性迴歸分析" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "簡單線性迴歸 — 用最小平方法擬合直線",
+      "description": "在畫布上放置點，體驗基於最小平方法的迴歸線的變化過程。直觀理解殘差、斜率β₁、截距β₀以及決定係數R²之間的關係。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "簡單線性迴歸",
+        "最小平方法",
+        "決定係數 R²",
+        "殘差"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/reg.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-modeling"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "簡單線性迴歸"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/reg.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/reg.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a aria-current="page" href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/reg.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/reg.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/reg.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">簡單線性迴歸 — 用最小平方法擬合直線</a></h1>
+<p class="topic-lead">只需增加一點點，直線就能完美地移動。當從幾何學的角度理解最小平方法時，β₁和R²就不再屬於密碼範疇了。</p>
+<section class="reveal in" id="reg">
+<div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
+<h2 class="sec-title">簡單線性迴歸 <span class="sec-sub">— 使用最小平方法畫直線</span></h2>
+<div class="story-bridge">至此為止 <b>一個變數</b>關於這個問題。現實中的問題就像「身高與體重」以及「廣告費用與銷售額」那樣。<b>關係</b>來聽一下。<span class="next">簡單線性迴歸</span>只是在兩個變數上畫一條直線而已——不過，其斜率β̂背後，其實還有之前所做的事情。 <b>t 檢定和信賴區間</b> 又派上了用場。</div>
+<p class="sec-desc">
+    只有一個解釋變數的線性迴歸叫作<b>簡單線性迴歸</b>假設當x增加1時，y僅會按β₁的規律變化。
+    <b>最小平方法</b>這是一種選擇能夠最小化所有點與該直線在垂直方向上的差值（殘差）平方和的直線的方法。畫布<b>點選</b>於是會新增一點，迴歸線就會「咔咔」地移動。綠色線條代表殘差。R²則是衡量「直線能解釋多少資料」的指標（0~1）。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試</b>
+<ol>
+<li>增加1個偏差點，比較虛線與實線的傾斜度。</li>
+<li>從新增點到直線之間的縱向線條即為殘差。點選其他位置即可看到差異。</li>
+<li>也可以隨機選擇20個點來測試。重設後，可以把點新增到任意位置。</li>
+</ol>
+</div>
+<!-- @panel:reg_main -->
+<div class="panel lesson-panel">
+<canvas aria-busy="true" aria-label="簡單線性迴歸的散佈圖和迴歸線。點選新增資料點。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="regExample" type="button"><span>新增一個離群點</span></button>
+<button class="btn" id="regRandom"><span>▶ 獨立產生 20 個點</span></button>
+<button class="btn magenta" id="regClear"><span>↺ 重設</span></button>
+</div>
+<p class="lesson-result" id="regResult" role="status"></p>
+<div class="info">
+<div>n<strong id="regN">0</strong></div>
+<div><span>傾斜度 β₁</span><strong id="regB1">—</strong></div>
+<div><span>切片 β₀</span><strong id="regB0">—</strong></div>
+<div>R²<strong id="regR2">—</strong></div>
+<div><span>相關係數 r</span><strong id="regR">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="簡單線性迴歸"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:reg_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat{y} = \beta_0 + \beta_1 x\,,\quad \beta_1 = \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}</annotation></semantics></math></div>
+<p><b>ŷ = β₀ + β₁x（預測公式）</b><br/>
+・β₁（傾斜度）：當x增加1單位時，y平均會變化多少？<br/>
+・β₀（切片）：x = 0時y的預測值。與圖表及y軸交點的座標。</p>
+<p><b>分解β₁的計算公式</b><br/>
+・分子 Σ(xᵢ − x̄)(yᵢ − ȳ)：x與y的同步程度（共變性）。若該值大於兩者平均數，則為正數；若僅某一方有較高值，則為負數。<br/>
+・分母 Σ(xᵢ − x̄)²：x本身的離散程度（波動）<br/>
+· 這個比值就是斜率。它表示 x 每增加 1 個單位，預測的 y 會改變多少。<br/>
+・x的離散程度越大，對傾角的估計就越穩定（分母越大，即波動越小）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「相關性高 = 存在因果關係」</b>
+<p>冰的銷量與溺水人數之間存在較強的正相關性。但「冰導致人們溺水」並非事實。共同的因素「氣溫」對兩者都有影響（混雜因素）。這種相關性只能說明「兩者相互關聯」，並不能說其中一方是原因。</p>
+</div>
+<div class="misc-item">
+<b>❌「如果R²值高，那麼模型就是正確的」</b>
+<p>當增加解釋變數時，R²值一定會上升（不會下降）。即使加入無關變數，R²值也會上升。因此，僅通過R²值來判斷模型的優劣是危險的。應使用經過自由度調整的R²值。</p>
+</div>
+<div class="misc-item">
+<b>❌「能畫出迴歸線 = 資料存線上性關係」</b>
+<p>任何資料都可以通過最小平方法畫出直線。即使資料呈圓形分配，也依然可以畫出直線。在上面的模擬實驗中，多次嘗試「獨立產生的20個資料點」後會發現，即便只是隨機的離散程度，直線的斜率和R²值也會發生變化。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>在簡單線性迴歸方面，斜率的構建以及R²的讀取方法，總是作為一個固定組合出現。</p>
+<ul>
+<li><b>β₁的組裝形式</b>：β₁ = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² = 共變離散程度 / x 的離散程度。其中包含了「x的離散程度越大，分母越大，斜率的估計就越穩定」這一規律。</li>
+<li><b>R² 讀法的形式</b>：當R² = 0.64時，可以理解為「y的變異數中有64%可以通過x來解釋」</li>
+<li><b>r與R²的對應關係</b>當R² = 0.64時，r = ±0.8。符號與β₁的方向一致，這種對應關係始終成立。</li>
+<li><b>殘差的三條件</b>：等分散性、常態性、獨立性。當這三者同時滿足時，上述最小平方圖便可作為信賴區間或檢定的依據。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/math/">MathPlay：從偏導數走向最小平方法的最低點</a> — 移動切片和傾斜度，找出殘差平方和較小的位置，用曲面來確認該位置。</li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a> — r = β₁(s_x/s_y)，R² = r²，通過這種關係將 r 與 β₁聯絡起來，從而統一傾斜方向與相關性的符號。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 增加解釋變數數量會導致β₁出現偏移，為了從統計上消除變數間的相關性，需要對迴歸模型進行擴充套件。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 迴歸係數的檢定結果服從 t 分配，由此可以構建 t 值、p 值及信賴區間</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 以「β₁ = 0」作為H₀假設，在拒絕域中進行判斷的假設檢定框架，決定了迴歸係數的顯著性。</li>
+<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 「僅通過年齡就能解釋收入水平嗎？」通過實際資料來驗證這一假設，從而凸顯出簡單線性迴歸的侷限性以及多元線性迴歸的必要性。</li>
+<li><a href="/zh-hant/columns/multivariate_analysis.html">《多變量分析能實現的事情》專欄</a> — 從同一份問卷中，可以通過動態圖表來查看對結果的預測以及各項內容的彙總情況。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/income_prediction.html">
+<span aria-hidden="true" class="fr-icon">💰</span>
+<span class="fr-body">
+<span class="fr-title">年收入預測 — 統計學能猜多準？</span>
+<span class="fr-desc">通過年齡、性別、都道府縣這3個變數來反映年收入的差異，即多元線性迴歸分析的故事版</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>消除其他影響 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/mreg.html">M2 多元線性迴歸分析</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/reg.html">簡單線性迴歸</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a class="current" href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/corr.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/mreg.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

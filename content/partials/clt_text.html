@@ -2,31 +2,31 @@
 <h3>// ここで使われる公式</h3>
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"></div>
 <p><b>この式が言っていること（日本語に直す）</b><br/>
-・「n人分のテストの平均点を出して、真の平均との差を標準誤差で割ると、<b>もとの点数がどんな分布でも</b>、n が大きければ標準正規分布に従う」</p>
+・「n人分のテストの平均点を出して、真の平均との差を標準誤差で割ると、<b>点数が独立に同じ分布から得られ、分散が有限で正なら</b>、n が大きければ標準正規分布に従う」</p>
 <p><b>各パーツの役割</b><br/>
 ・X̄ₙ − μ：標本平均と真の平均のズレ ← 生の値だと単位やスケールに引きずられる<br/>
-・÷ σ/√n：ズレを標準誤差（SE）で"標準化"する → 「σ何個分ずれてるか」に変換<br/>
+・÷ σ/√n：ズレを標準誤差（SE）で"標準化"する → 「標準誤差の何個分ずれているか」に変換<br/>
 ・→d N(0,1)：n→∞ でこの値の分布が標準正規分布に近づく</p>
 <p><b>なぜこれで信頼区間も検定もぜんぶ作れるのか</b><br/>
 ・中心極限定理のおかげで「X̄ はだいたい N(μ, σ²/n) に従う」と言い切れる<br/>
-・信頼区間 X̄ ± 1.96·σ/√n は「X̄ が正規分布するから ±1.96σ で95%カバーできる」が根拠<br/>
+・独立な標本で SE = σ/√n。正規母集団で σ が既知なら、X̄ ± 1.96 SE が母平均を含む割合は約95%。他の分布では正規近似を使う<br/>
 ・検定の z = (X̄−μ₀)/(σ/√n) も、中心極限定理があるから N(0,1) の表で判定できる<br/>
-・つまり中心極限定理は「正規分布の道具が何にでも使える理由」</p>
+・つまり中心極限定理は「標本平均に正規近似を使える理由」</p>
 </div>
 <div data-lang="en" class="detail-section">
 <h3>// Formula used here</h3>
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"></div>
 <p><b>What this says in plain English</b><br/>
-• "Take the average of n test scores, subtract the true mean, divide by the standard error — and no matter what the original scores' distribution looks like, as n grows, this ratio follows a standard normal distribution"</p>
+• "Take the average of n test scores, subtract the true mean, divide by the standard error — and for independent draws from the same distribution with finite positive variance, as n grows, this ratio follows a standard normal distribution"</p>
 <p><b>Each part</b><br/>
 • X̄ₙ − μ: the gap between the sample mean and the true mean — raw units make this hard to interpret<br/>
 • ÷ σ/√n: standardize the gap by the standard error (SE) → converts to "how many SEs off"<br/>
 • →d N(0,1): as n → ∞, this quantity's distribution converges to the standard normal</p>
 <p><b>Why this unlocks confidence intervals and hypothesis tests</b><br/>
 • Thanks to the Central Limit Theorem, we can say "X̄ is approximately N(μ, σ²/n)"<br/>
-• The confidence interval X̄ ± 1.96·σ/√n works because the Central Limit Theorem guarantees ±1.96σ covers 95%<br/>
+• For independent observations, SE = σ/√n. With a normal population and known σ, X̄ ± 1.96 SE covers μ about 95% of the time. For other populations this uses a normal approximation<br/>
 • The test statistic z = (X̄−μ₀)/(σ/√n) can be judged against the N(0,1) table — again, thanks to the Central Limit Theorem<br/>
-• In short, the Central Limit Theorem is "the reason normal-distribution tools work on everything"</p>
+• In short, the Central Limit Theorem is "why a normal approximation can describe sample means"</p>
 </div>
 <div data-lang="ja" class="detail-section">
 <h3>// なぜ「平均を取る」と正規分布に化けるのか</h3>

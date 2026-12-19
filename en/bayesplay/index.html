@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Explore Bayesian updating, prediction, and partial pooling in seven interactive labs. Change the data and compare what moves and what uncertainty remains." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay — Interactive Bayesian Statistics</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.sasailab.com/en/bayesplay/">
+<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/bayesplay/">
+<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/bayesplay/">
+<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/bayesplay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BayesPlay — Interactive Bayesian Statistics">
+<meta property="og:description" content="Explore Bayesian updating, prediction, and partial pooling in seven interactive labs. Change the data and compare what moves and what uncertainty remains.">
+<meta property="og:url" content="https://statplay.sasailab.com/en/bayesplay/">
+<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BayesPlay — Interactive Bayesian Statistics">
+<meta name="twitter:description" content="Explore Bayesian updating, prediction, and partial pooling in seven interactive labs. Change the data and compare what moves and what uncertainty remains.">
+<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "BayesPlay — Interactive Bayesian Statistics", "description": "Explore Bayesian updating, prediction, and partial pooling in seven interactive labs. Change the data and compare what moves and what uncertainty remains.", "url": "https://statplay.sasailab.com/en/bayesplay/", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "BayesPlay", "item": "https://statplay.sasailab.com/en/bayesplay/"}]}]}</script>
+<!-- experience-meta:end -->
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/bayesplay/">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/bayesplay/">
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="/en/bayesplay/#main-content">Skip to content</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay navigation">
+  <a class="logo" href="/en/" aria-label="StatPlay home">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="../columns/deviation.html">What Is Hensachi?</a><a href="../columns/birthday.html">Birthday Paradox</a><a href="../columns/standardization.html">What Is Standardization?</a><a href="../columns/income_prediction.html">Predicting Income</a><a href="../columns/error_types.html">Type I vs Type II</a><a href="../columns/se_vs_sd.html">SD vs SE</a><a href="../columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="../tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="../topics/stdnorm.html">Standard Normal</a><a href="../topics/normal.html">Normal Distribution</a><a href="../topics/prob.html">Probability Rules</a><a href="../topics/bayes.html">Bayes&#x27; Theorem</a><a href="../topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="../topics/clt.html">Central Limit Theorem</a><a href="../topics/lln.html">Law of Large Numbers</a><a href="../topics/ci.html">Confidence Interval</a><a href="../topics/test.html">Hypothesis Testing</a><a href="../topics/proptest.html">Proportion Test</a><a href="../topics/dists.html">Three Test Distributions</a><a href="../topics/chitest.html">Chi-Squared Test</a><a href="../topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="../topics/corr.html">Correlation</a><a href="../topics/reg.html">Simple Regression</a><a href="../topics/mreg.html">Multiple Regression</a></div></div><a href="../math/index.html" class="site-experience">MathPlay</a><a href="index.html" aria-current="page" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">DARK</button>
+    <details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/bayesplay/" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/bayesplay/" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/bayesplay/" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+  </div>
+</nav>
+<!-- bayes-local:start --><div class="bp-local-nav" role="navigation" aria-label="BayesPlay labs"><a href="index.html" aria-current="page">BayesPlay</a><a href="lab-01.html">01 Updating</a><a href="lab-02.html">02 Prediction</a><a href="lab-03.html">03 Evidence strength</a><a href="lab-04.html">04 Means</a><a href="lab-05.html">05 Counts</a><a href="lab-06.html">06 Shrinkage</a><a href="lab-07.html">07 Partial pooling</a></div><!-- bayes-local:end -->
+<main class="bp-home" id="main-content">
+<section aria-labelledby="bp-title" class="bp-intro">
+<div class="bp-intro-copy">
+<p class="bp-eyebrow">SASAI LAB / INTERACTIVE STATISTICS</p>
+<h1 id="bp-title">BAYES<span>PLAY</span></h1>
+<p class="bp-tagline">Each observation<br/>changes the picture.</p>
+<p class="bp-lead">Represent what remains unknown with a distribution.<br/>How does its shape change when data arrive?<br/>Move the values and compare the curves to build intuition for Bayesian statistics.</p>
+<div class="bp-actions"><a class="bp-primary" href="/en/bayesplay/lab-01.html">Start with Lab 01: Updating <span aria-hidden="true">→</span></a><a class="bp-text-link" href="/en/bayesplay/#lab-index">Explore the seven labs ↓</a></div>
+<p class="bp-sister-note">Explore Bayesian statistics from observation to prediction in <a href="/en/">StatPlay</a>.</p>
+</div>
+<div aria-labelledby="demo-title" class="bp-demo" id="update-compare">
+<div class="bp-demo-heading"><span class="bp-eyebrow">TRY BAYES / START HERE</span><span class="bp-live">INTERACTIVE</span></div>
+<h2 id="demo-title">Seven successes. Is the success rate 70%?</h2>
+<p class="bp-demo-prompt">Move through steps 1 → 2 → 3 and compare the curves.</p>
+<div aria-label="Update stage to display" class="compare-step-controls" role="group">
+<button aria-pressed="false" class="compare-step-btn" data-compare-stage="prior" type="button"><span>1</span><strong>Prior</strong></button>
+<button aria-pressed="false" class="compare-step-btn" data-compare-stage="evidence" type="button"><span>2</span><strong>Data</strong></button>
+<button aria-pressed="true" class="compare-step-btn is-active" data-compare-stage="posterior" type="button"><span>3</span><strong>Posterior</strong></button>
+</div>
+<canvas aria-busy="true" aria-describedby="compareNumbers compareScaleNote" aria-label="Prior, likelihood, and posterior distributions over the success rate" class="update-compare-canvas" id="updateCompareCanvas" role="img"></canvas>
+<div aria-atomic="true" aria-live="polite" class="bp-demo-numbers" id="compareNumbers">
+<div><span><i class="legend-swatch legend-prior"></i>Prior mean</span><strong>50.0%</strong></div>
+<div><span><i class="legend-swatch legend-likelihood"></i>Observed success rate</span><strong id="compareObserved">70.0%</strong></div>
+<div><span><i class="legend-swatch legend-posterior"></i>Posterior mean</span><strong id="compareMean">60.0%</strong></div>
+</div>
+<div class="bp-demo-controls"><span id="compareCounts">7 successes / 3 failures</span><button id="compareSuccess" type="button">Success +1</button><button id="compareFailure" type="button">Failure +1</button><button aria-label="Reset observations to seven successes and three failures" id="compareReset" type="button">↺ Reset</button></div>
+<div aria-atomic="true" aria-live="polite" class="compare-readout"><span id="compareStageName">3 / Posterior</span><strong id="compareStagePoint">Combining the prior and data gives a posterior mean of 60%.</strong><p id="compareStageDetail">Uncertainty remains after the update.</p></div>
+<p class="bp-chart-note" id="compareScaleNote">The horizontal axis is the unknown success rate; the vertical axis is probability density. The dashed likelihood is rescaled to compare shapes. The band shows a 95% credible interval.</p>
+</div>
+</section>
+<section aria-labelledby="lab-index-title" class="bp-labs" id="lab-index">
+<div class="bp-section-heading"><div><span class="bp-eyebrow">EXPLORE / 07 LABS</span><h2 id="lab-index-title">One update leads to more questions.</h2></div><p>New to the sequence? Start with Lab 01.<br/>Or choose the question that interests you.</p></div>
+<div class="bp-lab-grid">
+<p class="bp-lab-group">01 → 03 / UPDATING AND PREDICTION</p>
+<a class="bp-lab-card" href="/en/bayesplay/lab-01.html">
+<div class="bp-card-top"><span>LAB 01</span><span>Updating basics</span><span aria-hidden="true">↗</span></div>
+<h3>Update a success rate</h3><p>Add successes and failures one at a time. Compare the prior, likelihood, and posterior.</p><span class="bp-card-model">BETA × BINOMIAL</span>
+</a>
+<a class="bp-lab-card" href="/en/bayesplay/lab-02.html">
+<div class="bp-card-top"><span>LAB 02</span><span>Predictive distribution</span><span aria-hidden="true">↗</span></div>
+<h3>Predict future results</h3><p>How does uncertainty in the success rate affect the next 20 outcomes?</p><span class="bp-card-model">POSTERIOR PREDICTIVE</span>
+</a>
+<a class="bp-lab-card" href="/en/bayesplay/lab-03.html">
+<div class="bp-card-top"><span>LAB 03</span><span>Strength of evidence</span><span aria-hidden="true">↗</span></div>
+<h3>Compare 7/10 with 70/100</h3><p>Both are 70%. How does the number of observations change the width of the curve?</p><span class="bp-card-model">LIKELIHOOD</span>
+</a>
+<p class="bp-lab-group">04 → 05 / NEW SETTINGS</p>
+<a class="bp-lab-card" href="/en/bayesplay/lab-04.html">
+<div class="bp-card-top"><span>LAB 04</span><span>Estimating a continuous quantity</span><span aria-hidden="true">↗</span></div>
+<h3>Which way does the mean move?</h3><p>Change the sample size and spread to see how the prior and observed means are weighted.</p><span class="bp-card-model">NORMAL × NORMAL</span>
+</a>
+<a class="bp-lab-card" href="/en/bayesplay/lab-05.html">
+<div class="bp-card-top"><span>LAB 05</span><span>Estimating an event rate</span><span aria-hidden="true">↗</span></div>
+<h3>Ten events in how much time?</h3><p>Combine event counts and observation time to estimate events per hour.</p><span class="bp-card-model">GAMMA × POISSON</span>
+</a>
+<p class="bp-lab-group">06 → 07 / SHARING INFORMATION</p>
+<a class="bp-lab-card" href="/en/bayesplay/lab-06.html">
+<div class="bp-card-top"><span>LAB 06</span><span>Small samples and shrinkage</span><span aria-hidden="true">↗</span></div>
+<h3>What can a small sample tell us?</h3><p>See how shared information moves an extreme rate from a small sample.</p><span class="bp-card-model">SHRINKAGE</span>
+</a>
+<a class="bp-lab-card" href="/en/bayesplay/lab-07.html">
+<div class="bp-card-top"><span>LAB 07</span><span>Toward hierarchical Bayes</span><span aria-hidden="true">↗</span></div>
+<h3>Borrow information while retaining differences</h3><p>Use the overall center and differences among groups to explore partial pooling.</p><span class="bp-card-model">PARTIAL POOLING</span>
+</a>
+</div>
+</section>
+<section aria-labelledby="principle-title" class="bp-principle">
+<div><span class="bp-eyebrow">THE CORE IDEA</span><h2 id="principle-title">Look at the estimate<br/>and the uncertainty that remains.</h2><p>Bayesian statistics represents uncertainty about unknown values with distributions and updates those distributions using data.</p>
+<div class="related-topics">
+<h3>// RELATED IDEAS IN STATPLAY</h3>
+<ul>
+<li><a href="/en/topics/bayes.html">Bayes' theorem in StatPlay</a> — Use a testing example to examine the relationship between prior and posterior probabilities.</li>
+<li><a href="/en/">StatPlay home</a> — Explore visualizations of distributions, estimation, testing, and regression.</li>
+</ul>
+</div>
+</div>
+<ol class="bp-flow">
+<li><span>01 / PRIOR</span><h3>Prior distribution</h3><p>A distribution over plausible values before observing the data.</p></li>
+<li><span>02 / LIKELIHOOD</span><h3>Likelihood</h3><p>How well each possible value explains the observed data.</p></li>
+<li><span>03 / POSTERIOR</span><h3>Posterior distribution</h3><p>The updated distribution obtained by combining the prior and likelihood, then normalizing its area to one.</p></li>
+</ol>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+
+<span>You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

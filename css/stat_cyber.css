@@ -2271,3 +2271,88 @@ body.theme-light nav#mainNav.site-nav { background:var(--bg); }
 }
 
 .site-nav .site-utilities .lang-toggle { color:var(--text); font-weight:600; }
+
+/* Give each plot a stable drawing surface even on a narrow phone. */
+.lesson-panel canvas {
+  height: clamp(355px, 36vw, 430px); aspect-ratio: auto; max-height: none;
+  scroll-margin-top: var(--page-content-top, 64px);
+}
+.lesson-panel .lesson-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.lesson-actions .btn { font-family: inherit; letter-spacing: normal; min-height: 40px; }
+.lesson-actions button.lesson-primary, body.theme-light .lesson-actions button.lesson-primary {
+  color: var(--surface-bg); background: var(--accent-primary); border-color: var(--accent-primary);
+}
+.lesson-actions button.lesson-primary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lesson-actions .btn:disabled { opacity: .55; cursor: default; }
+.lesson-result { margin: 8px 0; color: var(--text); font-size: .9rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.lesson-result:empty { display: none; }
+@media (max-width: 600px) {
+  .lesson-actions .lesson-primary { flex-basis: 100%; }
+  .lesson-actions .btn { min-height: 44px; }
+}
+
+.proportion-sim #ptCiSimCanvas {
+  width: 100%; height: clamp(350px, 46vw, 470px); aspect-ratio: auto;
+}
+.proportion-sim #ptCiDetail {
+  display: block; font-weight: 600; font-size: 1rem;
+}
+canvas[id] { scroll-margin-top: var(--page-content-top, 64px); }
+
+/* Leave a full-height plotting area for the complete run of 300 intervals. */
+.ci-panel {
+  width: 100%;
+  max-width: 48rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+.ci-panel #ciCanvas {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  min-height: 470px;
+}
+
+/* Keep Simplified Chinese glyphs local, including when web fonts are unavailable. */
+html:lang(zh-Hans) body {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-break: strict;
+}
+html:lang(zh) .formula { overflow-x:auto; }
+html:lang(zh) math[display="block"] { margin:0 auto; width:max-content; padding:6px 2px; }
+@media(max-width:360px) {
+  nav#mainNav.site-nav { padding-inline:6px; gap:2px; }
+  .site-nav .site-utilities { gap:2px; }
+  .site-nav .site-utilities .lang-toggle { padding-inline:4px; letter-spacing:0; }
+  .site-nav .logo { font-size:18px; }
+}
+html:lang(zh-Hant) body {
+  font-family: system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+}
+.site-nav .language-picker { position:relative; flex:none; }
+.site-nav .language-picker summary.lang-toggle {
+  font:600 12px/1.2 system-ui,sans-serif; letter-spacing:0; gap:9px;
+  white-space:nowrap; list-style:none; user-select:none;
+}
+.site-nav .language-picker summary::-webkit-details-marker { display:none; }
+.site-nav .language-picker summary::after {
+  content:""; width:6px; height:6px; margin-top:-3px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.site-nav .language-picker[open] summary::after { transform:rotate(225deg); margin-top:3px; }
+.site-nav .language-list {
+  position:absolute; top:calc(100% + 6px); right:0; min-width:164px; padding:5px;
+  z-index:5; background:var(--bg); border:1px solid var(--cyan); border-radius:4px;
+  box-shadow:0 8px 22px #0002; max-height:calc(100dvh - var(--site-header-height) - 8px); overflow:auto;
+}
+.site-nav .language-list > :is(a,span) {
+  display:flex; align-items:center; justify-content:space-between; padding:0 12px;
+  min-height:44px; color:var(--text); font:500 14px/1.4 system-ui,sans-serif;
+  letter-spacing:0; text-decoration:none; white-space:nowrap;
+}
+.site-nav .language-list > [aria-current] { color:var(--cyan); font-weight:700; }
+.site-nav .language-list > [aria-current]::after { content:"✓"; }
+.site-nav .language-list a:is(:hover,:focus-visible),
+.site-nav .language-picker[open] summary {
+  background:color-mix(in srgb,var(--cyan) 10%,transparent); color:var(--cyan);
+}
+.site-nav .language-picker summary:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }

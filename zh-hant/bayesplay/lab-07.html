@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="在保留各組的差異的同時，也利用整體資訊。作為分層貝氏模型的入口，從資料中解讀整體核心，觀察各組的估計值如何部分地圍繞該核心展開。" name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>BayesPlay 實驗 07 — 分層模型怎樣讓各組共享資訊？</title>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<link href="/bayesplay/css/bayesplay.css" rel="stylesheet"/>
+<link href="/bayesplay/css/site-shell.css" rel="stylesheet"/>
+<script src="/bayesplay/js/main.js" type="module"></script>
+<!-- experience-meta:start -->
+<link href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-07.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-07.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/bayesplay/lab-07.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/bayesplay/lab-07.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="BayesPlay 實驗 07 — 分層模型怎樣讓各組共享資訊？" property="og:title"/>
+<meta content="在保留各組的差異的同時，也利用整體資訊。作為分層貝氏模型的入口，從資料中解讀整體核心，觀察各組的估計值如何部分地圍繞該核心展開。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/bayesplay/lab-07.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="BayesPlay 實驗 07 — 分層模型怎樣讓各組共享資訊？" name="twitter:title"/>
+<meta content="在保留各組的差異的同時，也利用整體資訊。作為分層貝氏模型的入口，從資料中解讀整體核心，觀察各組的估計值如何部分地圍繞該核心展開。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "BayesPlay 實驗 07 — 分層模型怎樣讓各組共享資訊？",
+      "description": "在保留各組的差異的同時，也利用整體資訊。作為分層貝氏模型的入口，從資料中解讀整體核心，觀察各組的估計值如何部分地圍繞該核心展開。",
+      "url": "https://statplay.sasailab.com/zh-hant/bayesplay/lab-07.html",
+      "inLanguage": "zh-Hant",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Interactive visualization",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BayesPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/bayesplay/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BayesPlay 實驗 07 — 分層模型怎樣讓各組共享資訊？",
+          "item": "https://statplay.sasailab.com/zh-hant/bayesplay/lab-07.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- experience-meta:end -->
+<link href="https://statplay.sasailab.com/zh/bayesplay/lab-07.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/bayesplay/lab-07.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page bayesplay-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a aria-current="location" class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/bayesplay/lab-07.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/bayesplay/lab-07.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/bayesplay/lab-07.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<!-- bayes-local:start --><div aria-label="BayesPlay 實驗室" class="bp-local-nav" role="navigation"><a href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/bayesplay/lab-01.html">01 更新</a><a href="/zh-hant/bayesplay/lab-02.html">02 預測</a><a href="/zh-hant/bayesplay/lab-03.html">03 觀測強度</a><a href="/zh-hant/bayesplay/lab-04.html">04 平均</a><a href="/zh-hant/bayesplay/lab-05.html">05 事件次數</a><a href="/zh-hant/bayesplay/lab-06.html">06 收縮估計</a><a aria-current="page" href="/zh-hant/bayesplay/lab-07.html">07 分層模型</a></div><!-- bayes-local:end -->
+<main class="bayesplay-main lab-page-main" id="main-content">
+<section aria-labelledby="page-title-07" class="lab-page-header reveal in">
+<div class="sec-tag">實驗 07 / 分層貝氏入門</div>
+<h1 class="sec-title" id="page-title-07">怎樣讓各組共享資訊，又保留各自的差異？</h1>
+<p>如果使用所有資訊，各個群體的估計值會向中心靠攏到什麼程度呢？通過對比不同群體之間的差異來觀察。</p>
+<a class="bp-breadcrumb" href="/zh-hant/bayesplay/#lab-index">← 7個實驗室 / LAB 07</a>
+</section>
+<details class="bp-reading">
+<summary>什麼是部分池化？</summary>
+<section aria-labelledby="column-note-07" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-07">保留組間差異，共享資訊</h2>
+<div class="column-note-prose">
+<p>如果單獨估計各個群體，觀測數量較少的群體的估計值可能會存在較大的差異。如果將所有群體合併為一個數值進行估計，就無法體現各個群體之間的區別。</p>
+<p>部分池化同時利用每組的觀測和整體趨勢。各組的估計值向整體中心靠攏，又保留了組與組之間的差異。</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="hierarchical-title" class="mini-lab-section reveal in" id="hierarchical-bayes">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="hierarchical-title">看看組間差異如何影響資訊共享。</h2></div>
+<div class="mini-lab-card bp-compact-lab">
+<div class="bp-lab-figure"><div class="mini-lab-viz">
+<canvas aria-busy="true" aria-describedby="hbGuideText poolingModelNote groupDataTable" aria-label="分層貝氏模型中的部分池化" class="mini-lab-canvas" id="hierarchicalCanvas" role="img"></canvas>
+<p class="canvas-note" id="poolingModelNote">這幅示意圖用來觀察部分池化的效果。共享強度由滑桿和預設規則決定，圖中的數值沒有經過完整的分層貝氏後驗計算。</p>
+<details class="bp-table-details"><summary>查看圖中資料</summary><table class="bp-data-table" id="groupDataTable"></table></details>
+<div class="legend-row">
+<span><i class="legend-swatch legend-likelihood"></i>群體的觀測</span>
+<span><i class="legend-swatch legend-posterior"></i>部分池化後</span>
+<span><i class="legend-swatch legend-prior"></i>從資料中體現的整體中心思想</span>
+</div>
+</div><div class="metrics-grid metrics-grid--compact mini-lab-metrics">
+<div class="metric"><span>整體中心</span><strong id="hbGlobalMean">-</strong></div>
+<div class="metric"><span>共有的力量</span><strong id="hbPoolingStrength">-</strong></div>
+<div class="metric"><span>小樣本的移動</span><strong id="hbSmallGroupPull">-</strong></div>
+</div></div><aside aria-label="實驗條件" class="bp-lab-controls"><div aria-label="實驗室07 操作流程" class="mini-guide">
+<span class="mini-guide__label">對比來看的話</span>
+<p class="mini-guide__prompt">改變「群體間的差異」，比較黃色點點的運動情況。</p>
+<p aria-live="polite" class="mini-guide__readout" id="hbGuideText">正在計算當前整體中心性和共享的強度。</p>
+</div><div aria-label="群體差異 預設定" class="preset-row preset-row--thirds control-preset">
+<button class="preset-btn" data-hb-preset="tight" type="button">很相似</button>
+<button class="preset-btn" data-hb-preset="middle" type="button">標準</button>
+<button class="preset-btn" data-hb-preset="wide" type="button">差異很大</button>
+</div><div class="mini-controls">
+<label class="control">
+<span>組間差異 <output for="hbSpread" id="hbSpreadValue">0.45</output></span>
+<input id="hbSpread" max="0.95" min="0.05" step="0.01" type="range" value="0.45"/>
+</label>
+<label class="control">
+<span>觀測次數倍數 <output for="hbSampleScale" id="hbSampleScaleValue">1.0</output></span>
+<input id="hbSampleScale" max="3" min="0.5" step="0.1" type="range" value="1"/>
+</label>
+<label class="control">
+<span>組數 <output for="hbGroupCount" id="hbGroupCountValue">6</output></span>
+<input id="hbGroupCount" max="8" min="4" step="1" type="range" value="6"/>
+</label>
+</div></aside></div>
+</section>
+<nav aria-label="實驗室頁面跳轉" class="lab-page-nav"><a href="/zh-hant/bayesplay/lab-06.html">← 實驗 06</a><a href="/zh-hant/bayesplay/">回到目錄</a><a href="/zh-hant/bayesplay/">BayesPlay →</a></nav>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+</body>
+</html>

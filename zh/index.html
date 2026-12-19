@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<!-- StatPlay (c) 2026 Sasai Lab. Licensed CC BY-NC 4.0 (NonCommercial). See LICENSE. Built with assistance from Anthropic Claude. -->
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KSDDV3KMKL');
+</script>
+<meta content="95% 置信区间里的 95% 是什么意思？样本均值为什么越来越像正态分布？拖动滑块、重复抽样，在 StatPlay 的互动图表里看懂概率、统计推断和回归分析。" name="description"/>
+<meta content="统计学、可视化、置信区间、假设检验、中心极限定理、t分布、卡方分布、F分布、回归分析、贝叶斯定理、标准正态分布、大数定律、交互式学习、统计学入门" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>StatPlay — 动手学统计，直观看懂公式</title>
+<meta content="website" property="og:type"/>
+<meta content="StatPlay — 动手学统计，直观看懂公式" property="og:title"/>
+<meta content="对于被教材公式困住的统计学习者来说，这是重拾直觉的第一步。对95%置信区间的误解，以及t分布为何存在，通过移动滑块就能明白。如果公式的含义能通过图表理解，就回到教材上学习吧。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 动手学统计，直观看懂公式" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="StatPlay — 动手学统计，直观看懂公式" name="twitter:title"/>
+<meta content="对于被教材公式困住的统计学习者来说，这是重拾直觉的第一步。对95%置信区间的误解，以及t分布为何存在，通过移动滑块就能明白。如果公式的含义能通过图表理解，就回到教材上学习吧。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 动手学统计，直观看懂公式" name="twitter:image:alt"/>
+<link href="https://statplay.sasailab.com/zh/" rel="canonical"/>
+<meta content="https://statplay.sasailab.com/zh/" property="og:url"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<link href="https://statplay.sasailab.com/" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "StatPlay",
+      "alternateName": "StatPlay — 动手学统计",
+      "description": "一个用于通过滑块和动画直观理解统计学核心概念的学习平台。能够以互动方式展示标准正态分布、中心极限定理、置信区间、假设检验、t分布、χ²分布、F分布、回归分析以及贝叶斯定理等内容。",
+      "url": "https://statplay.sasailab.com/zh/",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "概率的基本法则与条件概率",
+        "标准正态分布",
+        "正态分布与标准化",
+        "二项分布、泊松分布与指数分布",
+        "贝叶斯定理",
+        "中心极限定理",
+        "大数定律",
+        "置信区间",
+        "总体比例的检验与估计",
+        "假设检验",
+        "t 分布、卡方分布与 F 分布",
+        "卡方检验",
+        "方差分析（ANOVA）",
+        "相关系数",
+        "一元线性回归",
+        "多元线性回归"
+      ],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者，包括自学者、在职学习者和大学低年级学生"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<!-- KaTeX (CDN — preconnect early so the render-blocking CSS resolves faster) -->
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body>
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/ja.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<!-- ============ HERO ============ -->
+<div class="hero">
+<canvas aria-busy="true" aria-label="动态粒子背景" id="heroCanvas"></canvas>
+<h1 class="hero-title glitch" data-text="STATPLAY">STATPLAY</h1>
+<div class="hero-sub hero-sub--gap">[ <span>概率</span> → <span>推断</span> → <span>建模</span> ]</div>
+<p class="hero-lead hero-lead--ja">
+    统计学其实挺好玩的。<br/>
+    拖一下滑块，看着图形变了，你可能会突然明白：“原来公式说的是这个！”
+  </p>
+
+<button class="hero-cta" id="heroStart"><span>▶ 开始探索</span></button>
+<p class="hero-tagline">
+  公式能看懂，脑子里却没有画面？来这里试试。
+</p>
+
+</div>
+<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
+<section class="reveal section-tight--lead">
+<div class="story-bridge story-bridge--lead">
+<b>▼ 在这里可以学到什么？</b><br/>
+    自学统计学时，有没有对着教材里的公式想过，<b>“每一步都看懂了，可它到底在说什么？”</b>如果你也卡在这儿，可以从这里开始。<br/>
+    在这里，先<b>找找直觉</b>。系统学习和计算练习可以交给教材和习题集。95% 置信区间到底容易误解在哪儿？t 分布怎么从正态分布里冒出来的？<b>拖动滑块，看看图怎么变</b>。<br/>
+    等你有了“原来如此”的感觉，就可以放心地<b>回到教材里去</b>。这就是 StatPlay 的用意。
+  </div>
+
+</section>
+<!-- ============ QUICK START — どこから始める？ / Where do I start? ============ -->
+<section class="reveal section-tight" id="quick-start">
+<div class="story-bridge story-bridge--lead">
+<b>▼ 读教材时，你卡在哪儿了？</b><br/>
+    不用从头学起。挑一个把你难住的问题，直接动手试试。跟你卡在同一个地方的人可不少。<br/>
+<span class="hub-link-list">
+<a href="#stdnorm">正态分布到底是什么？</a>
+<span class="sep">|</span>
+<a href="#normal">标准化到底做了什么？</a>
+<span class="sep">|</span>
+<a href="#test">怎么做假设检验？</a>
+<span class="sep">|</span>
+<a href="#bayes">贝叶斯定理是什么意思？</a>
+<span class="sep">|</span>
+<a href="#clt">中心极限定理为什么成立？</a>
+</span><br/>
+<span class="hub-link-list-note">等你动手试过，回头再读教材，刚才没读懂的那段话也许就通了。</span>
+</div>
+
+</section>
+<!-- ============ COLUMN PICKS ============ -->
+<section class="reveal section-tight" id="columns">
+<h2 class="sec-title sec-title--small">专栏</h2>
+
+<div class="col-intro">只看公式，很难想象它在说什么。不如先从身边的小事说起。</div>
+
+<!-- source-column:multivariate_analysis -->
+<div class="col-card"><a class="col-card__title" href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？ →</a><br/><span class="col-card__desc">用一份咖啡馆问卷，看看怎样预测、提取信息、寻找关联和分组。</span>
+<span class="col-card__related">相关主题 <a href="#mreg">多元线性回归</a> · <a href="#corr">相关系数</a></span></div>
+
+<!-- /source-column:multivariate_analysis -->
+<div class="col-card" style="--col-accent:var(--yellow)">
+<a class="col-card__title" href="/zh/columns/deviation.html">偏差值是什么？看看你排在前百分之几 →</a><br/>
+<span class="col-card__desc">偏差值从 60 到 70 只差 10 分，达到后者的人却少得多。动手看看差在哪儿。</span>
+<span class="col-card__related">相关主题 <a href="#stdnorm">标准正态分布</a> · <a href="#normal">正态分布与标准化</a> · <a href="#clt">中心极限定理</a></span>
+</div>
+<div class="col-card" style="--col-accent:var(--magenta)">
+<a class="col-card__title" href="/zh/columns/birthday.html">生日悖论 — 只要 23 人，概率就超过一半？ →</a><br/>
+<span class="col-card__desc">23 人里，至少两人生日相同的概率就超过 50%。不信？模拟几次看看。</span>
+<span class="col-card__related">相关主题 <a href="#prob">概率的基本法则</a> · <a href="#morep">二项分布、泊松分布与指数分布</a> · <a href="#chitest">卡方检验</a></span>
+</div>
+<div class="col-card" style="--col-accent:var(--green)">
+<a class="col-card__title" href="/zh/columns/standardization.html">什么是标准化？比较不同的“普通水平” →</a><br/>
+<span class="col-card__desc">身高 182 厘米和托业 860 分，哪个更偏离平均水平？用 Z=(X−μ)/σ 试试跨单位比较。</span>
+<span class="col-card__related">相关主题 <a href="#stdnorm">标准正态分布</a> · <a href="#normal">正态分布与标准化</a> · <a href="#clt">中心极限定理</a> · <a href="#lln">大数定律</a> · <a href="#test">假设检验</a> · <a href="#ci">置信区间</a></span>
+</div>
+<div class="col-card" style="--col-accent:var(--cyan)">
+<a class="col-card__title" href="/zh/columns/income_prediction.html">年收入预测 — 统计学能猜多准？ →</a><br/>
+<span class="col-card__desc">只知道年龄、性别和居住的都道府县，能把年收入缩小到多大的范围？用日本的例子试试多元回归。</span>
+<span class="col-card__related">相关主题 <a href="#reg">一元线性回归</a> · <a href="#mreg">多元线性回归</a> · <a href="#corr">相关系数</a> · <a href="#ci">置信区间</a></span>
+</div>
+<div class="col-card" style="--col-accent:var(--yellow)">
+<a class="col-card__title" href="/zh/columns/error_types.html">第一类错误和第二类错误差在哪儿？一张 2×2 表看清楚 →</a><br/>
+<span class="col-card__desc">α、β、检验功效、效应量、样本量。先把四种判断结果放进表格，再看它们有什么关系。</span>
+<span class="col-card__related">相关主题 <a href="#test">假设检验</a> · <a href="#ci">置信区间</a> · <a href="#bayes">贝叶斯定理</a> · <a href="#anova">方差分析（ANOVA）</a> · <a href="#proptest">总体比例的检验与估计</a> · <a href="#dists">三种常用的检验分布</a></span>
+</div>
+<div class="col-card" style="--col-accent:var(--orange)">
+<a class="col-card__title" href="/zh/columns/se_vs_sd.html">标准差与标准误 — 一张图区分 SD 和 SE →</a><br/>
+<span class="col-card__desc">标准差描述个体间的差异，样本均值的标准误反映均值估计的精度。试着增大 n，看看哪一个会变小。</span>
+<span class="col-card__related">相关主题 <a href="#clt">中心极限定理</a> · <a href="#ci">置信区间</a> · <a href="#test">假设检验</a> · <a href="#lln">大数定律</a> · <a href="#dists">三种常用的检验分布</a></span>
+</div>
+
+
+
+
+
+
+</section>
+<!-- ============ TOOL: DISTRIBUTION TABLES ============ -->
+<section class="reveal section-tight" id="dist-tables">
+<h2 class="sec-title sec-title--small">工具</h2>
+
+<div class="col-card" style="--col-accent:var(--cyan)">
+<a class="col-card__title" href="/zh/tables/index.html">交互式概率分布表 — 正态、t、χ²、F →</a><br/>
+<span class="col-card__desc">把教材附录里的四张表和曲线连起来。点击一个单元格，图上对应的位置就会亮起来。</span>
+</div>
+
+</section>
+<!-- ============ CATEGORY: PROBABILITY ============ -->
+<div class="category-header reveal" id="cat-probability">
+<div class="cat-tag"><span>概率与分布</span></div>
+<p class="cat-desc">用公式描述不确定性</p>
+
+</div>
+<main id="main-content">
+<!-- ============ STANDARD NORMAL DISTRIBUTION — intro ============ -->
+<section class="reveal" id="stdnorm">
+<div class="topic-deep-link"><a href="/zh/topics/stdnorm.html">▻ 进入本节</a></div>
+<div class="sec-tag">P1 / 标准正态分布</div>
+<h2 class="sec-title">标准正态分布 <span class="sec-sub">— 从这里开始</span></h2>
+
+<div class="story-bridge">先来看看统计学里经常出现的<b>那条钟形曲线</b>— 它就是<span class="next">标准正态分布</span>。中心极限定理、假设检验和置信区间都跟它有关。现在就来<b>动手</b>试试。</div>
+
+<p class="sec-desc">
+    说来有趣，如果少了 <b>这条曲线</b>，接下来要讲的检验、置信区间、t 分布和回归分析，<b>都得重新想办法解释</b>。<br/>
+<b>标准正态分布 <code>N(0, 1)</code></b> 的均值为 0，标准差为 1，形状像一口钟。任何正态分布只要经过 <code>z = (x − μ) / σ</code> ，就能和它重合。正因为这样，
+    <b>一百年前的统计学家们</b>只用一张纸上的表，就能计算各种正态分布的概率。<br/>
+    所以，这条曲线是统计学的<b>起点</b>。弄懂了它，后面许多内容都可以看作标准正态分布的应用。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 把滑块 k 调到 <b>1.0</b> ，面积约为 68%。这就是“约七成落在 ±1σ 内”。</li>
+<li><b>步骤 2：</b> 把 k 调到 <b>1.96</b> ，面积约为 95%。做检验、算置信区间时，你还会经常遇到这个数。</li>
+<li><b>步骤 3：</b> 把 k 调到 <b>3.0</b> ，面积接近 100%，外面只剩下一点点。</li>
+</ol>
+</div>
+
+<!-- @panel:stdnorm_68 -->
+<div class="panel">
+<h3 class="cy-head">▶ 看图就能理解 68、95 和 99.7 这三个数</h3>
+
+<p class="sec-desc sec-desc--tight-sm">
+      拖动滑块，改变宽度 <code>k</code> 。蓝色区域的面积就是概率。±1σ 内约有七成，±2σ 内约有 95%，±3σ 内几乎全部都在了。<br/>
+<b>z = 1.96</b> 这个数是不是有点眼熟？它是双侧检验在 5% 显著性水平下的正临界值。算 95% 置信区间时也常用到它。
+    </p>
+
+<div class="controls">
+<div class="ctrl"><label><span>范围 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
+<input aria-label="范围 ±kσ" id="snK" max="3.5" min="0.1" step="0.1" type="range" value="1.0"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="标准正态分布 N(0,1) 的概率密度函数" height="240" id="snCanvas"></canvas>
+<div class="info">
+<div>P( |Z| ≤ k )<strong id="snInside">—</strong></div>
+<div>P( Z ≤ k )<strong id="snLeft">—</strong></div>
+<div><span>区间外的概率</span><strong id="snOutside">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="snCanvas" data-title="标准正态分布" data-title-en="Standard Normal"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 点击“▶ 标准化”，看 μ=2、σ=1.5 的曲线逐渐变成 N(0,1)。</li>
+<li><b>步骤 2：</b> 把 μ 设为 <b>−2</b>，σ 设为 <b>2.5</b> ，再点 ▶。原来形状截然不同的曲线，又跟粉色曲线重合了。</li>
+<li><b>步骤 3：</b> 把进度滑块停在中间，看看 μ 怎样趋近 0，σ 怎样趋近 1。</li>
+<li><b>步骤 4：</b> 把 σ 设为 <b>0.5</b> ，尖尖的曲线逐渐变平，最后与标准正态曲线重合。</li>
+</ol>
+</div>
+
+<!-- @panel:stdnorm_morph -->
+<div class="panel" data-autorun="snAnim">
+<h3 class="cy-head">▶ 看看不同的正态分布如何变成同一条曲线</h3>
+
+<p class="sec-desc sec-desc--tight">
+      身高、智商、血压、工厂零件尺寸的误差……这些近似服从正态分布的数据，均值和离散程度各不相同。可只要用 <b>z = (x − μ) / σ</b> 做一次变换，就都能和<b>那条粉色曲线</b>完全重合。<br/>
+      滚动到这里会自动播放，点击 ▶ 可以重看。这就是为什么一张标准正态分布表能派上这么多用场。
+    </p>
+
+<div class="controls">
+<div class="ctrl"><label>μ = <span class="val" id="snMuVal">2.0</span></label>
+<input aria-label="mu" id="snMu" max="3" min="-3" step="0.1" type="range" value="2.0"/>
+</div>
+<div class="ctrl"><label>σ = <span class="val" id="snSdVal">1.5</span></label>
+<input aria-label="σ" id="snSd" max="3" min="0.3" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl"><label><span>进度</span> = <span class="val" id="snTVal">0</span></label>
+<input aria-label="进度" id="snT" max="100" min="0" type="range" value="0"/>
+</div>
+<button class="btn" id="snAnim"><span>▶ 标准化</span></button>
+</div>
+<canvas aria-busy="true" aria-label="标准化过程动画" height="240" id="snMorphCanvas"></canvas>
+<div class="info">
+<div><span>原分布</span><strong id="snOrig">N(2.0, 1.5²)</strong></div>
+<div><span>变换后的均值</span><strong id="snNewMu">—</strong></div>
+<div><span>变换后的 σ</span><strong id="snNewSd">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="snMorphCanvas" data-title="标准化过程" data-title-en="Standardization Morph"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/stdnorm.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="learn-more-link learn-more-link--col">
+<a class="ln-green" href="/zh/columns/standardization.html">📊 专栏：什么是标准化？怎样比较不同的“普通水平” →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>看看更一般的情形 <span class="story-arrow">▸</span> <a href="#normal">P2 正态分布</a></div>
+
+</section>
+<!-- ============ NORMAL ============ -->
+<section class="reveal" id="normal">
+<div class="topic-deep-link"><a href="/zh/topics/normal.html">▸ 进入本节</a></div>
+<div class="sec-tag">P2 / 正态分布与标准化</div>
+<h2 class="sec-title">正态分布与标准化 <span class="sec-sub">— 调整均值和离散程度</span></h2>
+
+<div class="story-bridge">标准正态分布的 μ=0、σ=1。现实数据的<b>均值和离散程度则各不相同</b>。<span class="next">调一调 μ 和 σ</span> ，试着用正态分布描述数据。<b>再通过标准化</b>得到 Z，就能在任意正态分布和标准正态分布之间转换。</div>
+
+<p class="sec-desc">
+    刚才那条标准正态曲线的 <b>一般形式</b>就是正态分布 <code>N(μ, σ²)</code>。
+    <code>μ</code> 决定中心的位置，<code>σ</code> 决定曲线的宽窄。拖动滑块，曲线会跟着变化。落在区间 <code>[a, b]</code> 内的概率就是实时显示的粉色面积。<br/>
+<b>这片面积代表了落在区间内的比例。</b>
+    比如，假设成年男性的身高服从 <code>N(170, 36)</code>（均值 170 cm，σ=6 cm），那么
+    <b>身高在 165～175 cm 之间的有多少人？</b> → 标准化后算出两个端点的 z 值，就能得到答案： <b>约 59.6%</b> 。偏差值、考试成绩、测量误差……只要可以用正态分布近似，<b>都能用同样的方法算面积</b>，求出落在某个范围内的比例。先在下图中把 μ、σ 设在 0 和 1 附近试试。
+    <br/><i class="tip-line">提示：直接在图上拖动，离手指更近的 <code>a</code>/<code>b</code> 边界会跟着移动。</i>
+</p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 保持 μ=0、σ=1，把 a 设为 −1、b 设为 1。面积约为 68.3%，也就是大约七成。</li>
+<li><b>步骤 2：</b> 把 σ 设为 <b>0.5</b> 。还是 [−1, 1] 这个区间，粉色面积却大了很多。数据更集中，几乎全落在里面了。</li>
+<li><b>步骤 3：</b> 把 μ 设为 <b>2</b> 。曲线整体移动。a、b 都没变，面积却变了很多。</li>
+<li><b>步骤 4：</b> 直接拖动图形，较近的边界 a 或 b 会跟着移动。</li>
+</ol>
+</div>
+
+<!-- @panel:normal_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl"><label><span>μ（平均）</span> = <span class="val" id="nMuVal">0</span></label>
+<input aria-label="μ（均值）" id="nMu" max="4" min="-4" step="0.1" type="range" value="0"/>
+</div>
+<div class="ctrl"><label><span>σ（标准差）</span> = <span class="val" id="nSdVal">1</span></label>
+<input aria-label="σ（标准差）" id="nSd" max="3" min="0.3" step="0.1" type="range" value="1"/>
+</div>
+<div class="ctrl"><label><span>区间 [a,b] : a</span> = <span class="val" id="nAVal">-1</span></label>
+<input aria-label="区间端点 a" id="nA" max="5" min="-5" step="0.1" type="range" value="-1"/>
+</div>
+<div class="ctrl"><label>b = <span class="val" id="nBVal">1</span></label>
+<input aria-label="区间端点 b" id="nB" max="5" min="-5" step="0.1" type="range" value="1"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="正态分布 N(μ,σ²) 的概率密度函数" height="260" id="normalCanvas"></canvas>
+<div class="info">
+<div>P(a ≤ X ≤ b)<strong id="nProb">—</strong></div>
+<div>z-score (a)<strong id="nZa">—</strong></div>
+<div>z-score (b)<strong id="nZb">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="正态分布" data-title-en="Normal Distribution"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/normal.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="learn-more-link learn-more-link--col">
+<a class="ln-yellow" href="/zh/columns/deviation.html">📊 专栏：偏差值是什么？用正态分布看你排在前百分之几 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>用维恩图理解概率的基本法则 <span class="story-arrow">▸</span> <a href="#prob">P3 概率的基本法则</a></div>
+
+</section>
+<!-- ============ MORE DISTRIBUTIONS (binomial / poisson / exponential) ============ -->
+<section class="reveal" id="prob">
+<div class="topic-deep-link"><a href="/zh/topics/prob.html">▸ 进入本节</a></div>
+<div class="sec-tag">P3 / 概率的基本法则</div>
+<h2 class="sec-title">概率的基本法则 <span class="sec-sub">— 用维恩图理解概率</span></h2>
+
+<div class="story-bridge">看过正态曲线后，来<b>退一步</b>，看看这些面积背后的<span class="next">概率的基本法则</span>。加法公式、乘法公式和条件概率，都可以从<b>面积</b>上看出来。</div>
+
+<p class="sec-desc">
+    先不急着记公式。看看两个圆重叠的部分，能读出几个概率？<br/>
+<span class="symbol-note">符号说明：∪ 表示“或”（并集），∩ 表示“且”（交集）。P(A∣B) 表示已知 B 发生时 A 发生的概率。</span><br/>
+<b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把两个圆的面积相加，再减去重复计算的部分。条件概率 P(A∣B) 则是 B 圆中与 A 重叠的面积占比。点击<br/>
+<b>“设为相互独立”</b>，图形会自动调整到 P(A∩B) = P(A)·P(B)。这就是相互独立的情形。
+  </p>
+
+<div class="example-box">
+<b>来看个例子</b><br/>
+    从 52 张扑克牌中抽一张。A 代表抽到红桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/>
+    A∩B 就是抽到红桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/>
+<span class="inline-dim">再看两个独立事件。掷两枚骰子，A 代表第一枚是偶数，B 代表第二枚不小于 3。前者不影响后者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span>
+</div>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 设 P(A)=0.4，P(B)=0.3，P(A∩B)=0.12。看看图下方的 <b>P(A∪B)</b> 是不是 <b>0.58</b> 。0.4+0.3−0.12 = 0.58，这就是加法公式。</li>
+<li><b>步骤 2：</b> 点击“设为相互独立”，看看 P(A∩B) 怎样自动变为 P(A)·P(B)。</li>
+<li><b>步骤 3：</b> P(A∩B) 的值 <b>0</b> 靠近一些 → 两个圆会远离。这就是“互斥”（不能同时发生）。</li>
+<li><b>步骤 4：</b> 让 P(A∩B) 趋近于 P(B) → <b>P(A|B)</b> 栏位接近1。当B发生时，几乎也会发生A。这就是这种关系。</li>
+</ol>
+</div>
+
+<!-- @panel:prob_venn -->
+<div class="panel">
+<h3 class="cy-head">▶ 互动维恩图</h3>
+
+<div class="controls">
+<div class="ctrl"><label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
+<input aria-label="P(A)" id="probPA" max="0.95" min="0.05" step="0.01" type="range" value="0.4"/>
+</div>
+<div class="ctrl"><label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
+<input aria-label="P(B)" id="probPB" max="0.95" min="0.05" step="0.01" type="range" value="0.3"/>
+</div>
+<div class="ctrl"><label>P(A∩B) = <span class="val" id="probPABVal">0.12</span></label>
+<input aria-label="A 和 B 同时发生的概率" id="probPAB" max="0.30" min="0" step="0.0001" type="range" value="0.12"/>
+</div>
+<button class="btn yellow" id="probIndep"><span>设为相互独立</span></button>
+</div>
+<canvas aria-busy="true" aria-label="概率法则的维恩图" height="320" id="probCanvas"></canvas>
+<p class="hint"><span>圆是示意图。可以通过右侧的滑块改变重叠程度。</span></p>
+<div class="info">
+<div>P(A∪B)<strong id="probUnion">—</strong></div>
+<div>P(A|B)<strong id="probCondAB">—</strong></div>
+<div>P(B|A)<strong id="probCondBA">—</strong></div>
+<div><span>独立？</span><strong id="probIndepCheck">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="概率的基本法则" data-title-en="Basic Rules of Probability"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/prob.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="learn-more-link learn-more-link--col">
+<a class="ln-magenta" href="/zh/columns/birthday.html">📊 专栏：生日悖论——直觉在概率领域会偏离多少？</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>反转条件 <span class="story-arrow">▸</span> <a href="#bayes">P4 贝叶斯定理</a></div>
+
+</section>
+<!-- ============ STANDARD NORMAL DISTRIBUTION — intro ============ -->
+<section class="reveal" id="bayes">
+<div class="topic-deep-link"><a href="/zh/topics/bayes.html">▸ 进入本节</a></div>
+<div class="sec-tag">P4 / 贝叶斯定理</div>
+<h2 class="sec-title">贝叶斯定理 <span class="sec-sub">— 检测阳性，真有病的概率多大？</span></h2>
+
+<div class="story-bridge">已知患病的人有多大概率测出阳性，现在想<b>把条件反过来</b>。这就用到了<span class="next">贝叶斯定理</span>。检测呈阳性，患病的概率有多大？这个问题很容易猜错。</div>
+
+<p class="sec-desc">
+<b>检测的灵敏度为 99%，特异度为 95%。测出阳性，患病的概率就是 99% 吗？</b><br/>
+    …<b>在下面这个例子里，只有约 16.7%</b>。差这么多，为什么？<br/>
+    来数一数。<b>一个有 1,000 人的小镇</b>里，10 人患病，990 人健康。给所有人做检测，预计呈阳性的约有 <b>60 人</b>。其中约 10 人确实患病（真阳性），约 50 人其实健康（假阳性）。在这 60 人里，真正患病的比例约为 <b>10 ÷ 60 ＝ 16.7%</b>。健康的人数量很大，即使只有一小部分被误判，也会产生很多假阳性。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 让患病率在 <b>0.001（一般人群）</b> 和 <b>0.4（高风险人群）</b> 之间来回切换。灵敏度始终是 99%，特异度始终是 95%，可阳性预测值却 <b>从 1.94% 变为 92.96%</b> 。这就是先验概率的影响。</li>
+<li><b>步骤 2：</b> 患病率为 0.001 时，阳性预测值只有 1.94%。每 100 个检测呈阳性的人里，约有 2 个真的患病。和你猜的一样吗？</li>
+<li><b>步骤 3：</b> 保持患病率为 0.001，把特异度调到 <b>99.9%</b> 。假阳性大幅减少，阳性预测值也随之提高。</li>
+<li><b>步骤 4：</b> 看着1000人的城市图，确认TP（真阳性）和FP（假阳性）的比例。</li>
+</ol>
+</div>
+
+<!-- @panel:bayes_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl">
+<label><span>患病率——1000人中有多少人患病？</span> = <span class="val" id="bPdVal"><span>50人 / 1000</span></span></label>
+<input aria-label="患病率" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl">
+<label><span>灵敏度——将患病者标记为“阳性”的比例</span> = <span class="val" id="bSensVal">99%</span></label>
+<input aria-label="灵敏度" id="bSens" max="0.999" min="0.5" step="0.001" type="range" value="0.99"/>
+</div>
+<div class="ctrl">
+<label><span>特异度——将健康人判定为“阴性”的比例</span> = <span class="val" id="bSpecVal">95%</span></label>
+<input aria-label="特异度" id="bSpec" max="0.999" min="0.5" step="0.001" type="range" value="0.95"/>
+</div>
+</div>
+<button aria-pressed="false" class="btn" id="bPositives" type="button"><span>只看阳性者</span></button>
+<canvas aria-busy="true" aria-label="贝叶斯定理示意图" class="canvas-bayes" id="bayesCanvas"></canvas>
+<div class="info">
+<div><span>图中的阳性人数 / 所有阳性人数</span><strong id="bCount">—</strong></div>
+<div><span>真阳性 TP（疾病 &amp; 阳性）</span><strong id="bTp">—</strong></div>
+<div><span>假阳性 FP（健康却呈阳性）</span><strong id="bFp">—</strong></div>
+<div><span>理论值：确实患病的人出现阳性的概率</span><strong id="bPpv">—</strong></div>
+<div><span>阴性的人真正健康的概率</span><strong id="bNpv">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="贝叶斯定理" data-title-en="Bayes' Theorem"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/bayes.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<!-- source-column-links:bayes -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a href="/zh/bayesplay/">BayesPlay：通过图表来尝试更新与预测 →</a>
+</div>
+<!-- /source-column-links:bayes -->
+<div class="story-next"><span class="lbl">下一节 —</span>二项分布、泊松分布与指数分布 <span class="story-arrow">▸</span> <a href="#morep">P5 二项・泊松・指数分布</a></div>
+
+</section>
+<!-- ============ BAYES ============ -->
+<section class="reveal" id="morep">
+<div class="topic-deep-link"><a href="/zh/topics/morep.html">▸ 进入本节</a></div>
+<div class="sec-tag">P5 / 二项分布、泊松分布与指数分布</div>
+<h2 class="sec-title">二项分布、泊松分布与指数分布 <span class="sec-sub">— 怎样描述事件次数和等待时间？</span></h2>
+
+<div class="story-bridge">正态分布连续而对称，现实中的数据却常常是另一副模样。抛硬币数的是正面次数，商店数的是客流量，排队时在意的是还要等多久。下面这<span class="next">三种分布</span>，各自能解释什么？</div>
+
+<div class="sec-desc">把这三个问题放在一起，就有了<b>二项分布</b>、<b>泊松分布</b>、<b>指数分布</b>。成功次数、事件发生次数、等待时间，哪些是离散的，哪些是连续的？拖动滑块试试。</div>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 在二项分布中，n=20，p=0.5 → 具有左右对称的贝尔形分布。将p改为0.1 → 出现向右偏态。</li>
+<li><b>步骤 2：</b> 把二项分布的 n 调到 <b>50</b>，p 调到 <b>0.06</b> 。这时 np≈3。与 λ=3 的泊松分布比一比，形状是不是很像？</li>
+<li><b>步骤 3：</b> 把泊松分布的 λ 设为 3，左上角显示 E[X] = Var[X] = λ = 3.00，均值和方差相等。将 λ 调高到 <b>20</b> ，曲线会逐渐接近钟形。</li>
+</ol>
+</div>
+
+<!-- @panel:morep_binom -->
+<div class="panel">
+<div class="panel-title">二项分布 B(n, p)</div>
+<div class="use-case">什么时候用？比如抛 10 次硬币，正面朝上几次？抽查 100 件产品，有几件不合格？</div>
+
+
+<canvas aria-busy="true" aria-label="二项分布模拟" height="180" id="binomCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>试验次数 n</label><input aria-label="试验次数 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
+<span class="val" id="binomNVal">20</span></div>
+<div class="ctrl"><label>成功概率 p</label><input aria-label="成功概率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
+<span class="val" id="binomPVal">0.35</span></div>
+</div>
+<div class="sec-bridge">当 n → ∞ 且 np → λ 时，二项式趋近于泊松分布。</div>
+
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 泊松分布</b>
+<ol>
+<li><b>步骤 1：</b> λ=3 → 平均发生3次。集中在0到6次之间。在图表的左上角“E[X] = Var[X] = λ = 3.00”中可查看均值与方差。</li>
+<li><b>步骤 2：</b> 把 λ 调到 <b>1</b> 。峰值移到最左边，出现 0 次的概率最大。这种事很少发生。</li>
+<li><b>步骤 3：</b> 把 λ 调到 <b>10</b> 。分布开始接近钟形，能看出正态分布的影子了。</li>
+<li><b>步骤 4：</b> 把 λ 调到 <b>20</b> 。当 λ 足够大，就可以用正态分布来近似泊松分布。</li>
+</ol>
+</div>
+
+<!-- @panel:morep_poisson -->
+<div class="panel">
+<div class="panel-title">泊松分布 Poisson(λ)</div>
+<div class="use-case">什么时候使用？ → 每小时到呼叫中心打的电话数量，以及一天内的交通事故数量</div>
+
+
+<canvas aria-busy="true" aria-label="泊松分布模拟" height="180" id="poissonCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
+<span class="val" id="poisLVal">3</span></div>
+</div>
+<div class="sec-bridge">当λ值变大时，泊松分布会趋近于正态分布。</div>
+
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 指数分布</b>
+<ol>
+<li><b>步骤 1：</b> λ=1 → 平均等待时间 = 1。曲线会急剧衰减。</li>
+<li><b>步骤 2：</b> 把 λ 调到 <b>0.2</b> 以平稳的衰减方式减少。那些很少发生的情况，需要等待很长时间。</li>
+<li><b>步骤 3：</b> 把 λ 调到 <b>3</b> → 急降下。频繁发生的情况中，等待时间较短（平均1/3）。</li>
+<li><b>步骤 4：</b> 所有的 λ 值所对应的曲线形状都是相同的“L字型”。这就是无记忆性——过去的等待时间不会影响未来的结果。</li>
+</ol>
+</div>
+
+<!-- @panel:morep_exp -->
+<div class="panel">
+<div class="panel-title">指数分布 Exp(λ) — 等待时间</div>
+<div class="use-case">什么时候用？ → 在下一通电话到来之前的等待时间，以及灯泡耗尽前的使用寿命。</div>
+
+
+<canvas aria-busy="true" aria-label="指数分布的概率密度函数" height="180" id="expCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
+<span class="val" id="expLVal">1</span></div>
+</div>
+<div class="sec-bridge">无记忆性：即使等待10分钟，还需要等待多少时间，则取决于当前的人。过去的等待时间不会影响未来。</div>
+
+</div>
+<!-- /@panel -->
+<!-- @panel:morep_memoryless -->
+<div class="panel">
+<div class="panel-title">无记忆性演示——“再等10分钟”没有意义吗？</div>
+
+<div class="sec-bridge">左侧是正态分布的等待时间。等待时间越长，“即将到来”的概率就越高。右侧则是指数分布。无论移动t多少，曲线都不会改变——这就是无记忆性。</div>
+
+<div class="memoryless-pair">
+<div class="memoryless-col">
+<div class="memoryless-label">正态分布（普通的感觉）</div>
+
+<canvas aria-busy="true" aria-label="正态分布下的剩余等待时间分布" height="200" id="memNormCanvas"></canvas>
+<div class="memoryless-note">← 当t值增加时，会向左移动（“差不多要来了”）</div>
+
+</div>
+<div class="memoryless-col">
+<div class="memoryless-label">指数分布（无记忆）</div>
+
+<canvas aria-busy="true" aria-label="指数分布下的剩余等待时间分布" height="200" id="memExpCanvas"></canvas>
+<div class="memoryless-note">← 无论移动 t 到什么位置，形状都不变</div>
+
+</div>
+</div>
+<div class="controls">
+<div class="ctrl"><label>已等待时间 t</label><input aria-label="已等待的时间 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/><span class="val" id="memTVal">0</span></div>
+<div class="ctrl"><label>发生率 λ</label><input aria-label="发生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/><span class="val" id="memLVal">0.20</span></div>
+</div>
+</div>
+<!-- /@panel -->
+<!-- @panel:morep_callcenter -->
+<div class="panel">
+<div class="panel-title">同样的现象，三个视角——科尔中心的一小时</div>
+
+<div class="sec-bridge">可以同时用三种分布来查看“每小时有λ个电话来电”的情况。移动滑块后三种分布都会发生变化。这种现象在“按次数计算”与“按时间计算”两种方式下会有差异。</div>
+
+<div class="controls controls--mb-12">
+<div class="ctrl"><label>每小时平均事件数 λ</label><input aria-label="每小时来电次数 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/><span class="val" id="ccLambdaVal">3.0</span></div>
+</div>
+<div class="cc-trio">
+<div class="cc-col">
+<div class="cc-dist-label">二项分布 B(60, λ/60)</div>
+
+<canvas aria-busy="true" aria-label="呼叫中心的二项分布图" height="160" id="ccBinomCanvas"></canvas>
+<div class="cc-caption">60分精确到1分。<br/>各个部门是否会有电话打来。</div>
+
+</div>
+<div class="cc-col">
+<div class="cc-dist-label">泊松分布 Poi(λ)</div>
+
+<canvas aria-busy="true" aria-label="呼叫中心的泊松分布图" height="160" id="ccPoissonCanvas"></canvas>
+<div class="cc-caption">1小时内总共会来多少件？</div>
+
+</div>
+<div class="cc-col">
+<div class="cc-dist-label">指数分布 Exp(λ)</div>
+
+<canvas aria-busy="true" aria-label="呼叫中心的指数分布图" height="160" id="ccExpCanvas"></canvas>
+<div class="cc-caption">到下一通电话还要等几分钟？<br/>（平均 60/λ 分）</div>
+
+</div>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/morep.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>取平均值后就会变成正态分布吗？ <span class="story-arrow">▸</span> <a href="#clt">I1 中心极限定理</a></div>
+
+</section>
+<div class="category-preview reveal">
+<div class="cat-preview-inner">
+<h3 class="cat-preview-title">▼ 接下来 — 推断统计</h3>
+
+<p class="cat-preview-desc">
+      了解概率和分布后，开始<b>用样本推断总体</b>。<br/>
+<b>中心极限定理</b>解释了为什么在一定条件下，样本均值的分布会越来越接近正态分布。
+      <b>大数定律</b>说明样本均值怎样随 n 增大而接近总体均值。接着，用<b>置信区间</b>衡量估计的精度，用<b>假设检验</b>判断差异是否显著。最后，看看 <b>t、χ²、F</b> 这三种分布怎样处理总体标准差 σ 未知的问题。
+    </p>
+
+</div>
+</div>
+<!-- ============ CATEGORY: INFERENCE ============ -->
+<div class="category-header reveal" id="cat-inference">
+<div class="cat-tag"><span>推断统计</span></div>
+<p class="cat-desc">从样本推断总体</p>
+
+</div>
+<section class="reveal" id="clt">
+<div class="topic-deep-link"><a href="/zh/topics/clt.html">▸ 进入本节</a></div>
+<div class="sec-tag">I1 / 中心极限定理</div>
+<h2 class="sec-title">中心极限定理 <span class="sec-sub">— 样本均值为什么会接近正态分布？</span></h2>
+
+<div class="story-bridge">从一个右尾很长的分布里随机抽 5 个数。猜猜它们的平均值会落在哪里？</div>
+
+<p class="sec-desc">紫色的点是这次抽到的数。浅蓝色的点是它们的平均值，它会给下方的直方图添上一笔。每次都从同一分布独立抽样，每组的样本量 <code>n</code> 越大，样本均值的标准误 σ/√n 就越小。</p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>点击“抽取 5 个数求平均”，跟着浅蓝色的点，看看它落进了哪根柱子。</li>
+<li>每次抽取相同个数，重复 3,000 次，看看各组的均值集中在哪里。</li>
+<li>比较每次取 5 个和 30 个的结果。柱子和虚线，哪一个更集中？</li>
+</ol>
+</div>
+
+<!-- @panel:clt_main -->
+<div class="panel lesson-panel">
+<div class="controls">
+<div class="ctrl"><label><span>原分布</span></label>
+<select aria-label="原始分布" id="cltDist">
+<option data-en="Exponential λ=1 (heavy right-skew)" data-ja="指数分布 λ=1（明显右偏）" selected="" value="exp">指数分布 λ=1（明显右偏）</option>
+<option data-en="Uniform [0,1] (flat)" data-ja="均匀分布 [0,1]（平坦）" value="uniform">均匀分布 [0,1]（平坦）</option>
+<option data-en="Bimodal (two peaks)" data-ja="双峰分布（两个峰）" value="bimodal">双峰分布（两个峰）</option>
+</select>
+</div>
+<div class="ctrl"><label><span>每次抽取的个数 n</span> = <span class="val" id="cltNVal">5</span></label>
+<input aria-label="每次抽样的样本量 n" id="cltN" max="50" min="1" type="range" value="5"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="抽样值与样本均值的直方图" data-aria-label-en="Sampled values and histogram of sample means" height="300" id="cltCanvas"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="cltOne" type="button"><span>抽取 5 个数求平均</span></button>
+<button class="btn" id="cltRun"><span>▶ 重复 3,000 次</span></button>
+<button class="btn" id="cltCompare" type="button"><span>比较 n = 5 和 n = 30</span></button>
+<button class="btn magenta" id="cltClear"><span>↺ 重置</span></button>
+</div>
+<p class="lesson-result" id="cltStory" role="status"></p>
+<div class="info">
+<div><span>试验次数</span><strong id="cltCount">0</strong></div>
+<div><span>样本均值的均值</span><strong id="cltMean">—</strong></div>
+<div><span>样本均值的标准差</span><strong id="cltSD">—</strong></div>
+<div><span>理论SE = σ/√n</span><strong id="cltSE">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="cltCanvas" data-title="中心极限定理" data-title-en="Central Limit Theorem"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/clt.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>平均值真的能接近真实值吗？ <span class="story-arrow">▸</span> <a href="#lln">I2 大数定律</a></div>
+
+</section>
+<!-- ============ LLN ============ -->
+<section class="reveal" id="lln">
+<div class="topic-deep-link"><a href="/zh/topics/lln.html">▸ 进入本节</a></div>
+<div class="sec-tag">I2 / 大数定律</div>
+<h2 class="sec-title">大数定律 <span class="sec-sub">— 试验次数越多，平均值越接近真值</span></h2>
+
+<div class="story-bridge">一枚硬币反复抛，正面朝上的比例会怎么变？抛得越多，这个比例就越接近正面朝上的概率。这就是<span class="next">大数定律</span>。</div>
+
+<p class="sec-desc">
+    抛一枚公平硬币，开头连续 10 次正面朝上，虽然少见，却有可能。可要是抛了 <b>1 万次</b>，正面朝上的比例通常就在 <b>0.5</b> 附近。<br/>
+    这就是<b>大数定律</b>随着独立试验次数增加，样本均值会趋近于总体均值。
+    <b>凭什么用样本来估计总体？</b>这就是一个理由。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 将 p 设为 0.5，点击“▶ 模拟”。曲线起初上下波动，越往右，通常就越接近 0.5。</li>
+<li><b>步骤 2：</b> 重置后再试一次。开头的轨迹每次都不一样，最后却越来越靠近同一个值。</li>
+<li><b>步骤 3：</b> 把 p 调到 <b>0.8</b> ，再模拟一次，看看红线怎样接近 0.8。</li>
+<li><b>步骤 4：</b> 把 p 调到 <b>0.05</b>（小概率事件）。开始时曲线可能一直贴着 0，继续抛下去，它还是会向 p 靠近。</li>
+</ol>
+</div>
+
+<!-- @panel:lln_main -->
+<div class="panel" data-autorun="llnRun">
+<div class="controls">
+<div class="ctrl"><label><span>概率 p</span> = <span class="val" id="llnPVal">0.5</span></label>
+<input aria-label="概率 p" id="llnP" max="0.95" min="0.05" step="0.01" type="range" value="0.5"/>
+</div>
+<button class="btn" id="llnRun"><span>▶ 模拟</span></button>
+<button class="btn magenta" id="llnReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="大数定律模拟" height="240" id="llnCanvas"></canvas>
+<div><span>最初的10次</span> <output id="llnFlips">—</output></div>
+<div class="controls" id="llnMarks"><span>正面次数 / 试验次数</span>
+<button class="btn" disabled="" type="button" value="10">10</button>
+<button class="btn" disabled="" type="button" value="100">100</button>
+<button class="btn" disabled="" type="button" value="1000">1,000</button>
+<output id="llnSnapshot"></output>
+</div>
+<div class="info">
+<div><span>试验次数</span><strong id="llnN">0</strong></div>
+<div><span>当前正面比例</span><strong id="llnCur">—</strong></div>
+<div><span>理论值</span><strong id="llnTrue">0.50</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="llnCanvas" data-title="大数定律" data-title-en="Law of Large Numbers"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/lln.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>样本有限，怎么表示估计的不确定性？ <span class="story-arrow">▸</span> <a href="#ci">I3 置信区间</a></div>
+
+</section>
+<!-- ============ CI ============ -->
+<section class="reveal" id="ci">
+<div class="topic-deep-link"><a href="/zh/topics/ci.html">▸ 进入本节</a></div>
+<div class="sec-tag">I3 / 置信区间</div>
+<h2 class="sec-title">置信区间 <span class="sec-sub">— 95% 到底指什么？</span></h2>
+
+<div class="story-bridge">从均值为 0 的正态总体中独立抽样。根据大数定律，抽得越多，样本均值越接近 0。可要是手头只有 30 个数，能把总体均值估计到多窄的范围？试着以样本均值为中心，构造一个<span class="next">置信区间</span>看看。</div>
+
+<p class="sec-desc">
+<b>95% 置信区间</b>里的 95%，是个<b>很容易被误解</b>的数字。<br/>
+    “总体均值有 95% 的概率落在这个区间里。” <b>这句话错在哪儿？</b>一旦区间算出来，它要么包含总体均值，要么不包含。95% 说的是同样的抽样和计算过程重复很多次，长期来看约有 95% 的区间能覆盖总体均值。<br/>
+    动手生成 300 个区间。粉色的线就是没能覆盖总体均值的区间。每次重做，它们的比例会 <b>在 5% 上下波动</b>。不妨多试几次。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>竖虚线标出总体均值。生成几个区间，看看哪些线段碰到了它。</li>
+<li>点击“逐个查看未覆盖的区间”。区间端点离总体均值还差多少？</li>
+<li>生成 300 个区间，查看覆盖率。再改变置信水平或样本量，看看结果有什么变化。</li>
+</ol>
+</div>
+
+<!-- @panel:ci_main -->
+<div class="panel lesson-panel ci-panel">
+<div class="controls">
+<div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
+<input aria-label="样本量 n" id="ciN" max="200" min="5" step="1" type="range" value="30"/>
+</div>
+<div class="ctrl"><label><span>置信水平</span> = <span class="val" id="ciLvlVal">95%</span></label>
+<input aria-label="置信水平" id="ciLvl" max="99" min="80" step="1" type="range" value="95"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-describedby="ciResult" aria-label="显示样本均值、区间两端和总体均值位置的置信区间图" aria-valuemax="1" aria-valuemin="1" aria-valuenow="1" data-aria-label-en="Confidence interval with endpoints, sample mean and population mean" height="240" id="ciCanvas" role="slider" tabindex="0"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="ciOne" type="button"><span>生成一个区间</span></button>
+<button class="btn" id="ciRun"><span>▶ 生成 300 个区间</span></button>
+<button class="btn" id="ciCompare" type="button"><span>同一批样本，80% → 95%</span></button>
+<button class="btn" disabled="" id="ciMiss" type="button"><span>逐个查看未覆盖的区间</span></button>
+<button class="btn magenta" id="ciReset"><span>↺ 重置</span></button>
+</div>
+<p class="lesson-result" id="ciResult" role="status"></p>
+<div class="info">
+<div><span>区间总数</span><strong id="ciMade">0</strong></div>
+<div><span>覆盖率</span><strong id="ciCov">—</strong></div>
+<div><span>理论覆盖率</span><strong id="ciExp">95%</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="ciCanvas" data-title="置信区间" data-title-en="Confidence Interval"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/ci.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>从区间到判断 <span class="story-arrow">▸</span> <a href="#test">I4 假设检验</a></div>
+
+</section>
+<!-- ============ TEST ============ -->
+<section class="reveal" id="test">
+<div class="topic-deep-link"><a href="/zh/topics/test.html">▸ 进入本节</a></div>
+<div class="sec-tag">I4 / 假设检验</div>
+<h2 class="sec-title">假设检验 <span class="sec-sub">— 拒绝还是不拒绝？</span></h2>
+
+<div class="story-bridge">置信区间用一段范围表示估计的不确定性，<span class="next">假设检验</span>则帮助判断，是否有足够证据拒绝一个假设。<b>如果原假设成立</b>，看到这么极端或更极端的数据有多大可能？概率足够小，就拒绝原假设。同一组数据，<b>问法变了</b>。</div>
+
+<p class="sec-desc">
+<b>把检验想象成一场庭审</b>，就容易理解了。<br/>
+    「<code>H₀</code>（<span class="term-gloss" title="原假设：即“无效果”“无差异”这种较为简单的假设。首先假设这一假设成立，然后进行检验。">原假设</span>）是“这种药没有效果”（相当于无罪推定）。根据数据算出 <b>检验统计量 z</b> ，如果它落在
+    <b>事先划定的拒绝域</b> ，就相当于判定有罪，也就是 <b>拒绝 H₀</b> 。<br/>
+    分两幅图来看。<b>① z 值与拒绝域的位置（双侧、右侧、左侧）</b>、
+    <b>② 冤罪(α)与疏漏(β)的权衡关系</b>。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> ① 当 z=1.96，α=0.05，双侧检验时，属于拒绝域的边界。p值≈0.05。这就是一个分水岭。<br><span class="inline-dim">α（显著性水平）＝“若超出此范围则视为非偶然”的基准线。α决定了拒绝域的宽度。</span></br></li>
+<li><b>步骤 2：</b> “观测 z”滑块 <b>2.5</b> 进入拒绝域后，p值会变小，属于“有力的证据”。</li>
+<li><b>步骤 3：</b> 将检验类型的下拉框切换至“右侧” → 即使z=1.96，拒绝域也集中在一侧，p值也减半。</li>
+</ol>
+</div>
+
+<!-- @panel:test_main -->
+<div class="panel">
+<h3 class="cy-head">▶ ① 基础：z值与拒绝域</h3>
+
+<div class="controls">
+<div class="ctrl"><label><span>观测 z</span> = <span class="val" id="tZVal">1.96</span></label>
+<input aria-label="观测到的 z 值" id="tZ" max="4" min="-4" step="0.01" type="range" value="1.96"/>
+</div>
+<div class="ctrl"><label>α = <span class="val" id="tAVal">0.05</span></label>
+<input aria-label="显著性水平 α" id="tA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl"><label><span>检验类型</span></label>
+<select aria-label="检验类型" id="tType">
+<option data-en="Two-sided" data-ja="双侧" value="two">双侧</option>
+<option data-en="Right" data-ja="右侧" value="right">右侧</option>
+<option data-en="Left" data-ja="左侧" value="left">左侧</option>
+</select>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="假设检验的可视化。可以交互式地查看检验统计量与拒绝域之间的关系。" data-aria-label-en="Hypothesis testing visualization. Explore the relationship between test statistic and rejection region" height="260" id="testCanvas"></canvas>
+<p class="click-hint"><span>斜线表示拒绝域，涂色表示p值。可以在图上方移动观测值。</span></p>
+<div class="info">
+<div><span>检验统计量 z</span><strong id="tZstat">—</strong></div>
+<div><span>临界值</span><strong id="tCrit">—</strong></div>
+<div><span>p值</span><strong id="tPval">—</strong></div>
+<div><span>判定</span><strong id="tDecision">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="假设检验" data-title-en="Hypothesis Test"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> δ=2, α=0.05 → 检验功效较高（大部分紫色数据属于拒绝域）。</li>
+<li><b>步骤 2：</b> 把 δ 调到 <b>0.5</b> 颜色几乎重叠在一起，检验功效就急剧下降。微小的差异容易被忽略。</li>
+<li><b>步骤 3：</b> 把 α 调到 <b>0.01</b> 更严格一些 → 拒绝域缩小，β（遗漏率）增加。这是一种权衡关系。</li>
+<li><b>步骤 4：</b> 在图表上左右拖动 → 直接调整临界值，体验α和β的比较过程。</li>
+</ol>
+</div>
+
+<!-- @panel:test_err -->
+<div class="panel" id="test_err">
+<h3 class="cy-head">▶ ② 两类错误与检验功效</h3>
+
+<p class="sec-desc sec-desc--tight">
+      这里存在α（第一类错误）/β（第二类错误）/检验功效的权衡关系<b>可以触摸并感知的场域</b>。<br/>
+      如果感兴趣就回来吧，没问题。对概念的深入梳理（2×2矩阵中α和β为何是“另一个世界”的概率等）也是可以的。 <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>就在这里汇总了。
+      <br/><i class="tip-line">提示：在图表上左右拖动，可以直接移动临界值（α的边界）。</i>
+</p>
+
+<div class="controls">
+<div class="ctrl"><label><span>效应量 δ</span> = <span class="val" id="eDVal">2.0</span></label>
+<input aria-label="效应量 δ" id="eD" max="5" min="0" step="0.1" type="range" value="2"/>
+</div>
+<div class="ctrl"><label>α = <span class="val" id="eAVal">0.050</span></label>
+<input aria-label="显著性水平 α" id="eA" max="0.3" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="第一类错误、第二类错误与检验功效的关系" data-aria-label-en="Visualize the relationship between Type I/II errors and statistical power" height="260" id="errCanvas"></canvas>
+<div class="info">
+<div><span>α（第一种错误）</span><strong id="eAlpha">—</strong></div>
+<div><span>临界值</span><strong id="eCrit">—</strong></div>
+<div><span>β（第二种错误）</span><strong id="eBeta">—</strong></div>
+<div><span>检验功效 1−β</span><strong id="ePower">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="errCanvas" data-title="α、β 与检验功效" data-title-en="α · β · Power"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/test.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>从平均值到比例 <span class="story-arrow">▸</span> <a href="#proptest">I5 总体比例的检验与估计</a></div>
+
+</section>
+<!-- ============ PROPTEST ============ -->
+<section class="reveal" id="proptest">
+<div class="topic-deep-link"><a href="/zh/topics/proptest.html">▸ 进入本节</a></div>
+<div class="sec-tag">I5 / 总体比例的检验与估计</div>
+<h2 class="sec-title">总体比例的检验与估计 <span class="sec-sub">— 从样本比例推断总体比例</span></h2>
+
+<div class="story-bridge">和估计、检验总体均值的思路一样。区别在于，现在数的是成功或失败的次数，因此<span class="next">标准误的公式</span>会有一点变化。先动手看看，再回到教材里比较一下。</div>
+
+<p class="sec-desc">
+    每次试验只有成功、失败两种结果。<b>样本比例 p̂ = x/n</b> 是计算的起点。在独立试验中，如果预期成功和失败的次数都足够多，就可以用正态分布近似样本比例的分布。<br/>
+    依次试试 <b>① 区间估计</b> → <b>② 单样本检验</b> → <b>③ 双样本检验</b> 。和总体均值的情况比一比，哪些步骤一样，哪些变了？
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 当15人中有8人赞成时，样本比例为53.3%。以95%置信区间的上下限为例。</li>
+<li><b>步骤 2：</b> 将样本量定为150人，赞成者定为80人。保持相同的比例后，区间宽度会如何变化？</li>
+<li><b>步骤 3：</b> 150人中有135人同意。保持样本量不变，比较比例和区间宽度。</li>
+<li><b>步骤 4：</b> 在10人中，有9人同意，只有1人不同意。需要注意正则近似的相关问题。</li>
+</ol>
+</div>
+
+<!-- @panel:proptest_ci -->
+<div class="panel">
+<h3 class="cy-head">▶ ①总体比例的区间估计</h3>
+
+<div class="controls">
+<div class="ctrl"><label><span>样本量 n</span> = <span class="val" id="ptCiNVal">15</span></label>
+<input aria-label="样本量 n" id="ptCiN" max="200" min="10" step="1" type="range" value="15"/>
+</div>
+<div class="ctrl"><label for="ptCiX"><span>赞成的人数</span> = <span class="val" id="ptCiXVal">8</span></label>
+<input id="ptCiX" max="15" min="0" step="1" type="range" value="8"/>
+</div>
+<div class="ctrl"><label><span>置信水平</span></label>
+<select aria-label="置信水平" id="ptCiLvl">
+<option data-en="90%" data-ja="90%" value="90">90%</option>
+<option data-en="95%" data-ja="95%" selected="" value="95">95%</option>
+<option data-en="99%" data-ja="99%" value="99">99%</option>
+</select>
+</div>
+</div>
+<p class="lesson-result" id="ptCiPVal"><span>15人中有8人（53.3%）</span></p>
+<canvas aria-busy="true" aria-label="总体比例的置信区间的可视化。可以互动地查看以样本比例为中心的置信区间如何扩展。" class="canvas-aspect-16-9" data-aria-label-en="Confidence interval for a proportion. Interactively see how the interval widens or narrows around the sample proportion" id="ptCiCanvas"></canvas>
+<div class="info">
+<div><span>标准误 SE</span><strong id="ptCiSE">—</strong></div>
+<div><span>置信区间 下限</span><strong id="ptCiLo">—</strong></div>
+<div><span>置信区间 上限</span><strong id="ptCiHi">—</strong></div>
+<div><span>误差幅度 E</span><strong id="ptCiMoe">—</strong></div>
+</div>
+<p class="lesson-result" id="ptCiApprox"></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="总体比例的区间估计" data-title-en="Proportion CI"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>模拟——确认“95%”的含义</b>
+<p>“95%置信区间究竟意味着什么？”——如果只关注文字内容，很容易迷失方向。其实简单来说就是：如果多次进行同样的调查，大约95%的区间能够准确反映总体比例。<br>
+    经过200次尝试，就可以确认这个“95%”是否真实。</br></p>
+</div>
+
+<!-- @panel:proptest_sim -->
+<div class="panel lesson-panel proportion-sim">
+<h3 class="cy-head">▶ ①-b 置信区间模拟</h3>
+
+<div class="controls">
+<div class="ctrl"><label><span>总体比例 p（真实值）</span> = <span class="val" id="ptCiSimPVal">0.50</span></label>
+<input aria-label="真实比例 p" id="ptCiSimP" max="0.95" min="0.05" step="0.01" type="range" value="0.50"/>
+</div>
+<div class="ctrl"><label><span>样本量 n</span> = <span class="val" id="ptCiSimNVal">30</span></label>
+<input aria-label="样本量 n" id="ptCiSimN" max="200" min="10" step="1" type="range" value="30"/>
+</div>
+<div class="ctrl"><label><span>置信水平</span></label>
+<select aria-label="置信水平" id="ptCiSimLvl">
+<option data-en="90%" data-ja="90%" value="90">90%</option>
+<option data-en="95%" data-ja="95%" selected="" value="95">95%</option>
+<option data-en="99%" data-ja="99%" value="99">99%</option>
+</select>
+</div>
+</div>
+<div class="controls controls--my-8">
+<button class="btn" id="ptCiSimRun"><span>▶ 生成</span></button>
+<button class="btn magenta" id="ptCiSimReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="置信区间模拟。通过200次样本抽取，可视化显示置信区间捕捉到总体比例的程度" class="canvas-aspect-16-9" data-aria-label-en="CI simulation. Visualize how often confidence intervals capture the true proportion across 200 samples" id="ptCiSimCanvas"></canvas>
+<div class="ctrl">
+<label for="ptCiInspect"><span>选择区间查看详情</span> <span class="val" id="ptCiInspectVal">—</span></label>
+<input disabled="" id="ptCiInspect" max="1" min="1" step="1" type="range" value="1"/>
+</div>
+<output class="lesson-result" for="ptCiInspect" id="ptCiDetail"></output>
+<div class="info">
+<div><span>生成数</span><strong id="ptCiSimMade">0</strong></div>
+<div><span>覆盖率</span><strong id="ptCiSimCov">—</strong></div>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南——体验比率检验</b>
+<ol>
+<li><b>步骤 1：</b> n=100，p̂=0.60，p₀=0.50，α=0.05，双侧检验 → “60%与50%有显著差异吗？”</li>
+<li><b>步骤 2：</b> 将p₀设为0.55 → z值变小，从而无法被拒绝。差异较小时难以区分。</li>
+<li><b>步骤 3：</b> 将 n 设为 400 → 即使 p̂=0.60, p₀=0.55，这次也能进行拒绝。这就是样本量的重要性。</li>
+<li><b>步骤 4：</b> 检验类型选择“右侧” → 只询问“是否大于50%”的单侧检验。p值为一半。</li>
+</ol>
+</div>
+
+<!-- @panel:proptest_test -->
+<div class="panel">
+<h3 class="cy-head">▶ ② 总体比例检验（单样本 z 检验）</h3>
+
+<p class="sec-desc sec-desc--tight">
+    与总体均值的检验过程相同。只需提出原假设 H₀: p = p₀，然后查看从样本计算出的 z 值是否落在拒绝域内。<br>
+    只要掌握标准误的公式为 √(p₀(1−p₀)/n)，就不会再迷茫了。
+  </br></p>
+
+<div class="controls">
+<div class="ctrl"><label><span>样本量 n</span> = <span class="val" id="ptTNVal">100</span></label>
+<input aria-label="样本量 n" id="ptTN" max="1000" min="10" step="1" type="range" value="100"/>
+</div>
+<div class="ctrl"><label><span>样本比例 p̂</span> = <span class="val" id="ptTPVal">0.60</span></label>
+<input aria-label="样本比例" id="ptTP" max="0.99" min="0.01" step="0.01" type="range" value="0.60"/>
+</div>
+<div class="ctrl"><label><span>原假设 p₀</span> = <span class="val" id="ptTP0Val">0.50</span></label>
+<input aria-label="原假设比例 p₀" id="ptTP0" max="0.99" min="0.01" step="0.01" type="range" value="0.50"/>
+</div>
+<div class="ctrl"><label><span>显著性水平 α</span> = <span class="val" id="ptTAVal">0.050</span></label>
+<input aria-label="显著性水平 α" id="ptTA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl"><label><span>检验类型</span></label>
+<select aria-label="检验类型" id="ptTType">
+<option data-en="Two-sided" data-ja="双侧" value="two">双侧</option>
+<option data-en="Right" data-ja="右侧" value="right">右侧</option>
+<option data-en="Left" data-ja="左侧" value="left">左侧</option>
+</select>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="总体比例检验的可视化功能。可以互动式地查看检验统计量z与拒绝域之间的关系。" data-aria-label-en="Proportion test visualization. Interactively explore the relationship between the z-statistic and the rejection region" height="260" id="ptTestCanvas"></canvas>
+<div class="info">
+<div><span>检验统计量 z</span><strong id="ptTZstat">—</strong></div>
+<div><span>临界值</span><strong id="ptTCrit">—</strong></div>
+<div><span>p值</span><strong id="ptTPval">—</strong></div>
+<div><span>判定</span><strong id="ptTDecision">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="ptTestCanvas" data-title="总体比例检验" data-title-en="Proportion Test"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 比较两组的比例</b>
+<ol>
+<li><b>步骤 1：</b> n₁=n₂=100，p̂₁=0.60，p̂₂=0.45 → 差异具有显著性吗？</li>
+<li><b>步骤 2：</b> 将 p̂₂ 接近 0.55 → z 变小，从而更难以进行拒绝。</li>
+<li><b>步骤 3：</b> 将n₁=n₂=400 增加 → 即使差值相同，检验功效也会提高。</li>
+<li><b>步骤 4：</b> 设 n₁=50，n₂=200，呈非对称状态 → 较小的n值成为精度上的瓶颈。</li>
+</ol>
+</div>
+
+<!-- @panel:proptest_two -->
+<div class="panel">
+<h3 class="cy-head">▶ ③ 两个总体比例之差的检验</h3>
+
+<p class="sec-desc sec-desc--tight">
+    “药物A和药物B，哪种更有效？”“广告A与B，点击率有差异吗？”——这就是用于两组比较的检验。<br>
+    假设H₀：p₁ = p₂<b>泳池比例</b>关键在于创建相同的SE。只要抓住这一点，就能与一个样本一致。
+  </br></p>
+
+<div class="controls">
+<div class="ctrl"><label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
+<input aria-label="样本量 n₁" id="ptTwoN1" max="500" min="10" step="1" type="range" value="100"/>
+</div>
+<div class="ctrl"><label>p̂₁ = <span class="val" id="ptTwoP1Val">0.60</span></label>
+<input aria-label="样本比例 p₁" id="ptTwoP1" max="0.99" min="0.01" step="0.01" type="range" value="0.60"/>
+</div>
+<div class="ctrl"><label>n₂ = <span class="val" id="ptTwoN2Val">100</span></label>
+<input aria-label="样本量 n₂" id="ptTwoN2" max="500" min="10" step="1" type="range" value="100"/>
+</div>
+<div class="ctrl"><label>p̂₂ = <span class="val" id="ptTwoP2Val">0.45</span></label>
+<input aria-label="样本比例 p₂" id="ptTwoP2" max="0.99" min="0.01" step="0.01" type="range" value="0.45"/>
+</div>
+<div class="ctrl"><label><span>显著性水平 α</span> = <span class="val" id="ptTwoAVal">0.050</span></label>
+<input aria-label="显著性水平 α" id="ptTwoA" max="0.2" min="0.001" step="0.001" type="range" value="0.05"/>
+</div>
+<div class="ctrl"><label><span>检验类型</span></label>
+<select aria-label="检验类型" id="ptTwoType">
+<option data-en="Two-sided" data-ja="双侧" value="two">双侧</option>
+<option data-en="Right" data-ja="右侧" value="right">右侧</option>
+<option data-en="Left" data-ja="左侧" value="left">左侧</option>
+</select>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="对两个总体比例的差值进行检验。根据两组的样本比例计算z值，并可视化其与拒绝域的关系。" data-aria-label-en="Two-proportion z-test. Compute z from two sample proportions and visualize its position relative to the rejection region" height="260" id="ptTwoCanvas"></canvas>
+<div class="info">
+<div><span>泳池比例 p̂</span><strong id="ptTwoPool">—</strong></div>
+<div><span>检验统计量 z</span><strong id="ptTwoZstat">—</strong></div>
+<div><span>p值</span><strong id="ptTwoPval">—</strong></div>
+<div><span>判定</span><strong id="ptTwoDecision">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="ptTwoCanvas" data-title="两个总体比例之差的检验" data-title-en="Two-Proportion Test"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/proptest.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>进入一个不知道σ的世界 <span class="story-arrow">▸</span> <a href="#dists">I6 t・χ²・F</a></div>
+
+</section>
+<!-- ============ DISTS ============ -->
+<section class="reveal" id="dists">
+<div class="topic-deep-link"><a href="/zh/topics/dists.html">▸ 进入本节</a></div>
+<div class="sec-tag"><span>I6 / t · χ² · F 分布</span></div>
+<h2 class="sec-title">三种常用的检验分布 <span class="sec-sub">— t、χ² 和 F 分布是怎么来的？</span></h2>
+
+<div class="story-bridge">前面检验均值时，假设已知总体标准差 σ。现实中，往往连 <b>σ 也得靠样本估计</b>。从正态总体独立抽样时，用样本标准差代替 σ，检验统计量就从标准正态分布变成了<span class="next"> t 分布</span>。要检验总体方差，用 <b>χ²</b>；要比较两个独立正态总体的方差，用 <b>F</b>。这三种分布都可以由 <span class="term-gloss" title="N(0,1)：平均值为0、标准差为1的标准正态分布。这是所有正态分布的基准。">N(0,1)</span> 构造出来。关键是看<b>哪些量未知</b>，以及要比较什么。</div>
+
+<p class="sec-desc">
+<b>t、χ²、F</b> 都可以看作<b>从正态分布推导出的分布</b>。从样本中估计方差时会引入额外的不确定性。这些分布能把它反映在计算中。<br/>
+    简单地说，
+    <b>t</b>：在不知道总体方差的情况下进行平均值的检验（＝实际的平均值检验几乎总是如此）。
+    <b>χ²</b>：方差本身的检验、独立性及拟合优度（分类性）。
+    <b>F</b>：方差比检验（方差分析ANOVA、回归整体F检验）。<br/>
+<span class="text-sub"><span class="term-gloss" title="自由度（df）表示在约束条件下仍能独立变化的数值个数。单样本 t 检验中它等于样本量减 1。自由度越小，t 分布的尾部越厚。">自由度</span> 当改变 df的值时，t在df→∞时趋近于N(0,1)，而χ²／F则随着df增大而趋近于对称的贝勒曲线。这背后实际上体现了中心极限定理的作用。</span>
+</p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> n=<b>3</b> → 自由度为 2。跟灰色虚线表示的正态分布比一比，注意看两边的尾部。</li>
+<li><b>步骤 2：</b> n=<b>10</b> → 尾部仍比正态分布厚，但两条曲线已经很接近了。</li>
+<li><b>步骤 3：</b> n=<b>31</b> → 几乎无法与 N(0,1) 区分开来。置信区间的两条边界也几乎重合。</li>
+</ol>
+</div>
+
+<!-- @panel:dists_t -->
+<div class="panel" id="dists-t">
+<h3 class="cy-head cy-head--compact">▶ t分布</h3>
+
+<div class="dist-card">
+<b class="cy">制作方法：</b> t = Z / √(χ²ₖ/k) ， Z~N(0,1)。 <br/>
+<b class="cy">恰好的时机：</b> 总体方差未知的均值检验，回归系数的t值。<br/><span class="ctrl-note">例如：在调查30人的班级平均分是否与全国平均水平不同时。</span><br/>
+<b class="cy">特点：</b> t 分布的尾部比正态分布厚，出现极端值的概率更大。df 趋于无穷时，t 分布趋近于 N(0,1)。
+      </div>
+
+<div class="ctrl ctrl--mb-12"><label><span>样本量 n = </span><span class="val" id="tNVal">5</span> <span class="ctrl-note">(df = <span id="tdVal">4</span>)</span></label>
+<input aria-label="样本量 n" id="tN" max="100" min="3" type="range" value="5"/>
+</div>
+<div class="conf-bar">
+<span class="inline-dim"><span>置信水平：</span></span>
+<label><input name="tConf" type="radio" value="0.10"> 90%</input></label>
+<label><input checked="" name="tConf" type="radio" value="0.05"> 95%</input></label>
+<label><input name="tConf" type="radio" value="0.01"> 99%</input></label>
+</div>
+<div class="drag-hint"><span>↔ 通过左右拖动图表来更改 n 值</span></div>
+<canvas aria-busy="true" aria-label="t分布的概率密度函数。改变自由度后，可以观察到其逐渐接近正态分布的趋势。" class="canvas-block" data-aria-label-en="t distribution PDF. Change degrees of freedom and watch it approach the normal distribution" height="360" id="tDistCanvas"></canvas>
+<canvas aria-busy="true" aria-label="置信区间比较" class="canvas-strip" data-aria-label-en="Confidence interval comparison" height="56" id="tCICanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>样本量 n</span> <strong id="tInfoN">5</strong></div>
+<div><span>自由度 df</span> <strong id="tInfoDf">4</strong></div>
+<div><span>置信水平</span> <strong id="tInfoConf">95%</strong></div>
+<div><span>t 临界值</span> <strong class="ln-cyan" id="tInfoTCrit">±2.776</strong></div>
+<div><span>z 临界值</span> <strong class="ln-magenta" id="tInfoZCrit">±1.960</strong></div>
+<div><span>t / z 比</span> <strong id="tInfoRatio">1.416</strong></div>
+</div>
+<p class="dist-caption"><span>当样本量较少时，用正态分布计算出的置信区间会过于狭窄。t分布则真实反映了这种不确定性。随着样本量n的增加，t分布会逐渐接近正态分布——这一点可以通过这两个柱状图看出。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分布" data-title-en="t-Distribution"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — χ²分布</b>
+<ol>
+<li><b>步骤 1：</b> 选“公平骰子”，多点几次“掷骰子”。各点数本来等可能，为什么柱子还是高低不齐？看看 χ² 统计量怎样变化。</li>
+<li><b>步骤 2：</b> 将选择模式切换为“操纵”，进行尝试 → 只有第1个值跳出，χ²进入拒绝域。</li>
+<li><b>步骤 3：</b> 增加试验次数滑块 → 样本越多，即使是微小的偏差也能被检测到（检验功效越高）。</li>
+<li><b>步骤 4：</b> 移动df滑块，确认分布形态的变化。当df=30时，便接近正态分布。</li>
+</ol>
+</div>
+
+<!-- @panel:dists_chi -->
+<div class="panel" id="dists-chi">
+<h3 class="cy-head cy-head--compact">▶ χ² 分布</h3>
+
+<div class="dist-card">
+<b class="mg">制作方法：</b> χ²ₖ = Z₁² + Z₂² + ... + Zₖ²（标准k次平方和）。<br/>
+<b class="mg">恰好的时机：</b> 方差检验、独立性/拟合优度的卡方检验。<br/><span class="ctrl-note">例如：检查骰子出现的概率是否均匀，或问卷中“是/否”的回答是否存在偏差。</span><br/>
+<b class="mg">特点：</b> 非负，向右歪斜。均值 = k，方差 = 2k。自由度较大，符合正则性。
+      </div>
+
+<div class="controls controls--gap-8">
+<div class="ctrl"><label><span>投掷次数 n = </span><span class="val" id="chiRollsVal">60</span></label>
+<input aria-label="掷骰次数 n" id="chiRolls" max="300" min="12" type="range" value="60"/>
+</div>
+<div class="ctrl ctrl--narrow">
+<select aria-label="骰子类型" class="select-magenta" id="chiDieType">
+<option data-en="Fair die" data-ja="公平骰子" value="fair">公平骰子</option>
+<option data-en="Loaded (⚅ heavy)" data-ja="有偏骰子（⚅ 更常出现）" value="loaded">有偏骰子（⚅ 更常出现）</option>
+</select>
+</div>
+<button class="btn" id="diceRandom"><span>▶ 掷骰子</span></button>
+</div>
+<canvas aria-busy="true" aria-label="骰子点数分布" class="canvas-dice" data-aria-label-en="Dice roll distribution" height="140" id="diceBarCanvas"></canvas>
+<div class="ctrl ctrl--my-12"><label><span>自由度</span> (k) = <span class="val" id="chiVal">5</span></label>
+<input aria-label="自由度 df" id="chiDf" max="30" min="1" type="range" value="5"/>
+</div>
+<div class="drag-hint"><span>↔ 通过左右拖动图表来调整 df值</span></div>
+<canvas aria-busy="true" aria-label="卡方分布的概率密度函数。改变自由度，观察曲线形状的变化。" class="canvas-block" data-aria-label-en="Chi-squared distribution PDF. See how shape changes with degrees of freedom" height="360" id="chiCanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>试验次数 n</span> <strong id="chiInfoN">60</strong></div>
+<div><span>自由度 df</span> <strong id="chiInfoDf">5</strong></div>
+<div><span>骰子检验（自由度5）χ²</span> <strong class="ln-magenta" id="chiInfoStat">—</strong></div>
+<div><span>χ² 临界值</span> <strong id="chiInfoCrit">11.070</strong></div>
+<div><span>p值</span> <strong id="chiInfoP">—</strong></div>
+<div><span>判定</span> <strong id="chiInfoVerdict">—</strong></div>
+</div>
+<p class="dist-caption"><span>卡方分布是衡量“观察与预期差异大小”的标尺。它用于判断这种差异属于偶然现象还是真正的偏差。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="chiCanvas" data-title="χ² 分布" data-title-en="χ² Distribution"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — F分布</b>
+<ol>
+<li><b>步骤 1：</b> 将A和B的SD设置为相同（例如：10和10）→ F≈1，不会被拒绝。</li>
+<li><b>步骤 2：</b> 仅将B的SD放大（例如：A=5, B=15）→F会变大并进入拒绝域。</li>
+<li><b>步骤 3：</b> 增加n值 → 即使相同的SD差异，p值也会降低（检验功效提升）。</li>
+<li><b>步骤 4：</b> 交替改变A和B的方差，从而感受“方差比”的含义。</li>
+</ol>
+</div>
+
+<!-- @panel:dists_f -->
+<div class="panel" id="dists-f">
+<h3 class="cy-head cy-head--compact">▶ F 分布</h3>
+
+<div class="dist-card">
+<b class="ye">制作方法：</b> F = (χ²ₘ/m) / (χ²ₙ/n)（两个独立χ²值的比值）。<br/>
+<b class="ye">恰好的时机：</b> 方差分析、回归模型的整体F检验。<br/><span class="ctrl-note">例如：在检查3个班级的平均分是否存在差异时（单因素方差分析）。</span><br/>
+<b class="ye">特点：</b> 非负・右偏。其形态由分子/分母的df值决定。
+      </div>
+
+<div class="ctrl ctrl--mb-4"><label><span>A组SD = </span><span class="val" id="fSdAVal">8</span></label>
+<input aria-label="A 组标准差" id="fSdA" max="20" min="1" type="range" value="8"/>
+</div>
+<div class="ctrl ctrl--mb-4"><label><span>B组SD = </span><span class="val" id="fSdBVal">15</span></label>
+<input aria-label="B 组标准差" id="fSdB" max="20" min="1" type="range" value="15"/>
+</div>
+<div class="ctrl ctrl--mb-12"><label><span>各组 n = </span><span class="val" id="fGroupNVal">20</span> <span class="ctrl-note">(df₁ = df₂ = <span id="fDfLabel">19</span>)</span></label>
+<input aria-label="每组样本量 n" id="fGroupN" max="100" min="5" type="range" value="20"/>
+</div>
+<div class="drag-hint"><span>↔ 通过左右拖动图表来更改 n 值</span></div>
+<canvas aria-busy="true" aria-label="F 分布的概率密度函数。比较两组数据的方差比。" class="canvas-block" data-aria-label-en="F distribution PDF. Visualize the variance ratio between two groups" height="360" id="fCanvas"></canvas>
+<canvas aria-busy="true" aria-label="比较两组数据的离散程度" class="canvas-strip" data-aria-label-en="Variance comparison between two groups" height="56" id="fGroupCanvas"></canvas>
+<div class="info info--mt-6">
+<div><span>A组SD</span> <strong id="fInfoSdA">8</strong></div>
+<div><span>B组SD</span> <strong id="fInfoSdB">15</strong></div>
+<div>df₁, df₂ <strong id="fInfoDf">19, 19</strong></div>
+<div><span>F 统计量</span> <strong class="ln-yellow" id="fInfoF">3.516</strong></div>
+<div><span>F 临界值</span> <strong id="fInfoFCrit">2.168</strong></div>
+<div><span>p值</span> <strong id="fInfoP">0.005</strong></div>
+</div>
+<p class="dist-caption"><span>F分布用于评估两个组的“离散程度比例”。方差分析（ANOVA）也利用这一F统计量来检验不同组之间的差异。</span></p>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="fCanvas" data-title="F 分布" data-title-en="F-Distribution"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/dists.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>将“偏差”数值化后进行检验 <span class="story-arrow">▸</span> <a href="#chitest">I7 卡方检验</a></div>
+
+</section>
+<!-- ============ CHI-SQUARED TEST ============ -->
+<section class="reveal" id="chitest">
+<div class="topic-deep-link"><a href="/zh/topics/chitest.html">▸ 进入本节</a></div>
+<div class="sec-tag"><span>I7 / 卡方检验</span></div>
+<h2 class="sec-title">卡方检验 <span class="sec-sub">— 将偏差量化为数值</span></h2>
+
+<div class="story-bridge">前面检验的是均值。可问卷选项、骰子点数，以及是否吸烟和是否患病的组合，都可以按<b>类别</b>统计次数。要衡量实际次数和预期次数相差有多远，可以用 <span class="next">卡方检验</span>。相对于期望频数，偏差越大，χ² 统计量也越大。</div>
+
+<p class="sec-desc">
+<b>拟合优度检验</b>问的是“观测到的分类频数和理论分布相符吗？”比如，骰子是否公平？<br/>
+<b>独立性检验</b>问的是“两个分类变量是否独立？”计算列联表中各格观测频数与期望频数的差，按 χ² = Σ (O−E)²/E 相加。<br/>
+<span class="text-sub">为什么用E除以？ → “对10人的预期与2人的偏差”和“对1000人的预期与2人的偏差”具有不同的权重。用E除以就能体现这一点。<b>相对性的偏差</b>已经整理好了。<br/>两者都使用遵循χ²分布的统计量，右尾面积即为p值。对于拟合优度，自由度为k−1；对于独立性，则为(r−1)(c−1)。</span>
+</p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> ① 拟合优度：“公平的骰子”进行自动试验 → 即使增加 n 值，χ² 和 p 值仍会存在波动。即使结果符合预期，若 α=0.05，也有约5%的概率会遭到拒绝。</li>
+<li><b>步骤 2：</b> 切换到“操纵行为”模式进行自动测试 → χ²值急剧上升，p值低于α值。这就是检测到作弊行为的时刻。</li>
+<li><b>步骤 3：</b> ② 独立性：仅点击左上方的单元格来产生偏差 → χ²值会大幅上升，从而证明独立性被拒绝。</li>
+<li><b>步骤 4：</b> 重置后，均匀点击每个单元格 → χ²值保持较小。如果没有偏差，则判定为独立。</li>
+</ol>
+</div>
+
+<!-- @panel:chitest_gof -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ ① 拟合优度检验 — 骰子公平吗？</h3>
+
+<div class="drag-hint drag-hint--tight"><span>🎲 点击左侧的条状条，依次添加一个数值（使用Shift+点击则减1）</span></div>
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>显著性水平 α</span>
+
+          = <span class="val" id="gofAVal">0.05</span>
+</label>
+<input aria-label="显著性水平 α" id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
+</div>
+<div class="ctrl ctrl--narrow">
+<select aria-label="骰子类型" class="select-cyan" id="gofDie">
+<option data-en="Fair die" data-ja="公平骰子" value="fair">公平骰子</option>
+<option data-en="Loaded (⚅ heavy)" data-ja="有偏骰子（⚅ 更常出现）" value="loaded">有偏骰子（⚅ 更常出现）</option>
+</select>
+</div>
+<button class="btn" id="gofAutoRoll"><span>▶ 自动试验</span></button>
+<button class="btn magenta" id="gofReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="检验的可视化功能。点击即可添加骰子点数，观察χ²统计量的变化。" class="canvas-crosshair" data-aria-label-en="Goodness-of-fit test visualization. Click to add dice rolls and watch the chi-squared statistic change" height="300" id="chitestCanvas"></canvas>
+<div class="info">
+<div><span>试验次数 n</span> <strong id="gofN">0</strong></div>
+<div><span>检验统计量 χ²</span> <strong id="gofStat">—</strong></div>
+<div><span>自由度 df</span> <strong id="gofDf">—</strong></div>
+<div><span>p值</span> <strong id="gofP">—</strong></div>
+<div><span>判定</span> <strong id="gofResult">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="chitestCanvas" data-title="拟合优度检验" data-title-en="Goodness-of-Fit Test"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 点击左上和右下单元格的点击次数更多 → 如果偏离对角线，χ²值会上升，从而被判定为“不独立”。</li>
+<li><b>步骤 2：</b> ↺ 重置后，均匀点击所有单元格 → 当χ²值较小时，若无偏倚则属于独立情况。</li>
+<li><b>步骤 3：</b> 把 α 调到 <b>0.01</b> → 拒绝的门槛升高了。即使是相同的数据，判定结果也可能有所不同。</li>
+<li><b>步骤 4：</b> 极端地只点击一个单元格的多次 → 与预期频率的偏差很大，p值会大幅降低。</li>
+</ol>
+</div>
+
+<!-- @panel:chitest_ind -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ ② 独立性检验 — 两个变量是否独立？</h3>
+
+<div class="drag-hint drag-hint--tight"><span>点击左侧的单元格，观察值加1（使用Shift+点击则减1）。</span></div>
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>显著性水平 α</span>
+
+          = <span class="val" id="indAVal">0.05</span>
+</label>
+<input aria-label="显著性水平 α" id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
+</div>
+<button class="btn magenta" id="indReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="独立检验的可视化。点击单元格以添加观测值，观察χ²统计量的变化。" class="canvas-crosshair" data-aria-label-en="Independence test visualization. Click cells to add observations and watch the chi-squared statistic change" height="300" id="indCanvas"></canvas>
+<div class="info">
+<div><span>总数 n</span> <strong id="indN">0</strong></div>
+<div><span>检验统计量 χ²</span> <strong id="indStat">—</strong></div>
+<div><span>自由度 df</span> <strong id="indDf">—</strong></div>
+<div><span>p值</span> <strong id="indP">—</strong></div>
+<div><span>判定</span> <strong id="indResult">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="indCanvas" data-title="独立性检验" data-title-en="Test of Independence"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/chitest.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>一次性比较3个以上群体 <span class="story-arrow">▸</span> <a href="#anova">I8 方差分析（ANOVA）</a></div>
+
+</section>
+<!-- ============ ANOVA ============ -->
+<section class="reveal" id="anova">
+<div class="topic-deep-link"><a href="/zh/topics/anova.html">▸ 进入本节</a></div>
+<div class="sec-tag">I8 / 方差分析</div>
+<h2 class="sec-title">方差分析（ANOVA） <span class="sec-sub">— F 值比较的是什么？</span></h2>
+
+<div class="story-bridge">卡方检验衡量分类频数的偏差。那要比较三组或更多组的<b>均值</b>，该怎么做？两两反复做 t 检验，出现假阳性的机会就多了。 <span class="next">方差分析（ANOVA）</span>可以一次检验所有组的总体均值是否相同。</div>
+
+<p class="sec-desc">
+    方差分析把组与组之间的差异，同每组内部的波动放在一起比较。<br/>
+    当组间差异相对于组内波动足够大时，就有理由怀疑各组的总体均值并不相同。拖动滑块看看。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 多重比较</b>
+<ol>
+<li><b>步骤 1：</b> 点击“▶ 100 次”。每次从三个均值相同的总体中抽样，做三次两两 t 检验。</li>
+<li><b>步骤 2：</b> 方块表示至少一次检验出现了假阳性。数一数，它们占全部试验的百分之几？</li>
+<li><b>步骤 3：</b> ▶ 在1000次试验中增加更多试验次数。将实际测得的假阳性率与仅进行1组检验时的5%进行比较。</li>
+</ol>
+</div>
+
+<!-- @panel:anova_sim -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 为什么不能反复进行t检验？</h3>
+
+<div class="drag-hint drag-hint--tight">
+<span>首先体验“为什么需要ANOVA”。在没有差异的3个组（N(0,1)×20人）中重复进行3次t检验，假阳性会达到什么程度？</span>
+
+</div>
+<div class="controls controls--tight">
+<button class="btn" id="mcRun"><span>▶ 100次</span></button>
+<button class="btn" id="mcRun1000"><span>▶ 1000次</span></button>
+<button class="btn magenta" id="mcReset"><span>↺ 重置</span></button>
+</div>
+<canvas aria-busy="true" aria-label="多重比较模拟" class="canvas-block" data-aria-label-en="Multiple comparisons simulation" height="260" id="mcSimCanvas"></canvas>
+<div class="info">
+<div><span>试验次数</span> <strong id="mcTotal">0</strong></div>
+<div><span>假阳性</span> <strong id="mcFP">0</strong></div>
+<div><span>假阳性率</span> <strong id="mcRate">0.0%</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="多重比较模拟" data-title-en="Multiple Comparisons Simulation"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<p class="sim-warning">这种检验能够避免上述模拟中出现的“假阳性现象”，也就是通过一次检验就能实现这一点。</p>
+<b>实验指南 — 体验F值</b>
+<ol>
+<li><b>步骤 1：</b> 将群体间的差异归零 → F值接近1。所有群体看起来像“同一个群体”。</li>
+<li><b>步骤 2：</b> 增加群体间的差异 → F值上升，p值下降。确认进入拒绝域的瞬间。</li>
+<li><b>步骤 3：</b> 群体内的离散程度增大 → 即使差异存在，F值也会降低。即“即使有差异也无法被检测到”的情况。</li>
+<li><b>步骤 4：</b> 增加样本量 → F值会升高。样本越大，就能检测到更小的差异（检验功效）。</li>
+</ol>
+</div>
+
+<!-- @panel:anova_main -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 群体方差 vs 个体方差 — 通过滑块感受F值</h3>
+
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>组间差异</span>
+
+          = <span class="val" id="anovaEffectVal">1.5</span>
+</label>
+<input aria-label="组间差异" id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>组内标准差 σ</span>
+
+          = <span class="val" id="anovaWithinVal">1.5</span>
+</label>
+<input aria-label="组内标准差 σ" id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>每组样本量 n</span>
+
+          = <span class="val" id="anovaNkVal">20</span>
+</label>
+<input aria-label="每组人数 n" id="anovaNk" max="80" min="5" step="1" type="range" value="20"/>
+</div>
+<button class="btn" id="anovaGen"><span>↻ 重新生成</span></button>
+</div>
+<canvas aria-busy="true" aria-label="方差分析的可视化。通过滑块调整不同组间的差异以及组内的离散程度，观察F值的变化。" class="canvas-block" data-aria-label-en="ANOVA visualization. Move sliders to change between-group difference and within-group variance and observe the F-statistic" height="320" id="anovaCanvas"></canvas>
+<div class="info">
+<div><span>F</span> <strong id="anovaF">—</strong></div>
+<div><span>群间 df</span> <strong id="anovaDfB">—</strong></div>
+<div><span>群内 df</span> <strong id="anovaDfW">—</strong></div>
+<div><span>p</span> <strong id="anovaP">—</strong></div>
+<div><span>SSB</span> <strong id="anovaSSB">—</strong></div>
+<div><span>SSW</span> <strong id="anovaSSW">—</strong></div>
+<div><span>η²</span> <strong id="anovaEta2">—</strong></div>
+<div><span>判定</span> <strong id="anovaResult">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="anovaCanvas" data-title="方差分析（ANOVA）" data-title-en="方差分析"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/anova.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>测量两个变量的“关联”程度 <span class="story-arrow">▸</span> <a href="#corr">M0 相关系数</a></div>
+
+</section>
+<div class="category-preview reveal">
+<div class="cat-preview-inner">
+<h3 class="cat-preview-title">▼ 接下来 — 统计建模</h3>
+
+<p class="cat-preview-desc">
+      通过检验能够判断“是否存在差异”以及“是否独立”。从这一点开始……<b>“找到关联并进行预测”</b>。<br/>
+<b>相关系数</b>从而测量两个变量的“关联”。<b>一元线性回归</b>然后画出直线，转化为预测。<b>多元线性回归</b>即“结合多个因素进行预测”——检验、置信区间、F分布都汇聚于此。这就是统计工具的集合。
+    </p>
+
+</div>
+</div>
+<!-- ============ CATEGORY: MODELING ============ -->
+<div class="category-header reveal" id="cat-modeling">
+<div class="cat-tag"><span>建模</span></div>
+<p class="cat-desc">找到关联，进行预测</p>
+
+</div>
+<!-- ============ CORRELATION ============ -->
+<section class="reveal" id="corr">
+<div class="topic-deep-link"><a href="/zh/topics/corr.html">▸ 进入本节</a></div>
+<div class="sec-tag">M0 / 相关系数</div>
+<h2 class="sec-title">相关系数 <span class="sec-sub">— 测量两个变量的“关联”程度</span></h2>
+
+<div class="story-bridge">卡方检验能分析两个分类变量之间的关系。身高与体重、学习时间与考试成绩都是<b>连续变量</b>，它们之间的线性关系又该怎样衡量？ <span class="next">相关系数 r</span> 把这种关系的方向和强弱浓缩成 <b>−1 〜 +1</b> 之间的一个数。</div>
+
+<p class="sec-desc">
+    衡量两个变量如何一起变化，可以看<b>相关系数 r</b>+1时，存在完全的正向直线关系；-1时，存在完全的负向直线关系；0时，则不存在直线关系。画布<b>点击</b>于是点数会增加，r值会实时变化。黄色的虚线就是平均线，会分成四个象限——<b>绿色象限</b>点数越多，正相关性越强。<b>赤色象限</b>相关性越强，负值就越大。这种颜色分类，实际上就是公式 Σ(x−x̄)(y−ȳ) 中的“符号调整”过程。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 体验相关系数</b>
+<ol>
+<li><b>步骤 1：</b> 当r = 0.80时，会生成向右上方向的带形图案。<b>绿色象限</b>分数集中在某一点上。</li>
+<li><b>步骤 2：</b> 将r改为−0.60，然后选择“生成”→ 右下倾斜。<b>赤色象限</b>得分较多。</li>
+<li><b>步骤 3：</b> 当r=0.00时，数据“生成”后几乎均匀分布在四象限中。不是带状分布，而是“云状”分布。</li>
+<li><b>步骤 4：</b> 清理干净，<b>U型</b>用手来布置点 → r ≈ 0，显然存在关联！ → r 只能被理解为“直线关系”。</li>
+</ol>
+</div>
+
+<!-- @panel:corr_main -->
+<div class="panel" data-autorun="corrGen">
+<div class="controls">
+<div class="ctrl">
+<label><span>目标 r</span>
+          = <span class="val" id="corrTargetR">0.80</span>
+</label>
+<input aria-label="目标相关系数 r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
+</div>
+<div class="ctrl">
+<label><span>点数 n</span>
+          = <span class="val" id="corrTargetN">50</span>
+</label>
+<input aria-label="点数 n" id="corrN" max="200" min="10" step="1" type="range" value="50"/>
+</div>
+<button class="btn" id="corrGen"><span>▶ 生成</span></button>
+<button class="btn magenta" id="corrClear"><span>↺ 重置</span></button>
+<button class="btn" disabled="" id="corrUndo" type="button"><span>撤销上一个点</span></button>
+<span class="click-hint"><span>↑ 点击画布即可添加点。</span></span>
+</div>
+<canvas aria-busy="true" aria-label="散点图与相关系数。点击即可添加点，观察相关系数r的变化。" class="canvas-crosshair" data-aria-label-en="Scatter plot and correlation coefficient. Click to add points and watch r change" height="320" id="corrCanvas"></canvas>
+<div class="info">
+<div>n<strong id="corrNval">0</strong></div>
+<div><span>相关系数 r</span><strong id="corrRval">—</strong><output id="corrChange"></output></div>
+<div>R²<strong id="corrR2val">—</strong></div>
+<div><span>共方差 Cov</span><strong id="corrCov">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相关系数" data-title-en="Correlation"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 揭示数字背后的真相</b>
+<ol>
+<li><b>步骤 1：</b> 观看动画。点按顺序出现，但模式却完全不同……</li>
+<li><b>步骤 2：</b> 确认各情节的 r ≈ 0.816。几乎都一致！</li>
+<li><b>步骤 3：</b> 出现回归直线 → 直线部分也大致相同。但 II 是曲线，III 是异常值，IV 则由一个点主导。</li>
+<li><b>步骤 4：</b> 可以在“再生”中反复查看。有些内容仅用数字无法显示出来。</li>
+</ol>
+</div>
+
+<!-- @panel:corr_anscombe -->
+<div class="panel" data-autorun="anscombeReplay">
+<h3 class="cy-head cy-head--compact"><span>▶ r 的陷阱 — 安斯库姆四重奏</span></h3>
+<div class="controls controls--tight">
+<button class="btn" id="anscombeReplay"><span>▶ 播放</span></button>
+</div>
+<canvas aria-busy="true" aria-label="安斯科姆的4个例子。表明即使相关系数相同，模式也截然不同。" class="canvas-block" data-aria-label-en="Anscombe's quartet. Four datasets with the same correlation but entirely different patterns" height="360" id="anscombeCanvas"></canvas>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="安斯库姆四重奏" data-title-en="Anscombe's Quartet"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/corr.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<!-- source-column-links:corr -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a class="ln-yellow" href="/zh/columns/multivariate_analysis.html">📊 专栏：多变量分析能实现的内容 →</a>
+</div>
+<!-- /source-column-links:corr -->
+<div class="story-next"><span class="lbl">下一节 —</span>将关系转化为“预测”。 <span class="story-arrow">▸</span> <a href="#reg">M1 一元线性回归分析</a></div>
+
+</section>
+<section class="reveal" id="reg">
+<div class="topic-deep-link"><a href="/zh/topics/reg.html">▸ 进入本节</a></div>
+<div class="sec-tag">M1 / 一元线性回归分析</div>
+<h2 class="sec-title">一元线性回归 <span class="sec-sub">— 使用最小二乘法画直线</span></h2>
+
+<div class="story-bridge">相关系数能说明线性关系有多强。可要是 x 增加 1，预测的 y 会改变多少？把关系变成<b>预测</b>，就用到了<span class="next">一元线性回归</span>。看上去只是在散点之间画了一条直线。要判断估计出的斜率 β̂ 有多可靠，前面学过的 <b>t 检验和置信区间</b> 又派上了用场。</div>
+
+<p class="sec-desc">
+    只有一个解释变量的线性回归叫作<b>一元线性回归</b>假设当x增加1时，y仅会按β₁的规律变化。
+    <b>最小二乘法</b>这是一种选择能够最小化所有点与该直线在垂直方向上的差值（残差）平方和的直线的方法。画布<b>点击</b>于是会新增一点，回归直线就会“咔咔”地移动。绿色线条代表残差。R²则是衡量“直线能解释多少数据”的指标（0~1）。
+  </p>
+
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>增加1个偏差点，比较虚线与实线的倾斜度。</li>
+<li>从新增点到直线之间的纵向线条即为残差。点击其他位置即可看到差异。</li>
+<li>也可以随机选择20个点来测试。重置后，可以把点添加到任意位置。</li>
+</ol>
+</div>
+
+<!-- @panel:reg_main -->
+<div class="panel lesson-panel">
+<canvas aria-busy="true" aria-label="一元线性回归的散点图和回归直线。点击添加数据点。" class="canvas-crosshair" data-aria-label-en="Simple regression scatter plot and regression line. Click to add points" height="280" id="regCanvas"></canvas>
+<div class="lesson-actions">
+<button class="btn lesson-primary" id="regExample" type="button"><span>添加一个离群点</span></button>
+<button class="btn" id="regRandom"><span>▶ 独立生成 20 个点</span></button>
+<button class="btn magenta" id="regClear"><span>↺ 重置</span></button>
+</div>
+<p class="lesson-result" id="regResult" role="status"></p>
+<div class="info">
+<div>n<strong id="regN">0</strong></div>
+<div><span>倾斜度 β₁</span><strong id="regB1">—</strong></div>
+<div><span>切片 β₀</span><strong id="regB0">—</strong></div>
+<div>R²<strong id="regR2">—</strong></div>
+<div><span>相关系数 r</span><strong id="regR">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="一元线性回归" data-title-en="Simple Regression"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/reg.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<!-- source-column-links:reg -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a class="ln-yellow" href="/zh/columns/multivariate_analysis.html">📊 专栏：多变量分析能实现的内容 →</a>
+
+<a href="/zh/math/">MathPlay：从偏导数走向最小二乘法的最低点 →</a>
+</div>
+<!-- /source-column-links:reg -->
+<div class="story-next"><span class="lbl">下一节 —</span>消除其他影响 <span class="story-arrow">▸</span> <a href="#mreg">M2 多元线性回归分析</a></div>
+
+</section>
+<!-- ============ MULTIPLE REGRESSION ============ -->
+<section class="reveal" id="mreg">
+<div class="topic-deep-link"><a href="/zh/topics/mreg.html">▸ 进入本节</a></div>
+<div class="sec-tag">M2 / 多元线性回归</div>
+<h2 class="sec-title">多元线性回归 <span class="sec-sub">— 通过多个变量进行预测</span></h2>
+
+<!-- @panel:mreg_intro -->
+<div class="story-bridge">先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class="next">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。</div><p class="sec-desc">一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。</p>
+
+<!-- /@panel -->
+<div class="sim-layout">
+<!-- @panel:mreg_guide -->
+<div class="guided-steps"><b>动手试试 — 观察系数的变化</b><ol><li>在相关性为-0.5的设定下，比较两个β₁的值。</li><li>将相关性设置为0试试。差异可能会变小，但基于样本的离散程度仍然存在。</li><li>将相关性设为+0.5后，差异的方向会如何变化呢？重新生成一下来验证一下。</li><li>也会进行R²的对比。对于相同的数据，即使增加变量也不会导致结果变差。在未知数据上的预测不一定会更好。</li></ol></div>
+
+<!-- /@panel -->
+<!-- @panel:mreg_vs -->
+<div class="panel">
+<h3 class="cy-head cy-head--compact">▶ 一元线性回归 vs 多元线性回归 — β₁发生变化的时刻</h3>
+
+<div class="drag-hint drag-hint--tight">
+<span>使用相同的数据，分别进行“仅学习时间”和“学习+睡眠”的回归分析。通过相关性滑块，尝试改变各解释变量之间的关系。</span>
+
+</div>
+<div class="controls controls--tight">
+<div class="ctrl">
+<label>
+<span>学习时间与睡眠时间的相关系数</span>
+
+          = <span class="val" id="mvCorrVal">−0.50</span>
+</label>
+<input aria-label="学习时间与睡眠时间的相关系数" id="mvCorr" max="0.8" min="-0.8" step="0.05" type="range" value="-0.5"/>
+</div>
+<div class="ctrl">
+<label>
+<span>样本量 n</span>
+
+          = <span class="val" id="mvNVal">50</span>
+</label>
+<input aria-label="样本量 n" id="mvN" max="100" min="20" step="5" type="range" value="50"/>
+</div>
+<button class="btn" id="mvGen"><span>↻ 重新生成</span></button>
+</div>
+<canvas aria-busy="true" aria-label="一元回归与多元回归中的 β₁" class="canvas-block" data-aria-label-en="Simple vs. multiple regression β₁ comparison" height="320" id="mvCanvas"></canvas>
+<div class="info">
+<div><span>一元线性回归 β₁</span> <strong id="mvSimpleB1">—</strong></div>
+<div><span>多元线性回归 β₁</span> <strong id="mvMultiB1">—</strong></div>
+<div><span>系数差异</span> <strong id="mvGap">—</strong></div>
+<div><span>一元线性回归 R²</span> <strong id="mvSimpleR2">—</strong></div>
+<div><span>多元线性回归 R²</span> <strong id="mvMultiR2">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="一元回归与多元回归" data-title-en="Simple vs. Multiple Regression"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>实验指南 — 在3D环境中体验回归平面</b>
+<ol>
+<li><b>步骤 1：</b> 拖动3D图表进行旋转。半透明的面就是回归平面——数据点就排列在这一平面上。</li>
+<li><b>步骤 2：</b> 移动学习时间的滑块 → 预测点会移动到平面的“x₁方向”。倾斜度 = β₁。</li>
+<li><b>步骤 3：</b> 改变睡眠时间 → 向“x₂方向”移动。倾斜度 = β₂。可以看清两个变量的各自贡献。</li>
+<li><b>步骤 4：</b> 再次进行多次抽样 → β₁、β₂、R²每次都会略有变化。估计值也存在“离散程度”。</li>
+</ol>
+</div>
+
+<!-- @panel:mreg_main -->
+<div class="panel">
+<div class="controls">
+<div class="ctrl"><label><span>学习时间 x₁</span> = <span class="val" id="mStudyVal">5.0</span><span>小时</span></label>
+<input aria-label="学习时间 x₁" id="mStudy" max="9" min="1" step="0.1" type="range" value="5"/>
+</div>
+<div class="ctrl"><label><span>睡眠时间 x₂</span> = <span class="val" id="mSleepVal">7.0</span><span>小时</span></label>
+<input aria-label="睡眠时间 x₂" id="mSleep" max="10" min="4" step="0.1" type="range" value="7"/>
+</div>
+<button class="btn" id="mGen"><span>↺ 再次采样</span></button>
+</div>
+<canvas aria-busy="true" aria-label="三维散点图与回归平面" data-aria-label-en="3D scatter plot with regression plane" height="500" id="mregCanvas"></canvas>
+<div class="info">
+<div><span id="mPredLabel"></span><strong id="mPredBig">—</strong></div>
+<div><span>β̂₁（每1小时学习量）</span><strong id="mCoefStudy">—</strong></div>
+<div><span>β̂₂（每1小时睡眠）</span><strong id="mCoefSleep">—</strong></div>
+<div>R²<strong id="mR2">—</strong></div>
+</div>
+<div class="mpred-sub" id="mPredSub"></div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="mregCanvas" data-title="多元线性回归" data-title-en="Multiple Regression"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<div class="learn-more-link">
+<a href="/zh/topics/mreg.html">📖 查看公式与详细讲解 →</a>
+
+</div>
+<div class="learn-more-link learn-more-link--col">
+<a class="ln-yellow" href="/zh/columns/income_prediction.html">📊 专栏：通过多元线性回归体验收入预测 →</a>
+
+</div>
+<!-- source-column-links:mreg -->
+<div class="learn-more-link learn-more-link--col lab-col-link"><a class="ln-yellow" href="/zh/columns/multivariate_analysis.html">📊 专栏：多变量分析能实现的内容 →</a>
+
+<a href="/zh/math/">MathPlay：输入两个参数，并绘制偏导数 →</a>
+</div>
+<!-- /source-column-links:mreg -->
+</section>
+<div class="category-preview reveal">
+<div class="cat-preview-inner">
+<h3 class="cat-preview-title">▼ 回顾一下</h3>
+
+<p class="cat-preview-desc">
+      从标准统计开始，经历了概率→分布→推断统计→回归模型等统计学入门主题，全面体验了统计学的核心主题。<br/>
+      所有页面都包含<b>标准正态分布 N(0,1)</b> 由此衍生而来——t分布属于“未知标准差的正态分布”，χ²则属于“正态平方和”，F则是“χ²的比值”，回归检验则涉及t和F。
+      <b>各个主题的单独页面</b>还可以进一步深入探究公式和详细解释。
+    </p>
+
+</div>
+</div>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="卜瓦松分配的重複次數、二項分配表示罕見事件發生的次數，以及表示無記憶等待時間的指數分配。通過滑桿可以體驗離散與連續之間的過渡。" name="description"/>
+<meta content="二項分配、卜瓦松分配、指數分配、離散分配、連續分配、無記憶性" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>二項分配、卜瓦松分配與指數分配 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/morep.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/morep.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/morep.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/morep.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="二項分配、卜瓦松分配與指數分配" property="og:title"/>
+<meta content="卜瓦松分配的重複次數、二項分配表示罕見事件發生的次數，以及表示無記憶等待時間的指數分配。通過滑桿可以體驗離散與連續之間的過渡。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/morep.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 二項分配・卜瓦松分配・指數分配" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="二項分配、卜瓦松分配與指數分配" name="twitter:title"/>
+<meta content="卜瓦松分配的重複次數、二項分配表示罕見事件發生的次數，以及表示無記憶等待時間的指數分配。通過滑桿可以體驗離散與連續之間的過渡。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 二項分配・卜瓦松分配・指數分配" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "二項分配、卜瓦松分配與指數分配",
+      "description": "卜瓦松分配的重複次數、二項分配表示罕見事件發生的次數，以及表示無記憶等待時間的指數分配。通過滑桿可以體驗離散與連續之間的過渡。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "二項分配 B(n,p)",
+        "卜瓦松分配 Pois(λ)",
+        "指數分配 Exp(λ)"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/morep.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "二項分配、卜瓦松分配與指數分配"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/morep.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/morep.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a aria-current="page" href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/morep.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/morep.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/morep.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">二項分配、卜瓦松分配與指數分配</a></h1>
+<p class="topic-lead">成功次數、事件次數、等待時間。看似不同的三個分配，在改變 n 和 p 的值後，會匯聚成一條統一的曲線。</p>
+<section class="reveal in" id="morep">
+<div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
+<h2 class="sec-title">二項分配、卜瓦松分配與指數分配 <span class="sec-sub">— 怎樣描述事件次數和等待時間？</span></h2>
+<div class="story-bridge">常態分配連續而對稱，現實中的資料卻常常是另一副模樣。拋硬幣數的是正面次數，商店數的是客流量，排隊時在意的是還要等多久。下面這<span class="next">三種分配</span>，各自能解釋什麼？</div>
+<div class="sec-desc">把這三個問題放在一起，就有了<b>二項分配</b>、<b>卜瓦松分配</b>、<b>指數分配</b>。成功次數、事件發生次數、等待時間，哪些是離散的，哪些是連續的？拖曳滑桿試試。</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — 二項分配</b>
+<ol>
+<li><b>步驟 1：</b> n=20，p=0.5 → 左右對稱的貝爾形。將p改為0.1 → 向右歪斜。</li>
+<li><b>步驟 2：</b> 把 n 調到 <b>50</b>，p 調到 <b>0.06</b> np≈3。與下方的卜瓦松分配（λ=3）形狀幾乎相同。</li>
+<li><b>步驟 3：</b> 保持 n 較大、p 較小的狀態 → 可以看到逐漸向卜瓦松分配收斂的過程。</li>
+</ol>
+</div>
+<!-- @panel:morep_binom -->
+<div class="panel">
+<div class="panel-title">二項分配 B(n, p)</div>
+<div class="use-case">什麼時候用？比如拋 10 次硬幣，正面朝上幾次？抽查 100 件產品，有幾件不合格？</div>
+<canvas aria-busy="true" aria-label="二項分配模擬" height="180" id="binomCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>試驗次數 n</label><input aria-label="試驗次數 n" id="binomN" max="50" min="1" step="1" type="range" value="20"/>
+<span class="val" id="binomNVal">20</span></div>
+<div class="ctrl"><label>成功機率 p</label><input aria-label="成功機率 p" id="binomP" max="0.99" min="0.01" step="0.01" type="range" value="0.35"/>
+<span class="val" id="binomPVal">0.35</span></div>
+</div>
+<div class="sec-bridge">當 n → ∞ 且 np → λ 時，二項式趨近於卜瓦松分配。</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:morep_detail_binom -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}</annotation></semantics></math></div>
+<p><b>以具體例子來說明（拋10次硬幣，出現3次正面的機率）</b><br/>
+・當p=0.5, n=10, k=3時——<br/>
+· p³ = 0.5³：指定的 3 次都出現正面的機率<br/>
+・(1−p)⁷ = 0.5⁷：「剩餘7次全部為反面」的機率<br/>
+· 把兩者相乘，就能算出「正正正反反反反反反反」這種<b>指定順序</b>出現的機率。<br/>
+· 不過，恰好出現 3 次正面的順序還有很多種（如正、反、正、反、反……），共有 ₁₀C₃ = 120 種。<br/>
+・因此，P(X=3) = 120 × 0.5³ × 0.5⁷ ≈ 0.117</p>
+<p><b>記住它會有好處的性質</b><br/>
+・平均數 = np（10次×0.5 = 5次，按直覺判斷）<br/>
+・變異數 = np(1−p)。當p=0.5時，變異數最大 ← 最難以理解的結果出現在各佔一半的情況中</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — 卜瓦松分配</b>
+<ol>
+<li><b>步驟 1：</b> λ=1時呈向零方向集中的急降狀態；λ=5時則接近貝爾型形態。</li>
+<li><b>步驟 2：</b> 把 λ 調到 <b>20</b> 直至如此 → 與常態分配的貝爾曲線極為相似（中央極限定理的預兆）。</li>
+<li><b>步驟 3：</b> λ既是平均數，也是變異數。當λ=3時，可查看圖表左上方的「E[X] = Var[X] = λ = 3.00」這一結果。</li>
+</ol>
+</div>
+<!-- @panel:morep_poisson -->
+<div class="panel">
+<div class="panel-title">卜瓦松分配 Poisson(λ)</div>
+<div class="use-case">什麼時候使用？ → 每小時到呼叫中心打的電話數量，以及一天內的交通事故數量</div>
+<canvas aria-busy="true" aria-label="卜瓦松分配模擬" height="180" id="poissonCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>發生率 λ</label><input aria-label="發生率 λ" id="poisL" max="20" min="0.5" step="0.1" type="range" value="3"/>
+<span class="val" id="poisLVal">3</span></div>
+</div>
+<div class="sec-bridge">當λ值變大時，卜瓦松分配會趨近於常態分配。</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:morep_detail_poisson -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}</annotation></semantics></math></div>
+<p><b>以具體例子來說明（每小時平均有3封郵件。收到5封郵件的機率是多少？）</b><br/>
+・當λ=3，k=5時——<br/>
+・λ⁵ = 3⁵ = 243：「5件的力量」（λ越大，力量越多）<br/>
+・e⁻³ ≈ 0.050：以「沒有一件來到的機率」作為標準。λ值越大，該數值就越小。<br/>
+・5! = 120：不區分5個事件的排列順序 ← 不關心郵件A先還是B先<br/>
+・P(X=5) = 243 × 0.050 / 120 ≈ 0.101</p>
+<p><b>與二項分配的關係 ← 這裡需要重點說明</b><br/>
+・若將二項分配中的 n 值設定得過大，而 p 值設定得過小，從而保持 np=λ，則就會轉化為卜瓦松分配<br/>
+・在上面的模擬中，設 n=50，p=0.06。此時模型形狀與λ=3的卜瓦松模型幾乎相同。<br/>
+・最大特點：<b>平均數 = 變異數 = λ</b>如果將卜瓦松模型應用於無法成立的資料上，就會失敗。</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — 指數分配</b>
+<ol>
+<li><b>步驟 1：</b> λ=1 → 平均等待時間為1。λ=2 → 平均為0.5。λ值越大，則「會立即起床」。</li>
+<li><b>步驟 2：</b> 把 λ 調到 0.1，右尾拉得很長。這就是很少發生的事件所對應的等待時間分配。</li>
+<li><b>步驟 3：</b> 無記憶性：再等10分鐘，還需要等多少時間，就和剛來的人一樣。</li>
+</ol>
+</div>
+<!-- @panel:morep_exp -->
+<div class="panel">
+<div class="panel-title">指數分配 Exp(λ) — 等待時間</div>
+<div class="use-case">什麼時候用？ → 在下一通電話到來之前的等待時間，以及燈泡耗盡前的使用壽命。</div>
+<canvas aria-busy="true" aria-label="指數分配的機率密度函數" height="180" id="expCanvas"></canvas>
+<div class="controls">
+<div class="ctrl"><label>發生率 λ</label><input aria-label="發生率 λ" id="expL" max="3" min="0.1" step="0.05" type="range" value="1"/>
+<span class="val" id="expLVal">1</span></div>
+</div>
+<div class="sec-bridge">無記憶性：即使等待10分鐘，還需要等待多少時間，則取決於當前的人。過去的等待時間不會影響未來。</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:morep_text -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>x</mi></mrow></msup><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f(x) = \lambda e^{-\lambda x}\,,\quad P(X &gt; t) = e^{-\lambda t}</annotation></semantics></math></div>
+<p><b>以具體例子來說明（平均每5分鐘有一輛公交車經過。等待10分鐘以上的機率是多少？）</b><br/>
+・當λ=1/5（每分0.2根）、t=10時——<br/>
+・P(X &gt; 10) = e⁻⁰·²×¹⁰ = e⁻² ≈ 0.135 → 約13.5%<br/>
+・右側的式子表示「需要等待 t 分鐘以上的機率」。t 越大，該機率就越快趨近於零。</p>
+<p><b>卜瓦松分配與這一現象之間的對立關係</b><br/>
+・卜瓦松指的是「在固定時間內出現的次數」（次數的分配）<br/>
+・指數分配表示「再出現前需要等待多少分鐘」（時間的分配）<br/>
+・只是將相同的λ以「次數」還是「等待時間」來看待，這兩種方式之間的區別而已</p>
+<p><b>無記憶性 ← 這是指數分配最顯著的特徵</b><br/>
+・即使已經等待了10分鐘，從一開始就計算「在5分鐘內到達的機率」也是一樣的。<br/>
+・「已經等了這麼久，應該快到了」這種說法並不適用<br/>
+・實際上，只有「發生率不隨時間而變化」的情況才會如此（例如：放射性衰變）。<br/>
+· 公交車和列車通常按時刻表執行，等待時間並不具有無記憶性。<br/>
+· 如果班車準點，等得越久，離下一班就越近。此時已經等了多久會影響剩餘等待時間的分配。</p>
+</div>
+<div class="detail-section">
+<h3>// 三種分配的關聯——如果各自獨立學習的話就太可惜了</h3>
+<p>這3種內容在參考書上被寫在不同的頁面上，看起來像是「3種獨立的分配」，但實際上它們是相互關聯的。當能看清這種關聯時，頭腦中的整理工作就會有所進展。</p>
+<div class="connection-diagram">二項分配──n大・p小──→ 卜瓦松分配 │ │ │ 當np和n(1-p)均較大時 │ 屬於「後續逐漸減少的等待時間」型別，可近似於常態分配 指數分配</div>
+<ul>
+<li><b>二項 → 卜瓦松</b>在不良品率為0.5%的工廠中進行了200個樣本的檢定（n=200, p=0.005）→ 可近似為卜瓦松分配，λ=1</li>
+<li><b>卜瓦松 ↔ 指數</b>「1小時內回到λ」是卜瓦松，而「到下一次到來前的時間」則是一個指數。這是同一現象的正反兩面。</li>
+<li><b>二項 → 常態</b>當 np ≥ 5 且 n(1−p) ≥ 5 時，可以用常態分配 N(np, np(1−p))來近似（中央極限定理的結論）</li>
+</ul>
+</div>
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「卜瓦松分配可以永遠替代二項分配使用」</b>
+<p>僅當p值較小且n值較大時。當p=0.5、n=20時，使用卜瓦松近似進行拋硬幣模擬結果完全不符合實際。通過上面的模擬來實際對比一下。</p>
+</div>
+<div class="misc-item">
+<b>❌「已經等了10分鐘了，公交車應該快來了吧？」</b>
+<p>如果等待時間服從指數分配，已經等了多久並不影響接下來要等多久的分配。但有時刻表的公交車就不同了，臨近發車時，接下來一分鐘內等到車的機率可能會上升。要描述這種情形，可以考慮隨時間變化的風險率或固定到達時間。</p>
+<p class="external-pointer">※ 雖然 StatPlay 並不涉及瓦伊布林分配，但在相關書籍中，它通常作為與「指數分配」同屬一類的概念被提及。如果感興趣的話，可以查閱手中的入門書籍，翻到下一頁看看。</p>
+</div>
+<div class="misc-item">
+<b>❌「二項分配的變異數為np」</b>
+<p>np為平均數，變異數則為np(1−p)。忘記計算(1−p)這一項是常見的錯誤點。當p接近0或1時，變異數會較小（因為結果幾乎確定下來）。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>在離散分配中，相同的調整或相同的平均數與變異數組合經常會出現。</p>
+<ul>
+<li><b>餘事象的形態</b>「3次以上成功的機率」常被改寫為1 − P(0) − P(1) − P(2)這種形式。這種「從總數中減去下方數值」的寫法也經常出現。</li>
+<li><b>卜瓦松近似的形式</b>：例如抽查 100 件產品，不良率為 2%。當 n 較大、p 較小時，可以用 λ = np = 2 的卜瓦松分配近似二項分配。</li>
+<li><b>指數分配的生存機率形式</b>對於平均壽命為1000小時的燈泡來說，其壽命超過500小時的機率約為e⁻⁰·⁵ ≈ 0.607。P(X &gt; t) = e⁻λt這一形式，在涉及壽命或等待時間時會被反覆使用。</li>
+<li><b>平均數與變異數的組合</b>：在卜瓦松分配中，平均數 = 變異數 = λ；在二項分配中，變異數 = np(1−p)。每種分配都具有其獨特的參數組合。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 當n值逐漸增大時，兩項會正常地重疊在一起，這就是中央極限定理最初的應用範例。</li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 從獨立嘗試與「成功或失敗」的組合中，產生了二項分配和卜瓦松分配。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 將項進行常態替換，就是中央極限定理本身，從離散走向連續的過程。</li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 指數分配具有母體平均數，而柯西分配沒有。需要針對每種分配驗證大數法則的條件。</li>
+<li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> ——「至少一人」的額外事件計算開始運作，形成了與直覺相悖的離散機率現象。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/birthday.html">
+<span aria-hidden="true" class="fr-icon">🎂</span>
+<span class="fr-body">
+<span class="fr-title">生日悖論 — 23人中超過50%</span>
+<span class="fr-desc">以事物現象的圖表，一次性解讀出「直覺被違背的機率」的經典專欄</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<!-- @panel:morep_memoryless -->
+<div class="panel">
+<div class="panel-title">無記憶性演示——「再等10分鐘」沒有意義嗎？</div>
+<div class="sec-bridge">左側是常態分配的等待時間。等待時間越長，「即將到來」的機率就越高。右側則是指數分配。無論移動t多少，曲線都不會改變——這就是無記憶性。</div>
+<div class="memoryless-pair">
+<div class="memoryless-col">
+<div class="memoryless-label">常態分配（普通的感覺）</div>
+<canvas aria-busy="true" aria-label="常態分配下的剩餘等待時間分配" height="200" id="memNormCanvas"></canvas>
+<div class="memoryless-note">← 當t值增加時，會向左移動（「差不多要來了」）</div>
+</div>
+<div class="memoryless-col">
+<div class="memoryless-label">指數分配（無記憶）</div>
+<canvas aria-busy="true" aria-label="指數分配下的剩餘等待時間分配" height="200" id="memExpCanvas"></canvas>
+<div class="memoryless-note">← 無論移動 t 到什麼位置，形狀都不變</div>
+</div>
+</div>
+<div class="controls">
+<div class="ctrl"><label>已等待時間 t</label><input aria-label="已等待的時間 t" id="memT" max="30" min="0" step="0.5" type="range" value="0"/><span class="val" id="memTVal">0</span></div>
+<div class="ctrl"><label>發生率 λ</label><input aria-label="發生率 λ" id="memL" max="1" min="0.1" step="0.05" type="range" value="0.2"/><span class="val" id="memLVal">0.20</span></div>
+</div>
+</div>
+<!-- /@panel -->
+<!-- @panel:morep_callcenter -->
+<div class="panel">
+<div class="panel-title">同樣的現象，三個視角——科爾中心的一小時</div>
+<div class="sec-bridge">可以同時用三種分配來查看「每小時有λ個電話來電」的情況。移動滑桿後三種分配都會發生變化。這種現象在「按次數計算」與「按時間計算」兩種方式下會有差異。</div>
+<div class="controls controls--mb-12">
+<div class="ctrl"><label>每小時平均事件數 λ</label><input aria-label="每小時來電次數 λ" id="ccLambda" max="15" min="0.5" step="0.5" type="range" value="3"/><span class="val" id="ccLambdaVal">3.0</span></div>
+</div>
+<div class="cc-trio">
+<div class="cc-col">
+<div class="cc-dist-label">二項分配 B(60, λ/60)</div>
+<canvas aria-busy="true" aria-label="呼叫中心的二項分配圖" height="160" id="ccBinomCanvas"></canvas>
+<div class="cc-caption">60分精確到1分。<br/>各個部門是否會有電話打來。</div>
+</div>
+<div class="cc-col">
+<div class="cc-dist-label">卜瓦松分配 Poi(λ)</div>
+<canvas aria-busy="true" aria-label="呼叫中心的卜瓦松分配圖" height="160" id="ccPoissonCanvas"></canvas>
+<div class="cc-caption">1小時內總共會來多少件？</div>
+</div>
+<div class="cc-col">
+<div class="cc-dist-label">指數分配 Exp(λ)</div>
+<canvas aria-busy="true" aria-label="呼叫中心的指數分配圖" height="160" id="ccExpCanvas"></canvas>
+<div class="cc-caption">到下一通電話還要等幾分鐘？<br/>（平均 60/λ 分）</div>
+</div>
+</div>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>取平均數後就會變成常態分配嗎？ <span class="story-arrow">▸</span> <a href="/zh-hant/topics/clt.html">I1 中央極限定理</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a class="current" href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a href="/zh-hant/topics/bayes.html" rel="prev">← 向前</a>
+<a href="/zh-hant/topics/clt.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

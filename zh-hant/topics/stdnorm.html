@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="通過滑桿操作，可以直觀呈現平均數為0、變異數為1的標準常態分配N(0,1)的形態與性質。通過實際圖表，可以理解落在±kσ區間內的機率，以及68-95-99.7規則的含義。" name="description"/>
+<meta content="標準常態分配，N(0,1)，z值，68-95-99.7法則，常態分配視覺化，機率密度函數" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>直觀理解標準常態分配 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh-hant/topics/stdnorm.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/stdnorm.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/stdnorm.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/stdnorm.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="直觀理解標準常態分配" property="og:title"/>
+<meta content="通過滑桿操作，可以直觀呈現平均數為0、變異數為1的標準常態分配N(0,1)的形態與性質。通過實際圖表，可以理解落在±kσ區間內的機率，以及68-95-99.7規則的含義。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh-hant/topics/stdnorm.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 直觀理解標準常態分配" property="og:image:alt"/>
+<meta content="zh_TW" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="直觀理解標準常態分配" name="twitter:title"/>
+<meta content="通過滑桿操作，可以直觀呈現平均數為0、變異數為1的標準常態分配N(0,1)的形態與性質。通過實際圖表，可以理解落在±kσ區間內的機率，以及68-95-99.7規則的含義。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 直觀理解標準常態分配" name="twitter:image:alt"/>
+<link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "直觀理解標準常態分配",
+      "description": "通過滑桿操作，可以直觀呈現平均數為0、變異數為1的標準常態分配N(0,1)的形態與性質。通過實際圖表，可以理解落在±kσ區間內的機率，以及68-95-99.7規則的含義。",
+      "inLanguage": "zh-Hant",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "標準常態分配",
+        "68-95-99.7規則",
+        "z值與區間機率"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh-hant/"
+      },
+      "url": "https://statplay.sasailab.com/zh-hant/topics/stdnorm.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "統計學初學者整體"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主題",
+          "item": "https://statplay.sasailab.com/zh-hant/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "直觀理解標準常態分配"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/stdnorm.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/stdnorm.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a aria-current="page" href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><a class="site-experience" href="/zh-hant/math/">MathPlay</a><a class="site-experience" href="/zh-hant/bayesplay/">BayesPlay</a><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="site-utilities">
+<button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/stdnorm.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/stdnorm.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/stdnorm.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">直觀理解標準常態分配</a></h1>
+<p class="topic-lead">如果熟悉數字1.96，那這就是機率論世界通用的語言。一條曲線就是檢定、信賴區間以及t分配，它們都是所有研究的起點。</p>
+<section class="reveal in" id="stdnorm">
+<div class="sec-tag">P.01 / STANDARD NORMAL</div>
+<h2 class="sec-title">標準常態分配 <span class="sec-sub">— 從這裡開始</span></h2>
+<div class="story-bridge">先來看看統計學裡經常出現的<b>那條鐘形曲線</b>— 它就是<span class="next">標準常態分配</span>。中央極限定理、假設檢定和信賴區間都跟它有關。現在就來<b>動手</b>試試。</div>
+<p class="sec-desc">
+    說來有趣，如果少了 <b>這條曲線</b>，接下來要講的檢定、信賴區間、t 分配和迴歸分析，<b>都得重新想辦法解釋</b>。<br/>
+<b>標準常態分配 <code>N(0, 1)</code></b> 的平均數為 0，標準差為 1，形狀像一口鐘。任何常態分配只要經過 <code>z = (x − μ) / σ</code> ，就能和它重合。正因為這樣，
+    <b>一百年前的統計學家們</b>只用一張紙上的表，就能計算各種常態分配的機率。<br/>
+    所以，這條曲線是統計學的<b>起點</b>。弄懂了它，後面許多內容都可以看作標準常態分配的應用。
+  </p>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1：</b> 把滑桿 k 調到 <b>1.0</b> ，面積約為 68%。這就是「約七成落在 ±1σ 內」。</li>
+<li><b>步驟 2：</b> 把 k 調到 <b>1.96</b> ，面積約為 95%。做檢定、算信賴區間時，你還會經常遇到這個數。</li>
+<li><b>步驟 3：</b> 把 k 調到 <b>3.0</b> ，面積接近 100%，外面只剩下一點點。</li>
+</ol>
+</div>
+<!-- @panel:stdnorm_68 -->
+<div class="panel">
+<h3 class="cy-head">▶ 看圖就能理解 68、95 和 99.7 這三個數</h3>
+<p class="sec-desc sec-desc--tight-sm">
+      拖曳滑桿，改變寬度 <code>k</code> 。藍色區域的面積就是機率。±1σ 內約有七成，±2σ 內約有 95%，±3σ 內幾乎全部都在了。<br/>
+<b>z = 1.96</b> 這個數是不是有點眼熟？它是雙尾檢定在 5% 顯著水準下的正臨界值。算 95% 信賴區間時也常用到它。
+    </p>
+<div class="controls">
+<div class="ctrl"><label><span>範圍 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
+<input aria-label="範圍 ±kσ" id="snK" max="3.5" min="0.1" step="0.1" type="range" value="1.0"/>
+</div>
+</div>
+<canvas aria-busy="true" aria-label="標準常態分配 N(0,1) 的機率密度函數" height="240" id="snCanvas"></canvas>
+<div class="info">
+<div>P( |Z| ≤ k )<strong id="snInside">—</strong></div>
+<div>P( Z ≤ k )<strong id="snLeft">—</strong></div>
+<div><span>區間外的機率</span><strong id="snOutside">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="snCanvas" data-title="標準常態分配"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:stdnorm_detail -->
+<div class="detail-section">
+<h3>// 此處使用的公式</h3>
+<div class="formula" data-tex="z = \frac{x - \mu}{\sigma}\,,\quad \varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>φ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">z = \frac{x - \mu}{\sigma}\,,\quad \varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}</annotation></semantics></math></div>
+<p><b>左側公式：z = (x − μ) / σ</b><br/>
+・x − μ：從資料中減去平均數 → 「與平均數的偏差程度」<br/>
+・÷ σ：用標準差進行除算 → 統一使用「σ多少個」作為單位<br/>
+・結果的z值：無論屬於何種常態分配，都可以用相同的衡量標準進行比較的「共同分數」</p>
+<p><b>右側表示式 φ(z)</b><br/>
+・e<sup>−z²/2</sup>：在z=0（平均）時最大，越遠離則急劇減小 → 呈鐘形結構<br/>
+・1/√(2π)：這是一個調整係數，其作用是使各面積之和恰好等於1（即機率的總和）。<br/>
+・φ(z) 的值：即該 z 值下曲線的「高度」（機率密度）。面積則代表機率。</p>
+</div>
+<!-- /@panel -->
+<div class="sim-layout">
+<div class="guided-steps">
+<b>實驗指南 — 標準化動畫</b>
+<ol>
+<li><b>步驟 1：</b> 點選「▶ 標準化」，看 μ=2、σ=1.5 的曲線逐漸變成 N(0,1)。</li>
+<li><b>步驟 2：</b> 把 μ 設為 <b>−2</b>，σ 設為 <b>2.5</b> ，再點 ▶。原來形狀截然不同的曲線，又跟粉色曲線重合了。</li>
+<li><b>步驟 3：</b> 在過程中暫停進度滑桿 → 觀察轉換過程中的狀態。μ逐漸趨近於0，σ則趨近於1。</li>
+</ol>
+</div>
+<!-- @panel:stdnorm_morph -->
+<div class="panel" data-autorun="snAnim">
+<h3 class="cy-head">▶ 看看不同的常態分配如何變成同一條曲線</h3>
+<p class="sec-desc sec-desc--tight">
+      身高、智商、血壓、工廠零件尺寸的誤差……這些近似服從常態分配的資料，平均數和離散程度各不相同。可只要用 <b>z = (x − μ) / σ</b> 做一次變換，就都能和<b>那條粉色曲線</b>完全重合。<br/>
+      滾動到這裡會自動播放，點選 ▶ 可以重看。這就是為什麼一張標準常態分配表能派上這麼多用場。
+    </p>
+<div class="controls">
+<div class="ctrl"><label>μ = <span class="val" id="snMuVal">2.0</span></label>
+<input aria-label="mu" id="snMu" max="3" min="-3" step="0.1" type="range" value="2.0"/>
+</div>
+<div class="ctrl"><label>σ = <span class="val" id="snSdVal">1.5</span></label>
+<input aria-label="σ" id="snSd" max="3" min="0.3" step="0.1" type="range" value="1.5"/>
+</div>
+<div class="ctrl"><label><span>進度</span> = <span class="val" id="snTVal">0</span></label>
+<input aria-label="進度" id="snT" max="100" min="0" type="range" value="0"/>
+</div>
+<button class="btn" id="snAnim"><span>▶ 標準化</span></button>
+</div>
+<canvas aria-busy="true" aria-label="標準化過程動畫" height="240" id="snMorphCanvas"></canvas>
+<div class="info">
+<div><span>原分配</span><strong id="snOrig">N(2.0, 1.5²)</strong></div>
+<div><span>變換後的平均數</span><strong id="snNewMu">—</strong></div>
+<div><span>變換後的 σ</span><strong id="snNewSd">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="snMorphCanvas" data-title="標準化過程"><span>💾 儲存圖片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- ═══ コラム ═══ -->
+<div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(0,243,255,.2);background:rgba(0,243,255,.03)">
+<h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--cyan);margin:0 0 8px;letter-spacing:1px">// 專欄</h3>
+<p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">為什麼標準化值Z=(X−μ)/σ被稱為「翻譯器」呢？它以互動的方式解釋瞭如何以相同的標準對身高、年收入、考試分數進行比較。</p>
+<a href="/zh-hant/columns/standardization.html" style="color:var(--cyan);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📐 標準化指的是什麼？——用於比較全球「常規」情況的翻譯工具 →</a>
+</div>
+<!-- ═══ よくある誤解 ═══ -->
+<!-- @panel:stdnorm_text -->
+<div class="misconception-box">
+<h3>// 常見的誤解</h3>
+<div class="misc-item">
+<b>❌「z=1.96是一個合適的數字，因此被採用了」</b>
+<p>當兩側的機率恰好為5%時，z的準確值為1.959964…，1.96只是其小數第三位四捨五入的結果。這並非什麼精確值，也沒有任何約定。P(−1.96 ≤ Z ≤ 1.96) = 0.95000…，與0.95的差距非常微小。通過手工計算，使用1.96即可滿足要求。</p>
+</div>
+<div class="misc-item">
+<b>❌「標準化後，資料資訊就會消失」</b>
+<p>z = (x−μ)/σ 是可逆的，可以通過 x = μ + zσ 變回原值。標準化只是調整了尺度，資訊並未丟失。</p>
+</div>
+<div class="misc-item">
+<b>❌「標準常態分配只是理論上的概念」</b>
+<p>任何常態分配都可以通過 z = (x−μ)/σ 的變換轉化為標準常態分配，因此只要瞭解這一種分配，就能計算所有機率。正因如此，「一切皆從這裡開始」。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常見題型</h3>
+<p>圍繞標準常態分配，「標準化→資料提取」的流程及其變體總是反覆出現。</p>
+<ul>
+<li><b>表格樣式的不同</b>：即使是相同的z值，由於表格是表示「上側機率」還是「累積機率」，所讀取的數字也會有所不同，這就是這裡的實際情況。</li>
+<li><b>區間機率以減法形式表示</b>：P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5)。這種「累積差異產生區間」的現象，在各種問題中反覆出現。</li>
+<li><b>標準化後產生表格的流程</b>：若 X 服從 N(170, 6²)，要求 X ≥ 180 的機率，就先算 z = (180−170)/6 ≈ 1.67，再查表。其他常態分配也一樣。</li>
+<li><b>反向拉形</b>當被問到「上側5%點是多少？」時，會得出z = 1.645這個數值。這裡呈現出與使用表格反向時相同的計算方式。</li>
+</ul>
+<p class="pattern-companion">一般常態N(μ,σ²) → z的翻譯領域位於此處 <a class="pattern-companion-link" href="/zh-hant/topics/normal.html">常態分配與標準化</a>。</p></div>
+<div class="related-topics">
+<h3>// 相關主題</h3>
+<ul>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 通常，將常態的 N(μ, σ²) 通過 z = (x−μ)/σ 進行標準化轉換的過程就從這裡開始。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 從標準常態表中讀取「中心 ± 1.96 × SE」的倍率，以此確定信賴區間的寬度。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將檢定的臨界值與拒絕域排列在標準常態曲線上，從而確定判斷的界限</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 當自由度ν增大時，t分配會與標準常態分配重合，最終會達到這種狀態並擴散開來。</li>
+<li><a href="/zh-hant/columns/deviation.html">『偏差值是什麼？』專欄</a> — 通過 z × 10 + 50將標準規範轉化為學校的分數，即偏差值。</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 以z作為單位，將不同單位的資料進行比較，作為翻譯器的標準規範</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 繼續閱讀</h3>
+<a class="fr-card" href="/zh-hant/columns/deviation.html">
+<span aria-hidden="true" class="fr-icon">📊</span>
+<span class="fr-body">
+<span class="fr-title">什麼是偏差值？——3秒內就能看到「處於什麼比例水平」。</span>
+<span class="fr-desc">偏差值60和70的差僅為10，但稀有度是5倍。z = (X−μ)/σ 是最為常見的應用案例。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh-hant/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什麼是標準化？用 z 分數比較不同單位的資料</span>
+<span class="fr-desc">身高為182釐米，TOEIC分數為860，哪個更「偏離正常」呢？用z作為單位進行比較。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+</div>
+<!-- /@panel -->
+<div class="story-next"><span class="lbl">下一節 —</span>看看更一般的情形 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/normal.html">P2 常態分配</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技術棧</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">無執行時框架依賴 · PWA · 靜態託管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 製作工具</div>
+<div class="built">
+        藉助 Claude 製作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 授權條款</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>註明出處後，笹井研究所的教材、圖表和程式碼可用於非營利教學和學習。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh-hant/privacy.html">隱私權政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主題列表" class="side-toc">
+<div aria-label="當前的主題" class="side-toc-current">
+<span class="side-toc-section-label">當前的主題</span>
+<a aria-current="page" class="current" href="/zh-hant/topics/stdnorm.html">標準常態分配</a>
+</div>
+<div aria-label="相關主題" class="side-toc-related">
+<span class="side-toc-section-label">相關主題</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 個主題</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>機率分配</span></li>
+<li><a class="current" href="/zh-hant/topics/stdnorm.html">標準常態分配</a></li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a></li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a></li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a></li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推論統計</span></li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a></li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a></li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a></li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a></li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a></li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a></li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a></li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a></li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a></li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主題內容" class="topic-nav">
+<a aria-hidden="true" class="empty">—</a>
+<a href="/zh-hant/topics/normal.html" rel="next">下一頁 →</a>
+</nav>
+</body>
+</html>

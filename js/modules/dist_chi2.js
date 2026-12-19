@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay — module: chi-squared distribution panel (split from dist.js)
 import { $, chi2PDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, withAlpha, throttledDraw, chi2Pval, chi2CritVal, isEn, makeAxisMap } from '../utils.js';
 
@@ -29,7 +30,7 @@ export function chi(){
         diceObs[Math.floor(Math.random() * 6)]++;
       }
     }
-    dfS.value = 5; $('chiVal').textContent = '5';
+    $('chiVal').textContent = dfS.value;
   }
 
   if(hasDice){
@@ -74,7 +75,7 @@ export function chi(){
     ctx.setLineDash([]);
     ctx.fillStyle = tc.yellow; ctx.font = '9px "Courier New"';
     ctx.textAlign = 'left';
-    ctx.fillText(isEn() ? 'expected' : '期待値', pad.left + chartW + 4, expY + 3);
+    ctx.fillText(isEn() ? 'expected' : localize('期待値', "期望值", "期望值"), pad.left + chartW + 4, expY + 3);
 
     for(let i = 0; i < 6; i++){
       const x = pad.left + gap + i * (barW + gap);
@@ -117,13 +118,13 @@ export function chi(){
     ctx.strokeStyle=withAlpha(tc.yellow,.75);ctx.setLineDash([3,3]);ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(meanX,10);ctx.lineTo(meanX,h-22);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=tc.yellow;ctx.font='10px "Courier New"';
-    ctx.fillText((isEn()?'mean = k = ':'平均 = k = ')+df, meanX+4, 14);
+    ctx.fillText((isEn()?'mean = k = ':localize('平均 = k = ', "均值 = k = ", "平均數 = k = "))+df, meanX+4, 14);
     if(df>2){
       const modeX=xToPx(df-2);
       ctx.strokeStyle=withAlpha(tc.cyan,.55);ctx.setLineDash([2,3]);
       ctx.beginPath();ctx.moveTo(modeX,10);ctx.lineTo(modeX,h-22);ctx.stroke();ctx.setLineDash([]);
       ctx.fillStyle=tc.cyan;
-      ctx.fillText((isEn()?'mode = k−2':'最頻値 k−2'), modeX+4, 28);
+      ctx.fillText((isEn()?'mode = k−2':localize('最頻値 k−2', "众数 k−2", "眾數 k−2")), modeX+4, 28);
     }
     const nMean=df, nVar=2*df, nSd=Math.sqrt(nVar);
     const nPts=[];for(let px=0;px<=w;px++){const x=px/w*xmax;const z=(x-nMean)/nSd;const y=Math.exp(-0.5*z*z)/(nSd*Math.sqrt(2*Math.PI));nPts.push([px,yToPx(y)]);}
@@ -135,7 +136,7 @@ export function chi(){
     ctx.fillStyle=tc.magenta;ctx.fillText('χ²  (df='+df+')',8,14);
     ctx.fillStyle=tc.purple;ctx.fillText('┄ N(k, 2k)',8,28);
     ctx.fillStyle = tc.yellow;
-    const conv = df >= 20 ? (isEn() ? ' ≈ normal' : ' ≈ 正規に近い') : (isEn() ? ' right-skewed' : ' 右に歪む');
+    const conv = df >= 20 ? (isEn() ? ' ≈ normal' : localize(' ≈ 正規に近い', " ≈ 接近正态分布", " ≈ 接近常態分配")) : (isEn() ? ' right-skewed' : localize(' 右に歪む', " 右偏", " 右偏"));
     ctx.fillText(conv, 100, 14);
 
     if (diceObs) {
@@ -163,16 +164,17 @@ export function chi(){
           ctx.fillStyle = withAlpha(tc.magenta, 0.8); ctx.font = '9px "Courier New"';
           ctx.fillText('α=0.05', Math.min(xToPx(critX) + 2, w - 50), h - 26);
         }
-        if (chi2Stat <= xmax) {
+        if (df === 5 && chi2Stat <= xmax) {
           const sx = xToPx(chi2Stat);
           ctx.strokeStyle = tc.yellow; ctx.lineWidth = 2.5; ctx.setLineDash([]);
           ctx.beginPath(); ctx.moveTo(sx, 40); ctx.lineTo(sx, h - 22); ctx.stroke();
           ctx.fillStyle = tc.yellow; ctx.font = '10px "Courier New"';
           ctx.fillText('χ²=' + chi2Stat.toFixed(2), sx + 4, 52);
         }
+        if (df !== 5) return;
         const verdict = pVal < 0.05
-          ? (isEn() ? 'Biased (p<0.05)' : '偏りあり (p<0.05)')
-          : (isEn() ? 'Fair (within error)' : '偏りなし (誤差の範囲)');
+          ? (isEn() ? 'Biased (p<0.05)' : localize('偏りあり (p<0.05)', "有偏差 (p<0.05)", "有偏差 (p<0.05)"))
+          : (isEn() ? 'Fair (within error)' : localize('偏りなし (誤差の範囲)', "未发现偏差（在误差范围内）", "未發現偏差（在誤差範圍內）"));
         ctx.fillStyle = pVal < 0.05 ? tc.magenta : (tc.green || tc.cyan);
         ctx.font = 'bold 11px "Courier New"';
         ctx.fillText('χ²=' + chi2Stat.toFixed(2) + '  p=' + (pVal < 0.001 ? '<0.001' : pVal.toFixed(3)) + '  ' + verdict, 8, h - 32);
@@ -182,7 +184,7 @@ export function chi(){
   function updateChiInfo(){
     if(!diceObs) return;    const total = diceObs.reduce((a,b) => a+b, 0);
     const df = parseInt(dfS.value);
-    const critX = chi2CritVal(0.05, 5);
+    const critX = chi2CritVal(0.05, df);
     const eN = $('chiInfoN'); if(eN) eN.textContent = total;
     const eDf = $('chiInfoDf'); if(eDf) eDf.textContent = df;
     const eCrit = $('chiInfoCrit'); if(eCrit) eCrit.textContent = critX.toFixed(3);
@@ -193,7 +195,7 @@ export function chi(){
       const eStat = $('chiInfoStat');
       if(eStat){
         eStat.textContent = chi2Stat.toFixed(3);
-        eStat.style.color = chi2Stat > critX ? 'var(--magenta)' : 'var(--cyan)';
+        eStat.style.color = pVal < 0.05 ? 'var(--magenta)' : 'var(--cyan)';
       }
       const eP = $('chiInfoP');
       if(eP){
@@ -204,13 +206,14 @@ export function chi(){
       if(eV){
         const biased = pVal < 0.05;
         eV.textContent = biased
-          ? (isEn() ? 'Biased (p<0.05)' : '偏りあり (p<0.05)')
-          : (isEn() ? 'Fair (within error)' : '偏りなし (誤差の範囲)');
+          ? (isEn() ? 'Biased (p<0.05)' : localize('偏りあり (p<0.05)', "有偏差 (p<0.05)", "有偏差 (p<0.05)"))
+          : (isEn() ? 'Fair (within error)' : localize('偏りなし (誤差の範囲)', "未发现偏差（在误差范围内）", "未發現偏差（在誤差範圍內）"));
         eV.style.color = biased ? 'var(--magenta)' : 'var(--green, var(--cyan))';
       }
     }
   }
 
+  window.addEventListener('resize',sched);
   draw();
   if(hasDice){ drawBars(); updateChiInfo(); }
 }

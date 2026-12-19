@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="用互动维恩图观察概率的加法公式、条件概率和独立性。拖动两个圆，看看交集和并集如何变化。" name="description"/>
+<meta content="概率，条件概率，加法公式，维恩图，独立性，乘法公式" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>概率的基本法则 — 用维恩图理解概率 — StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/topics/prob.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/topics/prob.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/topics/prob.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/topics/prob.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="概率的基本法则 — 用维恩图理解概率" property="og:title"/>
+<meta content="用互动维恩图观察概率的加法公式、条件概率和独立性。拖动两个圆，看看交集和并集如何变化。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/topics/prob.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — 概率的基本法则" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="概率的基本法则 — 用维恩图理解概率" name="twitter:title"/>
+<meta content="用互动维恩图观察概率的加法公式、条件概率和独立性。拖动两个圆，看看交集和并集如何变化。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<meta content="StatPlay — 概率的基本法则" name="twitter:image:alt"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="default-src 'self'; script-src https://cdn.jsdelivr.net/npm/katex@0.16.22/ 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.google.com; font-src 'self' https://cdn.jsdelivr.net/npm/katex@0.16.22/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.22/" http-equiv="Content-Security-Policy"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "概率的基本法则 — 用维恩图理解概率",
+      "description": "用互动维恩图观察概率的加法公式、条件概率和独立性。拖动两个圆，看看交集和并集如何变化。",
+      "inLanguage": "zh-Hans",
+      "educationalLevel": "intermediate",
+      "learningResourceType": "interactive visualization",
+      "teaches": [
+        "加法定理",
+        "条件概率 P(A|B)",
+        "事件的独立性"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/topics/prob.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "统计学初学者整体"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "主题",
+          "item": "https://statplay.sasailab.com/zh/#cat-probability"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "概率的基本法则"
+        }
+      ]
+    }
+  ]
+}</script>
+
+
+
+
+<link href="https://statplay.sasailab.com/zh/topics/prob.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/topics/prob.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳到正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a aria-current="page" href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/prob.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/prob.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/prob.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main id="main-content">
+<h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">概率的基本法则 — 用维恩图理解概率</a></h1>
+<p class="topic-lead">P(A∪B)和P(A|B)都不是需要死记硬背的，只要从面积的角度来看就能轻松解决。其实只是两个圆重叠在一起的问题罢了。</p>
+<section class="reveal in" id="prob">
+<div class="sec-tag">P.03 / PROBABILITY RULES</div>
+<h2 class="sec-title">概率的基本法则 <span class="sec-sub">— 用维恩图理解概率</span></h2>
+<div class="story-bridge">看过正态曲线后，来<b>退一步</b>，看看这些面积背后的<span class="next">概率的基本法则</span>。加法公式、乘法公式和条件概率，都可以从<b>面积</b>上看出来。</div>
+<p class="sec-desc">
+    先不急着记公式。看看两个圆重叠的部分，能读出几个概率？<br/>
+<b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把两个圆的面积相加，再减去重复计算的部分。条件概率 P(A∣B) 则是 B 圆中与 A 重叠的面积占比。点击<br/>
+<b>“设为相互独立”</b>，图形会自动调整到 P(A∩B) = P(A)·P(B)。这就是相互独立的情形。
+  </p>
+<div class="example-box">
+<b>来看个例子</b><br/>
+    从 52 张扑克牌中抽一张。A 代表抽到红桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/>
+    A∩B 就是抽到红桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/>
+<span class="inline-dim">再看两个独立事件。掷两枚骰子，A 代表第一枚是偶数，B 代表第二枚不小于 3。前者不影响后者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span>
+</div>
+<div class="sim-layout">
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1：</b> 设 P(A)=0.4，P(B)=0.3，P(A∩B)=0.12。看看图下方的 <b>P(A∪B)</b> 是不是 <b>0.58</b> 。0.4+0.3−0.12 = 0.58，这就是加法公式。</li>
+<li><b>步骤 2：</b> 点击“设为相互独立”，看看 P(A∩B) 怎样自动变为 P(A)·P(B)。</li>
+<li><b>步骤 3：</b> P(A∩B) 的值 <b>0</b> 靠近一些 → 两个圆会远离。这就是“互斥”（不能同时发生）。</li>
+<li><b>步骤 4：</b> 让 P(A∩B) 趋近于 P(B) → <b>P(A|B)</b> 栏位接近1。当B发生时，几乎也会发生A。这就是这种关系。</li>
+</ol>
+</div>
+<!-- @panel:prob_venn -->
+<div class="panel">
+<h3 class="cy-head">▶ 互动维恩图</h3>
+<div class="controls">
+<div class="ctrl"><label>P(A) = <span class="val" id="probPAVal">0.40</span></label>
+<input aria-label="P(A)" id="probPA" max="0.95" min="0.05" step="0.01" type="range" value="0.4"/>
+</div>
+<div class="ctrl"><label>P(B) = <span class="val" id="probPBVal">0.30</span></label>
+<input aria-label="P(B)" id="probPB" max="0.95" min="0.05" step="0.01" type="range" value="0.3"/>
+</div>
+<div class="ctrl"><label>P(A∩B) = <span class="val" id="probPABVal">0.12</span></label>
+<input aria-label="A 和 B 同时发生的概率" id="probPAB" max="0.30" min="0" step="0.0001" type="range" value="0.12"/>
+</div>
+<button class="btn yellow" id="probIndep"><span>设为相互独立</span></button>
+</div>
+<canvas aria-busy="true" aria-label="概率法则的维恩图" height="320" id="probCanvas"></canvas>
+<p class="hint"><span>圆是示意图。可以通过右侧的滑块改变重叠程度。</span></p>
+<div class="info">
+<div>P(A∪B)<strong id="probUnion">—</strong></div>
+<div>P(A|B)<strong id="probCondAB">—</strong></div>
+<div>P(B|A)<strong id="probCondBA">—</strong></div>
+<div><span>独立？</span><strong id="probIndepCheck">—</strong></div>
+</div>
+<div class="share-row">
+<button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="概率的基本法则"><span>💾 保存图片</span></button>
+</div>
+</div>
+<!-- /@panel -->
+</div>
+<!-- @panel:prob_text -->
+<div class="detail-section">
+<h3>// 此处使用的公式</h3>
+<div class="formula" data-tex="P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(A \cap B)}{P(B)}\,,\quad P(A \cup B) = P(A) + P(B) - P(A \cap B)</annotation></semantics></math></div>
+<p><b>左侧公式：条件概率 P(A|B)</b><br/>
+・P(A∩B)：A和B同时发生的概率（即维恩图中重叠的部分）<br/>
+・÷ P(B)：在“B 发生”这一条件下，限定了世界的范围<br/>
+・含义：已知B发生了，且其中A也发生的概率</p>
+<p><b>右侧公式：加法定理 P(A∪B)</b><br/>
+・P(A) + P(B)：简单相加后，就会重复计算交集(A∩B)的情况。<br/>
+・− P(A∩B)：减去双重计数部分，得到正确的数值。<br/>
+・如果排反（A∩B = ∅），只需简单相加即可。</p>
+<p><b>与独立的关系</b><br/>
+・A 与 B 独立 ⇔ P(A|B) = P(A)（即使知道 B 的情况，A 的概率也不变）<br/>
+・此时 P(A∩B) = P(A)·P(B) 成立（由乘积关系得出）。</p>
+</div>
+<div class="misconception-box">
+<h3>// 常见的误解</h3>
+<div class="misc-item">
+<b>❌“排反=独立”←最常见的混淆点</b>
+<p>排反：A∩B = ∅（掷骰子时，1点和2点不能同时出现）<br/>
+独立：P(A∩B) = P(A)P(B)（第一次出现1的情况下，第二次出现的概率也不变）<br/>
+两个对立事件（P&gt;0）并非独立。如果A和B不能同时发生，那么当A发生时，B发生的概率就会降为0。</p>
+</div>
+<div class="misc-item">
+<b>❌“有条件的概率的分母为 P(A∪B)”</b>
+<p>P(A|B)的分母是P(B)。因为是在“B发生的情境”下进行计算，所以用B的概率来除。不是∪。</p>
+</div>
+<div class="misc-item">
+<b>❌“P(A∪B) = P(A) + P(B) 始终成立”</b>
+<p>只有在进行排反运算时才需要这样做。通常情况下需要减去重叠区域 P(A∩B)。如果忘记这一步骤，就会出现重复计数，导致概率超过1的情况。</p>
+</div>
+</div>
+<div class="pattern-note">
+<h3>// 常见题型</h3>
+<p>做概率题时，经常会用到维恩图的三个区域和几个简单的等式。</p>
+<ul>
+<li><b>维恩图的三个区域</b>当出现A、B、A∩B这三个数字时，P(A|B)和P(A∪B)就可以按照这种排列形式来表示。</li>
+<li><b>独立判定形式</b>当P(A)=0.3，P(B)=0.4，P(A∩B)=0.12时，0.3×0.4=0.12与结果一致。这种“通过乘积来恢复”的验证方式，通常会出现在这一行中。</li>
+<li><b>余事象的重写</b>“至少会中一次的概率”可以表示为1 − （完全不中的概率）。当情况多种多样时，翻转后就能立刻看到结果。</li>
+<li><b>排反与独立的对比</b>“不会同时发生”与“即使了解其中一方，概率也不会改变”是两种不同的结构。两者常常被混淆，这也是一种常见的现象。</li>
+</ul>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<ul>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a> — 条件概率 P(A∣B) 和从先验到后验的更新，都建立在这些基本法则上。</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 从维恩图中的面积走向连续分布，看看标准化怎样计算概率。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 若将独立试验与排斥现象的组合应用起来，二项·泊松指数就会出现。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 作为计算概率的第一个工具，标准正则化方法之前就出现了。</li>
+<li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> — 当将余事象与独立试验相结合时，会产生违背直觉的概率，这是典型的例子。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/birthday.html">
+<span aria-hidden="true" class="fr-icon">🎂</span>
+<span class="fr-body">
+<span class="fr-title">生日悖论 — 23人中超过50%</span>
+<span class="fr-desc">以事物现象的图表，一次性解读出“直觉被违背的概率”的经典专栏</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+<!-- /@panel -->
+<!-- ═══ コラム ═══ -->
+<div class="related-column" style="margin:32px 0 16px;padding:20px 24px;border:1px solid rgba(255,0,128,.15);background:rgba(255,0,128,.03)">
+<h3 style="font-family:'Courier New',monospace;font-size:14px;color:var(--magenta);margin:0 0 8px;letter-spacing:1px">// 专栏</h3>
+<p style="font-size:14px;line-height:1.8;color:var(--text);margin:0 0 12px">“在23人的班级中，生日相同的概率超过50%”——通过模拟实验，可以直观感受到概率的基本法则与直觉有多么矛盾。</p>
+<a href="/zh/columns/birthday.html" style="color:var(--magenta);font-family:'Courier New',monospace;font-size:14px;text-decoration:none">📊 生日悖论 — 23人中超过50% →</a>
+</div>
+<div class="story-next"><span class="lbl">下一节 —</span>反转条件 <span class="story-arrow">▸</span> <a href="/zh/topics/bayes.html">P4 贝叶斯定理</a></div>
+</section>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/main.js" type="module"></script>
+<nav aria-label="主题列表" class="side-toc">
+<div aria-label="当前的主题" class="side-toc-current">
+<span class="side-toc-section-label">当前的主题</span>
+<a aria-current="page" class="current" href="/zh/topics/prob.html">概率的基本法则</a>
+</div>
+<div aria-label="相关主题" class="side-toc-related">
+<span class="side-toc-section-label">相关主题</span>
+<ol class="side-toc-related-list">
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+</ol>
+</div>
+<details class="side-toc-all">
+<summary>查看全部 16 个主题</summary>
+<ol class="side-toc-list">
+<li aria-hidden="true" class="side-toc-cat-header"><span>概率分布</span></li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a></li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a></li>
+<li><a class="current" href="/zh/topics/prob.html">概率的基本法则</a></li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a></li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>推断统计</span></li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a></li>
+<li><a href="/zh/topics/lln.html">大数定律</a></li>
+<li><a href="/zh/topics/ci.html">置信区间</a></li>
+<li><a href="/zh/topics/test.html">假设检验</a></li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a></li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a></li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a></li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></li>
+<li aria-hidden="true" class="side-toc-cat-header"><span>建模</span></li>
+<li><a href="/zh/topics/corr.html">相关系数</a></li>
+<li><a href="/zh/topics/reg.html">一元线性回归</a></li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a></li>
+</ol>
+</details>
+</nav>
+<nav aria-label="主题内容" class="topic-nav">
+<a href="/zh/topics/normal.html" rel="prev">← 向前</a>
+<a href="/zh/topics/bayes.html" rel="next">下一页 →</a>
+</nav>
+</body>
+</html>

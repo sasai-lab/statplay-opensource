@@ -1,3 +1,4 @@
+import { localize } from './localize.js';
 // StatPlay - module: A11Y - keyboard support + focus-visible plumbing.
 //
 // 1. Makes draggable canvases keyboard-operable (Arrow keys / Home / End /
@@ -15,7 +16,7 @@ export function initA11y(){
     ['snCanvas',       'snK',  null,    'Standard normal: |k| (sigma)'],
     ['snMorphCanvas',  'snT',  null,    'Standardize morph progress'],
     ['normalCanvas',   'nA',   'nB',    'Normal interval [a, b]'],
-    ['testCanvas',     'tA',   null,    'Hypothesis test alpha'],
+    ['testCanvas',     'tZ',   null,    document.documentElement.lang==='en'?'Observed z':localize('観測値 z', "观测值 z", "觀測值 z")],
     ['errCanvas',      'eA',   null,    'Type-I/II error alpha'],
     ['tDistCanvas',    'tN',   null,    't-distribution sample size'],
     ['chiCanvas',      'chiDf',null,    'chi-squared degrees of freedom'],
@@ -29,7 +30,7 @@ export function initA11y(){
     ['chitestCanvas',  'gofA',null,    'Goodness-of-fit test alpha (click bars to add data)'],
     ['indCanvas',      'indA',null,    'Independence test alpha (click cells to add data)'],
     ['anovaCanvas',    'anovaEffect','anovaWithin','ANOVA effect / within SD (Shift for SD)'],
-    ['ptCiCanvas',     'ptCiN',  'ptCiP',  'Proportion CI: n / p̂ (Shift for p̂)'],
+    ['ptCiCanvas',     'ptCiN',  'ptCiX',  document.documentElement.lang==='en'?'Sample size (Shift: people in favour)':localize('標本サイズ（Shiftで賛成した人数）', "样本量（按住 Shift 调整赞成人数）", "樣本數（按住 Shift 調整贊成人數）")],
     ['ptTestCanvas',   'ptTN',   'ptTP',   'Proportion test: n / p̂ (Shift for p̂)'],
     ['ptTwoCanvas',    'ptTwoN1','ptTwoP1','Two-proportion test: n₁ / p̂₁ (Shift for p̂₁)'],
   ];

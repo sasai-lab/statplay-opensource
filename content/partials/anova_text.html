@@ -103,8 +103,8 @@ Check critical values in the <a href="../../en/tables/index.html?dist=f" class="
 </div>
 <div class="misc-item">
 <b>「t検定を何回もやればいいのでは？」</b>
-<p>ページ上部のシミュレーションを見てください。3群の比較で t 検定を繰り返すと、本当は差がなくても約14.3%の確率で「有意」が出てしまいます。<br>
-ANOVAは、この「偽陽性の膨張」を防いで全体の α を5%に保てる方法です。</p>
+<p>AとB、AとC、BとCを比べると、各群のデータを2回ずつ使います。3つの検定結果は互いに関連するので、少なくとも1回「有意」になる確率に、独立な3検定の式 1 − 0.95³ は使えません。グラフの実測値は、1回でも「有意」になった試行の割合です。<br>
+この実験のように正規性・等分散性・標本の独立性が成り立てば、ANOVAでは全群の平均が等しいという仮説を、有意水準5%で一度に検定できます。</p>
 </div>
 <div class="misc-item">
 <b>「F値が大きい ＝ 効果も大きい」？</b>
@@ -120,7 +120,7 @@ ANOVAは、この「偽陽性の膨張」を防いで全体の α を5%に保て
 </div>
 <div class="misc-item">
 <b>"Why not just run multiple t-tests?"</b>
-<p>Check the simulation at the top of this page. With 3 groups and repeated t-tests, the false-positive rate jumps to about 14.3% even when no real difference exists. ANOVA keeps the overall α at 5%.</p>
+<p>Comparing A with B, A with C, and B with C uses each group twice. The tests are dependent, so the independent-tests formula 1 − 0.95³ does not give their joint false-positive rate. The graph counts experiments with at least one false positive. Under the assumptions used here, one ANOVA tests equality of all three means at the 5% level.</p>
 </div>
 <div class="misc-item">
 <b>"Bigger F = bigger effect" — careful</b>
@@ -134,7 +134,7 @@ ANOVAは、この「偽陽性の膨張」を防いで全体の α を5%に保て
 <ul>
 <li><b>分散分析表の構造</b> — SS と df が並ぶと、その横に MS と F が自動的に埋まっていく形になっている。上の具体例がそのままこの形のテンプレート</li>
 <li><b>自由度の決まり方</b> — 群間 = k−1、群内 = N−k、全体 = N−1。この三つが必ずセットで顔を出す</li>
-<li><b>t検定の繰り返しが膨らむ理由</b> — 多重比較の話。上のシミュレーションの14.3%という数字が、この形のまま再現されている</li>
+<li><b>t検定の繰り返しが膨らむ理由</b> — 多重比較の話。同じ群を繰り返し使うとき、個々の検定と実験全体の偽陽性率を区別して読む</li>
 <li><b>前提となる3条件</b> — 正規性・等分散性・独立性。この三つが揃っているときに、上のF分布の絵が成立している</li>
 </ul>
 </div>
@@ -144,7 +144,7 @@ ANOVAは、この「偽陽性の膨張」を防いで全体の α を5%に保て
 <ul>
 <li><b>The shape of an ANOVA table</b> — once SS and df are lined up, MS and F fall into the next columns automatically. The worked example above traces this exact shape</li>
 <li><b>How degrees of freedom slot in</b> — between = k−1, within = N−k, total = N−1. These three always appear together</li>
-<li><b>Why repeated t-tests inflate</b> — the multiple-comparisons story. The 14.3% from the simulation reappears in this same shape</li>
+<li><b>Why repeated t-tests inflate</b> — the multiple-comparisons story. Distinguish the error rate of each test from the chance of at least one false positive across the comparisons</li>
 <li><b>The three assumptions in the background</b> — normality, homogeneity of variance, independence. The F-distribution picture above only takes shape when these three are in place</li>
 </ul>
 </div>

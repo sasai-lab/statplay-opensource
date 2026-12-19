@@ -74,7 +74,7 @@ export function initGraphDrag(){
   });
   // testCanvas — drag to set z
   bindHorizontal('testCanvas','tZ',(px,py,w)=>{
-    const xMin = -4, xMax = 4;
+    const xMin = -4.5, xMax = 4.5;
     return xMin + px / w * (xMax - xMin);
   });
   // errCanvas — drag to set α via critical line x-position (two-sided)
@@ -153,30 +153,6 @@ export function initGraphDrag(){
       if(initial) target=shiftKey?slS:slN;
       const sl=target;
       const min=parseFloat(sl.min),max=parseFloat(sl.max),step=parseFloat(sl.step)||1;
-      let nv=min+frac*(max-min);
-      nv=Math.max(min,Math.min(max,Math.round(nv/step)*step));
-      if(String(nv)!==sl.value){ sl.value=nv; sl.dispatchEvent(new Event('input',{bubbles:true})); }
-    }
-    cv.addEventListener('pointerdown',e=>{dragging=true;try{cv.setPointerCapture(e.pointerId);}catch(_){} apply(e.clientX,e.clientY,true,e.shiftKey);});
-    cv.addEventListener('pointermove',e=>{if(dragging)apply(e.clientX,e.clientY,false,e.shiftKey);});
-    const end=e=>{dragging=false;try{cv.releasePointerCapture(e.pointerId);}catch(_){}};
-    cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  })();
-
-  // prob: horizontal drag → P(A), Shift → P(B)
-  (function bindProbCanvas(){
-    const cv=document.getElementById('probCanvas');
-    const slA=document.getElementById('probPA');
-    const slB=document.getElementById('probPB');
-    if(!cv||!slA||!slB) return;
-    cv.style.touchAction='none';
-    let dragging=false, target=slA;
-    function apply(clientX,clientY,initial,shiftKey){
-      const r=cv.getBoundingClientRect();
-      const frac=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
-      if(initial) target=shiftKey?slB:slA;
-      const sl=target;
-      const min=parseFloat(sl.min),max=parseFloat(sl.max),step=parseFloat(sl.step)||0.01;
       let nv=min+frac*(max-min);
       nv=Math.max(min,Math.min(max,Math.round(nv/step)*step));
       if(String(nv)!==sl.value){ sl.value=nv; sl.dispatchEvent(new Event('input',{bubbles:true})); }

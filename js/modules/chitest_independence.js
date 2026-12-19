@@ -1,5 +1,6 @@
+import { localize } from './localize.js';
 // StatPlay — module: CHI-SQUARED independence test (split from chitest.js)
-import { $, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize, isEn } from '../utils.js';
+import { $, canvasPoint, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, chi2CDF, chi2CritVal, debouncedResize, isEn } from '../utils.js';
 import { drawChi2Curve, updateInfo } from './chitest_common.js';
 
 // chi2CritVal is imported directly; no local alias to avoid bundler-time
@@ -57,10 +58,9 @@ export function ind(clickFx){
   }
 
   function indPxToAlpha(clientX){
-    const rect = canvas.getBoundingClientRect();
-    const px = (clientX - rect.left) * (canvas.width / rect.width);
-    const { midX } = tblLayout(canvas.width, canvas.height);
-    const rp = { x: midX + 10, w: canvas.width - midX - 20 };
+    const {x:px}=canvasPoint(canvas,clientX,0);
+    const { midX } = tblLayout(canvas.clientWidth, canvas.clientHeight);
+    const rp = { x: midX + 10, w: canvas.clientWidth - midX - 20 };
     const xMax = indXMax();
     const xVal = (px - rp.x) / rp.w * xMax;
     if(xVal <= 0) return 0.50;
@@ -69,17 +69,14 @@ export function ind(clickFx){
   }
 
   function isRightSide(clientX){
-    const rect = canvas.getBoundingClientRect();
-    const px = (clientX - rect.left) * (canvas.width / rect.width);
-    const { midX } = tblLayout(canvas.width, canvas.height);
+    const {x:px}=canvasPoint(canvas,clientX,0);
+    const { midX } = tblLayout(canvas.clientWidth, canvas.clientHeight);
     return px >= midX;
   }
 
   function cellHitTest(clientX, clientY){
-    const rect = canvas.getBoundingClientRect();
-    const px = (clientX - rect.left) * (canvas.width / rect.width);
-    const py = (clientY - rect.top) * (canvas.height / rect.height);
-    const { midX, tblX, tblY, cellW, cellH } = tblLayout(canvas.width, canvas.height);
+    const {x:px,y:py}=canvasPoint(canvas,clientX,clientY);
+    const { midX, tblX, tblY, cellW, cellH } = tblLayout(canvas.clientWidth, canvas.clientHeight);
     if(px > midX) return null;
     const col = Math.floor((px - tblX - 20) / cellW);
     const row = Math.floor((py - tblY) / cellH);
@@ -141,7 +138,7 @@ export function ind(clickFx){
     if(delta < 0){ if(dots[idx].length > 0) dots[idx].pop(); }
     else { dots[idx].push({ rx: cell.rx, ry: cell.ry }); }
     const tc = themeColors();
-    const { tblX, tblY, cellW, cellH } = tblLayout(canvas.width, canvas.height);
+    const { tblX, tblY, cellW, cellH } = tblLayout(canvas.clientWidth, canvas.clientHeight);
     const cx = tblX + 20 + cell.c * cellW + cell.rx * (cellW - 2);
     const cy = tblY + cell.r * cellH + cell.ry * (cellH - 2);
     clickFx.spawn(cx, cy, delta, tc);
@@ -171,8 +168,8 @@ export function ind(clickFx){
     ctx.fillText('n=' + grand, midX - 40, 16);
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
-    const colLabels = isEn() ? ['Col 1', 'Col 2', 'Total'] : ['列1', '列2', '計'];
-    const rowLabels = isEn() ? ['Row 1', 'Row 2', 'Total'] : ['行1', '行2', '計'];
+    const colLabels = isEn() ? ['Col 1', 'Col 2', 'Total'] : [localize('列1', "第 1 列", "第 1 列"), localize('列2', "第 2 列", "第 2 列"), localize('計', "合计", "合計")];
+    const rowLabels = isEn() ? ['Row 1', 'Row 2', 'Total'] : [localize('行1', "第 1 行", "第 1 行"), localize('行2', "第 2 行", "第 2 行"), localize('計', "合计", "合計")];
     ctx.fillText(colLabels[0], tblX + 20 + cellW * 0.3, tblY - 6);
     ctx.fillText(colLabels[1], tblX + 20 + cellW * 1.3, tblY - 6);
     ctx.fillText(colLabels[2], tblX + 20 + cellW * 2.1, tblY - 6);
@@ -253,7 +250,7 @@ export function ind(clickFx){
     ctx.fillText(grand.toString(), tblX + 20 + cellW * 2.1, tblY + cellH * 2.3);
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
-    const hint = isEn() ? 'Click cell = +1 / Shift+Click = -1' : 'クリック = +1 / Shift+クリック = −1';
+    const hint = isEn() ? 'Click cell = +1 / Shift+Click = -1' : localize('クリック = +1 / Shift+クリック = −1', "点击 +1 / Shift + 点击 −1", "點選 +1 / Shift + 點選 −1");
     ctx.fillText(hint, tblX, h - 8);
 
     const df = 1;
@@ -266,7 +263,7 @@ export function ind(clickFx){
       const elN = $('indN'); if(elN) elN.textContent = grand;
     } else {
       ctx.fillStyle = tc.dim; ctx.font = '12px "Courier New"';
-      ctx.fillText(isEn() ? 'Click cells to start' : 'セルをクリックで開始', midX + 20, h / 2);
+      ctx.fillText(isEn() ? 'Click cells to start' : localize('セルをクリックで開始', "点击单元格开始", "點選單元格開始"), midX + 20, h / 2);
       updateInfo(0, df, 1, false, alpha, isEn, 'ind');
       const elN = $('indN'); if(elN) elN.textContent = grand;
     }

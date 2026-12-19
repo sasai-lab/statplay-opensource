@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSDDV3KMKL');</script>
+<meta content="标准差描述数据有多分散，标准误衡量样本均值的估计精度。改变样本量 n，看看两幅图中哪一幅会变窄。" name="description"/>
+<meta content="标准差、标准误、标准差与标准误的区别、SD、SE、σ/√n、样本均值、置信区间、检验统计量、推断统计量" name="keywords"/>
+<meta content="Sasai Lab" name="author"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<title>标准差与标准误的区别——通过一张图区分SD和SE | StatPlay</title>
+<link href="https://statplay.sasailab.com/zh/columns/se_vs_sd.html" rel="canonical"/>
+<link href="https://statplay.sasailab.com/columns/se_vs_sd.html" hreflang="ja" rel="alternate"/>
+<link href="https://statplay.sasailab.com/en/columns/se_vs_sd.html" hreflang="en" rel="alternate"/>
+<link href="https://statplay.sasailab.com/columns/se_vs_sd.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="StatPlay" property="og:site_name"/>
+<meta content="标准差与标准误的区别——通过一张图区分SD和SE" property="og:title"/>
+<meta content="标准差（SD）代表个体的离散程度，标准误（SE）则代表平均值的精确度。即使以相同的σ为起点，改变n的值后，两者也会朝不同的方向变化。" property="og:description"/>
+<meta content="https://statplay.sasailab.com/zh/columns/se_vs_sd.html" property="og:url"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" property="og:image"/>
+<meta content="StatPlay — SD vs SE" property="og:image:alt"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="标准差与标准误的区别——通过一张图区分SD和SE" name="twitter:title"/>
+<meta content="标准差（SD）代表个体的离散程度，标准误（SE）则代表平均值的精确度。即使以相同的σ为起点，改变n的值后，两者也会朝不同的方向变化。" name="twitter:description"/>
+<meta content="https://statplay.sasailab.com/stat_cyber_og.png" name="twitter:image"/>
+<link href="/zh/manifest.webmanifest" rel="manifest"/>
+<meta content="#00f3ff" name="theme-color"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="icon" type="image/png"/>
+<link href="/css/stat_cyber.css" rel="stylesheet"/>
+<style>
+
+
+body.column-page section { padding-top: 0; }
+
+body.column-page .col-breadcrumb {
+
+  max-width: 800px; margin: 48px auto 4px; padding: 0 24px;
+
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+
+}
+
+body.column-page .col-breadcrumb a { color: var(--cyan); text-decoration: none; }
+
+body.column-page .col-breadcrumb a:hover { text-decoration: underline; }
+
+body.column-page .col-breadcrumb .sep { margin: 0 8px; opacity: .5; }
+
+body.column-page main { padding-top: 4px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+
+
+/* ── Cinematic hero (typography + grid) ─────────────────────────────── */
+
+.hero-cinema {
+
+  position: relative; width: 100%;
+
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+  overflow: hidden; z-index: 2;
+
+  background:
+
+    radial-gradient(ellipse at center, rgba(0,243,255,.05) 0%, transparent 70%),
+
+    repeating-linear-gradient(0deg, rgba(0,243,255,.04) 0 1px, transparent 1px 40px),
+
+    repeating-linear-gradient(90deg, rgba(0,243,255,.04) 0 1px, transparent 1px 40px);
+
+}
+
+body.theme-light .hero-cinema {
+
+  background:
+
+    radial-gradient(ellipse at center, rgba(0,140,180,.06) 0%, transparent 70%),
+
+    repeating-linear-gradient(0deg, rgba(0,140,180,.05) 0 1px, transparent 1px 40px),
+
+    repeating-linear-gradient(90deg, rgba(0,140,180,.05) 0 1px, transparent 1px 40px);
+
+}
+
+.hero-content {
+
+  position: relative; z-index: 2; text-align: center;
+
+  max-width: 760px; padding: 0 24px;
+
+  text-shadow: 0 0 30px var(--bg), 0 0 60px var(--bg);
+
+}
+
+body.theme-light .hero-content {
+
+  text-shadow: 0 0 30px rgba(240,243,250,.9), 0 0 60px rgba(240,243,250,.8);
+
+}
+
+.hero-eyebrow {
+
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+
+  letter-spacing: 3px; margin-bottom: 18px; opacity: 0;
+
+}
+
+.hero-eyebrow.hero-in { opacity: 1; transition: opacity .8s ease; }
+
+.hero-impact {
+
+  font-family:'Courier New', monospace;
+
+  font-size: clamp(48px, 12vw, 96px); font-weight: 900;
+
+  letter-spacing: -2px;
+
+  opacity: 0; transform: scale(2);
+
+  margin-bottom: 12px;
+
+  color: var(--text);
+
+}
+
+.hero-impact.hero-in {
+
+  opacity: 1; transform: scale(1);
+
+  transition: opacity .4s ease, transform .5s cubic-bezier(.17,.67,.3,1.3);
+
+}
+
+.hero-impact .hi-sigma { color: var(--cyan); margin-right: 4px;
+
+  text-shadow: 0 0 28px rgba(0,243,255,.45); }
+
+.hero-impact .hi-slash { color: var(--dim); margin: 0 8px; font-weight: 400; }
+
+.hero-impact .hi-rootn { color: var(--magenta);
+
+  text-shadow: 0 0 28px rgba(255,43,214,.45); }
+
+body.theme-light .hero-impact .hi-sigma { text-shadow: 0 0 12px rgba(0,140,180,.3); }
+
+body.theme-light .hero-impact .hi-rootn { text-shadow: 0 0 12px rgba(180,30,150,.3); }
+
+
+
+.hero-content h1 {
+
+  font-family:'Courier New', monospace; font-size: clamp(22px, 4.5vw, 36px);
+
+  line-height: 1.4; color: var(--text); margin-bottom: 16px;
+
+  opacity: 0; transform: translateY(20px);
+
+}
+
+.hero-content h1.hero-in {
+
+  opacity: 1; transform: translateY(0);
+
+  transition: opacity .8s ease, transform .8s ease;
+
+}
+
+.hero-content h1 em {
+
+  font-style: normal; color: var(--yellow);
+
+  text-shadow: 0 0 24px rgba(255,230,0,.5);
+
+}
+
+body.theme-light .hero-content h1 em { text-shadow: none; }
+
+.hero-content .hook-sub {
+
+  color: var(--dim); font-size: 15px; line-height: 1.7; opacity: 0;
+
+}
+
+.hero-content .hook-sub.hero-in {
+
+  opacity: 1; transition: opacity .8s ease .3s;
+
+}
+
+.hero-content .hook-sub strong.sd { color: var(--magenta); }
+
+.hero-content .hook-sub strong.se { color: var(--cyan); }
+
+
+
+.hero-scroll {
+
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+
+  background: none; border: none; cursor: pointer;
+
+  font-family:'Courier New', monospace; font-size: 10px; color: var(--dim);
+
+  letter-spacing: 3px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+
+  opacity: 0; animation: fadeIn 1s ease 2s forwards;
+
+}
+
+.hero-scroll .chevron {
+
+  width: 12px; height: 12px; border-right: 1.5px solid var(--dim);
+
+  border-bottom: 1.5px solid var(--dim); transform: rotate(45deg);
+
+  animation: bounce 1.5s ease infinite;
+
+}
+
+@keyframes fadeIn { to { opacity: .5; } }
+
+@keyframes bounce { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(4px); } }
+
+body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
+
+
+
+.article-meta {
+
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+
+  margin-top: 14px;
+
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--dim);
+
+  opacity: 0;
+
+}
+
+.article-meta.hero-in { opacity: 1; transition: opacity .8s ease .6s; }
+
+.article-meta span::before {
+
+  content: ''; display: inline-block;
+
+  width: 4px; height: 4px; border-radius: 50%;
+
+  background: var(--cyan); margin-right: 6px;
+
+  vertical-align: middle;
+
+}
+
+
+
+/* ── Section + scroll reveal ───────────────────────────────────────── */
+
+.col-section { opacity: 0; transform: translateY(24px);
+
+  transition: opacity .6s ease, transform .6s ease; }
+
+.col-section.visible { opacity: 1; transform: translateY(0); }
+
+.col-divider {
+
+  display: flex; align-items: center; gap: 12px;
+
+  margin: 56px 0 32px; position: relative; z-index: 2;
+
+}
+
+.col-divider::before, .col-divider::after {
+
+  content: ''; flex: 1; height: 1px;
+
+  background: linear-gradient(90deg, transparent, rgba(0,243,255,.2), transparent);
+
+}
+
+.col-divider .divider-num {
+
+  font-family:'Courier New', monospace; font-size: 11px; color: var(--cyan);
+
+  letter-spacing: 2px; white-space: nowrap; opacity: .6;
+
+}
+
+
+
+.col-formula {
+
+  font-family:'Courier New', monospace; font-size: clamp(15px, 3vw, 19px);
+
+  text-align: center; padding: 18px 16px; margin: 18px 0;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+  color: var(--cyan); line-height: 1.6;
+
+}
+
+.col-formula .sd { color: var(--magenta); }
+
+.col-formula .se { color: var(--cyan); }
+
+code, .inline-code {
+
+  font-family:'Courier New', monospace; font-size: 13px;
+
+  padding: 2px 6px; border: 1px solid rgba(0,243,255,.15);
+
+  background: rgba(0,243,255,.04); color: var(--cyan); border-radius: 2px;
+
+}
+
+blockquote.col-quote {
+
+  margin: 20px 0; padding: 14px 20px;
+
+  border-left: 3px solid var(--magenta);
+
+  background: rgba(255,43,214,.04);
+
+  font-family:'Courier New', monospace; color: var(--text);
+
+  font-size: 15px; line-height: 1.7;
+
+}
+
+aside.col-aside {
+
+  margin: 18px 0; padding: 10px 14px;
+
+  border: 1px dashed rgba(0,243,255,.25);
+
+  background: rgba(0,243,255,.02);
+
+  font-family:'Courier New', monospace;
+
+  font-size: 12px; line-height: 1.7; color: var(--dim);
+
+}
+
+aside.col-aside .col-aside-tag {
+
+  display: inline-block; margin-right: 8px;
+
+  font-size: 11px; letter-spacing: 1.5px; color: var(--cyan);
+
+}
+
+
+
+/* ── Two-tier (sample / mean) static schematic ─────────────────────── */
+
+.tier-figure {
+
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+  padding: 16px; margin: 16px 0;
+
+}
+
+.tier-row {
+
+  display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center;
+
+  font-family:'Courier New', monospace;
+
+}
+
+.tier-row .tier-label {
+
+  font-size: 11px; letter-spacing: 1.2px; padding: 6px 8px;
+
+  border-left: 3px solid var(--magenta);
+
+}
+
+.tier-row.tier-mean .tier-label { border-left-color: var(--cyan); }
+
+.tier-row .tier-label .tier-tag { display: block; font-size: 10px; color: var(--dim); margin-bottom: 2px; }
+
+.tier-row .tier-label .tier-name { color: var(--magenta); }
+
+.tier-row.tier-mean .tier-label .tier-name { color: var(--cyan); }
+
+.tier-row .tier-bar {
+
+  position: relative; height: 28px; border: 1px dashed rgba(148,163,187,.30);
+
+  border-radius: 2px;
+
+}
+
+.tier-row .tier-dot {
+
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+
+  background: var(--magenta); top: 50%; transform: translate(-50%,-50%);
+
+  opacity: .65;
+
+}
+
+.tier-row.tier-mean .tier-dot { background: var(--cyan); }
+
+.tier-row .tier-bar .tier-mu {
+
+  position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px;
+
+  background: rgba(255,230,0,.6);
+
+}
+
+.tier-row .tier-bar .tier-mu::after {
+
+  content: 'μ'; position: absolute; left: 4px; top: -14px;
+
+  font-size: 10px; color: var(--yellow);
+
+}
+
+.tier-row .tier-bar .tier-pop {
+
+  position: absolute; inset: 0;
+
+  background: linear-gradient(90deg, transparent 0%, rgba(255,43,214,.06) 30%,
+
+    rgba(255,43,214,.10) 50%, rgba(255,43,214,.06) 70%, transparent 100%);
+
+}
+
+.tier-row .tier-bar .tier-narrow {
+
+  position: absolute; inset: 0;
+
+  background: linear-gradient(90deg, transparent 35%, rgba(0,243,255,.08) 45%,
+
+    rgba(0,243,255,.18) 50%, rgba(0,243,255,.08) 55%, transparent 65%);
+
+}
+
+.tier-caption {
+
+  font-family:'Courier New', monospace; font-size: 11px; color: var(--dim);
+
+  text-align: center; margin-top: 6px;
+
+}
+
+
+
+/* ── Interactive A : two-tier dot-plot + SD/SE bar ─────────────────── */
+
+.intA-block { margin: 16px 0; }
+
+.intA-stack { display: flex; flex-direction: column; gap: 10px; }
+
+#seCanvasTier1 {
+
+  width: 100%; height: 260px; display: block;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+}
+
+#seCanvasTier2 {
+
+  width: 100%; height: 320px; display: block;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+}
+
+@media (max-width: 720px) {
+
+  #seCanvasTier1 { height: 220px; }
+
+  #seCanvasTier2 { height: 260px; }
+
+}
+
+.intA-ratio {
+
+  font-family:'Courier New', monospace; font-size: 12px; color: var(--yellow);
+
+  text-align: center; margin-top: 6px; letter-spacing: .5px;
+
+}
+
+.intA-controls {
+
+  display: flex; flex-direction: column; gap: 10px;
+
+  margin-top: 12px; padding: 12px 14px;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+  font-family:'Courier New', monospace;
+
+}
+
+.intA-controls .ctrl-row {
+
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+
+}
+
+.intA-controls label {
+
+  font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 8px;
+
+  flex: 1 1 240px;
+
+}
+
+.intA-controls input[type="range"] { flex: 1; min-width: 120px; }
+
+.intA-controls .slider-val { color: var(--yellow); }
+
+.intA-controls .ctrl-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.intA-controls button {
+
+  padding: 6px 14px; border: 1px solid rgba(0,243,255,.30); background: transparent;
+
+  color: var(--cyan); cursor: pointer;
+
+  font-family:'Courier New', monospace; font-size: 12px; transition: .2s;
+
+}
+
+.intA-controls button:hover { background: rgba(0,243,255,.08); }
+
+.intA-readout {
+
+  display: flex; gap: 18px; flex-wrap: wrap; padding: 10px 14px; margin-top: 12px;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+  font-family:'Courier New', monospace;
+
+}
+
+.intA-readout .rd { display: flex; flex-direction: column; min-width: 100px; }
+
+.intA-readout .rd-label { font-size: 10px; color: var(--dim); letter-spacing: 1.2px; }
+
+.intA-readout .rd-val { font-size: 18px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
+
+.intA-readout .rd-sd .rd-val { color: var(--magenta); }
+
+.intA-readout .rd-se .rd-val { color: var(--cyan); }
+
+.intA-readout .rd-formula { color: var(--cyan); flex: 1 1 100%; font-size: 12px; opacity: .85; }
+
+
+
+/* ── Interactive B : Interval estimation / Test parallel canvases ──── */
+
+.intB-stack {
+
+  display: flex; flex-direction: column; gap: 10px;
+
+}
+
+#seCiCanvas, #seTestCanvas {
+
+  width: 100%; height: 380px; display: block;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+}
+
+@media (max-width: 720px) {
+
+  #seCiCanvas, #seTestCanvas { height: 300px; }
+
+}
+
+.intB-readout {
+
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+
+  margin-top: 10px;
+
+  font-family:'Courier New', monospace; font-size: 13px; color: var(--text);
+
+}
+
+@media (max-width: 720px) { .intB-readout { grid-template-columns: 1fr; } }
+
+.intB-readout .ro {
+
+  padding: 8px 12px;
+
+  border-left: 3px solid var(--cyan);
+
+  background: rgba(0,243,255,.04);
+
+}
+
+.intB-readout .ro.ro-test { border-left-color: var(--magenta); background: rgba(255,43,214,.04); }
+
+.intB-shared {
+
+  margin-top: 12px; padding: 10px 14px; text-align: center;
+
+  border: 1px dashed rgba(0,243,255,.30); background: rgba(0,243,255,.04);
+
+  font-family:'Courier New', monospace; font-size: 14px; color: var(--cyan);
+
+}
+
+.intB-controls {
+
+  display: flex; flex-direction: column; gap: 10px;
+
+  margin-top: 12px; padding: 12px 14px;
+
+  border: 1px solid rgba(0,243,255,.15); background: rgba(0,243,255,.03);
+
+  font-family:'Courier New', monospace;
+
+}
+
+.intB-controls label {
+
+  display: grid; grid-template-columns: 110px 1fr 80px; align-items: center; gap: 12px;
+
+  font-size: 13px; color: var(--text);
+
+}
+
+.intB-controls .slider-val { color: var(--yellow); text-align: right; }
+
+.intB-controls input[type="range"] { width: 100%; }
+
+
+
+/* ── Trap table ───────────────────────────────────────────────────── */
+
+.trap-table {
+
+  width: 100%; border-collapse: collapse;
+
+  font-family:'Courier New', monospace; font-size: 13px;
+
+  margin: 16px 0;
+
+}
+
+.trap-table th, .trap-table td {
+
+  border: 1px solid rgba(0,243,255,.18);
+
+  padding: 12px 14px; vertical-align: top; text-align: left;
+
+}
+
+.trap-table thead th {
+
+  font-size: 11px; color: var(--dim); letter-spacing: 1px;
+
+  background: rgba(0,243,255,.04); text-transform: uppercase;
+
+}
+
+.trap-table tbody th { background: rgba(0,243,255,.03); width: 28%; color: var(--text); }
+
+.trap-table .trap-warn { color: var(--yellow); }
+
+@media (max-width: 600px) {
+
+  .trap-table, .trap-table thead, .trap-table tbody,
+
+  .trap-table tr, .trap-table th, .trap-table td { display: block; width: 100% !important; }
+
+  .trap-table thead { display: none; }
+
+  .trap-table tbody th { border-bottom: none; padding: 12px 14px 4px;
+
+    color: var(--cyan); letter-spacing: 1.5px; font-size: 12px; }
+
+  .trap-table tbody th::before { content: '// '; }
+
+  .trap-table td { border-top: none; }
+
+}
+
+
+
+/* ── Takeaway / FAQ / CTA / Progress (shared with other columns) ──── */
+
+.takeaway {
+
+  position: relative; z-index: 2;
+
+  border: 1px solid rgba(255,230,0,.2);
+
+  background: rgba(255,230,0,.03);
+
+  padding: 24px 28px; margin: 48px 0 32px;
+
+}
+
+.takeaway h3 {
+
+  font-family:'Courier New', monospace; font-size: 14px;
+
+  color: var(--yellow); margin-bottom: 12px; letter-spacing: 1px;
+
+}
+
+.takeaway ul { list-style: none; padding: 0; }
+
+.takeaway li {
+
+  color: var(--text); font-size: 14px; line-height: 1.8;
+
+  padding-left: 16px; position: relative; margin-bottom: 6px;
+
+}
+
+.takeaway li::before { content: '▸'; position: absolute; left: 0; color: var(--yellow); }
+
+body.theme-light .takeaway { border-color: rgba(140,100,0,.2); background: rgba(255,230,0,.05); }
+
+
+
+.faq-item { margin-bottom: 12px; }
+
+.faq-q {
+
+  display: block; width: 100%; text-align: left; padding: 12px 16px;
+
+  background: rgba(0,243,255,.03); border: 1px solid rgba(0,243,255,.1);
+
+  color: var(--text); font-size: 14px; cursor: pointer;
+
+  font-family:'Courier New', monospace; transition: .2s;
+
+}
+
+.faq-q:hover { background: rgba(0,243,255,.06); }
+
+.faq-q::before { content: '▸ '; color: var(--cyan); }
+
+.faq-q.open::before { content: '▾ '; }
+
+.faq-a {
+
+  display: none; padding: 12px 16px; font-size: 14px;
+
+  line-height: 1.8; color: var(--text);
+
+  border: 1px solid rgba(0,243,255,.06); border-top: none;
+
+}
+
+.faq-a p:last-child { margin-bottom: 0; }
+
+
+
+.col-cta { text-align: center; padding: 32px 0 48px; padding-bottom: 16px; }
+
+.cta-headline {
+
+  font-family:'Courier New', monospace; font-size: 18px;
+
+  color: var(--text); margin-bottom: 8px;
+
+}
+
+.cta-sub { color: var(--dim); font-size: 14px; margin-bottom: 0; }
+
+.share-row {
+
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+
+  margin-top: 12px;
+
+}
+
+
+
+.progress-bar {
+
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+
+  width: 0%; transition: width .1s linear;
+
+  box-shadow: 0 0 8px var(--cyan);
+
+}
+
+body.theme-light .progress-bar { box-shadow: none; }
+
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "标准差与标准误的区别——通过一张图区分SD和SE",
+      "description": "标准差描述数据有多分散，标准误衡量样本均值的估计精度。改变样本量 n，看看两幅图中哪一幅会变窄。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "StatPlay",
+        "url": "https://statplay.sasailab.com/zh/"
+      },
+      "url": "https://statplay.sasailab.com/zh/columns/se_vs_sd.html",
+      "image": "https://statplay.sasailab.com/stat_cyber_og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sasai Lab"
+      },
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "SD和SE哪个应该写呢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根据目的不同，答案也会有所区别。当想要说明“数据本身存在多大的差异”时，就用SD；当想要说明“如果重新收集数据，估算出的平均值会有多大的偏差”，则使用SE。论文中的误差条上出现两种不同的含义，原因就在这里。在正文或说明栏中务必注明是SD还是SE，这样就能避免混淆。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果将 n 扩大10倍，SE会缩小到原来的1/10吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这就是√n的作用。由于SE = σ/√n，即使将n扩大10倍，SE也只会缩小约√10≈3.16倍。如果想要将SE减半，就需要将n扩大4倍；如果想要将其缩小到10分之一，则需要将n扩大100倍。虽然“增加样本量能提升精度”这一直觉是正确的，但无论以线性方式还是非线性方式增加样本量，所能获得的精度都是非线性的。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果无法得知总体的σ值该怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "把总体标准差 σ 换成样本标准差 s，得到标准误的估计值 s/√n。从正态总体独立抽样时，区间估计和检验用的临界值也要从 z 换成 t。样本量越小，t 分布的尾部越厚，同一置信水平对应的倍数就越大。关键是，除了估计标准误，还要选对乘在它前面的临界值。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StatPlay",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "专栏",
+          "item": "https://statplay.sasailab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "标准差与标准误的区别"
+        }
+      ]
+    }
+  ]
+}</script>
+<script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.sasailab.com/zh/columns/se_vs_sd.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://statplay.sasailab.com/zh-hant/columns/se_vs_sd.html" hreflang="zh-Hant" rel="alternate"/>
+</head>
+<body class="column-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<div class="progress-bar" id="progressBar"></div>
+<nav aria-label="StatPlay 导航" class="site-nav column-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a aria-current="page" href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/bayes.html">贝叶斯定理</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><a class="site-experience" href="/zh/math/">MathPlay</a><a class="site-experience" href="/zh/bayesplay/">BayesPlay</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/se_vs_sd.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/se_vs_sd.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/columns/se_vs_sd.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<!-- ═══ HERO ═══ -->
+<div class="hero-cinema" id="seHero">
+<div class="hero-content">
+<div class="hero-eyebrow hero-in-target">// 标准误与标准差</div>
+<div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
+<h1 class="hero-in-target" id="heroTitle">“离散程度”<br/><em>“离散程度”</em>虽然相似，但不是同一东西。</h1>
+<p class="hook-sub hero-in-target" id="heroSub">
+
+标准差和标准误，无论是文字还是公式都十分相似。<br/>
+
+但是其中一方是 <strong class="sd">当前数据的覆盖范围</strong>、另一部分则是 <strong class="se">推测的波动</strong>。<br/>
+
+当移动n时，两个会朝不同的方向移动。
+
+</p>
+<div class="article-meta hero-in-target" id="heroMeta">
+<span>5分钟就能读完</span>
+<span>2个交互式元素</span>
+<span>Sasai Lab</span>
+</div>
+</div>
+<button aria-label="对内容进行滚动浏览" class="hero-scroll" id="heroScroll" type="button">
+<span>向下滚动</span>
+<div class="chevron"></div>
+</button>
+</div>
+<div aria-label="当前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh/#columns">专栏</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">标准差与标准误</span></div>
+<main>
+<!-- ═══ 01. INTRO ═══ -->
+<div class="col-divider"></div>
+<div class="col-section">
+<h2>被称为相同“离散程度”的另一种量</h2>
+<p>
+
+标准差（SD）与标准误（SE）。文字和公式都一模一样，两者都被称为“离散程度”。<b style="color:var(--yellow)">然而，根据语境，主角会突然改变。</b>不会遇到这种情况吧。
+
+</p>
+<p>
+
+文字和形式都相似，两者都被称为“离散程度”，在文本中无法区分，混在一起使用。<b style="color:var(--magenta)">即使增加n的值，下面的图像几乎不会移动，只有上面的图像会随着√n而变瘦。</b> ──有时，从相同数据中会突然出现这样的非对称现象。下层是“各个数据”，上层则是“如果再次进行同样的实验，平均值会波动多少”。<b style="color:var(--magenta)">“两层楼”</b> 如果重新排列一下，那些看起来相似的两个物体其实住在不同的楼层，因此它们的外观也会发生变化。
+
+</p>
+<p>
+
+本文中始终坚持这一立场。<b style="color:var(--magenta)">SD（个体扩散）</b>和 <b style="color:var(--cyan)">SE（平均精度）</b>用不同的颜色进行叠加处理。以两种颜色的对比效果来阅读的话，后半部分的互动元素或许会更容易被理解。
+
+</p>
+<p>
+
+这个专栏想要到达的地方是……<b style="color:var(--text)">可以用一句话说明SD和SE的区别</b>“公式相似”“两者离散程度相同”这两项被重新定义为不同功能的量后，回到教材中时，往往不会在同一个位置出现障碍。
+
+</p>
+</div>
+<!-- ═══ 02. TWO-TIER STRUCTURE ═══ -->
+<div class="col-divider"></div>
+<div class="col-section">
+<h2>// 从二阶视角来看——数据世界与平均世界</h2>
+<p>
+
+SD和SE指的是所居住的“世界”不同的程度。
+
+</p>
+<div class="tier-figure">
+<div class="tier-row tier-mean">
+<div class="tier-label"><span class="tier-tag">// 2层</span><span class="tier-name">样本均值</span></div>
+<div class="tier-bar">
+<div class="tier-narrow"></div>
+<div class="tier-mu"></div>
+<div class="tier-dot" style="left:48%"></div>
+<div class="tier-dot" style="left:50%"></div>
+<div class="tier-dot" style="left:52%"></div>
+<div class="tier-dot" style="left:51%"></div>
+<div class="tier-dot" style="left:49%"></div>
+</div>
+</div>
+<div class="tier-row">
+<div class="tier-label"><span class="tier-tag">// 1阶</span><span class="tier-name">各个数据</span></div>
+<div class="tier-bar">
+<div class="tier-pop"></div>
+<div class="tier-mu"></div>
+<div class="tier-dot" style="left:18%"></div>
+<div class="tier-dot" style="left:30%"></div>
+<div class="tier-dot" style="left:42%"></div>
+<div class="tier-dot" style="left:50%"></div>
+<div class="tier-dot" style="left:55%"></div>
+<div class="tier-dot" style="left:62%"></div>
+<div class="tier-dot" style="left:74%"></div>
+<div class="tier-dot" style="left:82%"></div>
+</div>
+</div>
+<div class="tier-caption">下：各数据的离散程度（SD ≈ σ）／上：样本均值的精度（SE = σ/√n）</div>
+</div>
+<p>
+
+下一层（1层）那里 <b style="color:var(--magenta)">各个数据</b>它们分散在各处。如果测量30名学生的身高，这里就会出现30个点。这是判断范围的大致标准。 <b style="color:var(--magenta)">SD</b>。
+
+</p>
+<p>
+
+上层（2楼）那里 <b style="color:var(--cyan)">样本均值</b> “测量30人的身高并取平均值”。在多次重复这项实验时，该平均值会如何分布呢？这是判断分布范围的参考标准。 <b style="color:var(--cyan)">SE</b>。<b style="color:var(--text)">虽然源自相同的数据，所处理的量级别却不同。</b> — 这个专栏将一心追求这种观看方式。
+
+</p>
+<div class="col-formula">
+<span class="sd">SD（个体扩散）</span> ≈ σ    /    <span class="se">SE（平均精度）</span> = σ / √n
+
+</div>
+<p style="font-size:13px;color:var(--dim);margin-top:-6px;">
+
+（符号的读法： <b style="color:var(--text)">σ</b> ＝“Sigma”，表示总体的标准差的希腊字母。<b style="color:var(--text)">√n</b> ＝“n的平方根”。<b style="color:var(--text)">≈</b> 即“几乎相同”。
+
+</p>
+<p>
+
+两个公式只差一个 √n。可从这里开始，一幅图画的是每个人，另一幅图画的是每组的平均值。
+
+</p>
+</div>
+<!-- ═══ 03. INTERACTIVE A ═══ -->
+<div class="col-divider"><span class="divider-num">动手试试</span></div>
+<div class="col-section">
+<h2>// 尝试触摸一下——移动 n 时，哪里会缩小？</h2>
+<p>
+
+主题是 <b style="color:var(--text)">30名学生身体测量（身高）</b>。总体 <code>μ=172cm, σ=6cm</code> 正态分布<b style="color:var(--text)">μ</b>＝“μ”，表示总体平均值的希腊字母）。通过滑块进行 <code>n</code>请尝试调整“每次收集的人数＝样本大小”这一数值。
+
+</p>
+<p>
+
+希望大家关注的是 <b style="color:var(--magenta)">下图的（各个数据）分布几乎没有变化。</b>但是，<b style="color:var(--cyan)">只有上图中样本均值的分布变窄了，宽度与 1/√n 成正比。</b>即SD和SE“向不同的方向移动”就是这个意思。
+
+</p>
+<div class="intA-block">
+<div class="intA-controls">
+<div class="ctrl-row">
+<label>n = <span class="slider-val" id="seNVal">30</span>
+<input aria-label="样本量 n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
+</label>
+<div class="ctrl-buttons">
+<button id="seOneBtn" type="button">抽样一次</button>
+<button id="seManyBtn" type="button">连续抽样 100 次</button>
+<button id="seClearBtn" type="button">清空</button>
+</div>
+</div>
+</div>
+<div class="intA-stack">
+<canvas aria-busy="true" aria-label="样本均值的分布与贝尔曲线，下方为SE条带" id="seCanvasTier2" role="img"></canvas>
+<canvas aria-busy="true" aria-label="各数据的分布与总体分布，下方为标准差条" id="seCanvasTier1" role="img"></canvas>
+<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
+</div>
+<div class="share-row" style="margin-top:14px">
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="标准差与标准误的区别">💾 保存个体数据图</button>
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="标准差与标准误的区别">💾 保存样本均值图</button>
+<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="标准差与标准误的区别">🔗 复制链接</button>
+<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="标准差与标准误的区别">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="标准差与标准误的区别">📤 分享</button>
+</div>
+</div>
+<p style="margin-top:24px">触摸之后，应该会看到这样的动作。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--magenta)">下方点的分布（SD）</b>即使移动n，变化也几乎不大（σ ≈ 6cm）。这是关于“身高本身的分布”问题，因此在样本大小范围内不会缩小。</li>
+<li><b style="color:var(--cyan)">上方的直方图（样本均值）的峰</b>当n增加时 <b>通过√n来减肥</b>中心保持为μ，仅宽度会缩小。</li>
+<li>从并排的 SD/SE 条状图来看，SD条几乎保持不变，只有SE条从n=30→100→900逐渐变短。<b style="color:var(--yellow)">SD/SE = √n</b> 这就是可以如此解读的关系。</li>
+</ul>
+</div>
+<!-- ═══ 04. WHY √n ═══ -->
+<div class="col-divider"></div>
+<div class="col-section">
+<h2>// √n 的本质——虽然增加了量，但并非完全有效</h2>
+<p>
+
+SE = σ/√n <b style="color:var(--magenta)">√n</b> 是，<b style="color:var(--text)">“当样本量增加后，平均精度会提升多少？”</b>决定速率的部分。具体输入数值后，就能更直观地感知到效果如何。
+
+</p>
+<div class="col-formula">
+
+n=10  →  SE ≈ 6/√10  ≈ <span class="se">1.90</span> cm<br/>
+
+n=100  →  SE ≈ 6/√100 ≈ <span class="se">0.60</span> cm<br/>
+
+n=900  →  SE ≈ 6/√900 ≈ <span class="se">0.20</span> cm
+
+</div>
+<p>
+
+把 n 从 10 增大到 100（原来的 10 倍），SE 就从 1.90 降到 0.60，也就是 <b style="color:var(--yellow)">只缩小到原来的3倍</b>如果希望缩小10倍，就需要将n放大到100倍（10 → 1000）。<b style="color:var(--cyan)">如果要将 SE 减半，则 n 需要扩大4倍</b>这就是√n的运作机制的核心。
+
+</p>
+<p>
+
+“数据越多，精度就越高”这种直觉是正确的。 <b style="color:var(--text)">不会随着样本大小而缩小</b>存在一种特性：即使提升两倍，精度也只相当于√2约1.4倍。当将调查对象范围从30扩大到100，再扩大到1000时，就会遇到这样一个需要暂停的情况。
+
+</p>
+<aside class="col-aside">
+<span class="col-aside-tag">// 提示</span>如果无法得知总体的 σ值，则可以用样本标准差 s替代σ，使用 SE = s/√n。此时，用于置信区间或检验的“系数”会从标准正态（z）转换为t分布，这一原理可以在相关主题中的“t / χ² / F 分布家族”部分进行具体说明。
+
+</aside>
+</div>
+<!-- ═══ 05. INTERACTIVE B ═══ -->
+<div class="col-divider"><span class="divider-num">动手试试</span></div>
+<div class="col-section">
+<h2>// 尝试触摸一下 — 同样的“SE条”既用于区间估计，也用于检验。</h2>
+<aside class="col-aside" style="margin-top:0;">
+<span class="col-aside-tag">// 本部分的前提条件</span>从这里开始，<b style="color:var(--cyan)">区间推定</b>和 <b style="color:var(--magenta)">检验</b>会出现它。<b>区间推定</b>＝“那个可能处于这个区间的真正平均值所在的乐队”<b>检验</b>只需将“它是用来判断观测值是否属于随机波动的工具”作为重点即可（深入讨论请参考相关主题“置信区间”“假设检验”。本部分将介绍这些内容）。<b style="color:var(--yellow)">“两者中都有相同的SE条作为零件被填入其中。”</b>只要能看到“事情”即可，没问题。
+
+</aside>
+<p>
+
+SE很少单独使用，通常会与其他元素一起使用。 <b style="color:var(--cyan)">区间推定</b>还是 <b style="color:var(--magenta)">检验</b>作为零件被包含在其中一方中。<br/>
+
+上部分为区间估计（中心值 ± 1.96·SE），下部分为检验。<code>z = (x̄ − μ₀)/SE</code>。<b style="color:var(--text)">x̄</b>＝“X bar”＝样本（手边的n个）的平均值<b style="color:var(--text)">μ₀</b>＝“μ = 0”＝在检验中被判定为“就是它”的假设值。<b style="color:var(--yellow)">相同粗细的SE线在两幅图例中上下排列出现。</b>。
+
+</p>
+<div class="intB-controls">
+<label>n
+
+<input aria-label="样本量 n（B）" id="seBN" max="900" min="10" step="10" type="range" value="30"/>
+<span class="slider-val" id="seBNVal">30</span>
+</label>
+<label>x̄ (cm)
+
+<input aria-label="样本均值 x̄" id="seBXbar" max="178" min="166" step="0.1" type="range" value="173.5"/>
+<span class="slider-val" id="seBXbarVal">173.50</span>
+</label>
+<label>μ₀ (cm)
+
+<input aria-label="原假设值 μ₀" id="seBMu" max="178" min="166" step="0.1" type="range" value="172.0"/>
+<span class="slider-val" id="seBMuVal">172.00</span>
+</label>
+</div>
+<div class="intB-stack">
+<canvas aria-busy="true" aria-label="置信区间与 SE 线" id="seCiCanvas" role="img"></canvas>
+<canvas aria-busy="true" aria-label="检验统计量和 SE 条次" id="seTestCanvas" role="img"></canvas>
+</div>
+<div class="intB-shared" id="seBSeVal">SE = σ/√n ≈ 1.10</div>
+<div class="intB-readout">
+<div class="ro" id="seBCiTxt">95%区间估计：[—, —] 厘米</div>
+<div class="ro ro-test" id="seBTtxt">z = (x̄ − μ₀) / SE = —</div>
+</div>
+<div class="share-row" style="margin-top:14px">
+<button class="share-btn" data-kind="dl" data-share="seCiCanvas" data-title="区间推测与检验中的SE条带">💾 保存区间估计图</button>
+<button class="share-btn" data-kind="dl" data-share="seTestCanvas" data-title="区间推测与检验中的SE条带">💾 保存检验图</button>
+<button class="share-btn" data-kind="url" data-share="seCiCanvas" data-title="区间推测与检验中的SE条带">🔗 复制链接</button>
+<button class="share-btn" data-kind="x" data-share="seCiCanvas" data-title="区间推测与检验中的SE条带">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="seCiCanvas" data-title="区间推测与检验中的SE条带">📤 分享</button>
+</div>
+<p style="margin-top:24px">
+
+上述区间估计 <b style="color:var(--cyan)">“从中心值 x̄ 向外延伸 ±1.96·SE 的区间”</b>。下面的检验 <b style="color:var(--magenta)">“x̄与μ₀的偏差，相当于多少个SE？”</b>通过两者来移动n。当对两者进行操作时。<b style="color:var(--yellow)">两个画面中的SE条都同样变细了。</b>会出现波动。区间估计的幅度会缩小，同时检验统计量z的值也会增大（即使存在相同的偏差）。由于SE是共享组件，两者会相互联动而发生变化。
+
+</p>
+<p>
+
+“区间推定与检验是两种不同的方法”，这是人们常会记住的两点，从结构来看则…… <b style="color:var(--text)">安装在名为SE的同一部件上的双胞胎部件</b>看起来也如此。
+
+</p>
+</div>
+<!-- ═══ ONE-LINER ═══ -->
+<div class="takeaway">
+<h3>// 一句话总结</h3>
+<p style="font-size:16px; line-height:1.8; margin:0;"><b style="color:var(--magenta)">SD是数据本身所蕴含的特质</b>，<b style="color:var(--cyan)">SE 表示估计的可靠性程度是一个参考指标。</b>。<span style="color:var(--dim)">看似相同的两个式子，当改变n的值后，会朝不同的方向变化——这就是两者之间作用差异的体现。</span></p>
+</div>
+<!-- ═══ FAQ ═══ -->
+<div class="col-divider"><span class="divider-num">常见问题</span></div>
+<div class="col-section">
+<h2>// 常见问题</h2>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">如果测量整体，SD和SE会是多少？</button>
+<div class="faq-a">
+<p>最初可能会觉得应该读作“两者都缩小到0”，但回到公式上来看，它们会分别到达不同的终点。</p>
+<p><b style="color:var(--magenta)">SD = √( (1/n) · Σᵢ (xᵢ − μ)² )</b> 这是个体之间的差异。<code>n = N</code> 即使增加到这个数量，180厘米和165厘米的人仍然会同时存在，<b style="color:var(--magenta)">SD = σ</b> 仅仅到达那里，就不会缩小到0。</p>
+<p>一方 <b style="color:var(--cyan)">SE = √ Var(<code>x̄</code>)</b> 这是样本均值的偏差。如果测量所有人， <code>x̄</code> 是确定的数值（每次都如此） <code>μ</code>）变成这样，<code>Var(x̄) = 0</code> ⇒ <b style="color:var(--cyan)">SE = 0</b>那种随机波动的可能性本身也就消失了。</p>
+<p>SD 是 <b>数据本身的性质</b>、SE 是 <b>推测的确定性</b>。<code>SE = σ/√n</code> 的 <code>√n</code> 可以将其视为位于区分这两部分的楼层边界处的符号。</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">SD和SE哪个应该写呢？</button>
+<div class="faq-a">
+<p>根据目的不同，答案也会不同。<b style="color:var(--magenta)">“数据本身存在多大的差异？”</b>想要传达时用SD。<b style="color:var(--cyan)">“根据推测的平均值，如果重新收集数据的话，会有多大的偏差呢？”</b>想要传达时使用“SE”。论文的错误标记线导致含义出现两种解释的原因就在这里，如果在正文或说明中注明“是SD还是SE”，读者就会少很多困惑。</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">如果将 n 扩大10倍，SE会缩小到原来的1/10吗？</button>
+<div class="faq-a">
+<p>这就是√n的效应所在。<code>SE = σ/√n</code> 因此，即使将 n 扩大10倍，SE 仍然不变 <b style="color:var(--yellow)">√10 仅缩小到3.16倍左右。</b>如果想要将 SE 减半，就需要将 n 扩大4倍；如果想要将其缩小到10分之一，则需要将 n 扩大100倍。“增加样本量就能提高精度”这一直觉是正确的，但无论是线性增长还是非线性增长，所付出的成本都是不变的，而获得的精度则属于次线性水平。</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">如果无法得知总体的σ值该怎么办？</button>
+<div class="faq-a">
+<p>用样本标准差 s 代替 σ <code>SE = s/√n</code> 就如此吧。这并非结束，还有更多。<b style="color:var(--text)">在区间推定和检验中使用的倍数，也会从 z（标准正态）转换为 t（t 分布）</b>当 n 较小时，t 的尾部会变宽，区间的估计范围也会扩大。SE 虽然同样是“σ/√n”的估计值，但乘以的倍率从标准正态分布转变为 t 分布，这就是这一阶段的关键所在。</p>
+</div>
+</div>
+</div>
+<!-- ═══ CTA ═══ -->
+<div class="col-cta">
+<p class="cta-headline">接下来，就是触摸在置信区间内移动的SE线。</p>
+<p class="cta-sub">
+
+SE与其说是单独使用的量，不如说更像是区间估计的幅度或检验的分母。<br/>
+
+通过触摸来移动区间的估计，改变置信水平后，请观察±k·SE如何随之伸缩的情况。
+
+</p>
+</div>
+<aside id="col-relations">
+<div class="col-topic-cta">
+<h3>// 动手试试</h3>
+<a class="col-card-topic-cta" href="/zh/topics/ci.html">
+<span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
+<span class="col-card-topic-cta__body">
+<span class="col-card-topic-cta__title">“触摸以移动”置信区间</span>
+<span class="col-card-topic-cta__desc">调整置信水平时，宽度会按±k·SE的变化幅度进行滑动，且SE作为CI的核心部分在界面上清晰可见。</span>
+</span>
+<span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
+</a>
+</div>
+<div class="related-topics">
+<h3>// 相关主题</h3>
+<p style="margin:0 0 10px;color:var(--dim)">通过触摸并操作主题，可以实际确认专栏的内容。</p>
+<ul>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 因为中心极限定理提出了“样本均值是规则的”这一保证，因此SE = σ/√n具有意义，这就是SE的起源所在。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — “中心值 ± 1.96 × SE”中的SE在此被具体化，置信区间有宽度，原因便来自SE的层级结构。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 检验统计量（x̄−μ₀)/SE 的分母为 SE，可见 CI与检验由同一部分构成</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 通过大数定律来确认样本均值的走向，再用标准误来衡量其离散程度</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 当σ未知时，会转换为s/√n，比例也由z变为t；此时SE的运作方式变得更为现实。</li>
+</ul>
+</div>
+<div class="further-reading">
+<h3>// 继续阅读</h3>
+<a class="fr-card" href="/zh/columns/standardization.html">
+<span aria-hidden="true" class="fr-icon">🌍</span>
+<span class="fr-body">
+<span class="fr-title">什么是标准化？用 z 分数比较不同单位的数据</span>
+<span class="fr-desc">如果 z = (X−μ)/σ 是超过单位的横向转换因子，那么 SE 则是从个体到平均值的纵向转换因子，属于成对的姐妹式专栏。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<a class="fr-card" href="/zh/columns/error_types.html">
+<span aria-hidden="true" class="fr-icon">⚠️</span>
+<span class="fr-body">
+<span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
+<span class="fr-desc">在α・β的区分机制中，检验的分母里存在SE因素，采用“通过增加轴来实现”的相同整理策略。</span>
+</span>
+<span aria-hidden="true" class="fr-arrow">→</span>
+</a>
+<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+</div>
+</aside>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，笹井研究所的教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+<script src="/js/modules/se_vs_sd.js" type="module"></script>
+</body>
+</html>
