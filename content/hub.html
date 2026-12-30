@@ -4,15 +4,6 @@
 <meta charset="UTF-8">
 <!-- StatPlay (c) 2026 Sasai Lab. Licensed CC BY-NC 4.0 (NonCommercial). See LICENSE. Built with assistance from Anthropic Claude. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KSDDV3KMKL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-KSDDV3KMKL');
-</script>
 
 <meta name="description" content="95%信頼区間の意味がわからない、中心極限定理のイメージが掴めない、t分布とz分布の違いがわからない——統計学の独習でつまずきやすい概念を、スライダーを動かすだけで直感的に掴む可視化学習サイト。標準正規分布、中心極限定理、信頼区間、仮説検定、t・χ²・F分布、回帰分析、ベイズ定理までをインタラクティブにカバー。">
 <meta name="keywords" content="統計学, 可視化, 信頼区間, 仮説検定, 中心極限定理, t分布, カイ二乗分布, F分布, 回帰分析, ベイズ定理, 標準正規分布, 大数の法則, インタラクティブ学習, 統計学入門">
@@ -22,21 +13,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="StatPlay — 統計学を直感で掴む可視化ラボ">
 <meta property="og:description" content="参考書の数式で止まった統計学習者のための、直感を取り戻す最初の一歩。95%信頼区間の誤解も、t分布がなぜ存在するかも、スライダーを動かせば見える。式の意味が絵で見えたら、参考書に戻ってください。">
-<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
 <meta property="og:image:alt" content="StatPlay — 統計学を直感で掴む可視化ラボ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="StatPlay — 統計学を直感で掴む可視化ラボ">
 <meta name="twitter:description" content="参考書の数式で止まった統計学習者のための、直感を取り戻す最初の一歩。95%信頼区間の誤解も、t分布がなぜ存在するかも、スライダーを動かせば見える。式の意味が絵で見えたら、参考書に戻ってください。">
-<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
+<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
 <meta name="twitter:image:alt" content="StatPlay — 統計学を直感で掴む可視化ラボ">
-<link rel="canonical" href="https://statplay.sasailab.com/">
-<meta property="og:url" content="https://statplay.sasailab.com/">
+<link rel="canonical" href="https://statplay.net/">
+<meta property="og:url" content="https://statplay.net/">
 <meta property="og:site_name" content="StatPlay">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
-<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/">
-<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/">
+<link rel="alternate" hreflang="ja" href="https://statplay.net/">
+<link rel="alternate" hreflang="en" href="https://statplay.net/en/">
+<link rel="alternate" hreflang="x-default" href="https://statplay.net/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,7 +37,7 @@
       "name": "StatPlay",
       "alternateName": "StatPlay — 統計をさわって学ぶ",
       "description": "統計学の主要概念を、スライダーとアニメーションで直感的に掴むための学習サイト。標準正規分布、中心極限定理、信頼区間、仮説検定、t分布・χ²分布・F分布、回帰分析、ベイズ定理までをインタラクティブに可視化する。",
-      "url": "https://statplay.sasailab.com/",
+      "url": "https://statplay.net/",
       "inLanguage": ["ja", "en"],
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
@@ -87,7 +78,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "StatPlay",
-          "item": "https://statplay.sasailab.com/"
+          "item": "https://statplay.net/"
         }
       ]
     }
@@ -165,6 +156,8 @@
       <a href="#bayes">ベイズの定理が意味不明</a>
       <span class="sep">|</span>
       <a href="#clt">中心極限定理がピンとこない</a>
+      <span data-ja-only><span class="sep">|</span> <a data-exercise-link href="/practice/">集計すると順位が逆転？</a>
+      <span class="sep">|</span> <a data-exercise-link href="/practice/sampling.html">900人でも調査は偏る？</a></span>
     </span><br>
     <span class="hub-link-list-note">触ってみて「あ、そういうことか」が来たら、参考書に戻るとスッと読めるようになるはずです。</span>
   </div>
@@ -411,8 +404,8 @@
     <div class="foot-copy">
       © 2026 <b>Sasai Lab</b><br>
       <span class="foot-dim-strong">
-        <span data-lang="ja">笹井研究所の教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
-        <span data-lang="en">You may use Sasai Lab’s lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+        <span data-lang="ja">教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
+        <span data-lang="en">You may use these lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
       </span>
     </div>
     <div data-lang="ja">StatPlay · <span class="mg" id="app-version"></span> &middot; <a href="/privacy.html">プライバシーポリシー</a></div>

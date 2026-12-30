@@ -1,6 +1,10 @@
 # StatPlay
 
-Current version: **v4.0.4** · [Live site / 公開サイト](https://statplay.sasailab.com/)
+**[StatPlay 公式サイト / Live site](https://statplay.net/)** · [高校数学](https://statplay.net/math/) · [ベイズ統計](https://statplay.net/bayesplay/) · v4.0.9
+
+2026年12月30日に公開サイトを **https://statplay.net/** に移転しました。旧ドメインのリンクからも各教材を引き続き開けます。新しく共有するときは `statplay.net` のURLをお使いください。
+
+StatPlay moved to **https://statplay.net/** on December 30, 2026. Existing lesson links still work. Please use the new address when sharing lessons.
 
 **JA** | 参考書の数式で止まった——そんな統計学習者のための、直感を取り戻す可視化ラボ。スライダーを動かすと、式の意味が絵で見えてくる。式が見えたら、参考書に戻ってください。
 **EN** | A visualization lab for statistics learners who got stuck at the formulas in a textbook. Move a slider and the meaning behind the equation comes into view — then go back to the textbook.
@@ -9,7 +13,7 @@ Current version: **v4.0.4** · [Live site / 公開サイト](https://statplay.sa
 A cyberpunk-themed interactive visualizer for learning statistics by doing.
 
 - バニラ JS + Canvas 2D のみ。ランタイム依存ゼロ / Zero runtime dependencies
-- 日英バイリンガル / Bilingual JA ⇄ EN
+- [日本語](https://statplay.net/) · [English](https://statplay.net/en/) · [简体中文](https://statplay.net/zh/) · [繁體中文](https://statplay.net/zh-hant/)（高校数学は日本語のみ）
 - ダーク（サイバーパンク）& ライトモード対応 / Dark & light theme
 - PWA — オフラインで動作 / Works offline
 - 検索エンジンが各トピックを個別にインデックスできる per-page 構成（sitemap / hreflang / JSON-LD 付き）
@@ -107,11 +111,23 @@ Also works out of the box on GitHub Pages (`Settings → Pages → main / root`)
 
 統計表（標準正規分布表 / t 表 / χ² 表 / F 表）は `tables/index.html`（JA）と `en/tables/index.html`（EN）。
 
-### BayesPlay / ベイズ統計ラボ
+### 高校数学 / 数学Bの統計・数学Ⅱの微積分・発展教材
+
+[高校数学の学習目次](https://statplay.net/math/)は日本語のライト表示です。StatPlayのテーマ設定は変わりません。公開用のHTML、CSS、JavaScriptは [math/](math/) にあります。
+
+### 図で確かめる、12の問い
+
+[高校数学の目次](https://statplay.net/math/#practice) は、統計と確率、関数と微積分、応用と発展の3分野です。高校数学8問は最初の2分野に、StatPlayの集計・標本調査2問とベイズ統計の応用2問は「応用と発展」に配置しています。授業で直接開けるように各問にURLがあります。後半4問はこのプロジェクトの `practice/`、`bayesplay/umbrella.html`、`bayesplay/runs.html`、`js/modules/practice.js` で管理します。操作部品とスタイルは取り込み済みの `math/js/exercise.js` と `math/css/exercise.css` を共用します。後半4問ではStatPlayのテーマを選べます。
+
+日本語のトピックとトップの実験には、`content/topics.json` の `math_review` を登録した単元だけ「高校数学で復習」を表示します。たとえば `/topics/ci.html` から `/math/?from=ci#interval` に進むと、教材の冒頭と末尾から信頼区間に戻れます。トップの実験からは `from=hub-ci` とし、戻り先は `/#ci` になります。戻り先は登録済みの単元に限ります。
+
+新規の日本語教材は `content/topics.json` に登録します。StatPlayの2問はトップの「参考書のどこで止まった？」から、ベイズ統計の応用2問はベイズ統計の目次と予測のラボから開けます。ベイズ統計の番号付きナビゲーションには多言語版のある7ラボを載せています。統合後の操作テストは `npm run test:mathplay:ui`、配布版の計測テストは `npm run minify && npm run test:analytics` です。
+
+### ベイズ統計 / BayesPlay
 
 成功・失敗を加えると分布はどう変わるか。更新後の不確実性は、次の結果にどう表れるか。[BayesPlay](bayesplay/README.md)では、更新・予測・縮約を7つのラボで試せます。StatPlayとヘッダー、About、テーマ設定を共有し、ラボ本文は日本語です。
 
-[BayesPlayを開く](https://statplay.sasailab.com/bayesplay/)。ローカルでは `http://localhost:8080/bayesplay/index.html` から確認できます。Lab 07は部分プーリングの概念図で、階層モデルの事後分布を計算するものではありません。
+[BayesPlayを開く](https://statplay.net/bayesplay/)。ローカルでは `http://localhost:8080/bayesplay/index.html` から確認できます。Lab 07は部分プーリングの概念図で、階層モデルの事後分布を計算するものではありません。
 
 BayesPlay is a Japanese-language set of seven labs for Bayesian updating, prediction, and shrinkage. It shares StatPlay's header and theme settings. It is available on the live site and locally. Lab 07 illustrates partial pooling; it does not fit a full hierarchical model.
 
@@ -227,6 +243,7 @@ npm run verify:built
 
 # Production build (build + minify → dist/)
 npm run build:prod
+npm run test:analytics    # Recheck all HTML under dist/ without sending analytics
 node scripts/test_site_shell.mjs --dist   # Check production links and draft exclusion
 
 # Version bump
@@ -235,6 +252,14 @@ npm run bump -- --level patch   # explicit level
 ```
 
 配布版の JS・CSS は `assets/<アプリ版>-<内容ハッシュ>/` に出力されます。公開時にはこのディレクトリを先に転送し、続いて HTML と Service Worker を更新します。過去のディレクトリは旧タブの遅延読み込みに使うため保持します。
+
+### GA4 のページビュー
+
+ページビューと教材の操作を、登録済みのGoogle タグ マネージャー（GTM）を通してGA4に送ります。取り込み用JSON、イベント一覧、公開前の検証方法、直接送信に戻す手順は開発用リポジトリの `scripts/gtm/README.md`にまとめています。
+
+新しい教材やコラムは従来どおりカタログに登録します。個別のタグは不要です。全言語の生成後に `scripts/build_analytics.py` が各ページへ `js/modules/analytics.js` を追加します。測定IDは `--ga-id`、環境変数 `GA_MEASUREMENT_ID`、`content/topics.json` の公開設定 `ga_measurement_id` の順で決まります。別のIDでビルドするときは検証時にも同じ環境変数を設定してください。ローカルの開発サーバー（localhost、127.0.0.1、[::1]）ではGoogleタグを読み込みません。
+
+`npm run test:dist` はサイトマップと配布先のHTMLを照合し、サイトマップ外のページも含めてChromiumで検査します。Googleの所有権確認ファイルと転送専用ページは除きます。テストでは外部通信を遮断し、読み込み数、測定先、初回の自動ページビュー設定、送信先への接続ポリシーを確認します。公開後の実データの受信はGA4のリアルタイムで確認してください。
 
 Requires Node >= 20 and Python 3 for builds and SEO checks. Dev dependencies: `eslint`, `jsdom`, `@playwright/test`, `@axe-core/playwright`, `terser`, `clean-css-cli`, `beautifulsoup4`, and `lxml`.
 

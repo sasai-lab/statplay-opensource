@@ -6,7 +6,7 @@ BayesPlay は、ベイズ統計の更新や予測をグラフで試せる、Stat
 
 ## 現在の状態（2026-09-24）
 
-StatPlayのコンテンツとして、全7ラボを日本語で公開する構成です。[BayesPlayを開く](https://statplay.sasailab.com/bayesplay/)。共通ヘッダーから、StatPlay本体のトピックやコラムへ移動できます。
+StatPlayのコンテンツとして、全7ラボを日本語で公開する構成です。[BayesPlayを開く](https://statplay.net/bayesplay/)。共通ヘッダーから、StatPlay本体のトピックやコラムへ移動できます。
 
 トップでは、成功・失敗を追加しながら分布と数値を比較できます。ラボの詳しい説明は開閉でき、Lab 01・03〜07はPCでグラフと操作パネルを横に並べています。スマートフォンでは縦に並びます。
 
@@ -80,7 +80,7 @@ npm run test:dist
 
 ## 公開方針
 
-BayesPlayはStatPlayリポジトリ内で管理し、StatPlay共通ヘッダーの1コンテンツとして、`https://statplay.sasailab.com/bayesplay/` で公開します。
+BayesPlayはStatPlayリポジトリ内で管理し、StatPlay共通ヘッダーの1コンテンツとして、`https://statplay.net/bayesplay/` で公開します。
 
 - `../content/topics.json` の `experiences` では `published: true` です。全7ラボとトップページを配布物とサイトマップに含めます。開発用のdocs・scriptsは配布しません。
 - 全8ページにcanonical、共有用メタ情報、構造化データを設定しています。英語のラボがないため、英語版への代替リンクは付けません。

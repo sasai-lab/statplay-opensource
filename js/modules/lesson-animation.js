@@ -1,5 +1,17 @@
 import { debouncedResize } from '../utils.js';
 
+// A click from autoplay is untrusted. Only the run reaching its final frame
+// invokes this callback, so cancellation cannot turn into a completion.
+export function manualSimulation(event) {
+  if (!event?.isTrusted) return () => {};
+  const control = event.currentTarget;
+  const notify = phase => control.dispatchEvent(new CustomEvent('statplay:simulation', {
+    bubbles: true, detail: phase
+  }));
+  notify('start');
+  return () => notify('complete');
+}
+
 // Enter once per visit; crossing the start threshold again during the same
 // visit should not restart an experiment. Leaving completely arms it again.
 export function observeLessonView(canvas, threshold, enter, leave) {

@@ -1,0 +1,61 @@
+/* Shared by the short question pages, scoped to leave the two site shells intact. */
+main.workbook {
+  --line:color-mix(in srgb,var(--text) 20%,var(--bg));
+  --wash:color-mix(in srgb,var(--cyan) 5%,var(--bg));
+  --muted:color-mix(in srgb,var(--text) 73%,var(--bg));
+  color:var(--text); background:var(--bg); max-width:1120px; width:91%; display:block;
+  margin:0 auto; padding:26px 0 60px; font:16px/1.8 system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  overflow-wrap:anywhere; font-variant-numeric:tabular-nums; letter-spacing:normal;
+}
+.workbook * { box-sizing:border-box }
+.workbook a { color:var(--cyan); text-decoration:underline; text-underline-offset:4px; font-weight:700 }
+.workbook :focus-visible { outline:3px solid var(--purple); outline-offset:3px }
+.wb-top,.wb-end,.wb-row,#wb-controls label { display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap }
+.wb-top,.wb-end { font-size:14px; color:var(--muted); font-weight:650 }
+.wb-top span { font:700 14px monospace; letter-spacing:.09em }
+.wb-layout { display:grid; grid-template-columns:1fr 1.1fr; align-items:start; gap:5%; padding:clamp(25px,4vw,52px) 0 26px }
+.wb-layout > * { min-width:0 }
+.workbook .wb-label { color:var(--cyan); font-weight:750; font-size:14px; letter-spacing:.05em }
+.workbook h1 { color:var(--text); margin:11px 0 18px; line-height:1.43; letter-spacing:-.035em; font-size:clamp(25px,2.95vw,37px); font-weight:850; text-wrap:pretty }
+#wb-controls fieldset { border:0; min-inline-size:0; padding:0; margin:18px 0 0 }
+#wb-controls label,#wb-controls legend { color:var(--text); display:flex; width:100%; font-size:15px; font-weight:700; padding:0; margin:20px 0 5px }
+#wb-controls fieldset legend { margin-top:0 }
+#wb-controls output { color:var(--cyan); font-weight:800; font-size:19px }
+#wb-controls input[type=range] { appearance:auto; -webkit-appearance:auto; width:100%; display:block; min-height:36px; accent-color:var(--cyan); cursor:pointer; margin:0; background:transparent }
+.wb-options { display:flex; flex-wrap:wrap; gap:7px }
+#wb-controls button { min-height:44px; padding:9px 13px; font:700 15px/1.5 system-ui,sans-serif; border:1px solid var(--cyan); color:var(--cyan); background:var(--bg); border-radius:5px; cursor:pointer }
+#wb-controls .wb-run { margin-top:16px }
+#wb-controls button[aria-pressed=true],#wb-controls .wb-run { color:var(--bg); background:var(--cyan) }
+#wb-controls button:hover { box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cyan) }
+.wb-figure { background:var(--wash); border:1px solid var(--line); border-radius:9px; padding:clamp(17px,2.4vw,30px) }
+#wb-chart svg { display:block; width:100%; max-height:270px; margin:auto }
+#wb-chart text { font:600 14px system-ui,sans-serif }
+#wb-chart { margin-bottom:15px }
+.wb-row { padding:7px 0; border-top:1px solid var(--line); font-size:15px; font-weight:620 }
+.wb-row strong { color:var(--cyan); font-size:clamp(21px,2.1vw,28px); line-height:1.4 }
+.wb-row .wb-accent { color:var(--magenta) }
+#wb-result p { margin:8px 0 0; font-size:15px; line-height:1.7; font-weight:600 }
+.workbook .wb-note { font-size:14px; color:var(--muted); max-width:62em }
+.wb-more { margin:24px 0; border-block:1px solid var(--line); padding:11px 0 }
+.wb-more summary { padding:9px 0; cursor:pointer; color:var(--cyan); font-weight:750 }
+.wb-more summary::before { content:'もう一問'; display:inline-block; margin:0 12px 0 4px; color:var(--magenta); font-size:14px }
+.wb-more p { max-width:48em; padding:3px 0 15px }
+@media(max-width:800px) {
+  main.workbook { max-width:570px; font-size:15px; padding-top:18px }
+  .wb-layout { grid-template-columns:100%; gap:19px; padding:18px 0 }
+  .workbook h1 { font-size:clamp(23px,6vw,30px); margin:6px 0 10px }
+  #wb-controls label,#wb-controls legend { margin:14px 0 4px }
+  #wb-controls button { font-size:14px; padding:7px 10px }
+  .wb-end a { padding:6px 0 }
+  .wb-row { font-size:14px }
+  .wb-figure { padding:14px }
+  #wb-chart text { font-size:15px }
+}
+.wb-table { border-collapse:collapse; font-size:14px; width:100%; text-align:center }
+.wb-table caption { font-size:13px; color:var(--muted); text-align:left }
+.wb-table td,.wb-table th { padding:2px 4px; border-bottom:1px solid var(--line) }
+.wb-table .wb-pick { background:var(--cyan); color:var(--bg); font-weight:800 }
+.wb-more.chapter-check summary::before { content:'章末チェック' }
+.wb-more.chapter-check { margin-top:12px; border-top:0 }
+.wb-top > a { flex:1; min-width:0 }
+.wb-top > span { white-space:nowrap }

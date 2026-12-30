@@ -395,7 +395,7 @@ body.theme-light .pd-wave canvas { background: rgba(240, 243, 250, .7); }
   .pd-stage { border-radius: 0; border-left: 0; border-right: 0; background-color: #03050f; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
   body.theme-light .pd-stage { background-color: #f7f9fd; box-shadow: 0 8px 18px rgba(26, 26, 46, .1); }
   .pd-steps { position: relative; z-index: 1; padding: 14px 0 30vh; }
-  .pd-step { margin: 0 0 30vh; opacity: .55; }
+  .pd-step { margin: 0 0 30vh; }
   .pd-step:first-child { margin-top: 4px; }
   .pd-hero .pd-card { padding: 20px; }
   .pd-hero h1 { font-size: clamp(30px, 8.4vw, 40px); margin: 10px 0 14px; }
@@ -425,52 +425,14 @@ body.theme-light .pd-wave canvas { background: rgba(240, 243, 250, .7); }
   .pd-calc { font-size: 12.5px; padding: 10px 11px; }
   .pd-calc > div { grid-template-columns: minmax(0, 1fr); }
   .pd-calc-k { margin-top: 4px; }
-  .pd-formula { font-size: 13.5px; padding: 10px; }
+  .pd-formula { font-size: 13.5px; padding: 10px; white-space: normal; }
+  .pd-frac { margin-block: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pd-step { transition: none; }
   .pd-scroll-hint span { animation: none; }
 }
-
-/* MathPlay entrance and the small local lab navigation. */
-.mp-local-nav {
-  margin-top: 72px;
-  padding: 9px max(24px, calc((100vw - 1200px) / 2));
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  border-bottom: 1px solid color-mix(in srgb, var(--cyan) 24%, transparent);
-  background: var(--bg2);
-  position: relative;
-  z-index: 3;
-}
-.mp-local-nav a { min-height: 40px; display: inline-flex; align-items: center; padding: 7px 10px; font: 12px "Courier New", monospace; color: var(--dim); text-decoration: none; }
-.mp-local-nav a:first-child { color: var(--yellow); font-weight: 700; }
-.mp-local-nav a[aria-current] { color: var(--yellow); box-shadow: inset 0 -2px var(--yellow); }
-.mp-local-nav a:hover, .mp-local-nav a:focus-visible { color: var(--cyan); }
-.math-lab-page .mp-local-nav { padding-top: 0; padding-bottom: 0; }
-.math-lab-page .mp-local-nav a { min-height: 30px; padding-top: 4px; padding-bottom: 4px; }
-.math-lab-page .mp-local-nav + .col-breadcrumb { margin-top: 6px; }
-
-.mathplay-home-page { --mp-panel: rgba(8, 13, 31, .88); --mp-line: rgba(0, 243, 255, .2); }
-body.theme-light.mathplay-home-page { --mp-panel: #fff; --mp-line: rgba(26, 107, 122, .22); }
-body.mathplay-home-page main.mp-home { max-width: 1320px; margin: 0 auto; padding: 32px 24px 40px; }
-body.mathplay-home-page .mp-home section { max-width: none; padding: 0; }
-.mp-hero { display: grid; grid-template-columns: minmax(280px, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(28px, 5vw, 72px); min-height: 650px; }
-.mp-intro, .mp-demo { min-width: 0; }
-.mp-eyebrow { margin: 0 0 16px; color: var(--cyan); font: 700 11px "Courier New", monospace; letter-spacing: .14em; }
-.mp-intro h1 { margin: 0 0 14px; color: var(--text); font: 900 clamp(54px, 7vw, 98px)/.95 "Courier New", monospace; letter-spacing: -.08em; }
-.mp-intro h1 span { color: var(--magenta); }
-.mp-tagline { margin: 0 0 22px; color: var(--yellow); font-size: clamp(28px, 3vw, 43px); font-weight: 800; line-height: 1.3; letter-spacing: .03em; }
-.mp-lead { max-width: 32em; margin: 0; color: var(--text); font-size: 16px; line-height: 1.9; }
-.mp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 30px 0 19px; }
-.mp-primary { min-height: 48px; display: inline-flex; align-items: center; gap: 20px; padding: 12px 18px; color: var(--bg); background: var(--cyan); font-weight: 800; text-decoration: none; border: 1px solid var(--cyan); }
-.mp-primary:hover, .mp-primary:focus-visible { color: var(--bg); box-shadow: 0 0 20px color-mix(in srgb, var(--cyan) 35%, transparent); }
-.mp-text-link, .mp-sister-note a, .mp-connections a { color: var(--cyan); }
-.mp-text-link { padding: 10px 0; font-size: 13px; }
-.mp-sister-note { color: var(--dim); font-size: 13px; line-height: 1.7; }
 .mp-demo { padding: clamp(18px, 2.8vw, 30px); border: 1px solid var(--mp-line); background: var(--mp-panel); box-shadow: 0 18px 50px rgba(0, 0, 0, .2); }
 .mp-demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .mp-demo-head .mp-eyebrow { margin-bottom: 10px; }
@@ -486,33 +448,3 @@ body.mathplay-home-page .mp-home section { max-width: none; padding: 0; }
 .mp-x { color: var(--cyan); }
 .mp-y { color: var(--magenta); }
 .mp-demo .mp-demo-note { margin-bottom: 0; }
-.mp-labs { margin-top: 30px; border-top: 1px solid var(--mp-line); }
-.mp-section-head { max-width: 760px; margin: 54px 0 26px; }
-.mp-section-head h2 { margin: 0 0 10px; color: var(--text); font-size: clamp(25px, 3vw, 37px); }
-.mp-section-head p:last-child { color: var(--dim); font-size: 15px; line-height: 1.8; }
-.mp-lab-card { display: grid; gap: 16px; max-width: 900px; padding: 25px; border: 1px solid var(--mp-line); color: var(--text); text-decoration: none; background: var(--mp-panel); }
-.mp-lab-card:hover, .mp-lab-card:focus-visible { border-color: var(--cyan); box-shadow: 0 0 20px color-mix(in srgb, var(--cyan) 10%, transparent); }
-.mp-card-top { display: flex; justify-content: space-between; gap: 12px; color: var(--cyan); font: 700 11px "Courier New", monospace; letter-spacing: .08em; }
-.mp-lab-card > strong { color: var(--text); font-size: clamp(20px, 2.3vw, 29px); }
-.mp-lab-card > span:nth-of-type(2) { max-width: 55em; color: var(--dim); font-size: 14px; line-height: 1.8; }
-.mp-card-model { color: var(--magenta); font: 700 11px "Courier New", monospace; letter-spacing: .09em; }
-.mp-connections { max-width: 900px; margin: 36px 0 0; padding: 20px 0; border-top: 1px solid var(--mp-line); }
-.mp-connections h3 { margin: 0 0 8px; color: var(--cyan); font: 700 13px "Courier New", monospace; }
-.mp-connections p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.8; }
-@media (max-width: 900px) {
-  .mp-local-nav { margin-top: 64px; padding: 6px 16px; }
-  .mp-hero { grid-template-columns: 1fr; min-height: 0; padding-top: 16px; }
-  .mp-intro h1 { font-size: clamp(54px, 11vw, 84px); }
-}
-@media (max-width: 560px) {
-  body.mathplay-home-page main.mp-home { padding: 20px 16px 36px; }
-  .mp-local-nav { gap: 0; padding: 6px 10px; }
-  .mp-local-nav a { font-size: 11px; }
-  .mp-hero { gap: 26px; }
-  .mp-intro h1 { font-size: clamp(50px, 12vw, 68px); }
-  .mp-lead { font-size: 15px; }
-  .mp-demo { padding: 16px; }
-  #mathplayPreview { height: 270px; }
-  .mp-controls { gap: 10px; }
-  .mp-card-top { flex-wrap: wrap; }
-}

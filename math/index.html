@@ -1,68 +1,276 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MathPlay — 統計につながる数学を、図で動かす</title>
-  <meta name="description" content="偏微分を曲面と2本の坂で確かめる、StatPlayの数学ラボ。点を動かして傾きを比べ、最小二乗法の「偏微分して0とおく」までたどります。">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <meta name="theme-color" content="#00f3ff">
-  <link rel="stylesheet" href="../css/stat_cyber.css">
-  <link rel="stylesheet" href="../css/math-lab.css">
+  <meta charset="utf-8"><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../js/modules/analytics.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>統計と確率・関数と微積分の学習目次 | 高校数学</title>
+  <meta name="description" content="数学Ⅰ・A・Ⅱ・Bの統計、確率、微積分、指数と対数を図で学びます。章ごとの実験と確認問題から、統計の応用や偏微分へ進めます。">
+  <meta name="author" content="Sasai Lab">
+  <link rel="canonical" href="https://statplay.net/math/">
+  <link rel="alternate" hreflang="ja" href="https://statplay.net/math/">
+  <link rel="alternate" hreflang="x-default" href="https://statplay.net/math/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="高校数学">
+  <meta property="og:title" content="統計と確率・関数と微積分の学習目次 | 高校数学">
+  <meta property="og:description" content="数学Ⅰ・A・Ⅱ・Bの統計、確率、微積分、指数と対数を図で学びます。章ごとの実験と確認問題から、統計の応用や偏微分へ進めます。">
+  <meta property="og:url" content="https://statplay.net/math/">
+  <meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="統計と確率・関数と微積分の学習目次 | 高校数学">
+  <meta name="twitter:description" content="数学Ⅰ・A・Ⅱ・Bの統計、確率、微積分、指数と対数を図で学びます。章ごとの実験と確認問題から、統計の応用や偏微分へ進めます。">
+  <meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://statplay.net/math/#resource","url":"https://statplay.net/math/","name":"統計と確率・関数と微積分の学習目次","description":"数学Ⅰ・A・Ⅱ・Bの統計、確率、微積分、指数と対数を図で学びます。章ごとの実験と確認問題から、統計の応用や偏微分へ進めます。","teaches":["標本調査と無作為抽出","確率変数と平均・分散","二項分布と正規近似","正規分布と標準化","標本平均と標本比率","母平均の区間推定","仮説検定","仮説検定","正規分布表","和の分散","定積分","微分と極値","指数と対数","数学Ⅰ・代表値","数学A・条件付き確率"],"inLanguage":"ja","isAccessibleForFree":true,"author":{"@type":"Organization","name":"Sasai Lab","url":"https://statplay.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"高校数学","item":"https://statplay.net/math/"}]}]}</script>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/exercise.css">
+  <link rel="stylesheet" href="css/math-lab.css">
+  <link rel="stylesheet" href="css/footer.css">
   <script type="module" src="../js/modules/site-shell.js"></script>
-  <script type="module" src="../js/modules/mathplay-preview.js"></script>
-<!-- experience-meta:start -->
-<link rel="canonical" href="https://statplay.sasailab.com/math/">
-<link rel="alternate" hreflang="ja" href="https://statplay.sasailab.com/math/">
-<link rel="alternate" hreflang="en" href="https://statplay.sasailab.com/en/math/">
-<link rel="alternate" hreflang="x-default" href="https://statplay.sasailab.com/math/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MathPlay — 統計につながる数学を、図で動かす">
-<meta property="og:description" content="偏微分を曲面と2本の坂で確かめる、StatPlayの数学ラボ。点を動かして傾きを比べ、最小二乗法の「偏微分して0とおく」までたどります。">
-<meta property="og:url" content="https://statplay.sasailab.com/math/">
-<meta property="og:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:site_name" content="StatPlay">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MathPlay — 統計につながる数学を、図で動かす">
-<meta name="twitter:description" content="偏微分を曲面と2本の坂で確かめる、StatPlayの数学ラボ。点を動かして傾きを比べ、最小二乗法の「偏微分して0とおく」までたどります。">
-<meta name="twitter:image" content="https://statplay.sasailab.com/stat_cyber_og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "MathPlay — 統計につながる数学を、図で動かす", "description": "偏微分を曲面と2本の坂で確かめる、StatPlayの数学ラボ。点を動かして傾きを比べ、最小二乗法の「偏微分して0とおく」までたどります。", "url": "https://statplay.sasailab.com/math/", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.sasailab.com/"}, {"@type": "ListItem", "position": 2, "name": "MathPlay", "item": "https://statplay.sasailab.com/math/"}]}]}</script>
-<!-- experience-meta:end -->
-<link rel="alternate" hreflang="zh-Hans" href="https://statplay.sasailab.com/zh/math/">
-<link rel="alternate" hreflang="zh-Hant" href="https://statplay.sasailab.com/zh-hant/math/">
+  <script type="module" src="js/explore.js"></script>
+  <script type="module" src="js/mathplay-preview.js"></script>
 </head>
-<body class="topic-page mathplay-home-page mathplay-page">
-<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
-  <a class="skip-to-main" href="/math/#main-content">本文へ</a>
-  <nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
-  <a class="logo" href="/" aria-label="StatPlay ホーム">StatPlay</a>
-  <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
-  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/#cat-probability">一覧へ</a><a href="../topics/stdnorm.html">標準正規分布</a><a href="../topics/normal.html">正規分布と標準化</a><a href="../topics/prob.html">確率の基本法則</a><a href="../topics/bayes.html">ベイズの定理</a><a href="../topics/morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/#cat-inference">一覧へ</a><a href="../topics/clt.html">中心極限定理</a><a href="../topics/lln.html">大数の法則</a><a href="../topics/ci.html">信頼区間</a><a href="../topics/test.html">仮説検定</a><a href="../topics/proptest.html">母比率の検定と推定</a><a href="../topics/dists.html">三大検定分布</a><a href="../topics/chitest.html">カイ二乗検定</a><a href="../topics/anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/#cat-modeling">一覧へ</a><a href="../topics/corr.html">相関係数</a><a href="../topics/reg.html">単回帰分析</a><a href="../topics/mreg.html">重回帰分析</a></div></div><a href="/math/" aria-current="page" class="site-experience">MathPlay</a><a href="/bayesplay/" class="site-experience">BayesPlay</a><a href="../about.html">About</a></div>
-  <div class="site-utilities">
-    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
-    <details class="language-picker"><summary class="lang-toggle" aria-label="言語を選択 · 日本語">日本語</summary><div class="language-list"><span lang="ja" aria-current="true">日本語</span><a href="/en/math/" id="langToggle" data-site-lang="en" hreflang="en" lang="en">English</a><a href="/zh/math/" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/math/" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+<body class="theme-light mp-home">
+<a class="skip-to-main" href="#main">本文へ</a>
+<nav id="mainNav" class="site-nav" aria-label="高校数学 メニュー">
+  <a class="logo" href="/math/" aria-label="高校数学 ホーム">高校<span>数学</span></a>
+  <button type="button" id="navToggle" aria-label="メニュー" aria-expanded="false" aria-controls="navLinks"><svg width="21" height="18" viewBox="0 0 21 18" aria-hidden="true"><path d="M1 3H20M1 9H20M1 15H20" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="mp-local-nav" id="navLinks">
+    <a href="/math/#practice" data-sp-unit="practice">統計と確率</a>
+    <a href="/math/#functions" data-sp-unit="functions">関数と微積分</a>
+    <a href="/math/#extension" data-sp-unit="extension">応用と発展</a>
   </div>
+  <a class="mp-catalog" href="/math/#practice" data-exercise-link>学習目次</a>
+  <a class="mp-statplay" data-statplay href="/" aria-label="StatPlay トップへ">StatPlay<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
 </nav>
-<!-- math-local:start --><div class="mp-local-nav" role="navigation" aria-label="MathPlay labs"><a href="/math/" aria-current="page">MathPlay</a><a href="partial-derivative.html">01 偏微分</a></div><!-- math-local:end -->
-<main id="main-content" class="mp-home">
-    <section class="mp-hero" aria-labelledby="mp-title">
-      <div class="mp-intro">
-        <p class="mp-eyebrow">SASAI LAB / INTERACTIVE MATHEMATICS</p>
-        <h1 id="mp-title">MATH<span>PLAY</span></h1>
-        <p class="mp-tagline">式の前に、<br>動く図をひとつ。</p>
-        <p class="mp-lead">統計の式を追っていると、「偏微分して0とおく」で急に手が止まることがあります。何を動かし、何を止めているのか。まずは点を動かして、2つの向きの坂を比べてみてください。</p>
-        <div class="mp-actions">
-          <a class="mp-primary" href="partial-derivative.html">01 偏微分を触ってみる <span aria-hidden="true">→</span></a>
-          <a class="mp-text-link" href="/math/#lab-index">ラボの内容を見る ↓</a>
-        </div>
-        <p class="mp-sister-note"><a href="/">StatPlay</a> の数学ラボ。図で確かめたら、参考書の式に戻れます。</p>
+<main data-review-sources="{&quot;normal&quot;: &quot;正規分布と標準化&quot;, &quot;morep&quot;: &quot;二項・ポアソン・指数分布&quot;, &quot;clt&quot;: &quot;中心極限定理&quot;, &quot;lln&quot;: &quot;大数の法則&quot;, &quot;ci&quot;: &quot;信頼区間&quot;, &quot;proptest&quot;: &quot;母比率の検定と推定&quot;, &quot;dists&quot;: &quot;三大検定分布&quot;, &quot;mreg&quot;: &quot;重回帰分析&quot;}" id="main">
+  <section id="practice" tabindex="-1">
+    <header class="mp-heading"><h1>高校数学の学習目次</h1>
+    <p>統計を初めて学ぶなら「データの見方」から。復習したい単元からも始められます。</p></header>
+    <nav class="mp-courses" aria-label="学習する分野">
+      <a id="course-practice" data-course="practice" href="#practice" aria-current="location">
+        <svg viewBox="0 0 46 36" aria-hidden="true"><path d="M2 30H44M5 26V21H10V26M14 26V12H19V26M23 26V5H28V26M32 26V16H37V26"/><path class="accent" d="M2 23C9 23 16 2 24 2S36 23 44 23"/></svg>
+        <span>統計と確率<small>数学Ⅰ・A・B</small></span>
+      </a>
+      <a id="course-functions" data-course="functions" href="#functions">
+        <svg viewBox="0 0 46 36" aria-hidden="true"><path d="M3 30H44M22 1V34M3 4Q22 53 41 4"/><path class="accent" d="M17 32L42 10"/></svg>
+        <span>関数と微積分<small>数学Ⅱ</small></span>
+      </a>
+      <a id="course-extension" data-course="extension" href="#extension">
+        <svg viewBox="0 0 46 36" aria-hidden="true"><path d="M6 17H16L27 6H39M16 17L27 29H39"/><circle cx="5" cy="17" r="3"/><circle class="accent" cx="40" cy="6" r="3"/><circle class="accent" cx="40" cy="29" r="3"/></svg>
+        <span>応用と発展<small>統計・ベイズ・偏微分</small></span>
+      </a></nav>
+    <section class="mp-syllabus" data-outline="practice" aria-labelledby="course-practice">
+
+      <h2>統計と確率</h2><p class="mp-goal">データを要約し、標本から母集団について判断するまでを学びます。</p>
+      <div class="mp-chapters"><section class="mp-chapter" id="chapter-data" tabindex="-1">
+          <h3><span>第1章</span>データの見方</h3><p>値の偏りと、調べる相手の偏りを区別する。</p>
+
+          <ol><li><a data-exercise-link href="outlier.html" data-step="outlier">
+            <span class="mp-step-no">1</span><span><strong>平均値と中央値</strong><small>一人の得点が変わると、どの代表値が動く？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a href="#sample" data-sp-unit="sample" data-step="sample">
+            <span class="mp-step-no">2</span><span><strong>標本調査と無作為抽出</strong><small>調べる人の選び方で、平均や割合はどう変わる？</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section><section class="mp-chapter" id="chapter-chance" tabindex="-1">
+          <h3><span>第2章</span>確率変数と分布</h3><p>1回の結果を数で表し、独立な試行の和を考える。</p>
+
+          <ol><li><a data-exercise-link href="draw.html" data-step="draw">
+            <span class="mp-step-no">1</span><span><strong>条件付き確率と独立</strong><small>1回目の結果で、次の確率は変わる？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a href="#bernoulli" data-sp-unit="bernoulli" data-step="bernoulli">
+            <span class="mp-step-no">2</span><span><strong>確率変数の平均と分散</strong><small>結果を0と1に置き換えると、平均は何を表す？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="variance.html" data-step="variance">
+            <span class="mp-step-no">3</span><span><strong>和の分散</strong><small>独立な2回と、同じ結果を2度使う場合を比べる。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a href="#binomial" data-sp-unit="binomial" data-step="binomial">
+            <span class="mp-step-no">4</span><span><strong>二項分布と正規近似</strong><small>独立な試行を重ねると、成功回数はどう分布する？</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section><section class="mp-chapter" id="chapter-distribution" tabindex="-1">
+          <h3><span>第3章</span>正規分布と標本のばらつき</h3><p>グラフの面積を確率として読み、人数とばらつきの関係をつかむ。</p>
+
+          <ol><li><a href="#normal" data-sp-unit="normal" data-step="normal">
+            <span class="mp-step-no">1</span><span><strong>正規分布と標準化</strong><small>平均からの距離を、標準偏差の何個分で表せる？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="z-table.html" data-step="z-table">
+            <span class="mp-step-no">2</span><span><strong>正規分布表の読み方</strong><small>表の値は曲線の下のどの部分？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a href="#mean" data-sp-unit="mean" data-step="mean">
+            <span class="mp-step-no">3</span><span><strong>標本平均と標本比率</strong><small>調査人数を増やすと、標本比率のばらつきはどう変わる？</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section><section class="mp-chapter" id="chapter-inference" tabindex="-1">
+          <h3><span>第4章</span>区間推定と仮説検定</h3><p>推定の幅と、仮説のもとで結果がどのくらい珍しいかを読み分ける。</p>
+
+          <ol><li><a href="#estimate" data-sp-unit="estimate" data-step="estimate">
+            <span class="mp-step-no">1</span><span><strong>母平均の信頼区間</strong><small>標本平均を中心に、どのくらいの幅を取る？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a href="#interval" data-sp-unit="interval" data-step="interval">
+            <span class="mp-step-no">2</span><span><strong>母比率と調査人数</strong><small>賛成率が同じでも、人数が変わると何が変わる？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a href="#test" data-sp-unit="test" data-step="test">
+            <span class="mp-step-no">3</span><span><strong>仮説検定とp値</strong><small>賛成率を50%と仮定して、この人数は珍しい？</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="tails.html" data-step="tails">
+            <span class="mp-step-no">4</span><span><strong>片側検定と両側検定</strong><small>調査前に決めた問いで、数える範囲はどう変わる？</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section></div>
+    </section><section class="mp-syllabus" data-outline="functions" aria-labelledby="course-functions">
+      <span id="functions"></span>
+      <h2>関数と微積分</h2><p class="mp-goal">接線、面積、指数変化のうち、確かめたいテーマから始められます。</p>
+      <div class="mp-chapters"><section class="mp-chapter" id="chapter-change" tabindex="-1">
+          <h3><span>第1章</span>微分と積分</h3><p>瞬間の変化を表す傾きと、積み重ねを表す定積分を読み分ける。</p>
+
+          <ol><li><a href="#calculus" data-sp-unit="calculus" data-step="calculus">
+            <span class="mp-step-no">1</span><span><strong>接線の傾きと面積</strong><small>同じ放物線から読み取れる2つの量を比べる。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="slope.html" data-step="slope">
+            <span class="mp-step-no">2</span><span><strong>微分と極値</strong><small>傾きが0の点の前後を調べる。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="area.html" data-step="area">
+            <span class="mp-step-no">3</span><span><strong>定積分と面積</strong><small>横軸をまたぐ図形の面積を考える。</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section><section class="mp-chapter" id="chapter-exponential" tabindex="-1">
+          <h3><span>第2章</span>指数と対数</h3><p>一定の割合で変化する量から、必要な時間を求める。</p>
+
+          <ol><li><a data-exercise-link href="decay.html" data-step="decay">
+            <span class="mp-step-no">1</span><span><strong>指数関数と半減時間</strong><small>毎時間の減少率と、半分になる時間の関係を調べる。</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section></div>
+    </section><section class="mp-syllabus" data-outline="extension" aria-labelledby="course-extension">
+      <span id="extension"></span>
+      <h2>応用と発展</h2><p class="mp-goal">興味のあるテーマを選び、必要な基礎を復習してから進めます。</p>
+      <div class="mp-chapters"><section class="mp-chapter" id="chapter-reading" tabindex="-1">
+          <h3><span>StatPlay</span>集計と調査の偏り</h3><p>数字をまとめるとき、何が見えなくなるかを調べる。</p>
+          <a class="mp-prereq" data-exercise-link href="/math/#chapter-data">基礎を復習　平均値と標本調査 →</a>
+          <ol><li><a data-exercise-link href="/practice/" data-step="simpson">
+            <span class="mp-step-no">1</span><span><strong>シンプソンのパラドックス</strong><small>グループの人数と全体の割合を比べる。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="/practice/sampling.html" data-step="sampling">
+            <span class="mp-step-no">2</span><span><strong>標本調査のシミュレーション</strong><small>偏りとばらつきを300回の調査で見分ける。</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section><section class="mp-chapter" id="chapter-prediction" tabindex="-1">
+          <h3><span>ベイズ統計</span>ベイズ統計の応用</h3><p>観測から予測を作り、行動の選択とモデルの点検に使う。</p>
+          <a class="mp-prereq" data-exercise-link href="/math/#chapter-chance">基礎を復習　条件付き確率と分布 →</a>
+          <ol><li><a data-exercise-link href="/bayesplay/lab-01.html" data-step="update">
+            <span class="mp-step-no">1</span><span><strong>事前分布から事後分布へ</strong><small>観測を加えて、成功率の見方を更新する。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="/bayesplay/lab-02.html" data-step="predict">
+            <span class="mp-step-no">2</span><span><strong>事後予測</strong><small>次の試行でどんな結果が出そうかを考える。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="/bayesplay/umbrella.html" data-step="umbrella">
+            <span class="mp-step-no">3</span><span><strong>予測と意思決定</strong><small>予測確率と行動の負担を組み合わせる。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="/bayesplay/runs.html" data-step="runs">
+            <span class="mp-step-no">4</span><span><strong>モデルの点検</strong><small>予測した並びと観測した並びを比べる。</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section><section class="mp-chapter" id="chapter-surface" tabindex="-1">
+          <h3><span>発展数学</span>関数から曲面へ</h3><p>一方向の傾きから、二変数関数の最小値へ進む。</p>
+          <a class="mp-prereq" data-exercise-link href="/math/#chapter-change">基礎を復習　微分と極値 →</a>
+          <ol><li><a href="#advanced" data-sp-unit="advanced" data-step="advanced">
+            <span class="mp-step-no">1</span><span><strong>曲面の傾き</strong><small>変数を一つ固定して、2本の坂を比べる。</small></span>
+            <span aria-hidden="true">→</span></a></li><li><a data-exercise-link href="partial-derivative.html" data-step="partial-derivative">
+            <span class="mp-step-no">2</span><span><strong>偏微分と最小二乗法</strong><small>回帰直線の当てはめを曲面で考える。</small></span>
+            <span aria-hidden="true">→</span></a></li></ol>
+        </section></div>
+    </section>
+  </section>
+  <div id="reading" hidden tabindex="-1">
+  <div id="lesson-head"></div>
+  <div id="interval" data-pane="interval">
+  <section class="hero split" aria-labelledby="question">
+    <div>
+      <div class="entry-subjects">
+        <p class="label">数学B　 /　統計的な推測</p>
+
       </div>
-      <div class="mp-demo" aria-labelledby="mp-demo-title">
-        <div class="mp-demo-head"><span class="mp-eyebrow">TRY MATH / まずは点を動かす</span><span class="mp-live">INTERACTIVE</span></div>
+      <h2 id="question" role="heading" aria-level="1">同じ<span>賛成率56%</span>でも、<br>人数で結論は変わる？</h2>
+      <p class="lead">ある市の住民に、新しい図書館を作ることに賛成か聞きました。市全体でも、賛成は過半数と言えるでしょうか。</p>
+      <div class="switch" role="group" aria-label="調査する人数を選ぶ">
+        <button type="button" data-n="100" aria-pressed="true">100人</button>
+        <button type="button" data-n="400" aria-pressed="false">400人</button>
+        <button type="button" data-n="900" aria-pressed="false">900人</button>
+      </div>
+      <p class="hint">人数を変えて、区間の左端と50%の線を比べてみよう。</p>
+    </div>
+    <div class="plot">
+      <div class="plot-title"><h2>母比率の95%信頼区間</h2><span>正規近似</span></div>
+      <p class="reading" id="interval-result">46.3<span> 〜 </span>65.7%</p>
+      <div id="bands" aria-hidden="true"></div>
+      <p id="decision" aria-live="polite">100人中56人が賛成。区間は50%を含むので、過半数とは言い切れません。</p>
+    </div>
+  </section>
+  <section class="explain" aria-labelledby="why">
+    <div>
+      <h2 id="why">なぜ、人数が4倍になると区間は半分？</h2>
+      <p>標本比率を p̂、人数を n とすると、区間の片側の幅は次の式で求められます。n が4倍なら、分母の √n は2倍です。</p>
+      <p class="formula" id="margin"></p>
+      <p class="hint">住民を独立に無作為抽出し、賛成・反対の人数がともに十分多い場合の近似です。95%は、同じ方法で調査を繰り返すと、できた区間の約95%が真の母比率を含むという意味です。</p>
+    </div>
+    <div>
+      <p class="label">理解をチェック</p>
+      <h2>賛成率が同じで、100人から900人に増やすと、区間の幅は何倍？</h2>
+      <div class="switch" role="group" aria-label="区間の幅の変化">
+        <button type="button" data-answer="9">1/9 倍</button>
+        <button type="button" data-answer="3">1/3 倍</button>
+        <button type="button" data-answer="1">同じ</button>
+      </div>
+      <p id="feedback" role="status">予想を選ぶと、理由を確認できます。</p>
+    </div>
+  </section>
+  </div>
+  <section id="topics" data-pane="topics" aria-labelledby="prompt">
+    <span id="sample"></span><span id="bernoulli"></span><span id="binomial"></span><span id="normal"></span><span id="mean"></span><span id="estimate"></span><span id="test"></span>
+    <article id="experiment" aria-labelledby="prompt">
+      <div>
+        <p class="label" id="unit"></p>
+        <h2 id="prompt" role="heading" aria-level="1"></h2>
+        <p id="context"></p>
+        <label for="value" id="variable"></label>
+        <input id="value" type="range" aria-describedby="result">
+      </div>
+      <div class="plot">
+        <div id="graph" aria-hidden="true"></div>
+        <p class="formula" id="result" aria-live="polite"></p>
+        <p id="interpret"></p>
+      </div>
+    </article>
+    <details class="wb-more"><summary id="check-question"></summary><p id="check-answer"></p></details>
+    <a id="deeper" data-statplay>StatPlayで詳しく見る →</a>
+  </section>
+  <section id="calculus" data-pane="calculus" class="split" aria-labelledby="calc-title">
+    <div>
+      <p class="label">数学Ⅱ　 /　微分・積分</p>
+      <h2 id="calc-title" role="heading" aria-level="1">点を右に動かすと、<br>傾きと面積はどう変わる？</h2>
+      <p class="lead">放物線 y = x² 上の点 P の位置を変えてみよう。接線の傾きは微分で、0 から a までの曲線と x 軸の間の面積は積分で求められます。</p>
+      <p class="hint">まず a を 1 から 2 に。傾きと面積はそれぞれ何倍になるでしょうか。</p>
+      <details class="calc-reason">
+        <summary>式で確かめる</summary>
+        <p>傾きは 2a なので2倍です。面積は a³ / 3 なので 2³ = 8 倍です。面積の式を a で微分すると a² になり、点 P の高さと一致します。</p>
+      </details>
+    </div>
+    <div class="plot calc-plot">
+      <label for="calc-position">点 P の x 座標　a = <output id="calc-a" for="calc-position">1.0</output></label>
+      <input id="calc-position" type="range" min="0" max="3" value="1" step="0.1">
+      <svg viewBox="0 0 340 234" role="img" aria-labelledby="calc-chart-title" aria-describedby="calc-results">
+        <title id="calc-chart-title">放物線上の点 P での接線と、原点から点 P までの曲線の下の面積</title>
+        <defs><clipPath id="calc-frame"><rect width="340" height="230"/></clipPath></defs>
+        <path class="grid" d="M36 140H309M36 80H309M36 20H309M121 20V200M206 20V200M291 20V200"/>
+        <path id="calc-fill" class="area"/>
+        <path class="axes" d="M36 8V200H317"/>
+        <g class="chart-labels">
+          <text x="43" y="15">y</text><text x="321" y="205">x</text>
+          <text x="16" y="145">3</text><text x="16" y="85">6</text><text x="16" y="25">9</text>
+          <text x="29" y="222">0</text><text x="117" y="222">1</text><text x="202" y="222">2</text><text x="287" y="222">3</text>
+          <text x="60" y="33">y = x²</text>
+        </g>
+        <path class="parabola" d="M36 200 Q163.5 200 291 20"/>
+        <g class="tangent" clip-path="url(#calc-frame)">
+          <path id="calc-guide" stroke-dasharray="4 4"/>
+          <path id="calc-tangent" stroke-width="2.5"/>
+          <circle id="calc-point" r="5"/>
+        </g>
+        <text id="calc-label">P</text>
+      </svg>
+      <div id="calc-results" aria-live="polite" aria-atomic="true">
+        <p>接線の傾き　f′(a) = 2a = <b id="calc-slope"></b></p>
+        <p>面積　∫₀ᵃ x² dx = a³ / 3 <b id="calc-area"></b></p>
+      </div>
+    </div>
+  </section>
+  <section id="advanced" data-pane="advanced" class="split" aria-labelledby="more">
+    <div>
+      <p class="label">発展　 /　偏微分</p>
+      <h2 id="more" role="heading" aria-level="1">曲面の坂は、どちらに傾く？</h2>
+      <p class="lead">片方の値を固定して、もう片方だけ動かす。2本の坂の傾きから、回帰直線の求め方までたどります。</p>
+      <a class="mp-primary" href="partial-derivative.html">偏微分の手順を見る <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mp-demo" aria-labelledby="mp-demo-title">
+        <div class="mp-demo-head"><span class="mp-eyebrow">点 P を動かしてみよう</span></div>
         <h2 id="mp-demo-title">同じ点でも、坂は2つ。</h2>
         <p>この曲面の高さは f(x, y) = x² + xy + y²。x だけ動かす坂と、y だけ動かす坂を色で分けています。</p>
         <canvas id="mathplayPreview" role="img" aria-busy="true" aria-label="曲面上の点Pと、x方向・y方向の2本の切り口" aria-describedby="mp-demo-summary"></canvas>
@@ -73,27 +281,33 @@
         <p class="mp-readout" id="mp-demo-summary" aria-live="polite"><span id="mp-demo-summary-lead">点 P (1.00, −1.00) では、x 方向の傾き </span><strong class="mp-x" id="mp-fx">+1.00</strong>、y 方向の傾き <strong class="mp-y" id="mp-fy">−1.00</strong>。</p>
         <p class="mp-demo-note">片方だけ動かすと、もう片方の坂まで変わることがあります。なぜそうなるかは、ラボの切り口で追えます。</p>
       </div>
-    </section>
-
-    <section class="mp-labs" id="lab-index" aria-labelledby="mp-labs-title">
-      <div class="mp-section-head">
-        <p class="mp-eyebrow">EXPLORE / MATH LAB 01</p>
-        <h2 id="mp-labs-title">偏微分から、回帰直線まで。</h2>
-        <p>今あるラボは1つ。曲面を動かしながら、参考書に出てくる記号を順番に図へ重ねます。</p>
-      </div>
-      <a class="mp-lab-card" href="partial-derivative.html">
-        <span class="mp-card-top"><span>LAB 01</span><span>偏微分・勾配・最小二乗法</span><span aria-hidden="true">↗</span></span>
-        <strong>「偏微分して0とおく」は、どこを探している？</strong>
-        <span>1本の接線から2本の坂へ。最後は、残差の2乗和がいちばん小さい谷底で、2つの偏微分がともに0になる様子を見ます。</span>
-        <span class="mp-card-model">PARTIAL DERIVATIVES × LEAST SQUARES</span>
-      </a>
-      <div class="mp-connections">
-        <h3>// StatPlayでつながるテーマ</h3>
-        <p><a href="../topics/reg.html">単回帰分析</a>では、データに合わせた直線を動かせます。<a href="../topics/mreg.html">重回帰分析</a>では、ほかの変数をそろえたときの係数の変化を見られます。</p>
-      </div>
-    </section>
-  </main>
-  <footer>
+  </section>
+  <div id="lesson-end"></div>
+  </div>
+  <template data-guide="sample"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-data">← 統計と確率　/　第1章　データの見方</a><span>2 / 2</span></div></div><div><details class="wb-more chapter-check"><summary>図書館の利用者だけに大勢聞けば、市全体の意見が分かる？</summary><p>人数を増やしても、利用しない人の意見が抜けたままです。対象を市民全体に広げ、無作為に選びます。</p></details><div class="wb-end">
+    <a data-exercise-link href="outlier.html">← 前へ　平均値と中央値</a>
+    <a data-exercise-link href="/math/#chapter-chance">次の章へ　確率変数と分布 →</a></div>
+    <a class="mp-branch" data-exercise-link href="/math/#chapter-reading">さらに学ぶ　実例で考える　集計と調査の偏り →</a></div></template><template data-guide="bernoulli"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-chance">← 統計と確率　/　第2章　確率変数と分布</a><span>2 / 4</span></div></div><div><div class="wb-end">
+    <a data-exercise-link href="draw.html">← 前へ　条件付き確率と独立</a>
+    <a data-exercise-link href="variance.html" rel="next">次へ　和の分散 →</a></div></div></template><template data-guide="binomial"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-chance">← 統計と確率　/　第2章　確率変数と分布</a><span>4 / 4</span></div></div><div><details class="wb-more chapter-check"><summary>公平な硬貨を独立に4回投げると、表の回数の平均と分散は？</summary><p>1回なら平均は1/2、分散は1/4。独立な4回の和なので、平均は2、分散は1です。</p></details><div class="wb-end">
+    <a data-exercise-link href="variance.html">← 前へ　和の分散</a>
+    <a data-exercise-link href="/math/#chapter-distribution">次の章へ　正規分布と標本のばらつき →</a></div></div></template><template data-guide="normal"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-distribution">← 統計と確率　/　第3章　正規分布と標本のばらつき</a><span>1 / 3</span></div></div><div><div class="wb-end">
+    <a data-exercise-link href="/math/#chapter-distribution">← この単元の目次</a>
+    <a data-exercise-link href="z-table.html" rel="next">次へ　正規分布表の読み方 →</a></div></div></template><template data-guide="mean"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-distribution">← 統計と確率　/　第3章　正規分布と標本のばらつき</a><span>3 / 3</span></div></div><div><details class="wb-more chapter-check"><summary>標本の大きさが9倍になると、標本平均の標準偏差は？</summary><p>同じ母集団から独立に選ぶ場合は σ / √n なので、1/3になります。母集団そのものの標準偏差は変わりません。</p></details><div class="wb-end">
+    <a data-exercise-link href="z-table.html">← 前へ　正規分布表の読み方</a>
+    <a data-exercise-link href="/math/#chapter-inference">次の章へ　区間推定と仮説検定 →</a></div></div></template><template data-guide="estimate"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-inference">← 統計と確率　/　第4章　区間推定と仮説検定</a><span>1 / 4</span></div></div><div><div class="wb-end">
+    <a data-exercise-link href="/math/#chapter-inference">← この単元の目次</a>
+    <a href="/math/#interval" data-sp-unit="interval" rel="next">次へ　母比率と調査人数 →</a></div></div></template><template data-guide="interval"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-inference">← 統計と確率　/　第4章　区間推定と仮説検定</a><span>2 / 4</span></div></div><div><div class="wb-end">
+    <a href="/math/#estimate" data-sp-unit="estimate">← 前へ　母平均の信頼区間</a>
+    <a href="/math/#test" data-sp-unit="test" rel="next">次へ　仮説検定とp値 →</a></div></div></template><template data-guide="test"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-inference">← 統計と確率　/　第4章　区間推定と仮説検定</a><span>3 / 4</span></div></div><div><div class="wb-end">
+    <a href="/math/#interval" data-sp-unit="interval">← 前へ　母比率と調査人数</a>
+    <a data-exercise-link href="tails.html" rel="next">次へ　片側検定と両側検定 →</a></div></div></template><template data-guide="calculus"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-change">← 関数と微積分　/　第1章　微分と積分</a><span>1 / 3</span></div></div><div><div class="wb-end">
+    <a data-exercise-link href="/math/#chapter-change">← この単元の目次</a>
+    <a data-exercise-link href="slope.html" rel="next">次へ　微分と極値 →</a></div></div></template><template data-guide="advanced"><div><div class="wb-top"><a data-exercise-link href="/math/#chapter-surface">← 応用と発展　/　発展数学　関数から曲面へ</a><span>1 / 2</span></div></div><div><div class="wb-end">
+    <a data-exercise-link href="/math/#chapter-surface">← この単元の目次</a>
+    <a data-exercise-link href="partial-derivative.html" rel="next">次へ　偏微分と最小二乗法 →</a></div></div></template>
+</main>
+<footer>
 <div class="foot-grid">
 <div class="foot-col">
 <div class="foot-head">// TECH STACK</div>
@@ -121,7 +335,7 @@
 <div class="foot-copy">
       © 2026 <b>Sasai Lab</b><br/>
 <span class="foot-dim-strong">
-<span>笹井研究所の教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
+<span>教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
 
 </span>
 </div>

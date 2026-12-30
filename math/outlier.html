@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../js/modules/analytics.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>最高点だけを変えると、平均と中央値はどう動く？ | 高校数学</title>
+  <meta name="description" content="5人の得点は10、20、30、40、50点。最後の1人の点数を変えて、点の並びと2つの代表値を見比べましょう。">
+  <meta name="author" content="Sasai Lab">
+  <link rel="canonical" href="https://statplay.net/math/outlier.html">
+  <link rel="alternate" hreflang="ja" href="https://statplay.net/math/outlier.html">
+  <link rel="alternate" hreflang="x-default" href="https://statplay.net/math/outlier.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="高校数学">
+  <meta property="og:title" content="最高点だけを変えると、平均と中央値はどう動く？ | 高校数学">
+  <meta property="og:description" content="5人の得点は10、20、30、40、50点。最後の1人の点数を変えて、点の並びと2つの代表値を見比べましょう。">
+  <meta property="og:url" content="https://statplay.net/math/outlier.html">
+  <meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="最高点だけを変えると、平均と中央値はどう動く？ | 高校数学">
+  <meta name="twitter:description" content="5人の得点は10、20、30、40、50点。最後の1人の点数を変えて、点の並びと2つの代表値を見比べましょう。">
+  <meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://statplay.net/math/outlier.html#resource","url":"https://statplay.net/math/outlier.html","name":"最高点だけを変えると、平均と中央値はどう動く？","description":"5人の得点は10、20、30、40、50点。最後の1人の点数を変えて、点の並びと2つの代表値を見比べましょう。","teaches":["数学Ⅰ・代表値"],"inLanguage":"ja","isAccessibleForFree":true,"author":{"@type":"Organization","name":"Sasai Lab","url":"https://statplay.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"高校数学","item":"https://statplay.net/math/"},{"@type":"ListItem","position":2,"name":"データの見方","item":"https://statplay.net/math/#chapter-data"},{"@type":"ListItem","position":3,"name":"数学Ⅰ・代表値","item":"https://statplay.net/math/outlier.html"}]}]}</script>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/exercise.css">
+
+  <link rel="stylesheet" href="css/footer.css">
+  <script type="module" src="../js/modules/site-shell.js"></script>
+  <script type="module" src="js/activities.js"></script>
+</head>
+<body class="theme-light mp-exercise">
+<a class="skip-to-main" href="#main">本文へ</a>
+<nav id="mainNav" class="site-nav" aria-label="高校数学 メニュー">
+  <a class="logo" href="/math/" aria-label="高校数学 ホーム">高校<span>数学</span></a>
+  <button type="button" id="navToggle" aria-label="メニュー" aria-expanded="false" aria-controls="navLinks"><svg width="21" height="18" viewBox="0 0 21 18" aria-hidden="true"><path d="M1 3H20M1 9H20M1 15H20" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="mp-local-nav" id="navLinks">
+    <a href="/math/#practice" data-sp-unit="practice" aria-current="location">統計と確率</a>
+    <a href="/math/#functions" data-sp-unit="functions">関数と微積分</a>
+    <a href="/math/#extension" data-sp-unit="extension">応用と発展</a>
+  </div>
+  <a class="mp-catalog" href="/math/#practice" data-exercise-link>学習目次</a>
+  <a class="mp-statplay" data-statplay href="/" aria-label="StatPlay トップへ">StatPlay<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg></a>
+</nav>
+<main data-review-sources="{&quot;corr&quot;: &quot;相関係数&quot;}" class="workbook" id="main" data-exercise="outlier">
+    <div class="wb-top"><a data-exercise-link href="/math/#chapter-data">← 統計と確率　/　第1章　データの見方</a><span>1 / 2</span></div>
+    <div class="wb-layout">
+      <div class="wb-intro">
+        <p class="wb-label">数学Ⅰ・A　/　数学Ⅰ・代表値</p>
+        <h1>最高点だけを変えると、平均と中央値はどう動く？</h1>
+        <p>5人の得点は10、20、30、40、50点。最後の1人の点数を変えて、点の並びと2つの代表値を見比べましょう。</p>
+        <div id="wb-controls"></div>
+      </div>
+      <div class="wb-figure">
+        <div id="wb-chart"></div>
+        <div id="wb-result" role="status" aria-atomic="true"></div>
+      </div>
+    </div>
+    <p class="wb-note">数値を小さい順に並べたとき、真ん中の3番目が中央値です。平均は5人の合計を5で割ります。</p>
+    <details class="wb-more"><summary>最後の得点が50点から80点になると？</summary><p>合計が30点増えるので、平均は6点上がり36点。3番目の30点は動かないため、中央値は30点です。</p></details>
+    <div class="wb-end">
+    <a data-exercise-link href="/math/#chapter-data">← この単元の目次</a>
+    <a href="/math/#sample" data-sp-unit="sample" rel="next">次へ　標本調査と無作為抽出 →</a></div>
+  </main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
+
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/privacy.html">プライバシーポリシー</a></div>
+
+</div>
+</footer>
+</body>
+</html>

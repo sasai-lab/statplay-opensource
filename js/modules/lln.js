@@ -1,7 +1,7 @@
 // StatPlay — module: 3) LLN
 import { lessonText, $, canvasPoint, resizeCanvas, drawGrid, neonLine, themeColors, withAlpha } from '../utils.js';
 
-import { lessonAnimation } from './lesson-animation.js';
+import { lessonAnimation, manualSimulation } from './lesson-animation.js';
 
 export function initLln(){
   if(!document.getElementById('llnCanvas')) return;
@@ -16,10 +16,11 @@ export function initLln(){
   const LLN_MAX=3000;
   const trialX=(count,width)=>26+Math.log10(count)/Math.log10(LLN_MAX)*(width-44);
   const ratioY=(ratio,height)=>height-30-ratio*(height-60);
-  $('llnRun').onclick=()=>{if(running) return; if(n>=LLN_MAX) reset(); running=true; run();};
+  $('llnRun').onclick=event=>{if(running) return; if(n>=LLN_MAX) reset(); running=true; run(event);};
   $('llnReset').onclick=reset;
   function reset(){animation.stop();history.length=0;head=0;n=0;selected=0;running=false;draw();}
-  function run(){
+  function run(event){
+    const complete = manualSimulation(event);
     const p = parseFloat(pSlider.value);
     const MAX = LLN_MAX;
     const TARGET_MS = 10000;
@@ -38,7 +39,7 @@ export function initLln(){
       const targetN=Math.min(MAX,Math.ceil(eased*MAX));
       while(n<targetN){head+=Math.random()<p?1:0; n++; history.push(head);}
       draw();
-      if(frac===1){running=false;window.__notifyDone?.('llnRun');}
+      if(frac===1){running=false;complete();window.__notifyDone?.('llnRun');}
     });
   }
   function draw(){

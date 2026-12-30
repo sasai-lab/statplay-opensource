@@ -1,5 +1,5 @@
 import { $, lessonText, rng_normal, zCritical, resizeCanvas, themeColors, withAlpha, makeAxisMap } from '../utils.js';
-import { lessonAnimation, onLessonView } from './lesson-animation.js';
+import { lessonAnimation, manualSimulation, onLessonView } from './lesson-animation.js';
 import { drawLessonField, drawSignal } from './lesson-drawing.js';
 
 export function initCi(){
@@ -76,7 +76,8 @@ export function initCi(){
     add(); focus=intervals.length-1; describe(); refresh();
     if (animate) inspect(focus);
   }
-  function run() {
+  function run(event) {
+    const complete = manualSimulation(event);
     stop();
     if (intervals.length >= limit) reset();
     const initial=intervals.length;
@@ -96,6 +97,7 @@ export function initCi(){
         running=false;
         const hits=intervals.length-misses.length;
         $('ciResult').textContent = message('summary', { hits, misses: misses.length });
+        complete();
         window.__notifyDone?.('ciRun');
       }
       refresh();

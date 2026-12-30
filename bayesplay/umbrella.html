@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../js/modules/analytics.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>雨の確率が30%なら、傘を持っていく？ | ベイズ統計</title>
+  <meta name="description" content="傘を持つ負担はいつも2。持たずに晴れれば0、雨なら濡れる負担がかかります。まず、雨の日数は変えずに、濡れる負担を8から4に下げてみましょう。">
+  <link rel="stylesheet" href="../css/stat_cyber.css">
+  <link rel="stylesheet" href="../math/css/exercise.css">
+  <script type="module" src="../js/modules/site-shell.js"></script>
+  <script type="module" src="../js/modules/practice.js"></script>
+<!-- experience-meta:start -->
+<link rel="canonical" href="https://statplay.net/bayesplay/umbrella.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.net/bayesplay/umbrella.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.net/bayesplay/umbrella.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="雨の確率が30%なら、傘を持っていく？ | ベイズ統計">
+<meta property="og:description" content="傘を持つ負担はいつも2。持たずに晴れれば0、雨なら濡れる負担がかかります。まず、雨の日数は変えずに、濡れる負担を8から4に下げてみましょう。">
+<meta property="og:url" content="https://statplay.net/bayesplay/umbrella.html">
+<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="雨の確率が30%なら、傘を持っていく？ | ベイズ統計">
+<meta name="twitter:description" content="傘を持つ負担はいつも2。持たずに晴れれば0、雨なら濡れる負担がかかります。まず、雨の日数は変えずに、濡れる負担を8から4に下げてみましょう。">
+<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "雨の確率が30%なら、傘を持っていく？ | ベイズ統計", "description": "傘を持つ負担はいつも2。持たずに晴れれば0、雨なら濡れる負担がかかります。まず、雨の日数は変えずに、濡れる負担を8から4に下げてみましょう。", "url": "https://statplay.net/bayesplay/umbrella.html", "inLanguage": "ja", "isAccessibleForFree": true, "learningResourceType": "Interactive visualization", "publisher": {"@type": "Organization", "name": "Sasai Lab"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.net/"}, {"@type": "ListItem", "position": 2, "name": "ベイズ統計", "item": "https://statplay.net/bayesplay/"}, {"@type": "ListItem", "position": 3, "name": "雨の確率が30%なら、傘を持っていく？ | ベイズ統計", "item": "https://statplay.net/bayesplay/umbrella.html"}]}]}</script>
+<!-- experience-meta:end -->
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a href="#main-content" class="skip-to-main">本文へ</a>
+<nav id="mainNav" class="site-nav" aria-label="StatPlay ナビゲーション">
+  <a class="logo" href="/" aria-label="StatPlay ホーム">StatPlay</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="navLinks" aria-expanded="false" type="button"><span class="bars" aria-hidden="true"></span></button>
+  <div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="columns" aria-expanded="false" aria-controls="site-menu-columns">コラム <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/#columns">一覧へ</a><a href="../columns/deviation.html">偏差値って何？</a><a href="../columns/birthday.html">誕生日のパラドックス</a><a href="../columns/standardization.html">標準化とは？</a><a href="../columns/income_prediction.html">年収と統計</a><a href="../columns/error_types.html">過誤の2×2</a><a href="../columns/se_vs_sd.html">標準偏差と標準誤差</a><a href="../columns/multivariate_analysis.html">多変量解析でできること</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="tools" aria-expanded="false" aria-controls="site-menu-tools">ツール <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/#dist-tables">一覧へ</a><a href="../tables/index.html">インタラクティブ確率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="probability" aria-expanded="false" aria-controls="site-menu-probability">確率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/#cat-probability">一覧へ</a><a href="../topics/stdnorm.html">標準正規分布</a><a href="../topics/normal.html">正規分布と標準化</a><a href="../topics/prob.html">確率の基本法則</a><a href="../topics/morep.html">二項・ポアソン・指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="inference" aria-expanded="false" aria-controls="site-menu-inference">推測統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/#cat-inference">一覧へ</a><a href="../topics/clt.html">中心極限定理</a><a href="../topics/lln.html">大数の法則</a><a href="../topics/ci.html">信頼区間</a><a href="../topics/test.html">仮説検定</a><a href="../topics/proptest.html">母比率の検定と推定</a><a href="../topics/dists.html">三大検定分布</a><a href="../topics/chitest.html">カイ二乗検定</a><a href="../topics/anova.html">分散分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="modeling" aria-expanded="false" aria-controls="site-menu-modeling">モデリング <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/#cat-modeling">一覧へ</a><a href="../topics/corr.html">相関係数</a><a href="../topics/reg.html">単回帰分析</a><a href="../topics/mreg.html">重回帰分析</a></div></div><div class="nav-dropdown topic-dropdown"><button type="button" class="nav-cat-link" data-cat="bayes" aria-expanded="false" aria-controls="site-menu-bayes" aria-current="location">ベイズ統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/bayesplay/">ベイズ統計を試す</a><a href="../topics/bayes.html">ベイズの定理</a></div></div><a href="/math/" class="site-experience" data-ja-only>高校数学</a><a href="../about.html">About</a></div>
+  <div class="site-utilities">
+    <button id="themeToggle" class="lang-toggle theme-toggle" type="button" aria-label="暗いテーマに切り替える" aria-pressed="true">DARK</button>
+    <div class="site-language"><button id="siteLanguageToggle" type="button" class="lang-toggle" aria-expanded="false" aria-controls="siteLanguageNotice" aria-label="言語メニュー">EN</button><div id="siteLanguageNotice" class="site-language-notice" hidden><p>このコンテンツは日本語のみです。</p><a href="/en/" data-site-lang="en" hreflang="en" lang="en">StatPlay in English</a></div></div>
+  </div>
+</nav>
+<main class="workbook" id="main-content" data-exercise="umbrella">
+  <div class="wb-top"><a data-exercise-link href="/math/#chapter-prediction">← 応用と発展　/　ベイズ統計の応用</a><span>3 / 4</span></div>
+  <div class="wb-layout">
+    <div class="wb-intro">
+      <p class="wb-label">ベイズ統計　/　予測と判断</p>
+      <h1>雨の確率が30%なら、傘を持っていく？</h1>
+      <p>傘を持つ負担はいつも2。持たずに晴れれば0、雨なら濡れる負担がかかります。まず、雨の日数は変えずに、濡れる負担を8から4に下げてみましょう。</p>
+      <div id="wb-controls"></div>
+    </div>
+    <div class="wb-figure">
+      <div id="wb-chart"></div>
+      <div id="wb-result" role="status" aria-atomic="true"></div>
+    </div>
+  </div>
+  <p class="wb-note">似た条件の8日間で雨の確率は共通とし、その確率のもとで各日は独立と仮定します。ここでは平均の負担が小さい行動を選びます。天気予報を単純化した例です。</p>
+  <details class="wb-more"><summary>雨が8日中2日でも、次の予測が25%にならないのは？</summary><p>一様な事前分布 Beta(1, 1) に雨2日、晴れ6日を加えると事後分布は Beta(3, 7) になります。次に雨が降る確率は事後平均の 3/10 です。事前分布を変えれば予測も変わります。</p></details>
+  <div class="wb-end"><a data-exercise-link href="/bayesplay/lab-02.html">← 前へ　事後予測</a><a rel="next" href="/bayesplay/runs.html">次へ　モデルの点検 →</a></div>
+</main>
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>教材・図・コードは、出典を明記して非営利の授業や学習に利用できます。</span>
+
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/privacy.html">プライバシーポリシー</a></div>
+
+</div>
+</footer>
+</body>
+</html>

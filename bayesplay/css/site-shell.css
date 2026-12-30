@@ -12,12 +12,19 @@
 body.bayesplay-page .bp-home section { width: min(1200px, calc(100% - 64px)); max-width: none; padding: 64px 0; }
 body.bayesplay-page .bp-home .bp-intro { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(32px, 4vw, 64px); padding-top: 56px; padding-bottom: 56px; }
 .bp-eyebrow { display: block; color: var(--cyan); font: 11px/1.6 'Courier New', monospace; font-weight: 700; letter-spacing: 1.8px; }
-.bp-intro h1 { margin: 22px 0 24px; font: 900 clamp(38px, 5.1vw, 70px)/1 'Courier New', monospace; letter-spacing: -3px; color: var(--cyan); text-shadow: 0 0 32px color-mix(in srgb, var(--cyan) 22%, transparent); }
+.bp-intro h1 { margin: 22px 0 24px; font-size: clamp(38px, 5.1vw, 70px); font-weight: 900; font-family: 'Courier New', monospace; line-height: 1; letter-spacing: -3px; color: var(--cyan); text-shadow: 0 0 32px color-mix(in srgb, var(--cyan) 22%, transparent); }
+.bp-intro h1 small { display: block; margin-bottom: 12px; color: var(--text); font-size: clamp(18px, 2vw, 24px); font-weight: 700; font-family: 'Segoe UI', 'Hiragino Sans', sans-serif; line-height: 1.4; letter-spacing: .04em; text-shadow: none; }
 .bp-intro h1 span { color: var(--yellow); }
+html:not([lang="en"]) .bp-intro h1 {
+  font-family: system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  letter-spacing: .015em;
+  line-height: 1.25;
+}
 .bp-tagline { color: var(--text); font-size: clamp(26px, 3vw, 40px); font-weight: 750; line-height: 1.6; letter-spacing: .02em; }
 .bp-lead { margin: 22px 0 28px; color: var(--dim); font-size: 14px; line-height: 2; }
 .bp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-.bp-primary { display: inline-flex; justify-content: space-between; gap: 28px; align-items: center; min-height: 48px; padding: 12px 20px; border: 1px solid var(--cyan); background: color-mix(in srgb, var(--cyan) 8%, var(--bg)); color: var(--cyan); font-size: 13px; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.bp-primary:any-link { display: inline-flex; justify-content: space-between; gap: 28px; align-items: center; min-height: 48px; padding: 12px 20px; border: 1px solid var(--cyan); background: color-mix(in srgb, var(--cyan) 8%, var(--bg)); color: var(--cyan); font-size: 13px; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
 .bp-primary:hover { background: var(--cyan); color: var(--bg); }
 .bp-text-link { color: var(--dim); font-size: 13px; text-decoration: none; text-underline-offset: 5px; }
 .bp-text-link:hover { color: var(--cyan); text-decoration: underline; }
@@ -205,3 +212,10 @@ body.bayesplay-page .lab-workspace { grid-template-columns: minmax(0, 1fr) 280px
 .bayesplay-page .bp-compact-lab .metrics-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .bp-compact-lab .metric strong { font-size:18px; }
 @media(max-width:800px) { .bayesplay-page .bp-compact-lab { grid-template-columns:1fr; gap:20px; } }
+
+/* The two optional prediction exercises sit outside the numbered sequence. */
+@media(min-width:701px) { .bp-labs[data-ja-only] .bp-lab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .bp-labs[data-ja-only] .bp-lab-grid { grid-template-columns:1fr; } }
+.bp-labs[data-ja-only] .bp-card-model { margin:0; color:var(--cyan); font:700 14px/1.5 system-ui,sans-serif }
+.bp-labs[data-ja-only] .bp-lab-card h3 { margin:12px 0 7px }
+.bp-labs[data-ja-only] .bp-lab-card p { padding-bottom:0; font-size:14px }

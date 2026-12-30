@@ -87,7 +87,7 @@ export function initNav() {
   });
   nav.querySelector('.logo')?.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
-    if (document.body.classList.contains('topic-page')) return;
+    if (document.body.matches('.topic-page,.mp-home')) return;
     const normalize = path => path.replace(/index\.html$/, '');
     if (normalize(new URL(event.currentTarget.href, location.href).pathname) !== normalize(location.pathname)) return;
     event.preventDefault();

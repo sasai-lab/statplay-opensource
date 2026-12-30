@@ -1,0 +1,88 @@
+  footer{
+    position:relative;z-index:2;margin-top:80px;padding:50px 24px 30px;
+    color:var(--dim);font-family:'Courier New',monospace;
+    border-top:1px solid rgba(0,243,255,.2);
+    background:linear-gradient(180deg,transparent,rgba(10,15,44,.45));
+  }
+  footer span.mg{color:var(--magenta)}
+  footer .foot-grid{
+    max-width:960px;margin:0 auto;display:grid;gap:24px;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  }
+  footer .foot-head{
+    font-size:14px;letter-spacing:3px;color:var(--cyan);
+    text-shadow:0 0 10px rgba(0,243,255,.45);margin-bottom:10px;
+  }
+  footer .foot-head::before{content:"▮ ";color:var(--magenta)}
+  footer .foot-col p{font-size:12px;line-height:1.8;letter-spacing:1px}
+  footer .foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+  footer .foot-col li{
+    font-size:11px;letter-spacing:1.5px;
+    border:1px solid rgba(0,243,255,.25);background:rgba(0,243,255,.05);
+    color:var(--text);padding:4px 8px;
+  }
+  footer .foot-col li.m{border-color:rgba(255,43,214,.4);color:var(--magenta-light);background:rgba(255,43,214,.05)}
+  footer .foot-col li.y{border-color:rgba(0,243,255,.4);color:var(--cyan);background:rgba(0,243,255,.05)}
+  footer .foot-col li.g{border-color:rgba(0,255,156,.4);color:var(--green);background:rgba(0,255,156,.05)}
+  footer .built{
+    font-size:12px;letter-spacing:2px;line-height:1.9;
+  }
+  footer .built b{color:var(--cyan);font-weight:700}
+  footer .built .model{
+    display:inline-block;margin-top:6px;padding:3px 9px;font-size:11px;letter-spacing:2px;
+    border:1px solid var(--magenta);color:var(--magenta);
+    box-shadow:inset 0 0 10px rgba(255,43,214,.15),0 0 10px rgba(255,43,214,.2);
+  }
+  footer .foot-bottom{
+    max-width:960px;margin:30px auto 0;padding-top:18px;
+    border-top:1px dashed rgba(0,243,255,.2);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    font-size:11px;letter-spacing:2px;
+  }
+  footer .foot-bottom a{color:var(--dim);text-decoration:none;border-bottom:1px dotted rgba(122,138,166,.5);transition:none}
+  footer .foot-bottom a:hover{color:var(--cyan);border-color:var(--cyan)}
+  footer .producer{font-size:9px;letter-spacing:1.5px;opacity:.55}
+  footer .producer a{color:inherit}
+  footer .foot-copy{
+    flex:1 1 100%;max-width:960px;
+    font-size:11px;letter-spacing:1px;line-height:1.7;
+    color:var(--dim);
+    padding:10px 0 14px;margin-bottom:6px;
+    border-bottom:1px dashed rgba(0,243,255,.12);
+  }
+  footer .foot-copy b{color:var(--text);font-weight:700;letter-spacing:1.5px}
+  footer .foot-copy a{color:var(--cyan);border-color:rgba(0,243,255,.35)}
+  /* License text is reading content, not decorative metadata. */
+  footer .foot-copy span[style*="opacity:.75"]{opacity:1!important}
+  footer .foot-producer{font-size:11px;letter-spacing:1.5px;opacity:.6;margin-left:auto}
+  footer .foot-producer a{color:inherit}
+  @media(max-width:600px){
+    footer{padding:40px 16px 24px}
+    footer .foot-bottom{flex-direction:column;gap:6px;text-align:center;justify-content:center}
+    footer .foot-copy{text-align:left;font-size:11px;padding:8px 0 12px}
+    footer .foot-producer{margin-left:0}
+  }
+
+  body.theme-light footer{
+    background:#f4f5f7;border-top:1px solid #d8dce6;color:var(--text);
+  }
+  body.theme-light footer .foot-head{color:var(--text);text-shadow:none}
+  body.theme-light footer .foot-head::before{color:var(--dim)}
+  body.theme-light footer .foot-col li{
+    /* color:var(--text) inherits from base via semantic layer */
+    background:#ffffff;border-color:#d8dce6;
+  }
+  body.theme-light footer .foot-col li.m{background:#ffffff;border-color:#d8dce6;color:var(--magenta)}
+  body.theme-light footer .foot-col li.y{background:#ffffff;border-color:#d8dce6;color:var(--cyan)}
+  body.theme-light footer .foot-col li.g{background:#ffffff;border-color:#d8dce6;color:var(--green)}
+  body.theme-light footer .foot-bottom{border-top-color:#d8dce6;color:var(--dim)}
+  /* footer .foot-bottom a inherits color:var(--dim) via semantic layer; only border-bottom-color needs neutral grey in light mode.
+     The :hover border-color flips back to var(--cyan) via the base rule. */
+  body.theme-light footer .foot-bottom a{border-bottom-color:#d8dce6}
+  /* footer .foot-copy inherits color:var(--dim) via semantic layer; only the dashed border needs neutral grey in light mode */
+  body.theme-light footer .foot-copy{border-bottom-color:#d8dce6}
+  body.theme-light footer .foot-copy b{color:var(--text)}
+  body.theme-light footer .foot-dim-strong{opacity:1}
+  /* footer .built itself has no base color (body inherits --text); only .built b needs to drop cyan in light mode */
+  body.theme-light footer .built b{color:var(--text)}
+  body.theme-light footer .foot-bottom a { color:var(--text); text-decoration:underline }

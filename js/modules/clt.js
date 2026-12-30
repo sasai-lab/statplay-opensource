@@ -1,5 +1,5 @@
 import { lessonText, $, rng_exp, rng_uniform, rng_bimodal, bimodalPopulation, normPDF } from '../utils.js';
-import { lessonAnimation, observeLessonView } from './lesson-animation.js';
+import { lessonAnimation, manualSimulation, observeLessonView } from './lesson-animation.js';
 import { drawCltLesson } from './clt-plot.js';
 
 const { lower, upper, sd } = bimodalPopulation;
@@ -94,7 +94,8 @@ export function initClt(){
       update();
     });
   };
-  function runBatch(compare) {
+  function runBatch(compare, event) {
+    const complete = manualSimulation(event);
     stop();
     sample = null;
     if (compare) {
@@ -130,13 +131,14 @@ export function initClt(){
         $('cltStory').textContent = compare
           ? (lessonText('clt', 'compare'))
           : (lessonText('clt', 'complete'));
+        complete();
         window.__notifyDone?.('cltRun');
       }
       update();
     });
   }
-  $('cltRun').onclick = () => { takeControl(); runBatch(false); };
-  $('cltCompare').onclick = () => { takeControl(); runBatch(true); };
+  $('cltRun').onclick = event => { takeControl(); runBatch(false, event); };
+  $('cltCompare').onclick = event => { takeControl(); runBatch(true, event); };
   $('cltClear').onclick = () => { takeControl(); reset(); };
   update();
 }

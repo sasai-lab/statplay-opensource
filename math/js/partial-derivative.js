@@ -7,7 +7,7 @@ import { localize } from './localize.js';
  * All numbers shown in the DOM come from the pure functions exported below,
  * which scripts/test_partial_derivative.mjs checks against numeric derivatives.
  */
-import { themeColors } from '../utils.js';
+import { themeColors } from './utils.js';
 import {
   DOMAIN_MIN, DOMAIN_MAX, surface, partialX, partialY, secantSlope,
   directionalSlope, gradientNorm, linearChange, actualChange, clampToDomain,

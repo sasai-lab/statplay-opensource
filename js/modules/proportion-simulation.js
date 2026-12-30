@@ -1,5 +1,5 @@
 import { lessonText, $, canvasPoint, resizeCanvas, themeColors, withAlpha, zCritical } from '../utils.js';
-import { lessonAnimation, observeLessonView } from './lesson-animation.js';
+import { lessonAnimation, manualSimulation, observeLessonView } from './lesson-animation.js';
 import { drawLessonField } from './lesson-drawing.js';
 
 export function initProportionSimulation() {
@@ -45,8 +45,9 @@ export function initProportionSimulation() {
     $('ptCiSimNVal').textContent = nSlider.value;
     refresh();
   }
-  function run() {
+  function run(event) {
     if (running) return;
+    const complete = manualSimulation(event);
     clear();
     running = true;
     generate.disabled = true;
@@ -67,6 +68,7 @@ export function initProportionSimulation() {
       if (t === 1) {
         running = false;
         generate.disabled = false;
+        complete();
       }
       refresh();
     });

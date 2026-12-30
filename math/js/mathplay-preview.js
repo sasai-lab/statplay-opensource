@@ -1,7 +1,7 @@
 import { localize } from './localize.js';
 /* Small MathPlay entrance preview. The full lesson owns the detailed 3D controls. */
 import { surface, partialX, partialY, fmt } from './partial-derivative-model.js';
-import { resizeCanvas, themeColors } from '../utils.js';
+import { resizeCanvas, themeColors } from './utils.js';
 
 const canvas = document.getElementById('mathplayPreview');
 if (canvas) {
