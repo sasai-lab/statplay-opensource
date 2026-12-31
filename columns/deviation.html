@@ -4,11 +4,11 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="偏差値70は100人中たった2人。偏差値の正体を3分で掴む。スライダーを動かすだけで、あなたの偏差値が正規分布のどこにいるか見える。" name="description"/>
+<meta content="得点が正規分布に従うとき、偏差値70は上位約2%です。偏差値を動かして、上位の割合がどう変わるかを確かめます。" name="description"/>
 <meta content="偏差値, 偏差値とは, 偏差値 計算, 偏差値 意味, 正規分布, 統計, 上位何パーセント" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>偏差値って何？ — 「上位○%」が3秒で見える | StatPlay</title>
+<title>偏差値って何？ — 60と70はどれくらい違う？ | StatPlay</title>
 <link href="https://statplay.net/columns/deviation.html" rel="canonical"/>
 <link href="https://statplay.net/columns/deviation.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/deviation.html" hreflang="en" rel="alternate"/>
@@ -16,7 +16,7 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="偏差値70は「100人に2人」って知ってた？" property="og:title"/>
-<meta content="偏差値の正体を3分で掴む。スライダーを動かすだけで、あなたの偏差値が正規分布のどこにいるか見える。" property="og:description"/>
+<meta content="偏差値を動かして、上位の割合がどう変わるかを確かめます。" property="og:description"/>
 <meta content="https://statplay.net/columns/deviation.html" property="og:url"/>
 <meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
 <meta content="StatPlay — 偏差値って何？" property="og:image:alt"/>
@@ -24,7 +24,7 @@
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="偏差値70は「100人に2人」って知ってた？" name="twitter:title"/>
-<meta content="偏差値の正体を3分で掴む。スライダーを動かすだけで、あなたの偏差値が正規分布のどこにいるか見える。" name="twitter:description"/>
+<meta content="偏差値を動かして、上位の割合がどう変わるかを確かめます。" name="twitter:description"/>
 <meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
@@ -417,8 +417,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   "@graph": [
     {
       "@type": "Article",
-      "headline": "偏差値って何？ — 「上位○%」が3秒で見える",
-      "description": "偏差値70は100人中たった2人。偏差値の正体を3分で掴む。スライダーを動かすだけで、あなたの偏差値が正規分布のどこにいるか見える。",
+      "headline": "偏差値って何？ — 60と70はどれくらい違う？",
+      "description": "得点が正規分布に従うとき、偏差値70は上位約2%です。偏差値を動かして、上位の割合がどう変わるかを確かめます。",
       "inLanguage": "ja",
       "isPartOf": {
         "@type": "WebSite",
@@ -461,7 +461,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "偏差値60は上位何パーセント？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "偏差値60は上位約15.87%（約6人に1人）。偏差値65なら上位6.68%、偏差値70なら上位2.28%。偏差値が10上がるごとにレア度は急激に上がる。"
+            "text": "偏差値60は上位約15.87%（約6人に1人）。偏差値65なら上位6.68%、偏差値70なら上位2.28%。正規分布を仮定すると、偏差値70以上の割合は、60以上の割合の約7分の1です。"
           }
         },
         {
@@ -469,7 +469,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "偏差値と順位は同じ？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "違う。偏差値は平均から標準偏差何個分離れているかを表す。順位は実際の点数を並べて決まる。偏差値から上位割合を読むには、分布の形も必要。"
+            "text": "偏差値は平均から標準偏差の何個分離れているかを表します。順位は実際の点数を並べて決まります。同じ偏差値でも、分布の形が違うと上位の割合は変わります。"
           }
         },
         {
@@ -556,18 +556,17 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    「偏差値が高い＝頭がいい」——なんとなくそう思っていた。<br/>
-    でもいざ「偏差値って何？」と問い直されると、うまく言葉にならない。<br/>
-    このページでは、偏差値の<b style="color:var(--cyan)">正体</b>を3分で掴む。<br/>
-    まずはこのグラフを触ってみよう。
+    偏差値は見慣れた数字ですが、同じ70点でも平均点が違えば、偏差値は変わります。<br/>
+    平均点が同じなら、点数の散らばりも関係するのでしょうか。<br/>
+    点数を固定して、平均と標準偏差を一つずつ動かしてみてください。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ SIMULATOR (first — graphical hook) ═══ -->
 <div class="col-section" id="simulator">
 <h2>// 体感シミュレーター</h2>
-<p>スライダーで自由に動かすか、右の表でプリセットを選ぶ。グラフ・数値はすべて連動する。</p>
-<canvas aria-label="偏差値シミュレーター：正規分布上のあなたの位置を可視化。スライダーまたはレア度テーブルで操作" height="280" id="devCanvas"></canvas>
+<p>スライダーを動かすか、表から偏差値を選んでみてください。曲線の位置と下の数値が一緒に変わります。</p>
+<canvas aria-label="偏差値シミュレーター：正規分布上のあなたの位置を可視化。スライダーまたは偏差値の早見表で操作" height="280" id="devCanvas"></canvas>
 <div class="sim-result">
 <div class="sim-item">
 <span class="sim-label">偏差値</span>
@@ -604,7 +603,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <div class="sim-rarity">
-<div class="sim-panel-label">▶ レア度プリセット</div>
+<div class="sim-panel-label">▶ 偏差値の早見表</div>
 <table class="rarity-table">
 <thead>
 <tr><th>偏差値</th><th>上位%</th><th>体感</th></tr>
@@ -632,12 +631,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ FORMULA ═══ -->
 <div class="col-section">
-<h2>// 偏差値の正体</h2>
-<p>上のシミュレーターで動かした「偏差値」、その計算式はこれだけ。</p>
+<h2>// 偏差値をどう計算する？</h2>
+<p>上の図で動かした偏差値は、点数と平均点と標準偏差から計算できます。</p>
 <div class="col-formula">偏差値 = 50 + 10 × (あなたの点数 − 平均点) ÷ 標準偏差</div>
 <p>
-    やっていることはシンプル：平均を50に、標準偏差（ばらつき）を10に<b>スケール変換</b>しているだけ。<br/>
-    つまり「<b style="color:var(--cyan)">どんなテストでも同じ物差しで位置を測れるようにした数値</b>」—— それが偏差値だ（<a href="../topics/stdnorm.html">ベースの z スコアを動かして確かめる</a>）。
+    まず、平均からの差を標準偏差の個数で表します。その値を10倍して50を足すと、平均が50、標準偏差が10になります。<br/>
+    これが偏差値です。平均点が違うテストでも、各集団の平均からどれくらい離れているかを比べられます（<a href="../topics/stdnorm.html">z スコアの図を動かしてみる</a>）。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
@@ -672,11 +671,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ PITFALL ═══ -->
 <div class="col-section" id="pitfall">
-<h2>// 落とし穴：偏差値が嘘をつくとき</h2>
+<h2>// 同じ偏差値でも、上位の割合は変わる？</h2>
 <p>
-    偏差値って、実は「点数がきれいな正規分布になっている」前提で計算してる。<br/>
-    でも現実のテスト結果、そんなきれいなベルカーブにならないことの方が多い。<br/>
-<b style="color:var(--yellow)">歪みスライダーを右に動かして</b>、平均と標準偏差をそろえたまま、分布の形で上位割合がどう変わるか比べてみよう。
+    偏差値は、分布の形にかかわらず、平均と標準偏差から計算できます。<br/>
+    上位の割合を知るには、点数がどんな形に散らばっているかも必要です。<br/>
+<b style="color:var(--yellow)">歪みスライダーを右に動かして</b>、平均と標準偏差をそろえたまま、分布の形で上位割合がどう変わるか比べてみましょう。
   </p>
 <div class="skew-controls">
 <div class="sim-ctrl">
@@ -706,10 +705,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     ズレ幅：<strong id="skewGap">—</strong><span class="skew-unit">ポイント</span>
 </div>
 <div class="graph-share-bar">
-<button class="share-btn" data-kind="dl" data-share="skewCanvas" data-title="偏差値が嘘をつくとき">💾 画像保存</button>
-<button class="share-btn" data-kind="url" data-share="skewCanvas" data-title="偏差値が嘘をつくとき">🔗 URLコピー</button>
-<button class="share-btn" data-kind="x" data-share="skewCanvas" data-title="偏差値が嘘をつくとき">𝕏 でシェア</button>
-<button class="share-btn" data-kind="native" data-share="skewCanvas" data-title="偏差値が嘘をつくとき">📤 シェア</button>
+<button class="share-btn" data-kind="dl" data-share="skewCanvas" data-title="分布が違うと上位の割合も変わる">💾 画像保存</button>
+<button class="share-btn" data-kind="url" data-share="skewCanvas" data-title="分布が違うと上位の割合も変わる">🔗 URLコピー</button>
+<button class="share-btn" data-kind="x" data-share="skewCanvas" data-title="分布が違うと上位の割合も変わる">𝕏 でシェア</button>
+<button class="share-btn" data-kind="native" data-share="skewCanvas" data-title="分布が違うと上位の割合も変わる">📤 シェア</button>
 </div>
 </div>
 <!-- ═══ TAKEAWAY ═══ -->
@@ -719,7 +718,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>偏差値は「点数」ではなく、<b style="color:var(--cyan)">集団の中での位置</b>を表す</li>
 <li>計算の中身は「平均を50、標準偏差を10にスケール変換」しているだけ</li>
 <li>正規分布のもとで偏差値60→上位約15.87%、偏差値70→上位約2.28%。<b style="color:var(--yellow)">上位割合は約7倍違う</b></li>
-<li>分布が歪んでいると、偏差値の「上位%」は<b style="color:var(--magenta)">嘘をつく</b></li>
+<li>分布が違えば、<b style="color:var(--magenta)">同じ偏差値でも上位の割合は変わります</b>。</li>
 </ul>
 </div>
 <div class="col-divider"><span class="divider-num">FAQ</span></div>
@@ -742,13 +741,13 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">偏差値60は上位何パーセント？</button>
 <div class="faq-a">
-<p>偏差値60は<b style="color:var(--cyan)">上位約15.87%</b>（約6人に1人）。偏差値65なら上位6.68%、偏差値70なら上位2.28%。偏差値が10上がるごとにレア度は急激に上がる。</p>
+<p>偏差値60は<b style="color:var(--cyan)">上位約15.87%</b>（約6人に1人）。偏差値65なら上位6.68%、偏差値70なら上位2.28%。正規分布を仮定すると、偏差値70以上の割合は、60以上の割合の約7分の1です。</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">偏差値と順位は同じ？</button>
 <div class="faq-a">
-<p>違う。偏差値は平均から標準偏差何個分離れているかを表す。順位は実際の点数を並べて決まる。同じ偏差値でも、分布の形が違えば上位割合は変わる。このページの「落とし穴」セクションで体感できる。</p>
+<p>偏差値は平均から標準偏差の何個分離れているかを表します。順位は実際の点数を並べて決まります。同じ偏差値でも、分布の形が違うと上位の割合は変わります。<a href="#pitfall">「同じ偏差値でも、上位の割合は変わる？」</a>で、分布の形を変えてみてください。</p>
 </div>
 </div>
 <div class="faq-item">
@@ -773,10 +772,9 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">偏差値の裏には「正規分布」がいる。</p>
+<p class="cta-headline">正規分布なら、上位の割合はどう読める？</p>
 <p class="cta-sub">
-    このページで見たベルカーブの正体を、もっと深く掴んでみよう。<br/>
-    StatPlay のインタラクティブ教材で、統計を「触って」理解できる。
+    標準正規分布の幅を動かすと、境目より上の割合を面積で確かめられます。
   </p>
 </div>
 
@@ -786,8 +784,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="../topics/stdnorm.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">N(0,1) の上で偏差値の翻訳機を動かす</span>
-    <span class="col-card-topic-cta__desc">偏差値の元になる N(0,1) をスライダーで動かすと、z × 10 + 50 の翻訳が成り立つ瞬間が画面で追える</span>
+    <span class="col-card-topic-cta__title">上位の割合を面積で読む</span>
+    <span class="col-card-topic-cta__desc">偏差値60は z = 1、70は z = 2 です。二つの位置から右側に残る面積を見比べてみてください。</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -797,9 +795,9 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <h3>// 関連トピック</h3>
 <p style="margin:0 0 10px;color:var(--dim)">触って動かすトピックで、コラムの内容を実際に確認できます。</p>
 <ul>
-<li><a href="../topics/stdnorm.html">標準正規分布</a> &mdash; 偏差値 = z × 10 + 50 を作る元の N(0,1) をスライダーで動かして、その変換が成り立つ瞬間を見る</li>
-<li><a href="../topics/normal.html">正規分布と標準化</a> &mdash; 一般正規 N(μ, σ²) から z スケールへ降りる流れがここで始まり、偏差値の前段を組み立てる</li>
-<li><a href="../topics/clt.html">中心極限定理</a> &mdash; 「平均が正規に従う」という CLT の保証が動き続けて、偏差値が安定して機能する土台を支える</li>
+<li><a href="../topics/stdnorm.html">標準正規分布</a> &mdash; 標準正規分布で、平均から離れた範囲の面積を動かせます。</li>
+<li><a href="../topics/normal.html">正規分布と標準化</a> &mdash; 平均や広がりが違う場合の確率を、同じ手順で求めます。</li>
+<li><a href="../topics/clt.html">中心極限定理</a> &mdash; 標本を取り直し、平均が散らばる範囲を確かめます。</li>
 </ul>
 </div>
 
@@ -809,7 +807,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">🌍</span>
   <span class="fr-body">
     <span class="fr-title">標準化とは？ — zスコアで異なる単位を比べる</span>
-    <span class="fr-desc">同じ z スコアを「単位の違うものを比べる翻訳機」として動かす姉妹コラム、偏差値を一段抽象化した姿で扱う</span>
+    <span class="fr-desc">数値を、平均との差が標準偏差の何個分かに置き換えます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

@@ -310,18 +310,18 @@ export function regBetaI(x, a, b) {
 }
 
 export function tCDF(x, df) {
-  if (x <= -30) return 0;
-  if (x >= 30) return 1;
   const xt = df / (df + x * x);
   const ib = regBetaI(xt, df / 2, 0.5);
   return x >= 0 ? 1 - 0.5 * ib : 0.5 * ib;
 }
 
 export function tCrit(alpha, df) {
+  if (!(alpha > 0 && alpha <= 1)) return NaN;
   let lo = 0, hi = 50;
+  while (2 * tCDF(-hi, df) > alpha) hi *= 2;
   for (let i = 0; i < 60; i++) {
     const m = (lo + hi) / 2;
-    if (2 * (1 - tCDF(m, df)) > alpha) lo = m; else hi = m;
+    if (2 * tCDF(-m, df) > alpha) lo = m; else hi = m;
   }
   return (lo + hi) / 2;
 }
@@ -347,11 +347,13 @@ export function chi2CritVal(alpha, k) {
 
 export function fPval(x, d1, d2) {
   if (x <= 0) return 1;
-  return 1 - regBetaI(d1 * x / (d1 * x + d2), d1 / 2, d2 / 2);
+  return regBetaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2);
 }
 
 export function fCritVal(alpha, d1, d2) {
+  if (!(alpha > 0 && alpha <= 1)) return NaN;
   let lo = 0, hi = 40;
+  while (fPval(hi, d1, d2) > alpha) hi *= 2;
   for (let i = 0; i < 60; i++) {
     const m = (lo + hi) / 2;
     if (fPval(m, d1, d2) > alpha) lo = m; else hi = m;

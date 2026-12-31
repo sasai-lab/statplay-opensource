@@ -450,10 +450,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    「身長182cm」と「TOEIC 860点」—— どちらが「ふつう」から遠いだろう？<br/>
-    そもそも cm と点を比べるなんて、意味がなさそうに見える。<br/>
-    でも統計学には、<b style="color:var(--cyan)">あらゆる数値を同じ土俵に乗せる翻訳機</b>がある。<br/>
-    それが「標準化」だ。
+    身長182 cmとTOEIC 860点。どちらが平均から離れているか、数字だけ見ても分かりません。<br/>
+    そこで、それぞれの平均との差を<b style="color:var(--cyan)">標準偏差の何個分か</b>で表してみます。これが標準化です。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
@@ -461,16 +459,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 比べられない、を比べたい</h2>
 <p>
-    たとえば、こんな 2 つの数字が並んだとする。
+    二つの数字を、受験者や成人男性の中でどのあたりにいるかという視点で比べてみます。
   </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); color:var(--dim); font-style:italic; margin:20px 0;">
     「身長 182cm」<br/>
     「TOEIC 860 点」
   </p>
 <p>
-    どちらも「すごい」のはなんとなくわかる。<br/>
-    でも<b style="color:var(--yellow)">「それぞれの平均から標準偏差何個分離れているか」</b>は、このままじゃ答えられない。<br/>
-    なぜなら——
+    平均からの差を出しても、片方は cm、もう片方は点です。そこで、基準にする集団の平均と標準偏差を見てみましょう。
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>身長の単位は <b style="color:var(--text)">cm</b>、TOEICの単位は <b style="color:var(--text)">点</b></li>
@@ -478,43 +474,42 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>身長のばらつきは <b style="color:var(--text)">小さい</b>、TOEICのばらつきは <b style="color:var(--text)">大きい</b></li>
 </ul>
 <p>
-    単位も平均もばらつきも全部違う。<b style="color:var(--cyan)">りんごとオレンジ</b>だ。<br/>
-    この「比較不可能」を「比較可能」に変えるのが、標準化の仕事。
+    同じ10の差でも、集団のばらつきによって意味が違います。それぞれの標準偏差を1個分として数えると、平均との差を同じ形で比べられます。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ THE FORMULA ═══ -->
 <div class="col-section">
-<h2>// 翻訳機の正体</h2>
-<p>標準化の式は、これだけ。</p>
+<h2>// 平均を引いて、標準偏差で割る</h2>
+<p>標準化には、平均 μ と標準偏差 σ を使います。</p>
 <div class="col-formula">Z = (X − μ) ÷ σ</div>
 <p>
-    やっていることは2ステップだけだ。
+    式を二つの操作に分けてみましょう。
   </p>
 <p style="margin:16px 0;">
 <b style="color:var(--cyan)">Step 1：平均を引く</b><br/>
 <span style="color:var(--dim)">
-      (X − μ) で「平均からどれだけ離れているか」を出す。<br/>
-      これで<b style="color:var(--text)">基準点がゼロに揃う</b>。
+      (X − μ) で「平均からどれだけ離れているか」が分かります。<br/>
+      平均との差がない値は、0になります。
     </span>
 </p>
 <p style="margin:16px 0;">
 <b style="color:var(--magenta)">Step 2：標準偏差で割る</b><br/>
 <span style="color:var(--dim)">
-      σ で割ることで「cm」「点」「円」といった<b style="color:var(--text)">単位が消える</b>。<br/>
-      残るのは「σ 何個分」という<b style="color:var(--text)">無次元の数</b>だけ。
+      標準偏差にも元の値と同じ単位があるので、割ると単位が消えます。<br/>
+      残った数字は、標準偏差何個分の差かを表します。
     </span>
 </p>
 <p>
-    この2ステップで、どんなデータも<b style="color:var(--yellow)">「平均0・標準偏差1」の共通言語</b>に翻訳される。<br/>
-    翻訳後の値を <b style="color:var(--cyan)">Z スコア</b>と呼ぶ（<a href="../topics/stdnorm.html">N(0,1) のグラフを動かして確かめる</a>）。
+    この2ステップで、平均を0、標準偏差を1にそろえられます（元の標準偏差が正の場合）。<br/>
+    変換後の値を <b style="color:var(--cyan)">Z スコア</b>と呼びます（<a href="../topics/stdnorm.html">N(0,1) のグラフを動かして確かめる</a>）。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
 <!-- ═══ TRANSLATOR DEMO ═══ -->
 <div class="col-section" id="translatorSection">
-<h2>// 翻訳してみよう</h2>
-<p>さっきの「身長182cm」と「TOEIC 860点」を実際に標準化してみる。</p>
+<h2>// 身長と得点を標準化してみましょう</h2>
+<p>身長182 cmとTOEIC 860点を、平均から標準偏差の何個分かで見比べてみましょう。</p>
 <div class="translator-demo">
 <p style="font-family:'Courier New',monospace; font-size:12px; color:var(--dim); margin-bottom:16px; text-align:center;">▼ 身長（成人男性）</p>
 <div class="translator-row">
@@ -569,31 +564,29 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <p>
-    cm も点も消えた。残ったのは「σ 何個分」だけ。<br/>
-    これが標準化の力だ——<b style="color:var(--cyan)">りんごとオレンジを、同じ天秤に乗せた</b>。
+    身長も得点も、それぞれの平均から<b style="color:var(--cyan)">標準偏差何個分離れているか</b>で比べられます。二つの例で、どちらの z スコアが大きいか見てみてください。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ WHY IT'S DEEP ═══ -->
 <div class="col-section">
-<h2>// なぜこれが「面白い」のか</h2>
+<h2>// 標準化すると、どんなことが分かる？</h2>
 <p>
-    標準化が面白いのは、単なる計算テクニックじゃないからだ。<br/>
-    よく考えてみてほしい。
+    差を標準偏差の個数で見ると、単位が異なる数も並べて読めるようになります。検定では、同じ考え方で観測した差を標準誤差の個数に置き換えます。
   </p>
 <p style="padding:16px; border-left:2px solid var(--yellow); margin:20px 0; line-height:1.8;">
 <b style="color:var(--yellow)">「ふつう」とは何か？</b><br/>
 <span style="color:var(--dim)">
-      標準化は平均を基準のゼロに置き、そこからの距離を標準偏差で測る。<br/>
-      ただし<b style="color:var(--text)">珍しさを確率で語るには分布の形も必要</b>だ。
+      標準化では、平均を0として、そこからの距離を標準偏差の個数で測ります。<br/>
+      上位何％かを知りたいときは、分布の形も必要です。
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--magenta); margin:20px 0; line-height:1.8;">
 <b style="color:var(--magenta)">単位が消える、ということ</b><br/>
 <span style="color:var(--dim)">
-      cm を σ で割ると、cm が約分されて消える。<br/>
-      残るのは<b style="color:var(--text)">純粋な比率</b>。物理学で言う「無次元量」。<br/>
-      標準化は、データから<b style="color:var(--text)">「意味」だけを抽出する蒸留器</b>だ。
+      cmで測った平均との差を、同じcmで測った標準偏差で割るので、単位が消えます。<br/>
+      残るのは、平均から標準偏差の何個分離れているかという数です。<br/>
+      身長と点数のように単位が違っても、この数なら横に並べて比べられます。
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); margin:20px 0; line-height:1.8;">
@@ -610,13 +603,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 偏差値の正体、ふたたび</h2>
 <p>
-    ところで、日本人なら誰でも知っている「偏差値」。<br/>
-    あれの正体は、<b style="color:var(--yellow)">標準化に化粧をしただけ</b>だ。
+    テストで見る偏差値にも、標準化が使われています。z スコアを<b style="color:var(--yellow)">平均が50、標準偏差が10になるように</b>変換したものです。
   </p>
 <div class="col-formula">偏差値 = 50 + 10 × Z</div>
 <p>
-    標準化した値（Zスコア）に10を掛けて50を足す。それだけ。<br/>
-    なぜこんな変換をするかというと——
+    z スコアを10倍すると目盛りが10倍になり、50を足すと平均の位置が0から50へ移ります。
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>Zスコアは「-1.5」「+0.8」のように<b style="color:var(--text)">小数でマイナスもある</b></li>
@@ -624,8 +615,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>平均が50なので<b style="color:var(--text)">「50より上か下か」で即判断できる</b></li>
 </ul>
 <p>
-    つまり偏差値は、標準化の<b style="color:var(--cyan)">ユーザーフレンドリー版</b>。<br/>
-    本質は同じ。「平均からσ何個分か」を測っているだけだ。
+    偏差値60は、z スコアでいうと1です。どちらの数字でも、<b style="color:var(--cyan)">平均より標準偏差1個分上</b>と読めます。
   </p>
 <table class="compare-table">
 <thead>
@@ -654,7 +644,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
       </p>
 </blockquote>
 <figcaption style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,0,170,.15); font-family:'Courier New',monospace; font-size:12px; text-align:right;">
-<a href="./deviation.html" style="color:var(--cyan); text-decoration:none;">→ 姉妹コラム「偏差値って何？ — 『上位○%』が3秒で見える」を読む</a>
+<a href="./deviation.html" style="color:var(--cyan); text-decoration:none;">→ 姉妹コラム「偏差値って何？ — 60と70はどれくらい違う？」を読む</a>
 </figcaption>
 </figure>
 <p style="margin-top:16px;">
@@ -698,7 +688,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <ul>
 <li>標準化 Z=(X−μ)/σ は、<b style="color:var(--cyan)">あらゆるデータを「σ何個分」に翻訳する</b></li>
 <li>平均を引いて基準をゼロにし、σで割って単位を消す——<b style="color:var(--yellow)">たった2ステップ</b></li>
-<li>偏差値は標準化に 50+10×Z の化粧をしただけ。<b style="color:var(--magenta)">本質は同じ</b></li>
+<li><b style="color:var(--magenta)">偏差値は 50 + 10 × Z</b> です。集団内での順番は変わりません。</li>
 <li>z検定、t検定、信頼区間——統計学の主要ツールは<b style="color:var(--cyan)">全部、裏で標準化を使っている</b></li>
 </ul>
 </div>
@@ -739,16 +729,16 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">標準化と正規化はどう違う？</button>
 <div class="faq-a">
-<p>このページの標準化は <b>(X−μ)/σ</b>。正規化は文脈によって 0–1 への変換や、ベクトル長を 1 にする操作などを指す。名前だけで決めず、式と目的を確認しよう。</p>
+<p>このページの標準化は <b>(X−μ)/σ</b>。正規化は文脈によって 0–1 への変換や、ベクトル長を 1 にする操作などを指す。呼び方が気になったら、どの式で何をそろえるのかを見てみてください。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">標準化は、統計学の「ロゼッタストーン」だ。</p>
+<p class="cta-headline">平均から何個分離れているかで、見比べられます。</p>
 <p class="cta-sub">
-    この共通言語を使って、正規分布の確率計算や仮説検定がどう動くのかを体感しよう。<br/>
-    StatPlay のインタラクティブ教材で、数式の向こう側を触れる。
+    正規分布でも、平均との差を標準偏差の個数で測り直してみましょう。<br/>
+    平均や広がりが違う曲線を動かすと、同じものさしで確率を読める理由が見えてきます。
   </p>
 </div>
 
@@ -758,8 +748,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="../topics/stdnorm.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">z = (X−μ)/σ で単位を超える瞬間を見る</span>
-    <span class="col-card-topic-cta__desc">z = (X − μ)/σ で単位を超えて重なる場面を、N(0,1) の上でスライダーを動かしながら確かめられる</span>
+    <span class="col-card-topic-cta__title">平均からの距離を測り直す</span>
+    <span class="col-card-topic-cta__desc">平均と標準偏差が違う曲線も、標準化を押すと一つの曲線に重なります。動きの途中を見てみてください。</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -769,12 +759,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <h3>// 関連トピック</h3>
 <p style="margin:0 0 10px;color:var(--dim)">触って動かすトピックで、コラムの内容を実際に確認できます。</p>
 <ul>
-<li><a href="../topics/stdnorm.html">標準正規分布</a> &mdash; z = (X−μ)/σ が「ふつうの基準」へ着地する場面を、N(0,1) を触りながら動かす</li>
-<li><a href="../topics/normal.html">正規分布と標準化</a> &mdash; 一般正規分布 N(μ, σ²) と z スケールを行き来する流れが、ここで動き出す</li>
-<li><a href="../topics/clt.html">中心極限定理</a> &mdash; CLT が「平均は正規」を保証し続けることで、標準化が広い場面で機能し続ける</li>
-<li><a href="../topics/lln.html">大数の法則</a> &mdash; 大数の法則の実験で、観測を重ねたときに標本平均が母平均に近づく様子を見る</li>
-<li><a href="../topics/test.html">仮説検定</a> &mdash; z 検定の臨界値が標準正規の上で測られる場面を、標準化の最も身近な応用として動かす</li>
-<li><a href="../topics/ci.html">信頼区間</a> &mdash; 「中心 ± 1.96 × SE」の倍率を標準正規から取り出して、CI の幅を確定させる同じ翻訳機を動かす</li>
+<li><a href="../topics/stdnorm.html">標準正規分布</a> &mdash; 標準正規分布で、平均から離れた範囲の面積を動かせます。</li>
+<li><a href="../topics/normal.html">正規分布と標準化</a> &mdash; 平均や広がりが違う場合の確率を、同じ手順で求めます。</li>
+<li><a href="../topics/clt.html">中心極限定理</a> &mdash; 標本を取り直し、平均が散らばる範囲を確かめます。</li>
+<li><a href="../topics/lln.html">大数の法則</a> &mdash; 観測を重ねたときに、標本平均が近づく先を確かめます。</li>
+<li><a href="../topics/test.html">仮説検定</a> &mdash; 有意水準を動かし、どの範囲で帰無仮説を棄却するかを見られます。</li>
+<li><a href="../topics/ci.html">信頼区間</a> &mdash; 標本を取り直すと区間がどう動くかを確かめます。</li>
 </ul>
 </div>
 
@@ -783,8 +773,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="./deviation.html" class="fr-card">
   <span class="fr-icon" aria-hidden="true">📊</span>
   <span class="fr-body">
-    <span class="fr-title">偏差値って何？ — 3秒で「上位何%」が見える</span>
-    <span class="fr-desc">z スコアが日本独自の「偏差値」として日常に降りていく姿を追う姉妹コラム</span>
+    <span class="fr-title">偏差値って何？ — 60と70はどれくらい違う？</span>
+    <span class="fr-desc">平均や標準偏差の違う得点を、偏差値で比べます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -792,7 +782,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">🎯</span>
   <span class="fr-body">
     <span class="fr-title">標準偏差と標準誤差の違い — SDとSEを1枚の絵で見分ける</span>
-    <span class="fr-desc">z = (X−μ)/σ が単位を超える横の翻訳機なら、SE は個体から平均値への縦の翻訳機、対をなす姉妹コラム</span>
+    <span class="fr-desc">個々の値と、標本平均のばらつきを別々に見ます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

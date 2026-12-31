@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Play with three foundational distributions: binomial success counts, Poisson event counts, and exponential waiting times. Feel the bridge from discrete to continuous.">
+<meta name="description" content="Compare binomial success counts, Poisson event counts and exponential waiting times. Try changing the parameters and reading the axes.">
 <meta name="keywords" content="binomial distribution, poisson distribution, exponential distribution, discrete, memoryless">
 <meta name="author" content="Sasai Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="StatPlay">
 <meta property="og:title" content="Binomial, Poisson, and Exponential Distributions">
-<meta property="og:description" content="Play with three foundational distributions: binomial success counts, Poisson event counts, and exponential waiting times. Feel the bridge from discrete to continuous.">
+<meta property="og:description" content="Compare binomial success counts, Poisson event counts and exponential waiting times. Try changing the parameters and reading the axes.">
 <meta property="og:url" content="https://statplay.net/en/topics/morep.html">
 <meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
 <meta property="og:image:alt" content="StatPlay — Binomial, Poisson, and Exponential Distributions">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Binomial, Poisson, and Exponential Distributions">
-<meta name="twitter:description" content="Play with three foundational distributions: binomial success counts, Poisson event counts, and exponential waiting times. Feel the bridge from discrete to continuous.">
+<meta name="twitter:description" content="Compare binomial success counts, Poisson event counts and exponential waiting times. Try changing the parameters and reading the axes.">
 <meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
 <meta name="twitter:image:alt" content="StatPlay — Binomial, Poisson, and Exponential Distributions">
 
@@ -49,7 +49,7 @@
     {
       "@type": "LearningResource",
       "name": "Binomial, Poisson, and Exponential Distributions",
-      "description": "Play with three foundational distributions: binomial success counts, Poisson event counts, and exponential waiting times. Feel the bridge from discrete to continuous.",
+      "description": "Compare binomial success counts, Poisson event counts and exponential waiting times. Try changing the parameters and reading the axes.",
       "inLanguage": "en",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
@@ -121,20 +121,20 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Binomial, Poisson, and Exponential Distributions</a></h1>
-  <p class="topic-lead">Success counts, event counts, waiting times — three distributions that look unrelated until you slide n and p and watch them merge into one road.</p>
+  <p class="topic-lead">Compare the number of successes, the number of arrivals in an hour and the wait for the next arrival. What does each horizontal axis measure?</p>
   <section class="reveal in" data-messages='{"dragN":"Drag: n / Shift+Drag: p","approx":"≈ Normal approx","dragRate":"Drag to adjust λ","remaining":"remaining time","soon":"\"should come soon!\"","constant":"always the same shape","mean":"mean ","minutes":" min"}' id="morep">
 
 <div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
 <h2 class="sec-title">Discrete &amp; Exponential <span class="sec-sub">— Counting Probability Models</span></h2>
-<div class="story-bridge">The normal is continuous and symmetric. But real data isn't always — coin flips are discrete, arrivals follow Poisson, wait times are exponential. Meet the <span class="next">other distributions</span> that round out the toolkit.</div>
-<div class="sec-desc">Three core distributions every stats learner runs into: <b>binomial</b>, <b>Poisson</b>, and <b>exponential</b>. Slide through success counts, event counts, and waiting times to feel the bridge between discrete and continuous.</div>
+<div class="story-bridge">How many people passed? How many customers arrived in an hour? How long until the next arrival? Look at the units on each horizontal axis.</div>
+<div class="sec-desc">A binomial variable counts successes in a fixed number of independent trials with the same success probability. In a constant-rate Poisson process, the count in a fixed interval is Poisson and the wait until the next event is exponential.</div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — Binomial</b>
 <ol>
-<li><b>Step 1:</b> n=20, p=0.5 → symmetric bell. Change p to 0.1 → skews right.</li>
-<li><b>Step 2:</b> Set n=<b>50</b>, p=<b>0.06</b> → np≈3. Compare with Poisson(λ=3) below — nearly identical.</li>
-<li><b>Step 3:</b> Keep n large, p small → watch binomial converge toward Poisson.</li>
+<li><b>Step 1</b> Keep n = 20 and change p from 0.5 to 0.1. Watch the symmetric bars develop a long right tail.</li>
+<li><b>Step 2</b> Try n = 50 and p = 0.06. Compare the bars with a Poisson distribution of mean 3.</li>
+<li><b>Step 3</b> Raise n and lower p while keeping np near 3. How closely do the two sets of bars line up?</li>
 </ol>
 </div>
 <div class="panel">
@@ -167,9 +167,9 @@
 <div class="guided-steps">
 <b>Experiment Guide — Poisson</b>
 <ol>
-<li><b>Step 1:</b> λ=1 → concentrated near 0. λ=5 → approaches a bell shape.</li>
-<li><b>Step 2:</b> Raise λ to <b>20</b> → looks just like a normal bell (Central Limit Theorem preview).</li>
-<li><b>Step 3:</b> λ is both the mean and variance. Set λ=3 and check "E[X] = Var[X] = λ = 3.00" at the top-left of the graph.</li>
+<li><b>Step 1</b> Move λ from 1 to 5. Watch where the tallest bars appear.</li>
+<li><b>Step 2</b> Try λ = 20. Compare the shapes on either side of the peak.</li>
+<li><b>Step 3</b> Set λ = 3. Check the mean and variance on the graph. Both are 3.</li>
 
 </ol>
 </div>
@@ -198,9 +198,9 @@
 <div class="guided-steps">
 <b>Experiment Guide — Exponential</b>
 <ol>
-<li><b>Step 1:</b> λ=1 → mean wait = 1. λ=2 → mean wait = 0.5. Larger λ = "happens sooner."</li>
-<li><b>Step 2:</b> Set λ to 0.1 → long tail. Rare events have long waits.</li>
-<li><b>Step 3:</b> Memoryless: having waited 10 min doesn't change how much longer you'll wait.</li>
+<li><b>Step 1</b> Change λ from 1 to 2. The mean waiting time falls from 1 to 0.5.</li>
+<li><b>Step 2</b> Lower λ to 0.1. Look at the right tail. Long waits are more likely now.</li>
+<li><b>Step 3</b> Suppose you’ve waited 10 minutes. With an exponential waiting time, the remaining wait has the same distribution as the original wait.</li>
 
 </ol>
 </div>
@@ -256,23 +256,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Around discrete distributions, the same rewrites and the same mean/variance pairings keep showing up.</p>
+<h3>// Counting events and measuring time</h3>
+<p>Check what stays fixed in each example.</p>
 <ul>
-<li><b>The complement shape</b>: "probability of 3 or more successes" reappears as 1 − P(0) − P(1) − P(2). "Subtract the lower tail from the whole" is the same picture each time</li>
-<li><b>The Poisson-approximation shape</b>: in regimes where n is large and p is small (defect rate 2%, n = 100), Poisson with λ = np = 2 stands in for the binomial</li>
-<li><b>The exponential survival shape</b>: a 1000-hour mean lifetime with P(X &gt; 500) = e⁻⁰·⁵ ≈ 0.607. P(X &gt; t) = e⁻λt is the same shape that returns whenever lifetimes or waiting times are involved</li>
-<li><b>Mean–variance pairs</b>: Poisson carries mean = variance = λ, while binomial carries variance = np(1−p). Each distribution travels with its own paired shape</li>
+<li><b>At least three successes.</b> Subtract the probabilities of zero, one and two successes from 1.</li>
+<li><b>Approximating a count.</b> For 100 independent items with a 2% defect rate, try a Poisson approximation with λ = np = 2.</li>
+<li><b>Still working after 500 hours?</b> For an exponential lifetime averaging 1,000 hours, the probability is e⁻⁰·⁵ ≈ 0.607.</li>
+<li><b>Mean and variance.</b> Both equal λ for a Poisson distribution. For a binomial distribution they are np and np(1−p).</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./normal.html">Normal Distribution</a> — as n grows, the binomial slides onto the normal — CLT's earliest application surfacing here</li>
-<li><a href="./prob.html">Probability Rules</a> — stacking independent trials with success/failure outcomes raises the binomial and Poisson</li>
-<li><a href="./clt.html">Central Limit Theorem</a> — swapping the binomial for the normal is CLT in motion — walking from discrete onto continuous</li>
-<li><a href="./lln.html">Law of Large Numbers</a> — when you confront the exponential's memorylessness or the Cauchy's failure to converge, the LLN's finite-mean prerequisite starts to bite</li>
-<li><a href="../../en/columns/birthday.html">"Birthday Paradox" column</a> — the "at least one" complement rewrite kicks into motion — assembling a scene where discrete probability defies intuition</li>
+<li><a href="./normal.html">Normal Distribution</a> — Compare a count distribution with a normal approximation.</li>
+<li><a href="./prob.html">Probability Rules</a> — Trace the probability of at least one success.</li>
+<li><a href="./clt.html">Central Limit Theorem</a> — Draw repeated samples from a skewed distribution and average them.</li>
+<li><a href="./lln.html">Law of Large Numbers</a> — Watch the fraction of successes stabilize over many trials.</li>
+<li><a href="../../en/columns/birthday.html">"Birthday Paradox" column</a> — Compare the chance of a match with the chance of no matches.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -281,7 +281,7 @@
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">The Birthday Paradox — 50% with Just 23 People</span>
-<span class="fr-desc">The complement-event picture exposes how badly intuition fails on probability</span>
+<span class="fr-desc">In a room of 23 people there are 253 pairs. How many pairs include you, and how many are there altogether?</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

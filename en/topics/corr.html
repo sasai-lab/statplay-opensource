@@ -7,7 +7,7 @@
 <meta name="keywords" content="correlation coefficient, Pearson, scatter plot, covariance, Anscombe, R squared, statistics">
 <meta name="author" content="Sasai Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>Correlation — Feel r Through Scatter Plots — StatPlay</title>
+<title>Correlation — Reading r Alongside a Scatterplot — StatPlay</title>
 
 <link rel="canonical" href="https://statplay.net/en/topics/corr.html">
 <link rel="alternate" hreflang="ja" href="https://statplay.net/topics/corr.html">
@@ -16,15 +16,15 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="StatPlay">
-<meta property="og:title" content="Correlation — Feel r Through Scatter Plots">
+<meta property="og:title" content="Correlation — Reading r Alongside a Scatterplot">
 <meta property="og:description" content="Draw scatter plots freely and feel how the correlation coefficient r shifts between −1 and +1. Four-quadrant coloring reveals the formula&#x27;s meaning. Anscombe&#x27;s quartet shows why numbers alone aren&#x27;t enough.">
 <meta property="og:url" content="https://statplay.net/en/topics/corr.html">
 <meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — Correlation">
+<meta property="og:image:alt" content="StatPlay — Correlation — Reading r Alongside a Scatterplot">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Correlation — Feel r Through Scatter Plots">
+<meta name="twitter:title" content="Correlation — Reading r Alongside a Scatterplot">
 <meta name="twitter:description" content="Draw scatter plots freely and feel how the correlation coefficient r shifts between −1 and +1. Four-quadrant coloring reveals the formula&#x27;s meaning. Anscombe&#x27;s quartet shows why numbers alone aren&#x27;t enough.">
 <meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
 <meta name="twitter:image:alt" content="StatPlay — Correlation">
@@ -48,7 +48,7 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "Correlation — Feel r Through Scatter Plots",
+      "name": "Correlation — Reading r Alongside a Scatterplot",
       "description": "Draw scatter plots freely and feel how the correlation coefficient r shifts between −1 and +1. Four-quadrant coloring reveals the formula's meaning. Anscombe's quartet shows why numbers alone aren't enough.",
       "inLanguage": "en",
       "educationalLevel": "intermediate",
@@ -96,7 +96,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Correlation"
+          "name": "Correlation — Reading r Alongside a Scatterplot"
         }
       ]
     }
@@ -121,22 +121,22 @@
 </nav>
 
 <main id="main-content">
-  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Correlation — Feel r Through Scatter Plots</a></h1>
-  <p class="topic-lead">Anscombe&#x27;s quartet — four scatterplots that look nothing alike yet share the exact same r. A single number can&#x27;t see what your eyes can.</p>
+  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Correlation — Reading r Alongside a Scatterplot</a></h1>
+  <p class="topic-lead">Anscombe’s four scatterplots look quite different, yet their correlations are nearly the same. Compare each number with its plot.</p>
   <section class="reveal in" data-messages='{"empty":"Click canvas to add points, or press Generate","seriesI":"Linear","seriesII":"Curvilinear","seriesIII":"One outlier","seriesIV":"High leverage","summary":"All four: x̄=9.0  ȳ≈7.5  r≈0.816  ŷ≈3.0+0.5x"}' id="corr">
 
 <div class="sec-tag">M.00 / CORRELATION</div>
 <h2 class="sec-title">Correlation <span class="sec-sub">— Measuring the Link Between Two Variables</span></h2>
-<div class="story-bridge">The chi-squared test quantified associations between <b>categories</b>. But how do we measure the relationship between <b>continuous numbers</b> — height vs. weight, study time vs. test scores? → The <span class="next">correlation coefficient r</span> compresses "how much they move together" into a single number from <b>−1 to +1</b>.</div>
-<p class="sec-desc"> The <b>correlation coefficient r</b> measures whether two variables move together. +1 means a perfect positive linear relationship, −1 a perfect negative one, 0 means no linear relationship. <b>Click</b> the canvas to add points and watch r update in real time. The yellow dashed lines mark the means, splitting the space into four quadrants — more points in <b>green quadrants</b> means positive correlation, more in <b>red</b> means negative. This coloring is the "tug-of-war of signs" in the formula Σ(x−x̄)(y−ȳ). </p>
+<div class="story-bridge">When longer study hours tend to go with higher scores, the dots slope upward. What does the <b>correlation coefficient r</b> tell us about that pattern?</div>
+<p class="sec-desc"> A perfect upward line gives r = +1 and a perfect downward line gives r = −1. Try adding one point far from the mean lines. How does its position affect the linear association? </p>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Experiment Guide — Feel the Correlation</b>
+<b>Experiment guide — adjusting r</b>
 <ol>
-<li><b>Step 1:</b> Set r = 0.80, click Generate → an upward-sloping band. Points cluster in the <b>green quadrants</b>.</li>
-<li><b>Step 2:</b> Change to r = −0.60, Generate → downward slope. More points in the <b>red quadrants</b>.</li>
-<li><b>Step 3:</b> Set r = 0.00, Generate → points spread evenly across all four quadrants. A "cloud," not a band.</li>
-<li><b>Step 4:</b> CLEAR, then manually place a <b>U-shape</b> → r ≈ 0 yet there's an obvious pattern! r only captures <b>linear</b> relationships.</li>
+<li><b>Step 1</b> Set r = 0.80 and select “▶ Generate”. Look for an upward trend.</li>
+<li><b>Step 2</b> Set r = −0.60 and select “▶ Generate” again. Which way do the points slope now?</li>
+<li><b>Step 3</b> Try r = 0.00 and select “▶ Generate”. Is there a clear linear trend?</li>
+<li><b>Step 4</b> Select “↺ Reset” and place points in a <b>U shape</b>. A clear curve can have a correlation close to zero.</li>
 </ol>
 </div>
 <div class="panel" data-autorun="corrGen">
@@ -183,12 +183,12 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Experiment Guide — Peek Behind the Numbers</b>
+<b>Compare the four scatterplots</b>
 <ol>
-<li><b>Step 1:</b> Watch the animation. Points appear one by one, patterns look totally different…</li>
-<li><b>Step 2:</b> Check each plot's r ≈ 0.816. They're all nearly identical!</li>
-<li><b>Step 3:</b> Regression lines appear → lines are nearly identical too. Yet II is curved, III has an outlier, IV is dominated by one point.</li>
-<li><b>Step 4:</b> Click "Replay" to watch again. Numbers alone don't tell the whole story.</li>
+<li><b>Step 1</b> Watch the points appear. How do the four scatterplots differ?</li>
+<li><b>Step 2</b> Compare the four correlations. Each is about 0.816.</li>
+<li><b>Step 3</b> Look around the fitted lines. Notice the curve in II, the outlier in III and the isolated point in IV.</li>
+<li><b>Step 4</b> Select “▶ Replay”. Which differences would be hard to spot from the numbers alone?</li>
 </ol>
 </div>
 <div class="panel" data-autorun="anscombeReplay">
@@ -230,24 +230,24 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>A handful of recurring shapes surround the correlation coefficient.</p>
+<h3>// Reading a correlation alongside the plot</h3>
+<p>Look at each point relative to the two mean lines.</p>
 <ul>
-<li><b>How r is assembled</b>: Σ(xᵢ−x̄)(yᵢ−ȳ) / √{Σ(xᵢ−x̄)² · Σ(yᵢ−ȳ)²}. "Co-variation divided by the geometric mean of each side's variation" — the same shape that the scatter slope above traces</li>
-<li><b>r and R² correspondence</b>: when R² = 0.49, r = ±0.7. The sign aligns with the scatter slope's direction</li>
-<li><b>The shape of the zero-correlation test</b>: t = r√(n−2) / √(1−r²), df = n−2. "Larger r and larger n both push t up" is built into the structure</li>
-<li><b>How covariance becomes correlation</b>: r = Cov(X,Y) / (s<sub>x</sub>·s<sub>y</sub>). Dividing covariance by the two standard deviations is the shape that strips out units</li>
+<li><b>Direction.</b> Multiply the deviations of x and y from their means. A point above both means or below both adds a positive term to the numerator.</li>
+<li><b>From R² to r.</b> In simple regression with an intercept, R² = 0.49 means r = +0.7 or −0.7. Read the sign from the slope.</li>
+<li><b>Testing for zero correlation.</b> For independent pairs from a bivariate normal population, compare t = r√(n−2)/√(1−r²) with a t distribution with n−2 degrees of freedom.</li>
+<li><b>Units.</b> Dividing the covariance by the product of the two standard deviations gives a correlation with no units.</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./reg.html">Simple Regression</a> — links r and β₁ through r = β₁(s_x/s_y) — viewing the same relationship from another angle</li>
-<li><a href="./dists.html#dists-t">Three Test Distributions</a> — the test of zero correlation hops onto the t-distribution via t = r√(n−2)/√(1−r²) and walks through the verdict</li>
-<li><a href="./mreg.html">Multiple Regression</a> — correlation among predictors pushes β₁ between simple and multiple regression — understanding correlation bridges to understanding confounding</li>
-<li><a href="./test.html">Hypothesis Testing</a> — puts "is r = 0?" onto the hypothesis-testing framework — correlation in action as a test instrument</li>
-<li><a href="../../en/columns/income_prediction.html">"Predicting Income" column</a> — puts correlation and regression onto real data — reading as a story how predictor entanglement reshapes the model</li>
-<li><a href="../../en/columns/multivariate_analysis.html">"Uses of Multivariate Analysis" column</a> — See how the same survey can support prediction, dimensionality reduction, and other analyses.</li>
+<li><a href="./reg.html">Simple Regression</a> — Add a point and watch the slope and R² change.</li>
+<li><a href="./dists.html#dists-t">Three Test Distributions</a> — See which t distribution is used when testing for zero correlation.</li>
+<li><a href="./mreg.html">Multiple Regression</a> — Explore what happens when two predictors are correlated.</li>
+<li><a href="./test.html">Hypothesis Testing</a> — Compare the p-value with a chosen significance level.</li>
+<li><a href="../../en/columns/income_prediction.html">"Predicting Income" column</a> — Compare one predictor with several in an income example.</li>
+<li><a href="../../en/columns/multivariate_analysis.html">"Uses of Multivariate Analysis" column</a> — Explore relationships among several survey responses.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -256,7 +256,7 @@
 <span aria-hidden="true" class="fr-icon">💰</span>
 <span class="fr-body">
 <span class="fr-title">How Far Can Statistics Predict Your Income?</span>
-<span class="fr-desc">Reading income ranges from age, gender, and prefecture — multiple regression as a story</span>
+<span class="fr-desc">Compare the range for a group’s mean income with the range for one individual. Why is one band wider?</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

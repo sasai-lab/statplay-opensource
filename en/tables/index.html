@@ -328,8 +328,8 @@ body.theme-light .dt-how-list li b{color:#1a1a2e}
         </div>
         <div class="dt-section-title" style="margin-top:12px">Inverse Lookup (P → z)</div>
         <div class="dt-inverse">
-          <div class="dt-slider-label"><span>Probability P</span><span class="dt-slider-val" id="inversePVal">0.975</span></div>
-          <input type="range" class="dt-slider" id="inverseP" aria-label="Probability for inverse lookup" min="0.001" max="0.999" step="0.001" value="0.975">
+          <div class="dt-slider-label"><span id="inverseProbabilityLabel">P(Z ≥ z)</span><span class="dt-slider-val" id="inversePVal">0.025</span></div>
+          <input type="range" class="dt-slider" id="inverseP" aria-label="Probability for inverse lookup" min="0.001" max="0.999" step="0.001" value="0.025">
           <span class="dt-inverse-result" id="inverseResult"></span>
         </div>
       </div>
@@ -473,8 +473,8 @@ body.theme-light .dt-how-list li b{color:#1a1a2e}
             </tr>
             <tr>
               <td>t</td>
-              <td>Numerical integration of the PDF + bisection<br><span class="dt-ref">tPDF is integrated from −30 to x via Simpson's rule (500 intervals) to obtain the CDF. Critical values are found by bisection on the CDF (60 iterations, precision ~10⁻¹⁸)</span></td>
-              <td>3 displayed digits: reliable<br><span class="dt-ref">At very low df (1–2), the integration step size (~0.07) may cause ±1 in the last digit</span></td>
+              <td>Regularized incomplete beta + bisection<br><span class="dt-ref">The regularized incomplete beta function gives the upper-tail probability. The search range expands as needed, then bisection finds the critical value. The row for infinite degrees of freedom uses the standard normal distribution.</span></td>
+              <td>Shown to three decimal places<br><span class="dt-ref">For example, 1 degree of freedom and an upper-tail probability of 0.005 give a critical value of 63.657.</span></td>
             </tr>
             <tr>
               <td>Chi-square</td>
@@ -483,7 +483,7 @@ body.theme-light .dt-how-list li b{color:#1a1a2e}
             </tr>
             <tr>
               <td>F</td>
-              <td>Regularized incomplete beta + bisection<br><span class="dt-ref">The F-distribution CDF is converted to the incomplete beta function I_x(a,b), evaluated via continued fraction (Lentz's method, up to 200 terms). Critical values by bisection (60 iterations)</span></td>
+              <td>Regularized incomplete beta + bisection<br><span class="dt-ref">The regularized incomplete beta function gives the upper-tail probability. The search range expands as needed, then bisection finds the critical value.</span></td>
               <td>Convergence threshold 10⁻¹⁰<br><span class="dt-ref">2–3 displayed digits match published tables</span></td>
             </tr>
           </tbody>

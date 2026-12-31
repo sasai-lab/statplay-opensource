@@ -393,7 +393,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
           "name": "なぜ23人で50%を超えるの？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "23人いると比較するペア数は23×22÷2＝253組になる。人は「自分と誰かが被る確率」を考えがちだが、実際は全ペアのどれか1組でも被ればよいので、ペア数の爆発が確率を押し上げる。"
+            "text": "23人いると比較するペア数は23×22÷2＝253組になる。自分と同じ誕生日の人を探すなら比べる相手は22人です。誰と誰が一致しても数えると、比べる組がずっと多くなります。"
           }
         },
         {
@@ -463,15 +463,15 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    「何人集まれば、誕生日が被る人が出ると思う？」<br/>
-    365日あるのだから、かなりの人数が必要——そう感じるのが自然だ。<br/>
-    でも確率は、<b style="color:var(--cyan)">直感とはまったく違う答え</b>を出す。
+    同じ誕生日の人がいる確率。何人ぐらい集まると、半分を超えるでしょうか。<br/>
+    365日もあると思うと、ずいぶん大勢が必要に感じます。<br/>
+    まず、部屋の中で<b style="color:var(--cyan)">何組の二人組ができるか</b>を数えてみましょう。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ 01 INTUITION TEST ═══ -->
 <div class="col-section">
-<h2>// まず予想してみよう</h2>
+<h2>// まず予想してみましょう</h2>
 <p>50%の確率で誕生日が被るには、<b style="color:var(--yellow)">最低何人</b>必要だと思う？</p>
 <div class="guess-wrap">
 <input aria-label="Guess number of people" id="guessSlider" max="200" min="2" step="1" type="range" value="50"/>
@@ -481,14 +481,14 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <button class="guess-btn" id="guessBtn" type="button">回答する</button>
 <div class="guess-reveal" id="guessReveal">
 <p id="guessMsg"></p>
-<p style="margin-top:8px;color:var(--dim);font-size:13px">なぜこうなるのか？ 下のシミュレーションで体感してみよう。</p>
+<p style="margin-top:8px;color:var(--dim);font-size:13px">なぜこうなるのか？ 下のシミュレーションで体感してみましょう。</p>
 </div>
 </div>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ 02 STEP-BY-STEP CALENDAR ═══ -->
 <div class="col-section" id="step-sim">
 <h2>// 体感シミュレーター</h2>
-<p>1人ずつ部屋に入れてみよう。365日のカレンダーに誕生日が灯る。<br/><b style="color:var(--magenta)">2つ光った日</b>があれば、それが「一致」だ。</p>
+<p>1人ずつ部屋に入れてみてください。365日のカレンダーに誕生日の印がつきます。<br/><b style="color:var(--magenta)">2つ光った日</b>があれば、その日に誕生日が重なっています。</p>
 <div class="step-controls">
 <button class="step-btn" id="bdayAuto" type="button">▶ スタート</button>
 <button class="step-btn" id="bdayReset" type="button">↺ リセット</button>
@@ -506,11 +506,11 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="col-divider"><span class="divider-num">03</span></div>
 <!-- ═══ 03 PAIR EXPLOSION ═══ -->
 <div class="col-section" id="pairs">
-<h2>// なぜ？ — ペアの爆発</h2>
+<h2>// 人数が増えると、何組できる？</h2>
 <p>
-    直感が外れる原因はシンプル。<br/>
-    人は「<b>自分と誰か</b>」が被る確率を考えるが、実際は「<b style="color:var(--cyan)">誰かと誰か</b>」の全ペアが対象（<a href="../topics/prob.html">独立試行とベン図で確かめる</a>）。<br/>
-<b style="color:var(--yellow)">人数を増やして</b>、線（＝ペア）がどれだけ爆発するか見てみよう。
+    自分と同じ誕生日の人を探すなら、比べるのは自分とほかの人です。<br/>
+    この問題では、<b style="color:var(--cyan)">誰と誰の誕生日が同じでも</b>、一致した組として数えます（<a href="../topics/prob.html">独立試行とベン図で確かめる</a>）。<br/>
+<b style="color:var(--yellow)">人数を増やして</b>、二人の組を表す線が何本ずつ増えるか、見てみてください。
   </p>
 <div class="sim-ctrl">
 <label>人数 n</label>
@@ -523,21 +523,21 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <span class="pair-val" id="pairCount">10</span>
 </div>
 <div class="graph-share-bar">
-<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="ペアの爆発">💾 画像保存</button>
-<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="ペアの爆発">🔗 URLコピー</button>
-<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="ペアの爆発">𝕏 でシェア</button>
-<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="ペアの爆発">📤 シェア</button>
+<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="人数と組の数">💾 画像保存</button>
+<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="人数と組の数">🔗 URLコピー</button>
+<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="人数と組の数">𝕏 でシェア</button>
+<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="人数と組の数">📤 シェア</button>
 </div>
 <div class="col-formula">
     23人 → 23 × 22 ÷ 2 = <b>253組</b><br/>
-<span style="font-size:13px;color:var(--dim)">253回の「被るチャンス」が積み重なれば、1回くらい当たるのは自然だ</span>
+<span style="font-size:13px;color:var(--dim)">23人でも、誰と誰の誕生日が同じかを比べると253組あります。</span>
 </div>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ 04 PROBABILITY CURVE ═══ -->
 <div class="col-section" id="curve">
 <h2>// 確率曲線</h2>
-<p>横軸が人数、縦軸が「少なくとも1組一致する確率」。<b style="color:var(--yellow)">23人で50%ライン</b>を超える瞬間を確認しよう。</p>
+<p>横軸が人数、縦軸が「少なくとも1組一致する確率」。<b style="color:var(--yellow)">23人で50%ライン</b>を超えるところまで動かしてみてください。</p>
 <div class="sim-ctrl">
 <label>人数 n</label>
 <input aria-label="Number of people n" id="bdayN" max="50" min="1" step="1" type="range" value="23"/>
@@ -573,7 +573,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <!-- ═══ 05 MASS SIMULATION ═══ -->
 <div class="col-section" id="mass-sim">
 <h2>// 1000回実験</h2>
-<p>理論値ではなく、実際に1000回シミュレーションしてみよう。<br/>「初めて誕生日が被った人数」のヒストグラムが描かれる。</p>
+<p>実際に1,000回シミュレーションしてみましょう。<br/>「初めて誕生日が被った人数」のヒストグラムが描かれる。</p>
 <button class="mass-sim-btn" id="bdaySim" type="button">▶ 1000回シミュレーション実行</button>
 <canvas aria-label="1000回シミュレーションの結果ヒストグラム。初めて誕生日が一致した人数の分布" id="bdayHistCanvas"></canvas>
 <div class="mass-result">
@@ -598,7 +598,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <h3>// KEY TAKEAWAY</h3>
 <ul>
 <li>23人で誕生日が被る確率は<b style="color:var(--yellow)">50.7%</b>。57人なら<b style="color:var(--yellow)">99%超</b></li>
-<li>直感が外れる理由は<b style="color:var(--cyan)">ペア数の爆発</b>——23人いれば比較ペアは253組にもなる</li>
+<li>23人いると、<b style="color:var(--cyan)">比べる相手の組み合わせは253組</b>あります。</li>
 <li>計算の核は<b style="color:var(--magenta)">余事象</b>：「全員バラバラの確率」を求め、1から引く</li>
 <li>「自分と誰か」ではなく「<b style="color:var(--cyan)">誰かと誰か</b>」——視点を切り替えるだけで確率は激変する</li>
 </ul>
@@ -616,22 +616,21 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="faq-item">
 <button class="faq-q" type="button">なぜ23人で50%を超えるの？</button>
 <div class="faq-a">
-<p>23人いると比較するペア数は 23×22÷2 ＝ <b style="color:var(--yellow)">253組</b>。人は「自分と誰かが被る確率」を考えがちだが、実際は全ペアのどれか1組でも被ればよいので、ペア数の爆発が確率を押し上げる。</p>
+<p>23人いると比較するペア数は 23×22÷2 ＝ <b style="color:var(--yellow)">253組</b>。自分と同じ誕生日の人を探すなら比べる相手は22人です。誰と誰が一致しても数えると、比べる組がずっと多くなります。</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">70人いたら確率はどのくらい？</button>
 <div class="faq-a">
-<p><b style="color:var(--magenta)">99.9%を超える。</b>57人で99%、40人で89%。人数が増えるにつれ確率は急激に上昇する。上の確率曲線スライダーで確認してみよう。</p>
+<p><b style="color:var(--magenta)">99.9%を超える。</b>57人で99%、40人で89%。人数が増えるにつれ確率は急激に上昇する。上の確率曲線スライダーで確認してみましょう。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">「余事象」を使いこなせれば、確率は怖くない。</p>
+<p class="cta-headline">「一組でも一致する」を、重なりの図でも見てみる</p>
 <p class="cta-sub">
-    このページで使った確率の考え方を、もっと深く掴んでみよう。<br/>
-    StatPlay のインタラクティブ教材で、統計を「触って」理解できる。
+    今回は「全員違う」確率を先に求めました。この考え方は、ベン図で円の外側を数えるときにも使います。
   </p>
 </div>
 
@@ -641,8 +640,8 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <a href="../topics/prob.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">ベン図で「少なくとも一致する確率」を組み立てる</span>
-    <span class="col-card-topic-cta__desc">余事象 1 − P(全員違う) の組み立てをベン図と独立試行の上で動かすと、23 人で 50% を超える瞬間が面積として読める</span>
+    <span class="col-card-topic-cta__title">重なりの外側から確率を読む</span>
+    <span class="col-card-topic-cta__desc">二つの円を動かし、「どちらかが起きる」と「どちらも起きない」が図のどこにあるか見てみましょう。</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -652,9 +651,9 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <h3>// 関連トピック</h3>
 <p style="margin:0 0 10px;color:var(--dim)">触って動かすトピックで、コラムの内容を実際に確認できます。</p>
 <ul>
-<li><a href="../topics/prob.html">確率の基本法則</a> &mdash; ベン図と独立試行を組み立てて「少なくとも一致する確率」を一発で計算する道具立てを動かす</li>
-<li><a href="../topics/morep.html">二項・ポアソン・指数分布</a> &mdash; 二項分布とポアソン近似が、誕生日の衝突確率の数式上の親戚として裏で動く</li>
-<li><a href="../topics/chitest.html">カイ二乗検定</a> &mdash; 「観測された衝突は本当に偶然か」を期待度数とのズレで判定する、適合度検定の発想に繋がる</li>
+<li><a href="../topics/prob.html">確率の基本法則</a> &mdash; 条件付き確率や余事象を図で確認できます。</li>
+<li><a href="../topics/morep.html">二項・ポアソン・指数分布</a> &mdash; 独立な試行の回数と、一定時間に起こる回数の違いを比べます。</li>
+<li><a href="../topics/chitest.html">カイ二乗検定</a> &mdash; 観測した度数と、仮説のもとでの期待度数を比べます。</li>
 </ul>
 </div>
 
@@ -664,7 +663,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
   <span class="fr-icon" aria-hidden="true">⚠️</span>
   <span class="fr-body">
     <span class="fr-title">第一種・第二種の過誤って何が違うの？ — 2×2の表で全部見える</span>
-    <span class="fr-desc">「直感を裏切る確率」シリーズの別の代表例として動き、第 1 種・第 2 種の混乱と同じ系譜に並ぶ</span>
+    <span class="fr-desc">誤って棄却する場合と、差を見逃す場合を区別します。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

@@ -526,7 +526,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "αとβは合計したらどうなる？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "場合分けして見ると整理しやすい問いです。α は H₀ が真の世界での棄却率、β は H₁ が真の世界での不棄却率で、別々の世界の確率として定義されている。同じ確率空間にいないので、足しても解釈できる量にはならない。各世界の中で「棄却する＋棄却しない＝1」が成り立っている、というのが表が示している関係です。"
+            "text": "場合分けして見ると整理しやすい問いです。α は H₀ が真の世界での棄却率、β は H₁ が真の世界での不棄却率で、別々の世界の確率として定義されている。同じ確率空間にいないので、足しても解釈できる量にはなりません。各世界の中で「棄却する＋棄却しない＝1」が成り立っている、というのが表が示している関係です。"
           }
         },
         {
@@ -534,7 +534,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "サンプルサイズが少ないとどう過誤に影響する？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "場合分けで見ると整理しやすい。α は事前に決めた値で固定なので動かない。動くのは β で、n が小さいと標準誤差 σ/√n が大きくなり、H₀ 分布と H₁ 分布の重なりが増えて β が上がる。結果として検出力 1−β が下がる。これが「サンプルが少ないと、本当に効く薬でも有意差が出にくい」状態の中身です。"
+            "text": "有意水準 α を固定したまま人数を減らすと、差を見逃す確率 β が大きくなります。標準誤差が大きくなって、差があるときの分布と、差がないときの分布を見分けにくくなるためです。"
           }
         },
         {
@@ -542,7 +542,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "「有意でない＝差がない」と言ってはいけないのはなぜ？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "場合分けして見ると整理しやすい。「有意でない」という結果は、本当に差がない場合と、差はあるけれど n が足りなくて検出できなかった場合（β が大きい＝検出力不足）の両方で起こる。同じ「棄却できない」という出力に、二通りの原因が紛れ込んでいる。だから「差がない」と主張するには、検出力が十分だったことを別途示す必要があります。"
+            "text": "「有意でない」は、このデータで差があると言えるほどの証拠がなかったという意味です。差があっても検出力が低いと、見逃す確率 β は高くなります。どのくらい小さな差まで考えられるかは、推定値の信頼区間も合わせて見てみてください。"
           }
         }
       ]
@@ -764,7 +764,7 @@ StatPlay の中にも過誤を扱うセクションがあるんですが、「α
 <h2>// 触ってみる — δが入って初めて、βが描ける</h2>
 <p>
 「βは H₁ の位置が決まらないと描けない」というのは、触るのが一番早いところです。
-下の図では、α と効果量 δ を独立に動かせます。片方を動かしている間、もう片方は静かに固定。<b style="color:var(--cyan)">FIXED 表示が「いま固定中」の合図</b>です（ロックされているわけではないので、いつでも反対側を動かせます）。<b style="color:var(--magenta)">まず α だけ動かして</b> β がどう変わるか見てください。次に <b style="color:var(--magenta)">α は固定で δ だけ動かして</b> β がどう変わるか見てください。両者の挙動の差で、何が「H₀ 世界の量」で何が「H₁ 世界の量」かが見えてきます。
+下の図では、α と効果量 δ を独立に動かせます。片方を動かしている間、もう片方は静かに固定。<b style="color:var(--cyan)">FIXED 表示が「いま固定中」の合図</b>です（ロックされているわけではないので、いつでも反対側を動かせます）。<b style="color:var(--magenta)">まず α だけ動かして</b> β がどう変わるか見てみてください。次に <b style="color:var(--magenta)">α は固定で δ だけ動かして</b> β がどう変わるか見てみてください。両者の挙動の差で、何が「H₀ 世界の量」で何が「H₁ 世界の量」かが見えてきます。
 </p>
 <canvas aria-busy="true" aria-label="α・δ独立スライダー連動の分布" id="deltaAlphaCanvas"></canvas>
 <div class="slider-pair">
@@ -786,7 +786,7 @@ StatPlay の中にも過誤を扱うセクションがあるんですが、「α
 <div class="stat"><span class="stat-label">臨界値</span><span class="stat-val" data-stat="crit">—</span></div>
 </div>
 <div class="iso-buttons">
-<button id="etIsoAlpha" type="button">αだけ動かしてみよう</button>
+<button id="etIsoAlpha" type="button">αだけ動かす</button>
 <button id="etIsoDelta" type="button">次は δ だけ</button>
 </div>
 <p style="margin-top:24px">ここで見えたことを言葉に固定しておきます。</p>
@@ -891,13 +891,13 @@ n=30 では同じ大きさの効果でも「効果なし」と判定するリス
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">サンプルサイズが少ないとどう過誤に影響する？</button>
 <div class="faq-a">
-<p>場合分けで見ると整理しやすい。α は<b style="color:var(--cyan)">動きません</b>（事前に決めた値で固定）。動くのは<b style="color:var(--yellow)">β</b>で、n が小さいと標準誤差 σ/√n が大きくなり、H₀ 分布と H₁ 分布の重なりが増えて β が上がる。結果として検出力 1−β が下がる。これが「サンプルが少ないと、本当に効く薬でも有意差が出にくい」状態の中身です。</p>
+<p>有意水準 α を固定したまま人数を減らすと、差を見逃す確率 <b style="color:var(--yellow)">β が大きくなります</b>。標準誤差が大きくなって、差があるときの分布と、差がないときの分布を見分けにくくなるためです。</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">「有意でない＝差がない」と言ってはいけないのはなぜ？</button>
 <div class="faq-a">
-<p>場合分けして見ると整理しやすい。「有意でない」という結果は、<b style="color:var(--text)">本当に差がない場合</b>と、<b style="color:var(--magenta)">差はあるけれど n が足りなくて検出できなかった場合（β が大きい＝検出力不足）</b>の両方で起こる。同じ「棄却できない」という出力に、二通りの原因が紛れ込んでいる。だから「差がない」と主張するには<b style="color:var(--text)">検出力が十分だったことを別途示す必要がある</b>（事前のパワー分析、信頼区間の幅の確認など）。</p>
+<p>「有意でない」は、<b style="color:var(--text)">このデータで差があると言えるほどの証拠がなかった</b>という意味です。差があっても検出力が低いと、見逃す確率 β は高くなります。どのくらい小さな差まで考えられるかは、推定値の信頼区間も合わせて見てみてください。</p>
 </div>
 </div>
 </div>
@@ -916,8 +916,8 @@ n=30 では同じ大きさの効果でも「効果なし」と判定するリス
 <a href="../topics/test.html#test_err" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">α と β を 2×2 の上で取り違えなくする</span>
-    <span class="col-card-topic-cta__desc">効果量 δ・α・n を同時に動かすと、整理した 2×2 が α と β の面積として画面で動き続ける</span>
+    <span class="col-card-topic-cta__title">有意水準を変えて二つの過誤を比べる</span>
+    <span class="col-card-topic-cta__desc">効果量を固定したまま有意水準を下げてみてください。誤って棄却する面積と、差を見逃す面積が反対向きに動きます。</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -927,12 +927,12 @@ n=30 では同じ大きさの効果でも「効果なし」と判定するリス
 <h3>// 関連トピック</h3>
 <p style="margin:0 0 10px;color:var(--dim)">触って動かすトピックで、コラムの内容を実際に確認できます。</p>
 <ul>
-<li><a href="../topics/test.html">仮説検定</a> &mdash; 仮説検定の 5 ステップと棄却域が動く場面で、第 1 種・第 2 種の誤りが生まれてくる</li>
-<li><a href="../topics/ci.html">信頼区間</a> &mdash; 信頼度 95% と「外す確率 5%」が同じ確率空間に並んで動く、α と CI を一枚に重ねて読む場面</li>
-<li><a href="../topics/bayes.html">ベイズの定理</a> &mdash; 偽陽性（第 1 種に近い量）が PPV を実際に押し下げる場面を、ベイズの分母の上で観察する</li>
-<li><a href="../topics/anova.html">分散分析（ANOVA）</a> &mdash; 多重比較で α が膨張していく場面を取り上げて、誤りの拡張版を組み立てる</li>
-<li><a href="../topics/proptest.html">母比率の検定と推定</a> &mdash; 比率の検定でも α・β・検出力の枠組みがそのまま動いて、誤りの 2×2 が比率の場面に当てはまる</li>
-<li><a href="../topics/dists.html">三大検定分布</a> &mdash; 検出力 1 − β を計算する場面で、t / F / χ² の家族を H₁ の分布として動かす必要が出てくる</li>
+<li><a href="../topics/test.html">仮説検定</a> &mdash; 有意水準を動かし、どの範囲で帰無仮説を棄却するかを見られます。</li>
+<li><a href="../topics/ci.html">信頼区間</a> &mdash; 標本を取り直すと区間がどう動くかを確かめます。</li>
+<li><a href="../topics/bayes.html">ベイズの定理</a> &mdash; 陽性の中に偽陽性がどれくらい混ざるかを、人数で見てみましょう。</li>
+<li><a href="../topics/anova.html">分散分析（ANOVA）</a> &mdash; 検定を繰り返すと、実験全体でどれくらい偽陽性が出るかを試せます。</li>
+<li><a href="../topics/proptest.html">母比率の検定と推定</a> &mdash; 同じ比率の差でも、調査人数によって判定がどう変わるかを比べられます。</li>
+<li><a href="../topics/dists.html">三大検定分布</a> &mdash; t・χ²・F の分布の違いを、自由度を動かして確かめます。</li>
 </ul>
 </div>
 
@@ -942,7 +942,7 @@ n=30 では同じ大きさの効果でも「効果なし」と判定するリス
   <span class="fr-icon" aria-hidden="true">🎂</span>
   <span class="fr-body">
     <span class="fr-title">誕生日のパラドックス — 23人で50%超え</span>
-    <span class="fr-desc">確率の直感を裏切る古典コラムが動き、第 1 種・第 2 種の混乱と同じ系譜に並ぶ</span>
+    <span class="fr-desc">誰も誕生日が重ならない確率から、少なくとも1組が重なる確率を考えます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -950,7 +950,7 @@ n=30 では同じ大きさの効果でも「効果なし」と判定するリス
   <span class="fr-icon" aria-hidden="true">🎯</span>
   <span class="fr-body">
     <span class="fr-title">標準偏差と標準誤差の違い — SDとSEを1枚の絵で見分ける</span>
-    <span class="fr-desc">検定統計量 (x̄−μ₀)/SE の分母には SE が住んでいる、過誤の 2×2 と SD/SE の二階建てが「軸を増やすと見える」同じ整理戦略を共有する</span>
+    <span class="fr-desc">個々の値と、標本平均のばらつきを別々に見ます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

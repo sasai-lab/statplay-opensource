@@ -7,7 +7,7 @@
 <meta name="keywords" content="standard normal distribution, N(0,1), z-score, 68-95-99.7 rule, probability density, statistics visualization">
 <meta name="author" content="Sasai Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>Feel the Standard Normal Distribution — StatPlay</title>
+<title>The Standard Normal Distribution in Pictures — StatPlay</title>
 
 <link rel="canonical" href="https://statplay.net/en/topics/stdnorm.html">
 <link rel="alternate" hreflang="ja" href="https://statplay.net/topics/stdnorm.html">
@@ -16,18 +16,18 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="StatPlay">
-<meta property="og:title" content="Feel the Standard Normal Distribution">
+<meta property="og:title" content="The Standard Normal Distribution in Pictures">
 <meta property="og:description" content="Drag the slider to see how much of N(0,1) lies within ±k standard deviations. Visualize the 68-95-99.7 rule in motion and build the intuition behind every z-table lookup.">
 <meta property="og:url" content="https://statplay.net/en/topics/stdnorm.html">
 <meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — Feel the Standard Normal Distribution">
+<meta property="og:image:alt" content="StatPlay — The Standard Normal Distribution in Pictures">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Feel the Standard Normal Distribution">
+<meta name="twitter:title" content="The Standard Normal Distribution in Pictures">
 <meta name="twitter:description" content="Drag the slider to see how much of N(0,1) lies within ±k standard deviations. Visualize the 68-95-99.7 rule in motion and build the intuition behind every z-table lookup.">
 <meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — Feel the Standard Normal Distribution">
+<meta name="twitter:image:alt" content="StatPlay — The Standard Normal Distribution in Pictures">
 
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
@@ -48,7 +48,7 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "Feel the Standard Normal Distribution",
+      "name": "The Standard Normal Distribution in Pictures",
       "description": "Drag the slider to see how much of N(0,1) lies within ±k standard deviations. Visualize the 68-95-99.7 rule in motion and build the intuition behind every z-table lookup.",
       "inLanguage": "en",
       "educationalLevel": "intermediate",
@@ -95,7 +95,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Feel the Standard Normal Distribution"
+          "name": "The Standard Normal Distribution in Pictures"
         }
       ]
     }
@@ -120,26 +120,26 @@
 </nav>
 
 <main id="main-content">
-  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Feel the Standard Normal Distribution</a></h1>
-  <p class="topic-lead">If z = 1.96 rings a bell, you&#x27;ve already met statistics&#x27; universal language — one curve sits beneath every test, every interval, every t-distribution.</p>
+  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">The Standard Normal Distribution in Pictures</a></h1>
+  <p class="topic-lead">Where do the numbers −1.96 and 1.96 fall on the curve? Compare the area in the middle with the two tails.</p>
   <section class="reveal in" data-messages='{"standardNormal":"N(0,1)  Standard Normal","progress":"Standardization: {t100}%  →  N({mean}, {sd}²)"}' id="stdnorm">
 
 <div class="sec-tag">P.01 / STANDARD NORMAL</div>
-<h2 class="sec-title">Standard Normal <span class="sec-sub">— The Origin of Everything</span></h2>
-<div class="story-bridge">Let's start with the <b>curve</b> that dominates all of statistics — the <span class="next">standard normal</span>. The Central Limit Theorem, hypothesis testing, confidence intervals — everything circles back here. <b>Touch</b> the bell curve first.</div>
-<p class="sec-desc"> Honestly — <b>without this single curve</b>, none of what follows (tests, confidence intervals, the t-distribution, regression) would work.<br/> The <b>standard normal <code>N(0, 1)</code></b> is a bell curve with mean 0 and standard deviation 1. The one-line trick "<code>z = (x − μ) / σ</code>" lets <b>every normal distribution</b> collapse onto this same curve — and that's how <b>a single paper table</b> can compute probabilities for the entire world.<br/> In other words, it's not the final boss of statistics; it's the <b>origin</b>. Once you own this, the rest of the page reads as "applications of the standard normal". </p>
+<h2 class="sec-title">Standard Normal <span class="sec-sub">— How much lies in the middle?</span></h2>
+<div class="story-bridge">Why does <b>1.96</b> show up in tests and confidence intervals? Try changing the shaded width under the <span class="next">standard normal curve</span> and compare the areas.</div>
+<p class="sec-desc"> The standard normal distribution N(0, 1) has mean 0 and standard deviation 1. Subtract the mean of a normal variable and divide by its standard deviation. The result tells you how many standard deviations the value lies above or below the mean. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Set k to <b>1.0</b> → area is ~68%. That's "±1σ covers about 70%."</li>
-<li><b>Step 2:</b> Set k to <b>1.96</b> → area is ~95%. You'll see this number everywhere in testing and CIs.</li>
-<li><b>Step 3:</b> Stretch k to <b>3.0</b> → nearly 100%. Almost nothing lies outside.</li>
+<li><b>Step 1</b> Set k to <b>1.0</b>. About 68% of the area lies within one standard deviation of the mean.</li>
+<li><b>Step 2</b> Widen the interval to k = <b>2.0</b>. How much is left outside? The two tails together account for about 4.6%.</li>
+<li><b>Step 3</b> Try k = <b>3.0</b>. The shaded area now covers about 99.7% of the total.</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head">▶ "68 - 95 - 99.7" — no memorization, just see it</h3>
-<p class="sec-desc sec-desc--tight-sm"> Slide the width <code>k</code>; the blue-filled area IS the probability. ± 1σ already covers ~68%, ± 2σ is ~95%, ± 3σ is nearly everything.<br/> That famous number <b>z = 1.96</b>? It's the two-tail 5% critical value — hypothesis tests and confidence intervals all start there. </p>
+<h3 class="cy-head">▶ The 68–95–99.7 rule</h3>
+<p class="sec-desc sec-desc--tight-sm"> Try changing <code>k</code>. The shaded area gives the probability of falling within k standard deviations of the mean. At <b>k = 1.96</b>, about 95% lies inside, leaving about 2.5% on each side. </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>Range ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
@@ -170,15 +170,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — Standardization Animation</b>
 <ol>
-<li><b>Step 1:</b> Press ▶ Standardize → the μ=2, σ=1.5 curve morphs smoothly into N(0,1).</li>
-<li><b>Step 2:</b> Change μ to <b>−2</b>, σ to <b>2.5</b>, then ▶ again → a totally different curve snaps onto the same pink one.</li>
-<li><b>Step 3:</b> Pause the progress slider midway → watch μ approach 0 and σ approach 1 in real time.</li>
+<li><b>Step 1</b> Select “▶ Standardize”. Watch the curve with mean 2 and standard deviation 1.5 move toward N(0, 1).</li>
+<li><b>Step 2</b> Set μ = −2 and σ = 2.5, then standardize again. Where does the curve end up this time?</li>
+<li><b>Step 3</b> Pause halfway. How close are the mean and standard deviation to 0 and 1 respectively?</li>
 
 </ol>
 </div>
 <div class="panel" data-autorun="snAnim">
-<h3 class="cy-head">▶ Watch every normal collapse onto "that one curve"</h3>
-<p class="sec-desc sec-desc--tight"> Height, IQ, blood pressure readings, factory part errors — real-world normal-ish things all have different means and spreads. Yet apply <b>z = (x − μ) / σ</b> and they all snap onto <b>that pink curve</b>.<br/> It auto-plays on scroll (▶ to replay). That's why every statistical formula needs only one standard-normal table. </p>
+<h3 class="cy-head">▶ Standardizing different normal curves</h3>
+<p class="sec-desc sec-desc--tight"> Compare two normal curves with different centers and widths. After the transformation <b>z = (x − μ) / σ</b>, each curve has mean 0 and standard deviation 1. </p>
 <div class="controls">
 <div class="ctrl">
 <label>μ = <span class="val" id="snMuVal">2.0</span></label>
@@ -234,28 +234,28 @@
 </div>
 <div class="misc-item">
 <b>❌ "The standard normal is purely theoretical"</b>
-<p>Any normal distribution transforms to the standard normal via z = (x−μ)/σ. Know this one distribution and you can compute probabilities for all of them. That's why it's "where everything begins."</p>
+<p>For a normal variable, the transformation z = (x−μ)/σ gives a standard normal variable. The same table then works for any mean and any positive σ.</p>
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Around the standard normal, the "standardize then look up" flow and its variations keep returning.</p>
+<h3>// Reading a normal table</h3>
+<p>Before looking up z, check which side of the curve the table measures.</p>
 <ul>
-<li><b>Two table styles</b>: the same z value reads differently depending on whether the table reports "upper tail" or "cumulative" probability — that distinction lives here</li>
-<li><b>Interval probability as a subtraction</b>: P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5). The "difference of two cumulatives" picture recurs across many problems</li>
-<li><b>The standardize-then-look-up flow</b>: for X ~ N(170, 6²) with X ≥ 180, the form lines up as z = (180−170)/6 ≈ 1.67 before reaching the table. General normals always pass through this route</li>
-<li><b>The reverse-lookup shape</b>: "what is the upper 5% point?" returns z = 1.645. The same motion — using the table in reverse — appears as a shape</li>
+<li><b>Which tail?</b> For the same z, a cumulative table gives the area to its left and an upper-tail table gives the area to its right.</li>
+<li><b>Between two values.</b> Subtract the smaller cumulative area from the larger one to get P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5).</li>
+<li><b>Another normal distribution.</b> For N(170, 6²), a value of 180 gives z = (180−170)/6 ≈ 1.67. Look to the right of 1.67 for the probability of reaching 180 or more.</li>
+<li><b>Starting with an area.</b> Find the z that leaves 5% in the upper tail. It’s about 1.645.</li>
 </ul>
-<p class="pattern-companion">See the home of the N(μ,σ²) → z translation at <a class="pattern-companion-link" href="./normal.html">Normal Distribution</a>.</p></div>
+<p class="pattern-companion">Try standardizing a distribution with a different mean or standard deviation in <a class="pattern-companion-link" href="./normal.html">Normal Distribution</a>.</p></div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./normal.html">Normal Distribution</a> — kicks off the flow that translates N(μ, σ²) onto the z scale via z = (x−μ)/σ</li>
-<li><a href="./ci.html">Confidence Interval</a> — reads the 1.96 in "center ± 1.96 × SE" off the standard normal table to set the CI width</li>
-<li><a href="./test.html">Hypothesis Testing</a> — lays z-test critical values and the rejection region onto the standard normal to draw the decision line</li>
-<li><a href="./dists.html#dists-t">Three Test Distributions</a> — raise df and the t curve slides back into N(0,1) — the family that carries this limit outward</li>
-<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — Japan's school-ranking score, hensachi, translates the standard normal into score units via z × 10 + 50</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — the standard normal as a universal translator — comparing scores across different units</li>
+<li><a href="./normal.html">Normal Distribution</a> — Convert a height or score to z by changing the mean and standard deviation.</li>
+<li><a href="./ci.html">Confidence Interval</a> — See why 1.96 sets the width of a 95% normal interval.</li>
+<li><a href="./test.html">Hypothesis Testing</a> — Use the two tails to locate the rejection region.</li>
+<li><a href="./dists.html#dists-t">Three Test Distributions</a> — Increase the degrees of freedom to bring the t curve closer to the standard normal.</li>
+<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — Convert z to a Japanese standard score by multiplying by 10 and adding 50.</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — Compare two scores measured in different units.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -264,7 +264,7 @@
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
 <span class="fr-title">What Is Hensachi? — Japan's School Score Is Just a Rescaled z-Score</span>
-<span class="fr-desc">Japan's school-ranking score (hensachi) is just a rescaled z-score, 50 + 10·z — a 10-point gap holds about 5× the rarity</span>
+<span class="fr-desc">Under a normal distribution, about 16% score at least 60 and about 2% score at least 70 on the hensachi scale. What if the distribution is skewed?</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -272,7 +272,7 @@
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-<span class="fr-desc">6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z</span>
+<span class="fr-desc">Which is farther above its own mean, a height of six feet or a math score of 720? Compare the two distances in standard deviations.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

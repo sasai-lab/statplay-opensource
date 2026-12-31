@@ -160,7 +160,7 @@
 <div class="col-intro">Formulas alone rarely make the picture vivid. Start from everyday surprises and the math behind them becomes intuitive.</div>
 <!-- source-column:multivariate_analysis -->
 
-<div class="col-card"><a class="col-card__title" href="columns/multivariate_analysis.html">Multivariate Analysis: What Can It Do? →</a><br/><span class="col-card__desc">Explore prediction, dimensionality reduction, common factors, and clustering with a café survey.</span>
+<div class="col-card"><a class="col-card__title" href="columns/multivariate_analysis.html">Multivariate Analysis: What Can It Do? →</a><br/><span class="col-card__desc">Try four questions with one café survey. Which call for prediction, and which for grouping similar responses?</span>
 <span class="col-card__related">Related: <a href="#mreg">Multiple Regression</a> · <a href="#corr">Correlation</a></span></div>
 <!-- /source-column:multivariate_analysis -->
 
@@ -222,21 +222,21 @@
 <a href="topics/stdnorm.html">▻ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">P1 / Standard Normal</div>
-<h2 class="sec-title">Standard Normal <span class="sec-sub">— The Origin of Everything</span></h2>
-<div class="story-bridge">Let's start with the <b>curve</b> that dominates all of statistics — the <span class="next">standard normal</span>. The Central Limit Theorem, hypothesis testing, confidence intervals — everything circles back here. <b>Touch</b> the bell curve first.</div>
-<p class="sec-desc"> Honestly — <b>without this single curve</b>, none of what follows (tests, confidence intervals, the t-distribution, regression) would work.<br> The <b>standard normal <code>N(0, 1)</code></b> is a bell curve with mean 0 and standard deviation 1. The one-line trick lets <b>every normal distribution</b> collapse onto this same curve — and that's how <b>a single paper table</b> can compute probabilities for the entire world.<br> In other words, it's not the final boss of statistics; it's the <b>origin</b>. Once you own this, the rest reads as "applications of the standard normal". </br></br></p>
+<h2 class="sec-title">Standard Normal <span class="sec-sub">— How much lies in the middle?</span></h2>
+<div class="story-bridge">Why does <b>1.96</b> show up in tests and confidence intervals? Try changing the shaded width under the <span class="next">standard normal curve</span> and compare the areas.</div>
+<p class="sec-desc"> The standard normal distribution N(0, 1) has mean 0 and standard deviation 1. Subtract the mean of a normal variable and divide by its standard deviation. The result tells you how many standard deviations the value lies above or below the mean. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Set k to <b>1.0</b> → area is ~68%. That's "±1σ covers ~70%."</li>
-<li><b>Step 2:</b> Set k to <b>1.96</b> → area is ~95%. You'll see this number everywhere in testing and CIs.</li>
-<li><b>Step 3:</b> Stretch k to <b>3.0</b> → nearly 100%. Almost nothing lies outside.</li>
+<li><b>Step 1</b> Set k to <b>1.0</b>. About 68% of the area lies within one standard deviation of the mean.</li>
+<li><b>Step 2</b> Widen the interval to k = <b>2.0</b>. How much is left outside? The two tails together account for about 4.6%.</li>
+<li><b>Step 3</b> Try k = <b>3.0</b>. The shaded area now covers about 99.7% of the total.</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head">▶ "68 - 95 - 99.7" — no memorization, just see it</h3>
-<p class="sec-desc sec-desc--tight-sm"> Slide the width <code>k</code>; the blue-filled area IS the probability. ± 1σ already covers ~68%, ± 2σ is ~95%, ± 3σ is nearly everything.<br> That famous number <b>z = 1.96</b>? It's the two-tail 5% critical value — hypothesis tests and confidence intervals all start there. </br></p>
+<h3 class="cy-head">▶ The 68–95–99.7 rule</h3>
+<p class="sec-desc sec-desc--tight-sm"> Try changing <code>k</code>. The shaded area gives the probability of falling within k standard deviations of the mean. At <b>k = 1.96</b>, about 95% lies inside, leaving about 2.5% on each side. </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>Range ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
@@ -261,15 +261,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Press ▶ Standardize → the μ=2, σ=1.5 curve morphs smoothly into N(0,1).</li>
-<li><b>Step 2:</b> Change μ to <b>−2</b>, σ to <b>2.5</b>, then ▶ again → a totally different curve snaps onto the same pink one.</li>
-<li><b>Step 3:</b> Pause the progress slider midway → watch μ approach 0 and σ approach 1 in real time.</li>
-<li><b>Step 4:</b> Set σ to <b>0.5</b> → a sharp peak flattens as it merges into the standard normal.</li>
+<li><b>Step 1</b> Select “▶ Standardize”. Watch the curve with mean 2 and standard deviation 1.5 move toward N(0, 1).</li>
+<li><b>Step 2</b> Set μ = −2 and σ = 2.5, then standardize again. Where does the curve end up this time?</li>
+<li><b>Step 3</b> Pause halfway. How close are the mean and standard deviation to 0 and 1 respectively?</li>
+<li><b>Step 4</b> Try σ = 0.5. Watch the narrow curve spread out as it approaches the standard normal curve.</li>
 </ol>
 </div>
 <div class="panel" data-autorun="snAnim">
-<h3 class="cy-head">▶ Watch every normal collapse onto "that one curve"</h3>
-<p class="sec-desc sec-desc--tight"> Height, IQ, blood pressure readings, factory part errors — real-world normal-ish things all have different means and spreads. Yet apply <b>z = (x − μ) / σ</b> and they all snap onto <b>that pink curve</b>.<br> It auto-plays on scroll (▶ to replay). That's why every statistical formula needs only one standard-normal table. </br></p>
+<h3 class="cy-head">▶ Standardizing different normal curves</h3>
+<p class="sec-desc sec-desc--tight"> Compare two normal curves with different centers and widths. After the transformation <b>z = (x − μ) / σ</b>, each curve has mean 0 and standard deviation 1. </p>
 <div class="controls">
 <div class="ctrl">
 <label>μ = <span class="val" id="snMuVal">2.0</span></label>
@@ -318,17 +318,17 @@
 <a href="topics/normal.html">▸ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">P2 / Normal &amp; Standardization</div>
-<h2 class="sec-title">Normal Distribution <span class="sec-sub">— Shaping Mean &amp; Spread</span></h2>
-<div class="story-bridge">The standard normal was fixed at μ=0, σ=1. Real data has <b>any mean and spread</b>. Move <span class="next">μ and σ</span> to wield the normal as a tool. <b>Standardization</b> maps it back to Z, so any normal connects to the standard normal.</div>
-<p class="sec-desc"> The <b>general version</b> of the standard normal is <code>N(μ, σ²)</code>. <code>μ</code> sets the center, <code>σ</code> sets the spread. Slide the parameters and the curve glides; the probability of falling inside <code>[a, b]</code> (pink area) updates live.<br> <b>That pink area IS the "percentage" you hear in the news.</b> Say adult male heights follow <code>N(170, 36)</code> (mean 170 cm, σ=6 cm). <b>What share falls in 165–175 cm?</b> Standardize and compute z-scores — you get <b>≈ 59.6%</b>. Test scores, measurement errors, IQ — anything roughly normal gets its "X% of people in this range" from <b>exactly this area</b>. The sliders below use a standardized scale (μ=0, σ=1 range) so you can feel the same principle. <br><i class="tip-line">Tip: drag directly on the graph to move the <code>a</code>/<code>b</code> bounds — whichever handle is closest follows your finger.</i> </br></br></p>
+<h2 class="sec-title">Normal Distribution <span class="sec-sub">— What changes the shaded area?</span></h2>
+<div class="story-bridge">Two groups can have the same mean and very different proportions inside a given range. Try changing μ and σ one at a time.</div>
+<p class="sec-desc"> In N(μ, σ²), μ sets the center and σ sets the spread. For a fixed range such as 165–175 cm, the area under the curve between the two endpoints gives the probability. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Keep μ=0, σ=1, set a=−1, b=1 → ~68.3%. That's "±1σ covers ~70%."</li>
-<li><b>Step 2:</b> Shrink σ to <b>0.5</b> → the pink area for the same [−1, 1] explodes. Less spread = almost everyone is in range.</li>
-<li><b>Step 3:</b> Slide μ to <b>2</b> → the whole curve shifts. Same a,b, but area changes dramatically.</li>
-<li><b>Step 4:</b> Drag directly on the graph → the nearest a/b boundary follows your finger.</li>
+<li><b>Step 1</b> Keep μ = 0 and σ = 1. Set the interval to [−1, 1]. It covers about 68.3% of the area.</li>
+<li><b>Step 2</b> Try σ = 0.5. The curve narrows, and the same interval now covers about 95.4%.</li>
+<li><b>Step 3</b> Move μ to 2. The center is now outside the interval. What happens to the shaded area?</li>
+<li><b>Step 4</b> Drag a boundary on the graph. The nearer endpoint, a or b, moves with you.</li>
 </ol>
 </div>
 <div class="panel">
@@ -375,17 +375,17 @@
 </div>
 <div class="sec-tag">P3 / Probability Rules</div>
 <h2 class="sec-title">Probability Rules <span class="sec-sub">— Intuition with Venn Diagrams</span></h2>
-<div class="story-bridge">You've got the shape of the normal. Now let's step back to the <b>foundations</b> — the probability rules that make all of it work. <span class="next">Addition, multiplication, and conditional probability</span> visualized as overlapping areas.</div>
-<p class="sec-desc"> Addition rule, multiplication rule, conditional probability — see them as areas before memorizing formulas.<br> <span class="symbol-note">Symbol cheat-sheet: ∪ = "or" (union), ∩ = "and" (intersection), P(A|B) = "probability of A given B happened"</span><br> <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> is just "area of two circles minus the overlap." Conditional probability P(A|B) is "the fraction of B's circle occupied by A."<br> Press the <b>Independence button</b> to snap P(A∩B) = P(A)·P(B) — that's what independence means. </br></br></br></p>
+<div class="story-bridge">“A or B” and “A given B” use the same two events. Which parts of the diagram count in each case?</div>
+<p class="sec-desc"> Try moving the circles. For A or B, count the overlap once. For A given B, the circle for B becomes the entire reference area. </p>
 <div class="example-box"> <b>Concrete example</b><br> Draw one card from a 52-card deck. A = heart (13/52 = 0.25), B = face card (12/52 ≈ 0.23).<br> A∩B = heart face card (3/52 ≈ 0.06). → P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>.<br> <span class="inline-dim">Independence example: two dice. A = 1st is even, B = 2nd is ≥3. The 1st roll doesn't affect the 2nd, so independent. P(A∩B) = 1/2 × 2/3 = 1/3.</span> </br></br></br></div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Set P(A)=0.4, P(B)=0.3, P(A∩B)=0.12 → check the <b>P(A∪B)</b> readout below the graph shows <b>0.58</b>. That's 0.4+0.3−0.12 = 0.58, the addition rule.</li>
-<li><b>Step 2:</b> Press "Set Independent" → P(A∩B) auto-adjusts to P(A)·P(B). That's what independence means.</li>
-<li><b>Step 3:</b> Drag P(A∩B) near <b>0</b> → the circles separate. This is "mutually exclusive" (can't happen together).</li>
-<li><b>Step 4:</b> Push P(A∩B) close to P(B) → the <b>P(A|B)</b> readout approaches 1. If B happens, A almost certainly happens too.</li>
+<li><b>Step 1</b> Check P(A∪B) at the starting values. Subtract the overlap once to get 0.4 + 0.3 − 0.12 = 0.58.</li>
+<li><b>Step 2</b> Select “Set Independent”. Compare the overlap with P(A) × P(B).</li>
+<li><b>Step 3</b> Move P(A∩B) toward 0. When the circles no longer overlap, the two events cannot occur together.</li>
+<li><b>Step 4</b> Move P(A∩B) toward P(B). How much of B is inside A now? P(A given B) approaches 1.</li>
 </ol>
 </div>
 <div class="panel">
@@ -434,24 +434,24 @@
 <a href="topics/bayes.html">▸ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">P4 / Bayes' Theorem</div>
-<h2 class="sec-title">Bayes' Theorem <span class="sec-sub">— The Posterior Plot Twist</span></h2>
-<div class="story-bridge">Distribution toolbox complete. Finally, <span class="next">Bayes' theorem</span> <b>flips the conditioning</b>. You test positive — what's the chance you're actually sick? Intuition fails here; let's build it.</div>
-<p class="sec-desc"> <b>"The test has 99% sensitivity &amp; 95% specificity, and you tested positive" — is there a 99% chance you're sick?</b><br> …<b>Answer: only 16.7%</b>. More than half of doctors get this classic quiz wrong.<br> Walk through the numbers. In a <b>town of 1,000</b>, 10 people are sick and 990 are healthy. Test everyone and <b>60 come back positive</b> — 10 truly sick (true positives) + 50 healthy but wrongly flagged (false positives). If you're one of those 60, your chance of actually being sick is <b>10 ÷ 60 = 16.7%</b>. The larger the healthy majority, the more false positives dilute the real cases. </br></br></p>
+<h2 class="sec-title">Bayes' Theorem <span class="sec-sub">— What does a positive test tell us?</span></h2>
+<div class="story-bridge">A test detects 99% of people who have a disease. If someone tests positive, is their chance of having the disease also 99%? Try looking just at the people who tested positive.</div>
+<p class="sec-desc"> With 1% prevalence, 99% sensitivity, and 95% specificity, expect 9.9 true positives and 49.5 false positives per 1,000 people, for 59.4 positives in total. <b>About 17% of people who test positive have the disease.</b> </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Sweep prevalence between <b>0.001 (general population)</b> and <b>0.4 (high-risk group)</b> → with the same 99% sensitivity and 95% specificity, PPV swings from <b>1.94% to 92.96%</b>. Feel how strongly the prior dominates.</li>
-<li><b>Step 2:</b> At prevalence 0.001, PPV is just 1.94% — only ~2 of 100 positives are actually sick. Feel the gap from intuition.</li>
-<li><b>Step 3:</b> Keep prevalence at 0.001 but raise specificity to <b>99.9%</b> → false positives plummet, PPV improves dramatically.</li>
-<li><b>Step 4:</b> Watch the "town of 1,000" diagram and compare TP (true positive) vs FP (false positive) counts.</li>
+<li><b>Step 1</b> Try prevalence <b>0.001</b>, then <b>0.4</b>. With sensitivity at 99% and specificity at 95%, the positive predictive value changes from <b>1.94%</b> to <b>92.96%</b>.</li>
+<li><b>Step 2</b> Return to 0.001. On average, about 2 in every 100 people who test positive have the disease.</li>
+<li><b>Step 3</b> Keep prevalence at 0.001 and raise specificity to 99.9%. What happens to the number of false positives?</li>
+<li><b>Step 4</b> Compare the true and false positives in the diagram of 1,000 people.</li>
 </ol>
 </div>
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
-<label><span>Prevalence — how many of 1,000 are sick?</span> = <span class="val" id="bPdVal"><span>50 / 1,000</span></span></label>
-<input aria-label="Prevalence" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05"/>
+<label><span>Prevalence — how many of 1,000 are sick?</span> = <span class="val" id="bPdVal"><span>10 / 1,000</span></span></label>
+<input aria-label="Prevalence" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.01"/>
 </div>
 <div class="ctrl">
 <label><span>Sensitivity — % of sick people the test correctly flags</span> = <span class="val" id="bSensVal">99%</span></label>
@@ -464,6 +464,7 @@
 </div>
 <button aria-pressed="false" class="btn" id="bPositives" type="button"><span>Show positive results</span></button>
 <canvas aria-busy="true" aria-label="Bayes theorem visualization" class="canvas-bayes" id="bayesCanvas"></canvas>
+<p class="sec-desc">The chart rounds true and false positives to whole people. The initial counts are 10 and 50, so it shows 10 out of 60. The positive predictive value uses the unrounded counts.</p>
 <div class="info">
 <div>
 <span>True positives / all positives shown</span>
@@ -506,15 +507,15 @@
 </div>
 <div class="sec-tag">P5 / Binomial / Poisson / Exp</div>
 <h2 class="sec-title">Discrete &amp; Exponential <span class="sec-sub">— Counting Probability Models</span></h2>
-<div class="story-bridge">The normal is continuous and symmetric. But real data isn't always — coin flips are discrete, arrivals follow Poisson, wait times are exponential. Meet the <span class="next">other distributions</span> that round out the toolkit.</div>
-<div class="sec-desc">Three core distributions every stats learner runs into: <b>binomial</b>, <b>Poisson</b>, and <b>exponential</b>. Slide through success counts, event counts, and waiting times to feel the bridge between discrete and continuous.</div>
+<div class="story-bridge">How many people passed? How many customers arrived in an hour? How long until the next arrival? Look at the units on each horizontal axis.</div>
+<div class="sec-desc">A binomial variable counts successes in a fixed number of independent trials with the same success probability. In a constant-rate Poisson process, the count in a fixed interval is Poisson and the wait until the next event is exponential.</div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Binomial: set n=20, p=0.5 → symmetric bell. Change p to 0.1 → skews right.</li>
-<li><b>Step 2:</b> Set binomial n=<b>50</b>, p=<b>0.06</b> → np≈3. Compare with Poisson(λ=3) — nearly identical shapes.</li>
-<li><b>Step 3:</b> Set Poisson λ=3 and check "E[X] = Var[X] = λ = 3.00" in the top-left of the graph. Raise λ to <b>20</b> → it approaches a bell.</li>
+<li><b>Step 1</b> Keep n = 20 and change p from 0.5 to 0.1. Watch the symmetric bars develop a long right tail.</li>
+<li><b>Step 2</b> Try n = 50 and p = 0.06. Compare the bars with a Poisson distribution of mean 3.</li>
+<li><b>Step 3</b> Raise n and lower p while keeping np near 3. How closely do the two sets of bars line up?</li>
 </ol>
 </div>
 <div class="panel">
@@ -540,10 +541,10 @@
 <div class="guided-steps">
 <b>Experiment Guide — Poisson</b>
 <ol>
-<li><b>Step 1:</b> λ=3 → average of 3 events. Most mass sits between 0 and 6. Check "E[X] = Var[X] = λ = 3.00" at the top-left.</li>
-<li><b>Step 2:</b> Lower λ to <b>1</b> → peak shifts to 0. Rare events dominate.</li>
-<li><b>Step 3:</b> Raise λ to <b>10</b> → starts looking bell-shaped. The normal is emerging.</li>
-<li><b>Step 4:</b> Push λ to <b>20</b> → nearly normal in shape. As λ grows, Poisson can be approximated by a normal distribution (Central Limit Theorem at work).</li>
+<li><b>Step 1</b> Move λ from 1 to 5. Watch where the tallest bars appear.</li>
+<li><b>Step 2</b> Try λ = 20. Compare the shapes on either side of the peak.</li>
+<li><b>Step 3</b> Set λ = 3. Check the mean and variance on the graph. Both are 3.</li>
+<li><b>Step 4</b> Return to λ = 20. A normal approximation works better as λ increases.</li>
 </ol>
 </div>
 <div class="panel">
@@ -564,10 +565,10 @@
 <div class="guided-steps">
 <b>Experiment Guide — Exponential</b>
 <ol>
-<li><b>Step 1:</b> λ=1 → mean wait time = 1. The curve drops sharply.</li>
-<li><b>Step 2:</b> Set λ to <b>0.2</b> → gentle decay. Rare events mean long waits.</li>
-<li><b>Step 3:</b> Set λ to <b>3</b> → steep drop. Frequent events = short waits (mean 1/3).</li>
-<li><b>Step 4:</b> Every λ gives the same "L" shape. That is memorylessness — past waiting does not affect the future.</li>
+<li><b>Step 1</b> Change λ from 1 to 2. The mean waiting time falls from 1 to 0.5.</li>
+<li><b>Step 2</b> Lower λ to 0.1. Look at the right tail. Long waits are more likely now.</li>
+<li><b>Step 3</b> Suppose you’ve waited 10 minutes. With an exponential waiting time, the remaining wait has the same distribution as the original wait.</li>
+<li><b>Step 4</b> Compare the chance of an arrival in the next five minutes with the chance in the first five minutes. Under this model they’re equal.</li>
 </ol>
 </div>
 <div class="panel">
@@ -669,16 +670,16 @@
 <a href="topics/clt.html">▸ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">I1 / Central Limit Theorem</div>
-<h2 class="sec-title">Central Limit Theorem <span class="sec-sub">— Why Normal Is King</span></h2>
-<div class="story-bridge">Take five draws from a right-skewed population. Where will their mean land?</div>
-<p class="sec-desc">Follow one group of purple draws into a single cyan mean, then watch the means build a distribution. For independent draws from these populations, larger groups give sample means a smaller standard error, σ/√n.</p>
+<h2 class="sec-title">Central Limit Theorem <span class="sec-sub">— How do sample means vary?</span></h2>
+<div class="story-bridge">If the original distribution is skewed, what shape will the sample means form? Try drawing several samples of the same size.</div>
+<p class="sec-desc">Each group of purple dots gives one sample mean, shown in cyan. For independent draws from the same distribution here, the standard error of the mean is σ/√n. Watch it shrink as the sample size n increases.</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment guide</b>
 <ol>
-<li>Average five draws and follow their mean into the histogram.</li>
-<li>Repeat 3,000 times at the same sample size. Where do the means collect?</li>
-<li>Compare groups of five and thirty. Which distribution occupies a narrower range?</li>
+<li>Draw five values and average them. Each new sample adds one mean to the histogram.</li>
+<li>Repeat 3,000 times with the same sample size. Where do the means cluster?</li>
+<li>Increase the sample size from 5 to 30. What happens to the width of the histogram?</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -737,17 +738,17 @@
 <a href="topics/lln.html">▸ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">I2 / Law of Large Numbers</div>
-<h2 class="sec-title">Law of Large Numbers <span class="sec-sub">— Converging to Truth</span></h2>
-<div class="story-bridge">The Central Limit Theorem showed that averages become normal. But does the <b>sample mean</b> actually <b>converge</b> to the true mean as n grows? That guarantee is <span class="next">the Law of Large Numbers</span>. The Central Limit Theorem describes the <i>shape</i>; the Law of Large Numbers says <b>the center won't run away</b>.</div>
-<p class="sec-desc"> 10 heads in a row at the start of a coin-flip run? Not that weird. But flip it <b>10,000 times</b> and the heads ratio locks onto <b>almost exactly 0.5</b>.<br> That's the <b>Law of Large Numbers</b> — the more samples you draw, the more observed values get pulled toward the truth. <b>This is why statistics counts as evidence, not a vague hunch.</b> </br></p>
+<h2 class="sec-title">Law of Large Numbers <span class="sec-sub">— Where does the running average settle?</span></h2>
+<div class="story-bridge">What happens to the proportion of heads as you keep tossing the same coin independently? The <span class="next">law of large numbers</span> describes how it approaches the probability of heads.</div>
+<p class="sec-desc"> One more head can change the proportion quite a bit in the first few tosses. Try a few runs and compare the size of the changes near the beginning and near the end. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Set p=0.5, hit ▶ → the line wobbles wildly at first, then gets pulled toward 0.5.</li>
-<li><b>Step 2:</b> RESET and run again → the early path is different every time, but it always converges.</li>
-<li><b>Step 3:</b> Change p to <b>0.8</b> and simulate → the red line now converges to 0.8.</li>
-<li><b>Step 4:</b> Set p to <b>0.05</b> (rare event) → it hugs zero early on, but still converges to p. The law holds.</li>
+<li><b>Step 1</b> Set p = 0.5 and select “▶ Simulate”. Watch the first few tosses.</li>
+<li><b>Step 2</b> Reset and try again. The paths start differently. Where do they settle after many tosses?</li>
+<li><b>Step 3</b> Try p = 0.8. The proportion now tends toward 0.8.</li>
+<li><b>Step 4</b> Try p = 0.05. Even if heads take a while to appear, the proportion tends toward 0.05 over many tosses.</li>
 </ol>
 </div>
 <div class="panel" data-autorun="llnRun">
@@ -799,15 +800,15 @@
 <div class="topic-deep-link"><a href="topics/ci.html">▸ Dedicated page for this topic</a></div>
 <div class="sec-tag">I3 / Confidence Intervals</div>
 <h2 class="sec-title">Confidence Interval <span class="sec-sub">— What 95% Really Means</span></h2>
-<div class="story-bridge">LLN says "at infinity, you're right." But in practice we always have a <b>finite sample</b>. So instead of a single point, <b>drape a net around it</b> — that's a <span class="next">confidence interval</span>. Wider net, easier to catch; narrower, more precise. Watch the trade-off play out.</div>
-<p class="sec-desc">The <b>95% confidence interval</b> is <b>famously misunderstood</b>.<br> It does <b>NOT</b> mean "the true value is inside with 95% probability". The correct reading: "repeat this sampling many times, and ~95% of the resulting intervals will capture the true value".<br> The lab below brute-forces that intuition. Thin pink = the unlucky intervals that missed. With 300 intervals, watch the pink share <b>fluctuate around 5%</b>.</br></br></p>
+<div class="story-bridge">Draw independent observations from a normal distribution with mean 0. The law of large numbers tells us where the sample mean is headed. With just 30 values, how wide an interval would you draw around it?</div>
+<p class="sec-desc">Repeat the same sampling procedure many times. In the long run about 95% of the resulting <b>95% confidence intervals</b> contain the true mean. Generate 300 intervals at a time and watch the share of pink intervals that miss the mean fluctuate around 5%.</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment guide</b>
 <ol>
-<li>Watch how many intervals reach the dashed population mean.</li>
+<li>Draw one interval and compare its endpoints with the dashed line at μ = 0.</li>
 <li>Use “Inspect a miss” to see the gap between its nearest endpoint and the population mean.</li>
-<li>Generate 300 intervals and check coverage. Try a different confidence level or sample size.</li>
+<li>Generate 300 intervals. How does coverage change if you repeat the experiment?</li>
 </ol>
 </div>
 <div class="panel lesson-panel ci-panel">
@@ -847,15 +848,15 @@
 </div>
 <div class="sec-tag">I4 / Hypothesis Testing</div>
 <h2 class="sec-title">Hypothesis Testing <span class="sec-sub">— Reject or Fail to Reject</span></h2>
-<div class="story-bridge">If a CI expresses uncertainty as a <i>width</i>, <span class="next">hypothesis testing</span> turns it into a <b>yes/no</b> decision. Under the <b>null world</b>, could this data have happened? If it's too unlikely, reject. Same distribution, same σ/n — just a different question.</div>
-<p class="sec-desc"> Think of  <b>testing as a trial</b>.<br> You start by assuming <code>H₀</code> ("the drug has no effect" = "innocent"). Then if your computed <b>test statistic z</b> lands in the <b>pre-chosen rejection region</b>, you convict — that is, <b>reject H₀</b>.<br> Two panels below: <b>① geometry of z and rejection regions (two-sided, right, left)</b>, and <b>② false alarms (α) vs. misses (β)</b>. </br></br></p>
+<div class="story-bridge">If there were no real difference, how unusual would a result like this be? A <span class="next">hypothesis test</span> turns that question into an area under a curve.</div>
+<p class="sec-desc"> Ask  <b>which outcomes</b> would give you reason to reject the null hypothesis.<br> Under <code>H₀</code> (the null hypothesis), the  <b>test statistic z</b> has a standard normal distribution in this example. If z falls in the <b>rejection region</b> chosen in advance, we <b>reject H₀</b>.<br> Try comparing <b>① the position of z</b> with the rejection region, then explore <b>② the two kinds of errors</b>. </br></br></p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Panel ①: z=1.96, α=0.05, two-sided → right on the boundary. p≈0.05. The watershed.<br><span class="inline-dim">α (significance level) = the threshold for "too extreme to be coincidence." It sets the width of the rejection region.</span></br></li>
-<li><b>Step 2:</b> Drag the "Observed z" slider to <b>2.5</b> → deep in the rejection region, the p-value shrinks. "Strong evidence."</li>
-<li><b>Step 3:</b> Switch the test-type dropdown to "Right" → same z=1.96 but the rejection region is one-sided; the p-value halves.</li>
+<li><b>Step 1</b> Choose “Two-sided” and set α = 0.05. Move z near 1.96. Where the color changes, the p-value is about 0.05.</li>
+<li><b>Step 2</b> Move z to 2.5. It enters the rejection region. What happens to the p-value?</li>
+<li><b>Step 3</b> Keep z positive and switch to “Right”. Counting just the right tail halves the two-sided p-value.</li>
 </ol>
 </div>
 <div class="panel">
@@ -907,15 +908,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> δ=2, α=0.05 → high power (most of the purple curve falls in the rejection region).</li>
-<li><b>Step 2:</b> Lower δ to <b>0.5</b> → purple and blue nearly overlap; power drops sharply. Small effects are hard to detect.</li>
-<li><b>Step 3:</b> Tighten α to <b>0.01</b> → rejection region shrinks, β (misses) increases. The trade-off in action.</li>
-<li><b>Step 4:</b> Drag horizontally on the chart → move the critical boundary and feel the α vs β tug-of-war.</li>
+<li><b>Step 1</b> Set δ = 0. The H₁ curve overlaps H₀, and the area in the rejection region equals α.</li>
+<li><b>Step 2</b> Raise δ from <b>2 to 3</b>. The purple H₁ curve shifts right. More of its area falls in the rejection region. That area is the power of the test.</li>
+<li><b>Step 3</b> Lower α to 0.01. The rejection region shrinks. Notice how the probability β of missing the effect increases.</li>
+<li><b>Step 4</b> Drag the critical value left and right. Compare the shaded areas for α and β.</li>
 </ol>
 </div>
 <div class="panel" id="test_err">
 <h3 class="cy-head">▶ ② Two kinds of errors: α, β, power</h3>
-<p class="sec-desc sec-desc--tight"> This panel is a <b>hands-on playground</b> for the α (Type I) / β (Type II) / power trade-off.<br> Come back whenever you want to feel the trade-off. For the deeper conceptual write-up (the 2×2 matrix, why α and β live in different worlds), see the <a class="ln-cyan" href="columns/error_types.html">"Type I &amp; II in a 2×2 table" column</a>. <br><i class="tip-line">Tip: drag horizontally on the chart to slide the critical boundary (α).</i></br></br></p>
+<p class="sec-desc sec-desc--tight"> Move the cutoff and compare <b>α, β and power</b> for the same effect size.<br> For the four possible outcomes, see <a class="ln-cyan" href="columns/error_types.html">"Type I &amp; II in a 2×2 table" column</a>. <br><i class="tip-line">Tip: drag horizontally on the chart to slide the critical boundary (α).</i></br></br></p>
 <div class="controls">
 <div class="ctrl">
 <label><span>Effect size δ</span> = <span class="val" id="eDVal">2.0</span></label>
@@ -960,17 +961,17 @@
 <a href="topics/proptest.html">▸ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">I5 / Proportion Test &amp; Estimation</div>
-<h2 class="sec-title">Proportion Test &amp; Estimation <span class="sec-sub">— From Sample Proportion to the Truth</span></h2>
-<div class="story-bridge">The logic is exactly the same as when we did confidence intervals and hypothesis tests for means. The only twist: data is now "success or failure" counts instead of continuous measurements, so <span class="next">the standard error formula</span> changes shape. Play with the sliders here and the textbook formulas read more easily afterward.</div>
-<p class="sec-desc"> A world where every data point is just "success" or "failure." <b>The sample proportion p̂ = x/n</b> is the starting point, and when n is large enough the normal approximation kicks in (thanks to the Central Limit Theorem).<br> We'll work through <b>① interval estimation</b> → <b>② one-sample test</b> → <b>③ two-sample test</b>. Compare each step with what you learned for means — spotting the similarities makes the differences easy to absorb. </br></p>
+<h2 class="sec-title">Proportion Test &amp; Estimation <span class="sec-sub">— How precise is the sample proportion?</span></h2>
+<div class="story-bridge">If 60% of respondents agree, how many people answered? Sample size affects precision. The standard error also depends on whether you’re estimating a proportion or testing a claim about it.</div>
+<p class="sec-desc"> Divide the number of successes x by the number of trials n to get the <b>sample proportion p̂ = x/n</b>. Try building an interval first, then see which proportion enters the standard error in a test. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> With 8 of 15 people in favour, the sample proportion is 53.3%. Read the endpoints of the 95% interval.</li>
-<li><b>Step 2:</b> Set the sample size to 150, then the count to 80. How does the width change at the same proportion?</li>
-<li><b>Step 3:</b> Set the count to 135 of 150. Compare the proportion and the width at the same sample size.</li>
-<li><b>Step 4:</b> Try 9 of 10. Only one person is against. Look for the note about the normal approximation.</li>
+<li><b>Step 1</b> Start with 8 of 15 in favor, or 53.3%. Find both ends of the 95% confidence interval.</li>
+<li><b>Step 2</b> Try 80 of 150. The proportion is unchanged. How wide is the interval now?</li>
+<li><b>Step 3</b> Try 135 of 150. Compare the widths at the same sample size.</li>
+<li><b>Step 4</b> Try 9 of 10. Only one person disagrees. Look for the warning about the normal approximation.</li>
 </ol>
 </div>
 <div class="panel">
@@ -1021,8 +1022,8 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Simulation — verify what "95%" really means</b>
-<p>"What does a 95% CI actually mean?" — easy to lose the thread by chasing the words alone. Reframed: "if you repeated the same survey many times, about 95% of the intervals would capture the true proportion."<br> Run it 200 times and see whether that 95% claim holds up.</br></p>
+<b>How often do the intervals cover the population proportion?</b>
+<p>With a good normal approximation, a 95% confidence interval procedure covers the population proportion about 95% of the time over repeated samples.<br>Select “▶ Run” to find out how many of 200 intervals contain it.</br></p>
 </div>
 <div class="panel lesson-panel proportion-sim">
 <h3 class="cy-head">▶ ①-b CI simulation</h3>
@@ -1070,15 +1071,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — experience proportion testing</b>
 <ol>
-<li><b>Step 1:</b> n=100, p̂=0.60, p₀=0.50, α=0.05, two-sided → "Is 60% significantly different from 50%?"</li>
-<li><b>Step 2:</b> Change p₀ to 0.55 → z shrinks and you can no longer reject. Small differences are hard to detect.</li>
-<li><b>Step 3:</b> Increase n to 400 → same p̂=0.60, p₀=0.55 but now you reject. The power of sample size.</li>
-<li><b>Step 4:</b> Switch test type to "Right" → one-sided test asking only "greater than 50%?" The p-value halves.</li>
+<li><b>Step 1</b> Try a two-sided test with n = 100, p̂ = 0.60, p₀ = 0.50 and α = 0.05. Compare the p-value with α.</li>
+<li><b>Step 2</b> Change p₀ to 0.55. As it gets closer to 0.60, the absolute value of z falls.</li>
+<li><b>Step 3</b> Raise n to 400. Compare p-values while keeping the difference in proportions fixed.</li>
+<li><b>Step 4</b> Return p₀ to 0.50 and choose “Right”. For this positive z, the p-value is half its two-sided value.</li>
 </ol>
 </div>
 <div class="panel">
 <h3 class="cy-head">▶ ② One-sample z-test for a proportion</h3>
-<p class="sec-desc sec-desc--tight"> Same flow as testing a population mean. Set up H₀: p = p₀, compute z from the sample, and check whether it lands in the rejection region.<br> The only twist is that the standard error becomes √(p₀(1−p₀)/n). Nail that, and the rest is familiar. </br></p>
+<p class="sec-desc sec-desc--tight"> For the null hypothesis p = p₀, use <b>p₀</b> to compute the standard error. Compare the observed proportion with p₀ in standard-error units. </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>Sample size n</span> = <span class="val" id="ptTNVal">100</span></label>
@@ -1133,15 +1134,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — compare two groups</b>
 <ol>
-<li><b>Step 1:</b> n₁=n₂=100, p̂₁=0.60, p̂₂=0.45 → is the difference significant?</li>
-<li><b>Step 2:</b> Move p̂₂ toward 0.55 → z shrinks, rejection gets harder.</li>
-<li><b>Step 3:</b> Increase both to n₁=n₂=400 → same gap, more power.</li>
-<li><b>Step 4:</b> Try n₁=50, n₂=200 (asymmetric) → the smaller n is the bottleneck.</li>
+<li><b>Step 1</b> Set n₁ = n₂ = 100, p̂₁ = 0.60 and p̂₂ = 0.45. How unusual is the gap if the population proportions are equal?</li>
+<li><b>Step 2</b> Move p̂₂ toward 0.55. Watch the gap and the absolute value of z shrink.</li>
+<li><b>Step 3</b> Raise both sample sizes to 400. Keep the proportions fixed and compare p-values.</li>
+<li><b>Step 4</b> Try n₁ = 50 and n₂ = 200. Which group contributes more to the standard error?</li>
 </ol>
 </div>
 <div class="panel">
 <h3 class="cy-head">▶ ③ Two-proportion z-test</h3>
-<p class="sec-desc sec-desc--tight"> "Drug A vs. Drug B — which works better?" "Ad A vs. Ad B — is the click-through rate really different?" This test is for comparing two groups.<br> The key idea: under H₀: p₁ = p₂, both samples are pooled into a single <b>pooled proportion</b> to build a shared SE. Get that, and the rest mirrors the one-sample test. </br></p>
+<p class="sec-desc sec-desc--tight"> If the two population proportions are equal, both groups help estimate that common proportion. Add up the successes and divide by the total number of trials. </p>
 <div class="controls">
 <div class="ctrl">
 <label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
@@ -1207,15 +1208,15 @@
 </div>
 <div class="sec-tag"><span>I6 / t · χ² · F Distributions</span></div>
 <h2 class="sec-title">Three Test Distributions <span class="sec-sub">— Meet t, χ² &amp; F</span></h2>
-<div class="story-bridge">Up to now we've tested means assuming σ is known. In practice you must <b>estimate σ</b> too — and the moment you do, Z morphs into <span class="next">t</span>. Test a variance directly: <b>χ²</b>. Compare two variances: <b>F</b>. All descendants of N(0,1); the name changes based on <b>what you don't know</b>.</div>
-<p class="sec-desc"><b>t, χ², F</b> are all <b>derived from the normal</b>. Think of them as "the standard normal, scaled to reflect that we only ever see a sample".<br> Use them for: <b>t</b> — testing a mean when the population variance is unknown (i.e. nearly every real test of a mean); <b>χ²</b> — testing a variance, independence, goodness-of-fit for categorical data; <b>F</b> — ratios of variances (ANOVA, the overall F in regression).<br> <span class="text-sub">Slide df: t converges to N(0,1) as df→∞, and χ²/F get more symmetric with more df. The Central Limit Theorem is quietly doing the work under the hood.</span></br></br></p>
+<div class="story-bridge">To test a mean, what if we need to <b>estimate σ</b> from the same sample? For independent observations from a normal population, we use <span class="next">t</span>. To test the variance itself, try <b>χ²</b>, and for the ratio of variances in two independent normal samples, try <b>F</b>. Compare the shapes as you change the <b>degrees of freedom</b>.</div>
+<p class="sec-desc"><b>The t, χ² and F distributions</b> can all be built from <b>independent standard normal variables</b>. Which one fits the question at hand?<br> Try  <b>t</b> for a mean with unknown population variance, <b>χ²</b> for a variance or for discrepancies in counts, and <b>F</b> for a ratio of variances.<br> <span class="text-sub">Change the degrees of freedom and watch what happens to the tails of each curve.</span></br></br></p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> n=<b>3</b> → df=2, extremely heavy tails. Compare with the normal (gray dashed line).</li>
-<li><b>Step 2:</b> n=<b>10</b> → still heavier tails than normal, but getting closer.</li>
-<li><b>Step 3:</b> n=<b>31</b> → nearly indistinguishable from N(0,1). The CI bars nearly overlap.</li>
+<li><b>Step 1</b> Try n = <b>3</b>, so df=2. Compare the tails with the dashed normal curve.</li>
+<li><b>Step 2</b> Raise n to <b>10</b>. At 9 degrees of freedom, the tails are still heavier than normal. Has the gap narrowed?</li>
+<li><b>Step 3</b> Try n = <b>31</b>. Compare the t curve with N(0, 1) and the widths of the two intervals.</li>
 </ol>
 </div>
 <div class="panel" id="dists-t">
@@ -1262,7 +1263,7 @@
 <strong id="tInfoRatio">1.416</strong>
 </div>
 </div>
-<p class="dist-caption"><span>With small samples, a normal-based CI is too narrow — overconfident. The t distribution honestly reflects that extra uncertainty. As n grows, t converges to normal — that's what the two bars show.</span></p>
+<p class="dist-caption"><span>Here the population standard deviation is estimated from the sample. With a small normal sample, the larger t critical value makes the interval wider. Compare the two widths as n grows.</span></p>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t-Distribution"><span>💾 Save image</span></button>
 </div>
@@ -1272,15 +1273,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — χ² distribution</b>
 <ol>
-<li><b>Step 1:</b> Keep "Fair die" selected and press Roll a few times → even a fair die varies each time. Watch the bar chart and χ² statistic change.</li>
-<li><b>Step 2:</b> Switch to "Loaded" and roll → face 1 jumps out, χ² enters the rejection region.</li>
-<li><b>Step 3:</b> Increase the rolls slider → more samples detect smaller biases (higher power).</li>
-<li><b>Step 4:</b> Move the df slider to explore the shape. df=30 → nearly normal.</li>
+<li><b>Step 1</b> With “Fair die” selected, try “▶ Roll” a few times. The counts and χ² vary even when all faces are equally likely.</li>
+<li><b>Step 2</b> Switch to “Loaded (1 more likely)” and roll again. Compare the bar for 1 and the value of χ².</li>
+<li><b>Step 3</b> Increase the number of rolls. The same bias becomes easier to detect.</li>
+<li><b>Step 4</b> Set df to 30. How symmetric is the curve compared with a smaller df?</li>
 </ol>
 </div>
 <div class="panel" id="dists-chi">
 <h3 class="cy-head cy-head--compact">▶ χ² distribution</h3>
-<div class="dist-card"> <b class="mg">Built from:</b> χ²ₖ = Z₁² + Z₂² + ... + Zₖ² (sum of k squared standard normals).<br/> <b class="mg">Use for:</b> variance tests, chi-squared tests of independence / goodness-of-fit.<br/> <b class="mg">Flavor:</b> non-negative, right-skewed. Mean = k, variance = 2k. Goes bell-shaped with large df. </div>
+<div class="dist-card"> <b class="mg">Built from:</b> χ²ₖ = Z₁² + Z₂² + ... + Zₖ² (sum of k squared standard normals).<br> <b class="mg">Use for:</b> variance tests, chi-squared tests of independence / goodness-of-fit.<br> <b class="mg">Flavor:</b> non-negative, right-skewed. Mean = k, variance = 2k. Goes bell-shaped with large df. </br></br></div>
 <div class="controls controls--gap-8">
 <div class="ctrl">
 <label><span>Rolls n = </span><span class="val" id="chiRollsVal">60</span></label>
@@ -1289,7 +1290,7 @@
 <div class="ctrl ctrl--narrow">
 <select aria-label="Die type" class="select-magenta" id="chiDieType">
 <option value="fair">Fair die</option>
-<option value="loaded">Loaded (⚅ heavy)</option>
+<option value="loaded">Loaded (1 more likely)</option>
 </select>
 </div>
 <button class="btn" id="diceRandom"><span>▶ Roll</span></button>
@@ -1339,15 +1340,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — F distribution</b>
 <ol>
-<li><b>Step 1:</b> Set A and B to the same SD (e.g. 10 and 10) → F≈1, not rejected.</li>
-<li><b>Step 2:</b> Increase B only (e.g. A=5, B=15) → F grows and enters the rejection region.</li>
-<li><b>Step 3:</b> Increase n → same SD gap but lower p-value (more power).</li>
-<li><b>Step 4:</b> Alternate A and B's SD to feel what "variance ratio" means.</li>
+<li><b>Step 1</b> Set both standard deviations to 10. The variance ratio F is 1.</li>
+<li><b>Step 2</b> Set A’s standard deviation to 5 and B’s to 15. This panel divides the larger variance by the smaller one.</li>
+<li><b>Step 3</b> Increase n. Keep the ratio fixed and compare the degrees of freedom and the curve.</li>
+<li><b>Step 4</b> Change one standard deviation at a time. Which group has the larger variance now?</li>
 </ol>
 </div>
 <div class="panel" id="dists-f">
 <h3 class="cy-head cy-head--compact">▶ F distribution</h3>
-<div class="dist-card"> <b class="ye">Built from:</b> F = (χ²ₘ/m) / (χ²ₙ/n) (ratio of two independent χ² / df).<br/> <b class="ye">Use for:</b> ANOVA, overall F-test in regression.<br/> <b class="ye">Flavor:</b> non-negative, right-skewed. Shape depends on both df. </div>
+<div class="dist-card"> <b class="ye">Built from:</b> F = (χ²ₘ/m) / (χ²ₙ/n) (ratio of two independent χ² / df).<br> <b class="ye">Use for:</b> ANOVA, overall F-test in regression.<br> <b class="ye">Flavor:</b> non-negative, right-skewed. Shape depends on both df. </br></br></div>
 <div class="ctrl ctrl--mb-4">
 <label><span>Group A SD = </span><span class="val" id="fSdAVal">8</span></label>
 <input aria-label="Group A standard deviation" id="fSdA" max="20" min="1" type="range" value="8"/>
@@ -1405,16 +1406,16 @@
 </div>
 <div class="sec-tag"><span>I7 / Chi-Squared Test</span></div>
 <h2 class="sec-title">Chi-Squared Test <span class="sec-sub">— Quantifying the Gap</span></h2>
-<div class="story-bridge">So far we've tested <b>means</b>. But some data is purely <b>categorical</b> — survey choices, dice outcomes, disease × smoking. The <span class="next">chi-squared test</span> quantifies "deviation from expectation" for these counts. The bigger the mismatch, the brighter the χ² statistic glows.</div>
-<p class="sec-desc"> <b>Goodness-of-fit</b> asks: "Does the observed category distribution match a theoretical one?" Classic example: is the die fair?<br/> <b>Test of independence</b> asks: "Are two categorical variables independent?" Compute χ² = Σ (O−E)²/E across every cell of the contingency table.<br/> <span class="text-sub">Why divide by E? → A deviation of 2 from an expected 10 matters more than 2 from an expected 1,000. Dividing by E turns raw gaps into <b>relative</b> ones.<br/>Both use a χ²-distributed statistic; the p-value is the right-tail area. df = k−1 for goodness-of-fit, (r−1)(c−1) for independence.</span> </p>
+<div class="story-bridge">How far do the counts for each die face or survey answer differ from what you expected? Try comparing a few categories first.</div>
+<p class="sec-desc"> A goodness-of-fit test checks a pattern such as equal chances for all six faces. A test of independence asks whether two categories, such as age group and answer, are associated. Both compare observed counts O with expected counts E using <b>χ² = Σ (O−E)²/E</b>. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> ① Goodness-of-fit: select "Fair die" and auto-roll → χ² and the p-value still fluctuate as n grows. Even a fair die is rejected about 5% of the time at α=0.05.</li>
-<li><b>Step 2:</b> Switch to "Loaded" and auto-roll → χ² shoots up, p-value drops below α. The cheat is caught.</li>
-<li><b>Step 3:</b> ② Independence: click only the top-left cell to create imbalance → χ² spikes, independence is rejected.</li>
-<li><b>Step 4:</b> Reset and click cells evenly → χ² stays small. No imbalance = independence holds.</li>
+<li><b>Step 1</b> Choose “Fair die” and select “▶ Auto-roll”. Even with a fair die, χ² and the p-value fluctuate. The test sometimes rejects H₀.</li>
+<li><b>Step 2</b> Switch to the loaded die and roll again. As excess sixes accumulate, what happens to χ² and the p-value?</li>
+<li><b>Step 3</b> Lower α to 0.01. How small must the p-value be to reject H₀ now?</li>
+<li><b>Step 4</b> Reset and add the same count to each bar. What happens when all six counts match?</li>
 </ol>
 </div>
 <div class="panel">
@@ -1468,10 +1469,10 @@
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Click the top-left and bottom-right cells repeatedly → diagonal bias raises χ², verdict: "not independent."</li>
-<li><b>Step 2:</b> Reset, then click all cells evenly → χ² stays small. No bias = independent.</li>
-<li><b>Step 3:</b> Set α to <b>0.01</b> → higher bar for rejection. Same data might flip the verdict.</li>
-<li><b>Step 4:</b> Flood a single cell → huge gap from expected frequencies, p-value plummets.</li>
+<li><b>Step 1</b> Add observations to the top-left cell. Compare its count with the expected count and watch χ².</li>
+<li><b>Step 2</b> Reset and add equal counts to every cell. Is there enough evidence to reject independence?</li>
+<li><b>Step 3</b> Change α. Can the decision change while the p-value stays the same?</li>
+<li><b>Step 4</b> Add several observations to a single cell. Which cells now differ most from their expected counts?</li>
 </ol>
 </div>
 <div class="panel">
@@ -1524,16 +1525,16 @@
 <a href="topics/anova.html">▸ Dedicated page for this topic</a>
 </div>
 <div class="sec-tag">I8 / ANOVA</div>
-<h2 class="sec-title">ANOVA <span class="sec-sub">— Feel What the F-Statistic Really Means</span></h2>
-<div class="story-bridge">The chi-squared test quantified "category deviations." But how do we test whether <b>means</b> differ across three or more groups? Repeating t-tests inflates false positives — <span class="next">ANOVA</span> compares all groups in a single test.</div>
-<p class="sec-desc"> ANOVA compares "how different the groups are" vs. "how spread out each group is."<br/> When the difference outweighs the spread, we conclude the groups really differ. Move the sliders to feel it. </p>
+<h2 class="sec-title">ANOVA <span class="sec-sub">— How large are the differences between groups?</span></h2>
+<div class="story-bridge">What happens if we compare three group means two at a time? Try repeating those tests before looking at all three groups together.</div>
+<p class="sec-desc"> Analysis of variance compares differences between group means with variation within groups. Hold the means apart by the same amount and change the spread within groups. How easy is it to see the differences? </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — Multiple Comparisons Problem</b>
 <ol>
-<li><b>Step 1:</b> Click ▶ 100 trials — runs 100 experiments where 3 identical groups are compared with 3 pairwise t-tests.</li>
-<li><b>Step 2:</b> A square marks an experiment with at least one false positive. What percentage of experiments is that?</li>
-<li><b>Step 3:</b> Add 1,000 trials and compare the observed rate with the 5% level for a single test.</li>
+<li><b>Step 1</b> Select “▶ 100 trials”. Each trial runs three pairwise t tests on groups with equal population means.</li>
+<li><b>Step 2</b> Count the colored squares. Each marks a trial with at least one false positive.</li>
+<li><b>Step 3</b> Try “▶ 1000 trials”. Compare the share with at least one false positive to the 5% level for a single test.</li>
 </ol>
 </div>
 <div class="panel">
@@ -1569,16 +1570,16 @@
 <div class="sim-layout">
 <div class="guided-steps">
 <p class="sim-warning">The F-test (ANOVA) below is how we avoid the false-positive inflation you just saw in the simulation above.</p>
-<b>Experiment Guide — Feel the F-Statistic</b>
+<b>Experiment guide — comparing group means</b>
 <ol>
-<li><b>Step 1:</b> Set between-group difference to zero → F ≈ 1. All groups look like one population.</li>
-<li><b>Step 2:</b> Increase between-group difference → F rises, p drops. Watch it cross the rejection threshold.</li>
-<li><b>Step 3:</b> Increase within-group spread → same difference but F drops. "Real differences can hide in noise."</li>
-<li><b>Step 4:</b> Increase sample size → F rises. Larger samples detect smaller effects (statistical power).</li>
+<li><b>Step 1</b> Set the group difference to 0. Draw several samples and watch F vary.</li>
+<li><b>Step 2</b> Increase the difference between groups. Look for a rise in F and a fall in the p-value.</li>
+<li><b>Step 3</b> Increase the spread within groups. For the same gap in means, F tends to fall.</li>
+<li><b>Step 4</b> Increase the sample size. Keep the group difference fixed and compare F and the p-value.</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head cy-head--compact">▶ Between vs. Within — Feel the F-Statistic</h3>
+<h3 class="cy-head cy-head--compact">▶ Between-group and within-group variation</h3>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>Between-group diff</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
@@ -1664,16 +1665,16 @@
 </div>
 <div class="sec-tag">M0 / Correlation</div>
 <h2 class="sec-title">Correlation <span class="sec-sub">— Measuring the Link Between Two Variables</span></h2>
-<div class="story-bridge">The chi-squared test quantified associations between <b>categories</b>. But how do we measure the relationship between <b>continuous numbers</b> — height vs. weight, study time vs. test scores? → The <span class="next">correlation coefficient r</span> compresses "how much they move together" into a single number from <b>−1 to +1</b>.</div>
-<p class="sec-desc"> The <b>correlation coefficient r</b> measures whether two variables move together. +1 means a perfect positive linear relationship, −1 a perfect negative one, 0 means no linear relationship. <b>Click</b> the canvas to add points and watch r update in real time. The yellow dashed lines mark the means, splitting the space into four quadrants — more points in <b>green quadrants</b> means positive correlation, more in <b>red</b> means negative. This coloring is the "tug-of-war of signs" in the formula Σ(x−x̄)(y−ȳ). </p>
+<div class="story-bridge">When longer study hours tend to go with higher scores, the dots slope upward. What does the <b>correlation coefficient r</b> tell us about that pattern?</div>
+<p class="sec-desc"> A perfect upward line gives r = +1 and a perfect downward line gives r = −1. Try adding one point far from the mean lines. How does its position affect the linear association? </p>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Experiment Guide — Feel the Correlation</b>
+<b>Experiment guide — adjusting r</b>
 <ol>
-<li><b>Step 1:</b> Set r = 0.80, click Generate → an upward-sloping band. Points cluster in the <b>green quadrants</b>.</li>
-<li><b>Step 2:</b> Change to r = −0.60, Generate → downward slope. More points in the <b>red quadrants</b>.</li>
-<li><b>Step 3:</b> Set r = 0.00, Generate → points spread evenly across all four quadrants. A "cloud," not a band.</li>
-<li><b>Step 4:</b> CLEAR, then manually place a <b>U-shape</b> → r ≈ 0 yet there's an obvious pattern! r only captures <b>linear</b> relationships.</li>
+<li><b>Step 1</b> Set r = 0.80 and select “▶ Generate”. Look for an upward trend.</li>
+<li><b>Step 2</b> Set r = −0.60 and select “▶ Generate” again. Which way do the points slope now?</li>
+<li><b>Step 3</b> Try r = 0.00 and select “▶ Generate”. Is there a clear linear trend?</li>
+<li><b>Step 4</b> Select “↺ Reset” and place points in a <b>U shape</b>. A clear curve can have a correlation close to zero.</li>
 </ol>
 </div>
 <div class="panel" data-autorun="corrGen">
@@ -1712,12 +1713,12 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Experiment Guide — Peek Behind the Numbers</b>
+<b>Compare the four scatterplots</b>
 <ol>
-<li><b>Step 1:</b> Watch the animation. Points appear one by one, patterns look totally different…</li>
-<li><b>Step 2:</b> Check each plot's r ≈ 0.816. They're all nearly identical!</li>
-<li><b>Step 3:</b> Regression lines appear → lines are nearly identical too. Yet II is curved, III has an outlier, IV is dominated by one point.</li>
-<li><b>Step 4:</b> Click "Replay" to watch again. Numbers alone don't tell the whole story.</li>
+<li><b>Step 1</b> Watch the points appear. How do the four scatterplots differ?</li>
+<li><b>Step 2</b> Compare the four correlations. Each is about 0.816.</li>
+<li><b>Step 3</b> Look around the fitted lines. Notice the curve in II, the outlier in III and the isolated point in IV.</li>
+<li><b>Step 4</b> Select “▶ Replay”. Which differences would be hard to spot from the numbers alone?</li>
 </ol>
 </div>
 <div class="panel" data-autorun="anscombeReplay">
@@ -1746,15 +1747,15 @@
 </div>
 <div class="sec-tag">M1 / Simple Regression</div>
 <h2 class="sec-title">Simple Regression <span class="sec-sub">— Drawing the OLS Line</span></h2>
-<div class="story-bridge">Correlation measured "how strong the link is." Next: "if x goes up by 1, how much does y move?" — <span class="next">simple regression</span> turns the relationship into <b>prediction</b>. One line through two variables — and the <b>t-tests and CIs</b> you just learned power the inference on its slope β̂.</div>
-<p class="sec-desc"> Regression with just one explanatory variable is <b>simple regression</b>. It assumes a linear relationship: when x increases by 1, y moves by β₁. <b>Ordinary least squares (OLS)</b> picks the line that minimizes the sum of squared vertical residuals. <b>Click</b> the canvas to add points and watch the line snap into place. Green bars are residuals. R² (from 0 to 1) measures how much of y the line explains. </p>
+<div class="story-bridge">If one line has to fit all the points, how far can it miss each one? Start with the vertical gaps.</div>
+<p class="sec-desc"> The vertical difference between an observation and the fitted line is its <b>residual</b>. Least squares chooses the line with the smallest sum of squared residuals. Try adding a point and follow the line and the residuals together. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment guide</b>
 <ol>
-<li>Add one outlying point and compare the slopes of the dashed and solid lines.</li>
-<li>The vertical gap at the new point is its residual. Click elsewhere and compare.</li>
-<li>Try 20 random points, or reset to start your own scatterplot.</li>
+<li>Add a point far from the others. Compare the slopes of the dashed and solid lines.</li>
+<li>Look at the vertical segment from your point to the line. Try another position and compare the residuals.</li>
+<li>Try 20 random points. After a reset, add a few points of your own.</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -1860,12 +1861,12 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Experiment Guide — Feel the Regression Plane in 3D</b>
+<b>Explore the regression plane in 3D</b>
 <ol>
-<li><b>Step 1:</b> Drag the 3D plot to rotate. The translucent surface is the regression plane — data points align along it.</li>
-<li><b>Step 2:</b> Move the study slider → the prediction dot slides along the x₁ direction. The tilt = β₁.</li>
-<li><b>Step 3:</b> Move sleep too → it moves along x₂. The tilt = β₂. Each variable's contribution is visible.</li>
-<li><b>Step 4:</b> Hit Resample a few times → β₁, β₂, R² shift slightly each time. Estimates have variability too.</li>
+<li><b>Step 1</b> Drag to rotate the plot. The translucent plane shows predicted scores for different combinations of study and sleep hours.</li>
+<li><b>Step 2</b> Change study hours while holding sleep fixed. The slope in this direction is β₁.</li>
+<li><b>Step 3</b> Now hold study hours fixed and change sleep hours. Look for the slope β₂.</li>
+<li><b>Step 4</b> Try “↺ Resample” a few times. Watch β₁, β₂ and R² change as the points move.</li>
 </ol>
 </div>
 <div class="panel">

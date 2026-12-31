@@ -113,22 +113,22 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">概率的基本法则 — 用维恩图理解概率</a></h1>
-<p class="topic-lead">P(A∪B)和P(A|B)都不是需要死记硬背的，只要从面积的角度来看就能轻松解决。其实只是两个圆重叠在一起的问题罢了。</p>
+<p class="topic-lead">“A或B”和“已知B时的A”数的是不同区域。试着移动这两个圆。</p>
 <section class="reveal in" data-messages='{"independent":"独立","dependent":"不独立","sampleSpace":"Ω（样本空间）"}' id="prob">
 
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">概率的基本法则 <span class="sec-sub">— 用维恩图理解概率</span></h2>
-<div class="story-bridge">看过正态曲线后，来<b>退一步</b>，看看这些面积背后的<span class="next">概率的基本法则</span>。加法公式、乘法公式和条件概率，都可以从<b>面积</b>上看出来。</div>
-<p class="sec-desc"> 先不急着记公式。看看两个圆重叠的部分，能读出几个概率？<br/> <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把两个圆的面积相加，再减去重复计算的部分。条件概率 P(A∣B) 则是 B 圆中与 A 重叠的面积占比。点击<br/> <b>“设为相互独立”</b>，图形会自动调整到 P(A∩B) = P(A)·P(B)。这就是相互独立的情形。 </p>
+<div class="story-bridge">“A 或 B”和“已知 B 发生时 A 也发生”涉及同样两个事件。两次要看的区域有什么不同？</div>
+<p class="sec-desc"> 试着移动两个圆。算“A 或 B”时，重叠部分只算一次。已知 B 发生时，就把 B 的圆当作全部范围。 </p>
 <div class="example-box"> <b>来看个例子</b><br/> 从 52 张扑克牌中抽一张。A 代表抽到红桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到红桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看两个独立事件。掷两枚骰子，A 代表第一枚是偶数，B 代表第二枚不小于 3。前者不影响后者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
 <ol>
-<li><b>步骤 1：</b> 设 P(A)=0.4，P(B)=0.3，P(A∩B)=0.12。看看图下方的 <b>P(A∪B)</b> 是不是 <b>0.58</b> 。0.4+0.3−0.12 = 0.58，这就是加法公式。</li>
-<li><b>步骤 2：</b> 点击“设为相互独立”，看看 P(A∩B) 怎样自动变为 P(A)·P(B)。</li>
-<li><b>步骤 3：</b> P(A∩B) 的值 <b>0</b> 靠近一些 → 两个圆会远离。这就是“互斥”（不能同时发生）。</li>
-<li><b>步骤 4：</b> 让 P(A∩B) 趋近于 P(B) → <b>P(A|B)</b> 栏位接近1。当B发生时，几乎也会发生A。这就是这种关系。</li>
+<li><b>步骤 1</b>　先看初始值下的 P(A∪B)。减去重复计算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
+<li><b>步骤 2</b>　点击「设为相互独立」，比较重叠部分的概率和 P(A) × P(B)。</li>
+<li><b>步骤 3</b>　把 P(A∩B) 调到接近 0。两个圆不再重叠时，A 和 B 不能同时发生。</li>
+<li><b>步骤 4</b>　让 P(A∩B) 接近 P(B)。这时 B 有多少落在 A 里面？已知 B 发生时，A 也发生的概率接近 1。</li>
 </ol>
 </div>
 <div class="panel">
@@ -189,23 +189,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>做概率题时，经常会用到维恩图的三个区域和几个简单的等式。</p>
+<h3>// 该看哪一块面积？</h3>
+<p>把概率相加或相除之前，先看清楚范围。</p>
 <ul>
-<li><b>维恩图的三个区域</b>当出现A、B、A∩B这三个数字时，P(A|B)和P(A∪B)就可以按照这种排列形式来表示。</li>
-<li><b>独立判定形式</b>当P(A)=0.3，P(B)=0.4，P(A∩B)=0.12时，0.3×0.4=0.12与结果一致。这种“通过乘积来恢复”的验证方式，通常会出现在这一行中。</li>
-<li><b>余事象的重写</b>“至少会中一次的概率”可以表示为1 − （完全不中的概率）。当情况多种多样时，翻转后就能立刻看到结果。</li>
-<li><b>排反与独立的对比</b>“不会同时发生”与“即使了解其中一方，概率也不会改变”是两种不同的结构。两者常常被混淆，这也是一种常见的现象。</li>
+<li><b>条件概率与并集。</b>已知 B 时只看 B 里面。算并集时，把两个圆的面积相加，再减去一次重叠部分。</li>
+<li><b>独立。</b>若 P(A) = 0.3，P(B) = 0.4，两者乘积为 0.12。若重叠部分的概率也是 0.12，两个事件就相互独立。</li>
+<li><b>至少一次。</b>用 1 减去一次也没成功的概率。</li>
+<li><b>互斥和独立。</b>互斥表示不能同时发生。独立表示知道其中一个发生后，另一个发生的概率不变。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/bayes.html">贝叶斯定理</a> — 条件概率 P(A∣B) 和从先验到后验的更新，都建立在这些基本法则上。</li>
-<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 从维恩图中的面积走向连续分布，看看标准化怎样计算概率。</li>
-<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 若将独立试验与排斥现象的组合应用起来，二项·泊松指数就会出现。</li>
-<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 作为计算概率的第一个工具，标准正则化方法之前就出现了。</li>
-<li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> — 当将余事象与独立试验相结合时，会产生违背直觉的概率，这是典型的例子。</li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a> — 交换“患病时检测为阳性”和“阳性时实际患病”的条件。</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 对于连续的数值，用曲线下的面积表示落在某个区间的概率。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 把多次独立试验的结果放在一起，得到成功次数的分布。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 比较区间内外的概率所对应的面积。</li>
+<li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> — 从完全没有重复的概率，算出至少一对重复的概率。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>
@@ -213,7 +213,7 @@
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">生日悖论 — 23人中超过50%</span>
-<span class="fr-desc">以事物现象的图表，一次性解读出“直觉被违背的概率”的经典专栏</span>
+<span class="fr-desc">从每个人生日都不相同的情况出发，计算至少两人生日相同的概率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

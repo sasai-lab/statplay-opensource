@@ -113,25 +113,25 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">直觀理解標準常態分配</a></h1>
-<p class="topic-lead">如果熟悉數字1.96，那這就是機率論世界通用的語言。一條曲線就是檢定、信賴區間以及t分配，它們都是所有研究的起點。</p>
+<p class="topic-lead">檢驗裡常見的1.96把曲線分在了哪裡？比較一下標準常態分配的中央和兩端。</p>
 <section class="reveal in" data-messages='{"standardNormal":"N(0,1)  標準常態分配","progress":"標準化進度 {t100}%  →  N({mean}, {sd}²)"}' id="stdnorm">
 
 <div class="sec-tag">P.01 / STANDARD NORMAL</div>
-<h2 class="sec-title">標準常態分配 <span class="sec-sub">— 從這裡開始</span></h2>
-<div class="story-bridge">先來看看統計學裡經常出現的<b>那條鐘形曲線</b>— 它就是<span class="next">標準常態分配</span>。中央極限定理、假設檢定和信賴區間都跟它有關。現在就來<b>動手</b>試試。</div>
-<p class="sec-desc"> 說來有趣，如果少了 <b>這條曲線</b>，接下來要講的檢定、信賴區間、t 分配和迴歸分析，<b>都得重新想辦法解釋</b>。<br/> <b>標準常態分配 <code>N(0, 1)</code></b> 的平均數為 0，標準差為 1，形狀像一口鐘。任何常態分配只要經過 <code>z = (x − μ) / σ</code> ，就能和它重合。正因為這樣， <b>一百年前的統計學家們</b>只用一張紙上的表，就能計算各種常態分配的機率。<br/> 所以，這條曲線是統計學的<b>起點</b>。弄懂了它，後面許多內容都可以看作標準常態分配的應用。 </p>
+<h2 class="sec-title">標準常態分配 <span class="sec-sub">— 中間有多少面積？</span></h2>
+<div class="story-bridge">檢定和信賴區間裡常見的 <b>1.96</b>，在圖上是哪個位置？試著改變<span class="next">標準常態曲線</span>下的陰影寬度，比較中間和兩端的面積。</div>
+<p class="sec-desc"> 標準常態分配 N(0, 1) 的平均數為 0，標準差為 1。把常態變數的值減去平均數，再除以標準差，就能看出它高於或低於平均數幾個標準差。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
 <ol>
-<li><b>步驟 1：</b> 把滑桿 k 調到 <b>1.0</b> ，面積約為 68%。這就是「約七成落在 ±1σ 內」。</li>
-<li><b>步驟 2：</b> 把 k 調到 <b>1.96</b> ，面積約為 95%。做檢定、算信賴區間時，你還會經常遇到這個數。</li>
-<li><b>步驟 3：</b> 把 k 調到 <b>3.0</b> ，面積接近 100%，外面只剩下一點點。</li>
+<li><b>步驟 1</b>　把 k 調到 <b>1.0</b>。平均數左右各一個標準差的範圍內，面積約佔 68%。</li>
+<li><b>步驟 2</b>　把 k 調到 <b>2.0</b>，看看區間外還剩多少。左右兩端合計約佔 4.6%。</li>
+<li><b>步驟 3</b>　再試試 k = <b>3.0</b>。陰影面積現在約佔 99.7%。</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head">▶ 看圖就能理解 68、95 和 99.7 這三個數</h3>
-<p class="sec-desc sec-desc--tight-sm"> 拖曳滑桿，改變寬度 <code>k</code> 。藍色區域的面積就是機率。±1σ 內約有七成，±2σ 內約有 95%，±3σ 內幾乎全部都在了。<br/> <b>z = 1.96</b> 這個數是不是有點眼熟？它是雙尾檢定在 5% 顯著水準下的正臨界值。算 95% 信賴區間時也常用到它。 </p>
+<h3 class="cy-head">▶ 68–95–99.7 法則</h3>
+<p class="sec-desc sec-desc--tight-sm"> 試著調整 <code>k</code>。陰影面積表示與平均數相差不超過 k 個標準差的機率。<b>k = 1.96</b> 時，中間約佔 95%，兩端各約佔 2.5%。 </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>範圍 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
@@ -162,15 +162,15 @@
 <div class="guided-steps">
 <b>實驗指南 — 標準化動畫</b>
 <ol>
-<li><b>步驟 1：</b> 點選「▶ 標準化」，看 μ=2、σ=1.5 的曲線逐漸變成 N(0,1)。</li>
-<li><b>步驟 2：</b> 把 μ 設為 <b>−2</b>，σ 設為 <b>2.5</b> ，再點 ▶。原來形狀截然不同的曲線，又跟粉色曲線重合了。</li>
-<li><b>步驟 3：</b> 在過程中暫停進度滑桿 → 觀察轉換過程中的狀態。μ逐漸趨近於0，σ則趨近於1。</li>
+<li><b>步驟 1</b>　點選「▶ 標準化」，看看平均數為 2、標準差為 1.5 的曲線如何逐漸與 N(0, 1) 重合。</li>
+<li><b>步驟 2</b>　把 μ 調到 −2、σ 調到 2.5，再做一次標準化。這次曲線最後落在哪裡？</li>
+<li><b>步驟 3</b>　在中途停一下，看看平均數離 0、標準差離 1 還有多遠。</li>
 
 </ol>
 </div>
 <div class="panel" data-autorun="snAnim">
-<h3 class="cy-head">▶ 看看不同的常態分配如何變成同一條曲線</h3>
-<p class="sec-desc sec-desc--tight"> 身高、智商、血壓、工廠零件尺寸的誤差……這些近似服從常態分配的資料，平均數和離散程度各不相同。可只要用 <b>z = (x − μ) / σ</b> 做一次變換，就都能和<b>那條粉色曲線</b>完全重合。<br/> 滾動到這裡會自動播放，點選 ▶ 可以重看。這就是為什麼一張標準常態分配表能派上這麼多用場。 </p>
+<h3 class="cy-head">▶ 不同的常態曲線怎樣重合？</h3>
+<p class="sec-desc sec-desc--tight"> 比較兩條中心和寬度不同的常態曲線。用 <b>z = (x − μ) / σ</b> 標準化後，兩條曲線的平均數都為 0，標準差都為 1。 </p>
 <div class="controls">
 <div class="ctrl">
 <label>μ = <span class="val" id="snMuVal">2.0</span></label>
@@ -226,36 +226,36 @@
 </div>
 <div class="misc-item">
 <b>❌「標準常態分配只是理論上的概念」</b>
-<p>任何常態分配都可以通過 z = (x−μ)/σ 的變換轉化為標準常態分配，因此只要瞭解這一種分配，就能計算所有機率。正因如此，「一切皆從這裡開始」。</p>
+<p>常態變數經過 z = (x−μ)/σ 的變換，得到標準常態變數。無論平均數是多少、σ 取哪個正數，都能用同一張表查機率。</p>
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>圍繞標準常態分配，「標準化→資料提取」的流程及其變體總是反覆出現。</p>
+<h3>// 怎樣查標準常態分配表</h3>
+<p>查 z 值前，先看看錶裡給的是曲線哪一側的面積。</p>
 <ul>
-<li><b>表格樣式的不同</b>：即使是相同的z值，由於表格是表示「上側機率」還是「累積機率」，所讀取的數字也會有所不同，這就是這裡的實際情況。</li>
-<li><b>區間機率以減法形式表示</b>：P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5)。這種「累積差異產生區間」的現象，在各種問題中反覆出現。</li>
-<li><b>標準化後產生表格的流程</b>：若 X 服從 N(170, 6²)，要求 X ≥ 180 的機率，就先算 z = (180−170)/6 ≈ 1.67，再查表。其他常態分配也一樣。</li>
-<li><b>反向拉形</b>當被問到「上側5%點是多少？」時，會得出z = 1.645這個數值。這裡呈現出與使用表格反向時相同的計算方式。</li>
+<li><b>先看錶頭。</b>同一個 z，累積機率表列出左側面積，上尾機率表列出右側面積。</li>
+<li><b>兩個數之間。</b>從 1.5 左側的面積減去 0.5 左側的面積，就得到 P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5)。</li>
+<li><b>換一個常態分配。</b>在 N(170, 6²) 中，180 對應 z = (180−170)/6 ≈ 1.67。要找 180 以上的機率，就看 1.67 右側的面積。</li>
+<li><b>從面積反查。</b>讓右側面積佔 5% 的 z 約為 1.645。</li>
 </ul>
-<p class="pattern-companion">一般常態N(μ,σ²) → z的翻譯領域位於此處 <a class="pattern-companion-link" href="/zh-hant/topics/normal.html">常態分配與標準化</a>。</p></div>
+<p class="pattern-companion">如果常態分配的均值不是 0 或標準差不是 1，請參閱 <a class="pattern-companion-link" href="/zh-hant/topics/normal.html">常態分配與標準化</a>。</p></div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 通常，將常態的 N(μ, σ²) 通過 z = (x−μ)/σ 進行標準化轉換的過程就從這裡開始。</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 從標準常態表中讀取「中心 ± 1.96 × SE」的倍率，以此確定信賴區間的寬度。</li>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將檢定的臨界值與拒絕域排列在標準常態曲線上，從而確定判斷的界限</li>
-<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 當自由度ν增大時，t分配會與標準常態分配重合，最終會達到這種狀態並擴散開來。</li>
-<li><a href="/zh-hant/columns/deviation.html">『偏差值是什麼？』專欄</a> — 通過 z × 10 + 50將標準規範轉化為學校的分數，即偏差值。</li>
-<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 以z作為單位，將不同單位的資料進行比較，作為翻譯器的標準規範</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 改變均值和標準差，在分數和 z 值之間來回換算。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 讓中央面積達到95%的約1.96，也是構造區間時用的係數。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 看同一條曲線兩端的面積，判斷在哪裡拒絕原假設。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 增大自由度，看看 t 分配如何接近標準常態分配。</li>
+<li><a href="/zh-hant/columns/deviation.html">『偏差值是什麼？』專欄</a> — z 值乘以10再加50，就是日本常用的偏差值。</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 用各自與均值的距離比較單位不同的兩項成績。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
 <a class="fr-card" href="/zh-hant/columns/deviation.html">
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
-<span class="fr-title">什麼是偏差值？——3秒內就能看到「處於什麼比例水平」。</span>
-<span class="fr-desc">偏差值60和70的差僅為10，但稀有度是5倍。z = (X−μ)/σ 是最為常見的應用案例。</span>
+<span class="fr-title">什麼是偏差值？60 和 70 差多少？</span>
+<span class="fr-desc">當得分服從常態分配時，偏差值 60 約位於前 16%，70 約位於前 2%。可以用曲線下的面積確認。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

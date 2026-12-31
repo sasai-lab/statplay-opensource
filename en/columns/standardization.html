@@ -430,10 +430,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
 <h1 id="heroTitle">What Is Standardization?<br/>6 ft and SAT Math 720: <em>which is farther from average?</em></h1>
-<p class="hook-sub" id="heroSub">
-      Different units, different averages — yet comparable.<br/>
-      The magic behind it is called <strong>standardization</strong>.
-    </p>
+<p class="hook-sub" id="heroSub">Compare a height and a score by measuring both distances from the mean in <strong>standard deviations</strong>.</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3 min read</span>
 <span>Interactive explainer</span>
@@ -449,17 +446,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <main>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
-<p>
-    Someone is 6 ft tall and scores 720 on SAT Math — which is farther from average?<br/>
-    Comparing inches to test points sounds meaningless at first glance.<br/>
-    But statistics has a <b style="color:var(--cyan)">universal translator that puts any number on the same scale</b>.<br/>
-    That translator is called "standardization."
-  </p>
+<p>Which is farther above average, a height of 6 feet or a math score of 720? The numbers alone leave out two things. What are the averages, and how spread out are the values around each one?</p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ THE PROBLEM ═══ -->
 <div class="col-section">
-<h2>// Comparing the incomparable</h2>
+<h2>// What do we need to compare these numbers?</h2>
 <p>
     Imagine someone shares two facts:
   </p>
@@ -467,25 +459,18 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     "Six feet tall."<br/>
     "Scored 720 on the SAT Math."
   </p>
-<p>
-    Both sound impressive.<br/>
-    But <b style="color:var(--yellow)">"which is farther from its own mean in standard deviations?"</b> can't be answered as-is.<br/>
-    Why? Because —
-  </p>
+<p>To compare the two, try measuring each distance from its own mean in <b>standard deviations</b>.</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>Height is measured in <b style="color:var(--text)">inches</b>, SAT scores in <b style="color:var(--text)">points</b></li>
 <li>The average height is about <b style="color:var(--text)">5'9" (69 in)</b>, while the average SAT Math score is about <b style="color:var(--text)">530</b></li>
 <li>Height has <b style="color:var(--text)">low</b> variability, SAT scores have <b style="color:var(--text)">high</b> variability</li>
 </ul>
-<p>
-    Units, averages, and spreads are all different. <b style="color:var(--cyan)">Apples and oranges</b>.<br/>
-    Turning "incomparable" into "comparable" — that's standardization's job.
-  </p>
+<p>A difference of three inches is large or small depending on how much heights vary. The same goes for a difference of 190 points on a test.</p>
 </div>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ THE FORMULA ═══ -->
 <div class="col-section">
-<h2>// The translator revealed</h2>
+<h2>// Subtract the mean and divide by the standard deviation</h2>
 <p>The formula for standardization is just this:</p>
 <div class="col-formula">Z = (X − μ) ÷ σ</div>
 <p>
@@ -505,15 +490,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
       What remains is a <b style="color:var(--text)">dimensionless number</b>: "how many σ."
     </span>
 </p>
-<p>
-    These two steps translate any data into <b style="color:var(--yellow)">a common language of "mean 0, standard deviation 1."</b><br/>
-    The translated value is called a <b style="color:var(--cyan)">z-score</b> (<a href="../../en/topics/stdnorm.html">drag the N(0,1) curve to confirm</a>).
-  </p>
+<p>The result is a <b>z-score</b>. After this change of scale the mean is 0 and the standard deviation is 1. Try it with the <a href="../../en/topics/stdnorm.html">standard normal curve</a>.</p>
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
 <!-- ═══ TRANSLATOR DEMO ═══ -->
 <div class="col-section" id="translatorSection">
-<h2>// Let's translate</h2>
+<h2>// Try the two examples</h2>
 <p>Let's standardize "6 feet tall" and "SAT Math 720" right now.</p>
 <div class="translator-demo">
 <p style="font-family:'Courier New',monospace; font-size:12px; color:var(--dim); margin-bottom:16px; text-align:center;">▼ Height (adult males, US)</p>
@@ -568,40 +550,31 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
       </span>
 </div>
 </div>
-<p>
-    Inches and points are gone. All that's left is "how many σ."<br/>
-    That's the power of standardization — <b style="color:var(--cyan)">apples and oranges, on the same scale</b>.
-  </p>
+<p>Here the math score is 1.73 standard deviations above its mean and the height is 1.07 above its mean. The score is farther from its mean on this scale.</p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ WHY IT'S DEEP ═══ -->
 <div class="col-section">
-<h2>// Why this is actually deep</h2>
-<p>
-    Standardization is more than a calculation trick.<br/>
-    Think about it for a moment.
-  </p>
+<h2>// What does a z-score tell us?</h2>
+<p>Does a larger z-score always mean a smaller percentage of people exceed that value? That depends on the shapes of the two distributions.</p>
 <p style="padding:16px; border-left:2px solid var(--yellow); margin:20px 0; line-height:1.8;">
-<b style="color:var(--yellow)">What is "normal"?</b><br/>
+<b style="color:var(--yellow)">Distance and probability</b><br/>
 <span style="color:var(--dim)">
       Standardization sets the mean at zero and measures distance in standard deviations.<br/>
       But <b style="color:var(--text)">turning that distance into a probability also requires the distribution's shape.</b>
 </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--magenta); margin:20px 0; line-height:1.8;">
-<b style="color:var(--magenta)">Units vanish</b><br/>
+<b style="color:var(--magenta)">Why the units cancel</b><br/>
 <span style="color:var(--dim)">
       When you divide inches by σ (also in inches), the inches cancel out.<br/>
-      What remains is a <b style="color:var(--text)">pure ratio</b> — a "dimensionless quantity" in physics terms.<br/>
-      Standardization is a <b style="color:var(--text)">distillery that extracts only the meaning</b> from data.
+      For example, 3 inches divided by 2.8 inches gives about <b>1.07</b>. The same calculation works in centimeters.
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); margin:20px 0; line-height:1.8;">
-<b style="color:var(--cyan)">The common language of statistics</b><br/>
+<b style="color:var(--cyan)">Where the standard error comes in</b><br/>
 <span style="color:var(--dim)">
-      z-tests, t-tests, confidence intervals, effect sizes —<br/>
-      most of the important tools in statistics <b style="color:var(--text)">use standardization under the hood</b>.<br/>
-      Once you understand standardization, you'll see they're all doing the same thing.
+      For a test of a mean, divide the gap between the sample mean and the hypothesized mean by the <b>standard error</b>. That gives the gap in units of sampling variation.
     </span>
 </p>
 </div>
@@ -743,11 +716,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">Standardization is the Rosetta Stone of statistics.</p>
-<p class="cta-sub">
-    Now take this common language and feel how probability calculations and hypothesis tests actually work.<br/>
-    StatPlay's interactive tools let you touch what lives beyond the formulas.
-  </p>
+<p class="cta-headline">How far is the value from the mean?</p>
+<p class="cta-sub">Change the center and spread of a normal curve. Compare the original distances with the distances measured in standard deviations.</p>
 </div>
 
 <aside id="col-relations">
@@ -756,8 +726,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="../topics/stdnorm.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">Watch z = (X−μ)/σ cross unit boundaries in real time</span>
-    <span class="col-card-topic-cta__desc">Slide N(0,1) yourself and watch z = (X − μ)/σ collapse different units onto a single scale</span>
+    <span class="col-card-topic-cta__title">Measure distance from the mean</span>
+    <span class="col-card-topic-cta__desc">Start with different normal curves. Select “▶ Standardize” and watch how the center and spread change.</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -765,14 +735,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 
 <div class="related-topics">
 <h3>// Related topics</h3>
-<p style="margin:0 0 10px;color:var(--dim)">Apply what you just read by dragging through the matching interactive topics.</p>
+<p style="margin:0 0 10px;color:var(--dim)">Try the same idea in these interactive examples.</p>
 <ul>
-<li><a href="../topics/stdnorm.html">Standard Normal</a> &mdash; drag N(0,1) directly to watch z = (X−μ)/σ land on the "normal" baseline in real time</li>
-<li><a href="../topics/normal.html">Normal Distribution</a> &mdash; the back-and-forth flow between N(μ, σ²) and the z-scale starts moving here</li>
-<li><a href="../topics/clt.html">Central Limit Theorem</a> &mdash; CLT keeps guaranteeing "averages go normal" — that's why standardization keeps working across so many settings</li>
-<li><a href="../topics/lln.html">Law of Large Numbers</a> &mdash; LLN holds the "sample mean approaches truth" guarantee in place — the prerequisite that standardization stands on</li>
-<li><a href="../topics/test.html">Hypothesis Testing</a> &mdash; puts z-test critical values onto the standard normal — standardization in its most immediate application</li>
-<li><a href="../topics/ci.html">Confidence Interval</a> &mdash; pulls the 1.96 multiplier out of the standard normal — the same translator that locks in CI widths</li>
+<li><a href="../topics/stdnorm.html">Standard Normal</a> &mdash; Read a z-score on the standard normal curve.</li>
+<li><a href="../topics/normal.html">Normal Distribution</a> &mdash; Move between the original units and the z scale.</li>
+<li><a href="../topics/clt.html">Central Limit Theorem</a> &mdash; Standardize a sample mean by its standard error.</li>
+<li><a href="../topics/lln.html">Law of Large Numbers</a> &mdash; Watch the sample mean move toward its target.</li>
+<li><a href="../topics/test.html">Hypothesis Testing</a> &mdash; Locate a z statistic in the rejection region.</li>
+<li><a href="../topics/ci.html">Confidence Interval</a> &mdash; Check where the multiplier 1.96 comes from.</li>
 </ul>
 </div>
 
@@ -782,7 +752,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">📊</span>
   <span class="fr-body">
     <span class="fr-title">What Is Hensachi? — Japan's School Score Is Just a Rescaled z-Score</span>
-    <span class="fr-desc">follows the z-score as it descends into Japan's everyday school score, hensachi — the sister column</span>
+    <span class="fr-desc">Convert z to a score with a mean of 50.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -790,7 +760,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">🎯</span>
   <span class="fr-body">
     <span class="fr-title">Standard Deviation vs Standard Error — Telling SD and SE Apart in One Picture</span>
-    <span class="fr-desc">if z = (X−μ)/σ is the horizontal translator across units, SE is the vertical translator from individuals to means — the paired sister column</span>
+    <span class="fr-desc">Compare distance in units of SD with distance in units of SE.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -798,7 +768,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">📊</span>
   <span class="fr-body">
     <span class="fr-title">Multivariate Analysis: What Can It Do?</span>
-    <span class="fr-desc">Explore several ways to analyze multiple variables using the same survey.</span>
+    <span class="fr-desc">See how scaling affects comparisons between several variables.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

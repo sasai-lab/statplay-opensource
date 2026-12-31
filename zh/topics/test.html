@@ -113,20 +113,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">假设检验 — p值、α、拒绝域的可视化</a></h1>
-<p class="topic-lead">检验决定了审判的架构。H₀代表“无罪推定”，拒绝域则代表“有罪判决线”。判决结果取决于z值处于哪一方。</p>
+<p class="topic-lead">如果假设成立，观测值有多罕见？看看应当计算分布的哪块面积。</p>
 <section class="reveal in" data-messages='{"region":"拒绝域","reject":"拒绝 H₀","retain":"未能拒绝 H₀","nullWorld":"H₀ 成立时","alternativeWorld":"H₁ 成立时 (δ="}' id="test">
 
 <div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
 <h2 class="sec-title">假设检验 <span class="sec-sub">— 拒绝还是不拒绝？</span></h2>
-<div class="story-bridge">置信区间用一段范围表示估计的不确定性，<span class="next">假设检验</span>则帮助判断，是否有足够证据拒绝一个假设。<b>如果原假设成立</b>，看到这么极端或更极端的数据有多大可能？概率足够小，就拒绝原假设。同一组数据，<b>问法变了</b>。</div>
-<p class="sec-desc"> <b>把检验想象成一场庭审</b>，就容易理解了。<br/> 「<code>H₀</code>（<span class="term-gloss" title="原假设：即“无效果”“无差异”这种较为简单的假设。首先假设这一假设成立，然后进行检验。">原假设</span>）是“这种药没有效果”（相当于无罪推定）。根据数据算出 <b>检验统计量 z</b> ，如果它落在 <b>事先划定的拒绝域</b> ，就相当于判定有罪，也就是 <b>拒绝 H₀</b> 。<br/> 分两幅图来看。<b>① z 值与拒绝域的位置（双侧、右侧、左侧）</b>、 <b>② 冤罪(α)与疏漏(β)的权衡关系</b>。 </p>
+<div class="story-bridge">如果原本没有差异，观察到这么大的差异有多罕见？<span class="next">假设检验</span>把这个问题转化成曲线下的面积。</div>
+<p class="sec-desc"> <b>先想想什么结果能提供证据</b>，让我们有理由拒绝原假设。<br/> 假设 <code>H₀</code>（<span class="term-gloss" title="原假设：即“无效果”“无差异”这种较为简单的假设。首先假设这一假设成立，然后进行检验。">原假设</span>）成立。算出 <b>检验统计量 z</b> ，如果它落在 <b>事先选定的拒绝域</b>，就 <b>拒绝 H₀</b>。<br/> 试着比较<b>① z 和拒绝域的位置</b>，再看看 <b>② 两类错误的概率</b>。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
 <ol>
-<li><b>步骤 1：</b> ① 当 z=1.96，α=0.05，双侧检验时，属于拒绝域的边界。p值≈0.05。这就是一个分水岭。<br/><span class="inline-dim">α（显著性水平）＝“若超出此范围则视为非偶然”的基准线。α决定了拒绝域的宽度。</span></li>
-<li><b>步骤 2：</b> 把 z 调到 <b>2.5</b> 进入拒绝域后，p值会变小，属于“有力的证据”。</li>
-<li><b>步骤 3：</b> 将检验类型切换至“右侧” → 即使z=1.96，拒绝域也集中在一侧，p值也减半。</li>
+<li><b>步骤 1</b>　选择「双侧」，设 α = 0.05。把 z 移到 1.96 附近，颜色变化处的 p 值约为 0.05。</li>
+<li><b>步骤 2</b>　把 z 调到 2.5，进入拒绝域。p 值怎么变？</li>
+<li><b>步骤 3</b>　保持 z 为正，切换到「右侧」。只计算右尾，p 值是双侧检验的一半。</li>
 </ol>
 </div>
 <div class="panel">
@@ -178,15 +178,15 @@
 <div class="guided-steps">
 <b>实验指南 — α・β・检验功效</b>
 <ol>
-<li><b>步骤 1：</b> 效应量δ <b>0</b> H₁ 与 H₀ 重合。检验功效并非为零，其数值与 α 相同。即使没有差异，也会以一定的比例进行拒绝。</li>
-<li><b>步骤 2：</b> 把 δ 调到 <b>2→3</b> 幻灯片内容 → 紫色曲线(H₁)向右偏移，检验功效提升。</li>
-<li><b>步骤 3：</b> 把 α 调到 <b>0.01</b> 下降 → 冤案数量减少，但被忽视的情况却增加。这便是权衡的代价。</li>
+<li><b>步骤 1</b>　把 δ 设为 0。H₁ 曲线与 H₀ 重合，落在拒绝域内的面积等于 α。</li>
+<li><b>步骤 2</b>　把 δ 从 <b>2 调到 3</b>。紫色的 H₁ 曲线右移，落在拒绝域内的面积增大。这块面积就是检验功效。</li>
+<li><b>步骤 3</b>　把 α 降到 0.01。拒绝域缩小，漏掉效应的概率 β 随之增大。</li>
 
 </ol>
 </div>
 <div class="panel" id="test_err">
 <h3 class="cy-head">▶ ② 两类错误与检验功效</h3>
-<p class="sec-desc sec-desc--tight"> 这里存在α（第一类错误）/β（第二类错误）/检验功效的权衡关系<b>可以触摸并感知的场域</b>。<br/> 如果感兴趣就回来吧，没问题。对概念的深入梳理（2×2矩阵中α和β为何是“另一个世界”的概率等）也是可以的。 <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>就在这里汇总了。 <br/><i class="tip-line">提示：在图表上左右拖动，可以直接移动临界值（α的边界）。</i></p>
+<p class="sec-desc sec-desc--tight"> 移动临界值，比较<b>α、β 和功效</b>在效应量固定时的变化。<br/> 四种可能的结果可参看 <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>。 <br/><i class="tip-line">提示：在图表上左右拖动，可以直接移动临界值（α的边界）。</i></p>
 <div class="controls">
 <div class="ctrl">
 <label><span>效应量 δ</span> = <span class="val" id="eDVal">2.0</span></label>
@@ -262,28 +262,28 @@
 <p class="mt-10">与检验功效相关的误解（如“没有差异=无差异”“降低α值越好”等） <a class="ln-cyan" href="/zh/columns/error_types.html">《错误的2×2》专栏</a>在FAQ中进行了整理汇总。</p>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>在假设检验方面，p值与α值的比较、双侧/单侧选择的确定方式，以及两种错误类型的梳理，这些重复出现的要点始终存在。</p>
+<h3>// 怎样看检验结果？</h3>
+<p>先回到看数据前定下的问题和显著性水平。</p>
 <ul>
-<li><b>p值与α值的比较形式</b>：当p=0.03，α=0.01时，0.03大于0.01，因此属于无法被拒绝的一侧。这种“所观测到的p值是否低于α”的判定方式，在每次检验中都会出现。</li>
-<li><b>区分两侧和单侧使用</b>“想要看平均值是否上升”的情况只出现在单侧，而“想要看是否会在上下两侧发生变化”的情况则出现在双侧，因此问题的方向也有所不同。</li>
-<li><b>错误以2×2的形式呈现</b>：H₀ 成立时却拒绝它，犯的是第一类错误。H₀ 不成立时却没能拒绝它，犯的是第二类错误。任何假设检验都可以用这张 2×2 表来理解。</li>
-<li><b>检验功效的定位</b>：1 − β =“在确实存在差异时，能够被准确检测到的概率”。作为第二种情况的对应形式，这种形态总是会出现。</li>
+<li><b>比较 p 和 α。</b>若 p = 0.03、α = 0.01，p 大于 α，证据不足以拒绝 H₀。</li>
+<li><b>单侧还是双侧？</b>只关心是否升高时看右尾，两个方向都关心时看双侧。看结果前就要选好。</li>
+<li><b>两类错误。</b>原假设成立却被拒绝，是第一类错误。原假设不成立却未被拒绝，是第二类错误。</li>
+<li><b>功效。</b>给定效应量，检出该效应的概率为 1 − β。试着换个效应量比一比。</li>
 </ul>
 <p class="pattern-companion pattern-companion--mt">临界值的确认<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=norm">交互式概率分布表</a>因此，可以将z值与t值与图表同步起来进行查看。</p>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/ci.html">置信区间</a> ——检验和CI是同一判断，通过不同的图像呈现出来，最终结论必然一致。</li>
-<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 从检验的统计量中读取 t/χ²/F的临界值，从而确定判断的界限</li>
-<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 总体比例的检验中，SE的含义会从p̂变为p₀，从而呈现出检验特有的结构。</li>
-<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> — 通过3个以上群体的平均比较，不再重复使用t值，而是将结果统一为F值，这就是检验自然扩展的情况。</li>
-<li><a href="/zh/topics/chitest.html">卡方检验</a> — 在分类数据中，检验统计量转变为卡方值，从而进入家庭的另一个分支。</li>
-<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 检验的临界值与拒绝域均位于标准正域之上，这就是该检验的故乡。</li>
-<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 关于错误率的2×2、检验功效以及α与β的权衡关系，将相关内容排列成一篇专栏来解读。</li>
-<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> ——关于将产生检验临界值的标准正态文本，作为“统一单位的翻译器”的专栏，以及检验倍率的来源</li>
-<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 在屏幕上可以确认，检验统计量（x̄−μ₀)/SE 的分母所使用的 SE 组件与 CI 的 SE 组件相同。这便是重新构建检验核心的要点所在，属于一个专栏。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 在同样假定下做双侧检验，可以查看原假设的数值是否落在置信区间内。</li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 检验统计量不是 z 时，比较该在哪个分布上找临界值。</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 检验赞成比例时，从假设的比例 p₀ 出发计算标准误。</li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> — 比较逐对检验三组与一次比较三组有什么不同。</li>
+<li><a href="/zh/topics/chitest.html">卡方检验</a> — 对于分类计数，用 χ² 统计量衡量观测频数与期望频数的差距。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 看看 z 检验的拒绝域对应标准正态分布的哪一块。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 把判定和真实状态分开，用一张表整理显著性水平和漏检。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 用波动大小的单位重新衡量观察到的差异。</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 区分检验统计量分母里的标准误和标准差。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>

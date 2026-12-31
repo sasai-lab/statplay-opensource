@@ -7,7 +7,7 @@
 <meta name="keywords" content="ANOVA, analysis of variance, F-statistic, one-way ANOVA, between-group variance, within-group variance, multiple comparisons">
 <meta name="author" content="Sasai Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>ANOVA — Feel What the F-Statistic Really Means — StatPlay</title>
+<title>ANOVA — Comparing Variation Within and Between Groups — StatPlay</title>
 
 <link rel="canonical" href="https://statplay.net/en/topics/anova.html">
 <link rel="alternate" hreflang="ja" href="https://statplay.net/topics/anova.html">
@@ -16,15 +16,15 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="StatPlay">
-<meta property="og:title" content="ANOVA — Feel What the F-Statistic Really Means">
+<meta property="og:title" content="ANOVA — Comparing Variation Within and Between Groups">
 <meta property="og:description" content="Why can&#x27;t you just repeat t-tests for three or more groups? Move the sliders to see how the ratio of between-group to within-group variance becomes the F-statistic — and feel when it crosses the rejection threshold.">
 <meta property="og:url" content="https://statplay.net/en/topics/anova.html">
 <meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — ANOVA">
+<meta property="og:image:alt" content="StatPlay — ANOVA — Comparing Variation Within and Between Groups">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ANOVA — Feel What the F-Statistic Really Means">
+<meta name="twitter:title" content="ANOVA — Comparing Variation Within and Between Groups">
 <meta name="twitter:description" content="Why can&#x27;t you just repeat t-tests for three or more groups? Move the sliders to see how the ratio of between-group to within-group variance becomes the F-statistic — and feel when it crosses the rejection threshold.">
 <meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
 <meta name="twitter:image:alt" content="StatPlay — ANOVA">
@@ -48,7 +48,7 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "ANOVA — Feel What the F-Statistic Really Means",
+      "name": "ANOVA — Comparing Variation Within and Between Groups",
       "description": "Why can't you just repeat t-tests for three or more groups? Move the sliders to see how the ratio of between-group to within-group variance becomes the F-statistic — and feel when it crosses the rejection threshold.",
       "inLanguage": "en",
       "educationalLevel": "intermediate",
@@ -96,7 +96,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "ANOVA"
+          "name": "ANOVA — Comparing Variation Within and Between Groups"
         }
       ]
     }
@@ -121,21 +121,21 @@
 </nav>
 
 <main id="main-content">
-  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">ANOVA — Feel What the F-Statistic Really Means</a></h1>
-  <p class="topic-lead">Compare three groups drawn from the same population. Each test uses a 5% significance level. How often does at least one of the three comparisons give a false positive?</p>
+  <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">ANOVA — Comparing Variation Within and Between Groups</a></h1>
+  <p class="topic-lead">Compare three groups drawn from the same population. At a 5% level per test, how often does at least one comparison give a false positive?</p>
   <section class="reveal in" data-messages='{"reject":"Reject H₀","retain":"Fail to reject H₀","strip":"Strip Chart","group":"G","distribution":"F Distribution","grandLabel":"Grand M̄=","groupMean":"group mean","grandMean":"grand mean","between":"between diff","noFalsePositive":"● No false positive","falsePositive":"■ False positive (≥1 test significant)","rate":"Single test: 5%  |  Any pair (observed): "}' id="anova">
 
 <div class="sec-tag">I.07 / ANOVA</div>
-<h2 class="sec-title">ANOVA <span class="sec-sub">— Feel What the F-Statistic Really Means</span></h2>
-<div class="story-bridge">The chi-squared test quantified "category deviations." But how do we test whether <b>means</b> differ across three or more groups? Repeating t-tests inflates false positives — <span class="next">ANOVA</span> compares all groups in a single test.</div>
-<p class="sec-desc"> ANOVA compares "how different the groups are" vs. "how spread out each group is."<br/> When the difference outweighs the spread, we conclude the groups really differ. Move the sliders to feel it. </p>
+<h2 class="sec-title">ANOVA <span class="sec-sub">— How large are the differences between groups?</span></h2>
+<div class="story-bridge">What happens if we compare three group means two at a time? Try repeating those tests before looking at all three groups together.</div>
+<p class="sec-desc"> Analysis of variance compares differences between group means with variation within groups. Hold the means apart by the same amount and change the spread within groups. How easy is it to see the differences? </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — Multiple Comparisons Problem</b>
 <ol>
-<li><b>Step 1:</b> Click ▶ 100 trials — runs 100 experiments where 3 identical groups are compared with 3 pairwise t-tests.</li>
-<li><b>Step 2:</b> A square marks an experiment with at least one false positive. What percentage of experiments is that?</li>
-<li><b>Step 3:</b> Add 1,000 trials and compare the observed rate with the 5% level for a single test.</li>
+<li><b>Step 1</b> Select “▶ 100 trials”. Each trial runs three pairwise t tests on groups with equal population means.</li>
+<li><b>Step 2</b> Count the colored squares. Each marks a trial with at least one false positive.</li>
+<li><b>Step 3</b> Try “▶ 1000 trials”. Compare the share with at least one false positive to the 5% level for a single test.</li>
 </ol>
 </div>
 <div class="panel">
@@ -171,16 +171,16 @@
 <div class="sim-layout">
 <div class="guided-steps">
 <p class="sim-warning">The F-test (ANOVA) below is how we avoid the false-positive inflation you just saw in the simulation above.</p>
-<b>Experiment Guide — Feel the F-Statistic</b>
+<b>Experiment guide — comparing group means</b>
 <ol>
-<li><b>Step 1:</b> Set between-group difference to zero → F ≈ 1. All groups look like one population.</li>
-<li><b>Step 2:</b> Increase between-group difference → F rises, p drops. Watch it cross the rejection threshold.</li>
-<li><b>Step 3:</b> Increase within-group spread → same difference but F drops. "Real differences can hide in noise."</li>
-<li><b>Step 4:</b> Increase sample size → F rises. Larger samples detect smaller effects (statistical power).</li>
+<li><b>Step 1</b> Set the group difference to 0. Draw several samples and watch F vary.</li>
+<li><b>Step 2</b> Increase the difference between groups. Look for a rise in F and a fall in the p-value.</li>
+<li><b>Step 3</b> Increase the spread within groups. For the same gap in means, F tends to fall.</li>
+<li><b>Step 4</b> Increase the sample size. Keep the group difference fixed and compare F and the p-value.</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head cy-head--compact">▶ Between vs. Within — Feel the F-Statistic</h3>
+<h3 class="cy-head cy-head--compact">▶ Between-group and within-group variation</h3>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>Between-group diff</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
@@ -317,23 +317,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>The same structure shows up again and again whenever ANOVA is around.</p>
+<h3>// From variation to the F statistic</h3>
+<p>Compare the quantities above and below the fraction bar.</p>
 <ul>
-<li><b>The shape of an ANOVA table</b> — once SS and df are lined up, MS and F fall into the next columns automatically. The worked example above traces this exact shape</li>
-<li><b>How degrees of freedom slot in</b> — between = k−1, within = N−k, total = N−1. These three always appear together</li>
-<li><b>Why repeated t-tests inflate</b> — the multiple-comparisons story. Distinguish the error rate of each test from the chance of at least one false positive across the comparisons</li>
-<li><b>The three assumptions in the background</b> — normality, homogeneity of variance, independence. The F-distribution picture above only takes shape when these three are in place</li>
+<li><b>Mean squares.</b> Divide each sum of squares by its degrees of freedom. F is the between-group mean square divided by the within-group mean square.</li>
+<li><b>Degrees of freedom.</b> For k groups and N observations, use k−1 between groups, N−k within groups and N−1 in total.</li>
+<li><b>Multiple tests.</b> A 5% false positive rate for one test does not guarantee a 5% chance of at least one false positive across several tests.</li>
+<li><b>Assumptions.</b> The usual one-way ANOVA assumes independent observations, normally distributed errors within groups and equal variances.</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./test.html">Hypothesis Testing</a> — folds three repeated t-tests into a single F — ANOVA extending testing in one move</li>
-<li><a href="./dists.html#dists-f">Three Test Distributions</a> — casts the F-distribution as ANOVA's protagonist — MSB/MSW critical values come straight from here</li>
-<li><a href="./mreg.html">Multiple Regression</a> — multiple regression's F-test for overall model significance shares the same equation structure ANOVA uses</li>
-<li><a href="./ci.html">Confidence Interval</a> — once ANOVA flags a group difference, group-mean CIs read "which group differs and by how much" as intervals</li>
-<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — ties together how multiple comparisons inflate α with the effect-size and power picture, all on one page</li>
+<li><a href="./test.html">Hypothesis Testing</a> — See what the significance level controls for one test.</li>
+<li><a href="./dists.html#dists-f">Three Test Distributions</a> — Follow the upper tail of the F distribution.</li>
+<li><a href="./mreg.html">Multiple Regression</a> — Compare the overall F test in a regression model.</li>
+<li><a href="./ci.html">Confidence Interval</a> — Estimate a mean with an interval after checking the assumptions.</li>
+<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — Check why testing several pairs changes the chance of a false alarm.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -342,7 +342,7 @@
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-<span class="fr-desc">α, β, power, and effect size all live on a single 2×2 picture — confusion disappears</span>
+<span class="fr-desc">Where do α, β and power belong? Compare the decision with whether the null hypothesis is true.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

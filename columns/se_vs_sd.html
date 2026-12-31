@@ -1001,7 +1001,7 @@ n を動かすと、2つは別の方向に動き出す。
 <h2>// 二階建てで考える — データの世界と、平均の世界</h2>
 <p>
 
-SD と SE は、住んでいる「世界」が違う量です。
+SD は一人ひとりの値のばらつき、SE は標本を取り直したときの推定値のばらつきを表します。
 
 </p>
 <div class="tier-figure">
@@ -1142,7 +1142,7 @@ n を 10 → 100（10倍）にすると、SE は 1.90 → 0.60、つまり <b st
 <!-- ═══ 05. INTERACTIVE B ═══ -->
 <div class="col-divider"><span class="divider-num">INTERACTIVE</span></div>
 <div class="col-section">
-<h2>// 触ってみる — 同じ「SEバー」が、区間推定にも検定にも住んでいる</h2>
+<h2>// 標準誤差を使う、二つの場面</h2>
 <aside class="col-aside" style="margin-top:0;">
 <span class="col-aside-tag">// このセクションの前提</span>ここから先、<b style="color:var(--cyan)">区間推定</b>と <b style="color:var(--magenta)">検定</b>が登場します。<b>区間推定</b>＝「真の平均がたぶんこの範囲にいる、というバンド」、<b>検定</b>＝「観測した値が偶然のブレかどうかを判定する道具」とだけ押さえておけば十分です（深掘りは関連トピック「信頼区間」「仮説検定」へ）。このセクションでは、<b style="color:var(--yellow)">「両方の中に同じ SE バーが部品として埋まっている」</b>ことだけが見えれば OK です。
 
@@ -1253,8 +1253,8 @@ SE は単独で使う量というよりは、区間推定の幅や検定の分�
 <a href="../topics/ci.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">「触って動かす」信頼区間へ</span>
-    <span class="col-card-topic-cta__desc">信頼水準を動かすと幅 ±k·SE がそのままスライドし、SE が CI の心臓部であることが画面で確かめられる</span>
+    <span class="col-card-topic-cta__title">標準誤差と信頼区間の幅を比べる</span>
+    <span class="col-card-topic-cta__desc">信頼度をそのままにして標本サイズを増やしてみてください。標準誤差が小さくなり、区間も狭くなります。</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -1264,11 +1264,11 @@ SE は単独で使う量というよりは、区間推定の幅や検定の分�
 <h3>// 関連トピック</h3>
 <p style="margin:0 0 10px;color:var(--dim)">触って動かすトピックで、コラムの内容を実際に確認できます。</p>
 <ul>
-<li><a href="../topics/clt.html">中心極限定理</a> &mdash; CLT が「標本平均は正規」の保証を立てるからこそ SE = σ/√n が幅として意味を持つ、SE の生まれ故郷</li>
-<li><a href="../topics/ci.html">信頼区間</a> &mdash; 「中心 ± 1.96 × SE」の SE がここで具体化する、信頼区間が幅を持つ理由が SE の階層から降りてくる</li>
-<li><a href="../topics/test.html">仮説検定</a> &mdash; 検定統計量 (x̄−μ₀)/SE の分母として SE が動く、CI と検定が同じ部品で組まれている場面が見える</li>
-<li><a href="../topics/lln.html">大数の法則</a> &mdash; 大数の法則で標本平均が近づく先を確かめ、標準誤差でそのばらつきを測る</li>
-<li><a href="../topics/dists.html#dists-t">三大検定分布</a> &mdash; σ が未知のとき s/√n に切り替わり、倍率も z から t に乗り換える、SE の運用が一段現実的になる場面</li>
+<li><a href="../topics/clt.html">中心極限定理</a> &mdash; 標本を取り直し、平均が散らばる範囲を確かめます。</li>
+<li><a href="../topics/ci.html">信頼区間</a> &mdash; 標本を取り直すと区間がどう動くかを確かめます。</li>
+<li><a href="../topics/test.html">仮説検定</a> &mdash; 有意水準を動かし、どの範囲で帰無仮説を棄却するかを見られます。</li>
+<li><a href="../topics/lln.html">大数の法則</a> &mdash; 観測を重ねたときに、標本平均が近づく先を確かめます。</li>
+<li><a href="../topics/dists.html#dists-t">三大検定分布</a> &mdash; t・χ²・F の分布の違いを、自由度を動かして確かめます。</li>
 </ul>
 </div>
 
@@ -1278,7 +1278,7 @@ SE は単独で使う量というよりは、区間推定の幅や検定の分�
   <span class="fr-icon" aria-hidden="true">🌍</span>
   <span class="fr-body">
     <span class="fr-title">標準化とは？ — zスコアで異なる単位を比べる</span>
-    <span class="fr-desc">z = (X−μ)/σ が単位を超える横の翻訳機なら、SE は個体から平均値への縦の翻訳機、対をなす姉妹コラム</span>
+    <span class="fr-desc">数値を、平均との差が標準偏差の何個分かに置き換えます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -1286,7 +1286,7 @@ SE は単独で使う量というよりは、区間推定の幅や検定の分�
   <span class="fr-icon" aria-hidden="true">⚠️</span>
   <span class="fr-body">
     <span class="fr-title">第一種・第二種の過誤って何が違うの？ — 2×2の表で全部見える</span>
-    <span class="fr-desc">α・β の場合分けで動く検定の分母には SE が住んでいる、「軸を増やすと見える」同じ整理戦略を共有する</span>
+    <span class="fr-desc">誤って棄却する場合と、差を見逃す場合を区別します。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

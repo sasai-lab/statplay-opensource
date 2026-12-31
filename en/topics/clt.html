@@ -121,20 +121,20 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">See the Central Limit Theorem in Action</a></h1>
-  <p class="topic-lead">However twisted the population, its sample mean still bends back into a bell. A hidden engine that keeps reappearing behind the rest of inferential statistics.</p>
+  <p class="topic-lead">What shape do sample means form when the original distribution is skewed? Increase the number of observations per sample and compare.</p>
   <section class="reveal in" data-messages='{"average":"Average {n} draws","dashed":"Dashed outline: previous sample size ","oneMean":"Mean of {n} draws = {mean}. One entry added to the histogram.","compare":"Each distribution contains 3,000 means. Compare their widths on the same scale.","complete":"3,000 sample means. Each group contributed one entry.","draws":"Draws","population":"Population curve · one raw draw per group","means":"Sample means","bars":"Bars n = ","dashedLabel":" · dashed n = ","approximation":"One mean per group · normal approx.","groups":"GROUPS  ","bin":"Bin "}' id="clt">
 
 <div class="sec-tag">I.01 / CENTRAL LIMIT THEOREM</div>
-<h2 class="sec-title">Central Limit Theorem <span class="sec-sub">— Why Normal Is King</span></h2>
-<div class="story-bridge">Take five draws from a right-skewed population. Where will their mean land?</div>
-<p class="sec-desc">Follow one group of purple draws into a single cyan mean, then watch the means build a distribution. For independent draws from these populations, larger groups give sample means a smaller standard error, σ/√n.</p>
+<h2 class="sec-title">Central Limit Theorem <span class="sec-sub">— How do sample means vary?</span></h2>
+<div class="story-bridge">If the original distribution is skewed, what shape will the sample means form? Try drawing several samples of the same size.</div>
+<p class="sec-desc">Each group of purple dots gives one sample mean, shown in cyan. For independent draws from the same distribution here, the standard error of the mean is σ/√n. Watch it shrink as the sample size n increases.</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment guide</b>
 <ol>
-<li>Average five draws and follow their mean into the histogram.</li>
-<li>Repeat 3,000 times at the same sample size. Where do the means collect?</li>
-<li>Compare groups of five and thirty. Which distribution occupies a narrower range?</li>
+<li>Draw five values and average them. Each new sample adds one mean to the histogram.</li>
+<li>Repeat 3,000 times with the same sample size. Where do the means cluster?</li>
+<li>Increase the sample size from 5 to 30. What happens to the width of the histogram?</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -189,11 +189,11 @@
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"></div>
 <p><b>What this says in plain English</b><br/> • "Take the average of n test scores, subtract the true mean, divide by the standard error — and for independent draws from the same distribution with finite positive variance, as n grows, this ratio follows a standard normal distribution"</p>
 <p><b>Each part</b><br/> • X̄ₙ − μ: the gap between the sample mean and the true mean — raw units make this hard to interpret<br/> • ÷ σ/√n: standardize the gap by the standard error (SE) → converts to "how many SEs off"<br/> • →d N(0,1): as n → ∞, this quantity's distribution converges to the standard normal</p>
-<p><b>Why this unlocks confidence intervals and hypothesis tests</b><br/> • Thanks to the Central Limit Theorem, we can say "X̄ is approximately N(μ, σ²/n)"<br/> • For independent observations, SE = σ/√n. With a normal population and known σ, X̄ ± 1.96 SE covers μ about 95% of the time. For other populations this uses a normal approximation<br/> • The test statistic z = (X̄−μ₀)/(σ/√n) can be judged against the N(0,1) table — again, thanks to the Central Limit Theorem<br/> • In short, the Central Limit Theorem is "why a normal approximation can describe sample means"</p>
+<p><b>What does this tell us about uncertainty?</b><br/>For independent draws from a common distribution with finite variance, the standard error of the mean is σ/√n. With a large enough sample, the mean is approximately normal with mean μ and variance σ²/n. How large is enough depends on the original distribution.</p>
 </div>
 <div class="detail-section">
 <h3>// Why does averaging produce a bell curve?</h3>
-<p>Intuitively — when you average n values, individual outliers cancel out. High values offset low values, making extreme averages rare. The pattern of "how rare" matches the bell curve exactly.</p>
+<p>Any one observation has less influence on the average as the sample grows. Try a skewed distribution and compare the shapes at n = 5 and n = 30. How much of the skew remains?</p>
 <p>Try it in the simulator above:<br/> • Pick the exponential distribution (heavily right-skewed), set n=5 → the mean distribution is still skewed<br/> • Set n=30 → already quite bell-shaped. No matter how skewed the original, averaging brings it toward normal</p>
 <h3>// Is "n ≥ 30" really enough?</h3>
 <p>Textbooks often say "n ≥ 30 is sufficient for the Central Limit Theorem." This isn't a mathematical threshold — it's a rule of thumb.</p>
@@ -212,7 +212,7 @@
 <div class="misconception-box">
 <h3>// Common misconceptions</h3>
 <div class="misc-item">
-<b>❌ "The Central Limit Theorem says the data itself becomes normal"</b>
+<b>❌ “The original data must follow a normal distribution.”</b>
 <p>The original data stays exactly the same shape. What becomes normal is the distribution of the sample mean. Data drawn from an exponential distribution is still right-skewed — only the average of many such draws approaches a bell.</p>
 </div>
 <div class="misc-item">
@@ -225,26 +225,26 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>The Central Limit Theorem isn't a topic that ends here — it's the silent machinery underneath several other topics. The same √n structure keeps reappearing, just dressed in different clothes.</p>
+<h3>// Where does the standard error enter?</h3>
+<p>Try measuring how far an estimate can move between samples.</p>
 <ul>
-<li><b>Reappears in the width of a confidence interval</b>: the CI for a mean is X̄ ± 1.96·σ/√n. The width scales with σ/√n precisely because the Central Limit Theorem guarantees X̄ is close to N(μ, σ²/n)</li>
-<li><b>Reappears in proportion tests</b>: the SE of the one-sample z-test, √(p₀(1−p₀)/n), is the same "spread divided by √n" pattern in disguise. The proptest condition np ≥ 5 is the Central Limit Theorem's threshold translated into the world of proportions</li>
-<li><b>Reappears in the SE of a regression slope</b>: SE(β̂₁) divides the residual standard deviation by "spread of x times √n." The reason adding observations tightens the slope estimate is, again, the √n in the denominator</li>
-<li><b>"Quadruple n to double the precision"</b>: with √n sitting in every denominator, precision can only grow as the square root of sample size. That's the shared "cost of measurement" across every inference shape</li>
+<li><b>Estimating a mean.</b> With known σ and a suitable normal approximation, a 95% interval is X̄ ± 1.96·σ/√n.</li>
+<li><b>Testing a proportion.</b> Code yes as 1 and no as 0. Their mean is a proportion, with standard error √(p₀(1−p₀)/n) under the null.</li>
+<li><b>Estimating a slope.</b> The standard error depends on the size of the errors and how spread out the predictor values are.</li>
+<li><b>Four times the sample size.</b> With σ fixed, doubling √n halves the standard error of the mean.</li>
 </ul>
 <p class="pattern-companion">The interval width that sits on the CLT guarantee is at <a class="pattern-companion-link" href="./ci.html">Confidence Intervals</a>.</p></div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./normal.html">Normal Distribution</a> — whatever the original distribution, the sample mean walks toward the normal — that's where CLT lands</li>
-<li><a href="./lln.html">Law of Large Numbers</a> — CLT lays the distribution shape on top of the convergence LLN guarantees — twin theorems working together</li>
-<li><a href="./ci.html">Confidence Interval</a> — CLT guarantees the spread SE = σ/√n, and the CI multiplier stacks on top</li>
-<li><a href="./dists.html">Three Test Distributions</a> — after CLT lands you on the normal, swapping σ for s pulls the t / χ² / F family forward</li>
-<li><a href="./morep.html">Discrete &amp; Exponential</a> — the binomial-to-normal approximation kicks off as CLT's earliest concrete example in motion</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — with CLT's normalization guarantee in place, the z-score lifts different-unit measurements onto a common yardstick</li>
-<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — CLT props up "averages go normal," and Japan's school score, hensachi, stands as the everyday tool on that base</li>
-<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — puts the CLT guarantee for the SE = σ/√n width next to the two-tier picture where SD and SE live on different floors — CLT in its SE-precision register</li>
+<li><a href="./normal.html">Normal Distribution</a> — Check what the center and width of a normal curve represent.</li>
+<li><a href="./lln.html">Law of Large Numbers</a> — Follow one running average as observations accumulate.</li>
+<li><a href="./ci.html">Confidence Interval</a> — Use the standard error of the mean to build an interval.</li>
+<li><a href="./dists.html">Three Test Distributions</a> — See how estimating the standard deviation changes the tails.</li>
+<li><a href="./morep.html">Discrete &amp; Exponential</a> — Choose a distribution for counts or waiting times.</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — Compare standardized distances from two different means.</li>
+<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — Rescale a z-score to a mean of 50 and a standard deviation of 10.</li>
+<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — Compare the spread of observations with the spread of means.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -253,7 +253,7 @@
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-<span class="fr-desc">6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z</span>
+<span class="fr-desc">Which is farther above its own mean, a height of six feet or a math score of 720? Compare the two distances in standard deviations.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

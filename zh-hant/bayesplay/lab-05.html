@@ -89,7 +89,7 @@
 <main class="bayesplay-main lab-page-main" id="main-content">
 <section aria-labelledby="page-title-05" class="lab-page-header reveal in">
 <div class="sec-tag">實驗 05 / 伽馬分配與卜瓦松分配的更新</div>
-<h1 class="sec-title" id="page-title-05">估計發生率，既要看次數，也要看觀測時長</h1>
+<h1 class="sec-title" id="page-title-05">估計發生率，既要看次數，也要看觀測時間</h1>
 <p>1小時的10件和10小時的10件。每1小時的發生率分別可能是多少呢？</p>
 <a class="bp-breadcrumb" href="/zh-hant/bayesplay/#lab-index">← 7個實驗室 / LAB 05</a>
 </section>
@@ -98,7 +98,7 @@
 <section aria-labelledby="column-note-05" class="column-note-section reveal in">
 <h2 class="sec-title" id="column-note-05">把事件次數和觀測時間放在一起看</h2>
 <div class="column-note-prose">
-<p>所推測的，是每小時平均發生的事件數量。在Gamma-Poisson更新中，既會考慮觀測事件數，也會考慮觀測時間，從而更新先驗分配的分配。</p>
+<p>這裡的發生率是指平均每小時發生幾次。用 Gamma–Poisson 模型更新時，觀測次數和觀測時間一起決定發生率的後驗分配。</p>
 </div>
 </section>
 </details>
@@ -118,9 +118,9 @@
 <div class="metric"><span>更新後的平均數（後驗平均數）</span><strong id="gpPosteriorMean">-</strong></div>
 <div class="metric"><span>95%可信區間</span><strong id="gpCredible">-</strong></div>
 </div></div><aside aria-label="實驗條件" class="bp-lab-controls"><div aria-label="實驗室05 操作流程" class="mini-guide">
-<span class="mini-guide__label">對比來看的話</span>
-<p class="mini-guide__prompt">固定件數後改變觀察時間，黃色山峰的位置和寬度就會發生變化。</p>
-<p aria-live="polite" class="mini-guide__readout" id="gpGuideText">即使數量相同，觀測時間發生變化時，估計的發生率也會隨之改變。</p>
+<span class="mini-guide__label">試著比一比</span>
+<p class="mini-guide__prompt">保持事件數不變，試著改變觀測時間。比較黃色曲線的位置和寬度。</p>
+<p aria-live="polite" class="mini-guide__readout" id="gpGuideText">即使事件數相同，觀測時間改變後，估計的發生率也會改變。</p>
 </div><div aria-label="觀測時間 預設定" class="preset-row preset-row--thirds control-preset">
 <button class="preset-btn" data-gp-preset="short" type="button">短</button>
 <button class="preset-btn" data-gp-preset="middle" type="button">標準</button>
@@ -147,7 +147,7 @@
 <section aria-labelledby="learn-after-05" class="learning-section learning-section--after reveal in">
 <h2 class="sec-title" id="learn-after-05">一次都沒觀測到，發生率就一定是 0 嗎？</h2>
 <div class="column-note-prose">
-<p>如果觀測次數為0，那麼觀測時間越長，發生率就越低，黃色區域的寬度也會更窄。僅因為觀測次數為0，並不能斷言發生率為0。</p>
+<p>一次都沒觀測到時，觀測時間越長，資料就越支持較低的發生率，黃色曲線也越窄。只憑 0 次，還不能斷定發生率就是 0。</p>
 </div>
 </section>
 <nav aria-label="實驗室頁面跳轉" class="lab-page-nav"><a href="/zh-hant/bayesplay/lab-04.html">← 實驗 04</a><a href="/zh-hant/bayesplay/">回到目錄</a><a href="/zh-hant/bayesplay/lab-06.html">實驗 06 →</a></nav>

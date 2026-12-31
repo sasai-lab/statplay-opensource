@@ -113,20 +113,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">动手理解中心极限定理</a></h1>
-<p class="topic-lead">无论原始分布有多么扭曲，其平均值仍会呈现贝尔形态。这是在其他主题背后反复出现的核心机制。</p>
+<p class="topic-lead">原分布即使不对称，把同样条件下取出的样本均值放在一起，样本增大时也会看见形状变化。</p>
 <section class="reveal in" data-messages='{"average":"{n} 个数求平均","dashed":"虚线为调整前的分布　n = ","oneMean":"{n} 个数的均值为 {mean}。这个值所在的柱子增加了 1 次。","compare":"两组各有 3,000 个样本均值。用同一刻度比较两座峰的宽度。","complete":"已得到 3,000 组样本的均值。每组只给一根柱子增加 1 次计数。","draws":"从总体中抽到的值","population":"曲线表示原分布，柱子统计每组的第一个值","means":"样本均值的分布","bars":"柱子 n = ","dashedLabel":"　虚线 n = ","approximation":"每组得到一个均值，曲线为正态近似","groups":"试验次数  ","bin":"此柱 "}' id="clt">
 
 <div class="sec-tag">I.01 / CENTRAL LIMIT THEOREM</div>
-<h2 class="sec-title">中心极限定理 <span class="sec-sub">— 样本均值为什么会接近正态分布？</span></h2>
-<div class="story-bridge">从一个右尾很长的分布里随机抽 5 个数。猜猜它们的平均值会落在哪里？</div>
-<p class="sec-desc">紫色的点是这次抽到的数。浅蓝色的点是它们的平均值，它会给下方的直方图添上一笔。每次都从同一分布独立抽样，每组的样本量 <code>n</code> 越大，样本均值的标准误 σ/√n 就越小。</p>
+<h2 class="sec-title">中心极限定理 <span class="sec-sub">— 样本均值会怎样变化？</span></h2>
+<div class="story-bridge">原来的分布偏向一边，样本均值会排成什么形状？试着反复抽取一样大的样本。</div>
+<p class="sec-desc">每组紫点算出一个样本均值，用青色点表示。在这里，从同一分布独立抽样，样本均值的标准误为 σ/√n。试着增大每组的样本量 n，看看标准误怎么变。</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试</b>
 <ol>
-<li>点击“抽取 5 个数求平均”，跟着浅蓝色的点，看看它落进了哪根柱子。</li>
-<li>每次抽取相同个数，重复 3,000 次，看看各组的均值集中在哪里。</li>
-<li>比较每次取 5 个和 30 个的结果。柱子和虚线，哪一个更集中？</li>
+<li>抽出 5 个值，算一次平均。每抽一组，直方图里就多一个样本均值。</li>
+<li>保持每组个数不变，重复 3,000 次。均值集中在哪里？</li>
+<li>把每组的个数从 5 增到 30。直方图的宽度怎么变？</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -181,11 +181,11 @@
 <div class="formula" data-tex="\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mover><mo minsize="3.0em" stretchy="true">→</mo><mpadded lspace="0.3em" width="+0.6em"><mi>d</mi></mpadded></mover><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,\,1)</annotation></semantics></math></div>
 <p><b>这个公式所表达的内容（用日语直译）</b><br/> ・“n份测试的平均分，除以标准误，即可得到与真实平均值的差值”<b>点数相互独立且遵循相同的分布，其方差为有限且为正。</b>如果 n 很大，则遵循标准正态分布。</p>
 <p><b>各部件的作用</b><br/> ・X̄ₙ − μ：样本均值与真实均值的差异 ← 原始数值会受到单位或量纲的影响<br/> ・÷ σ/√n：以标准误（SE）对偏差进行“标准化” → 转换为“偏离标准误的多少倍”<br/> ・→d N(0,1)：当n→∞时，该值的分布趋近于标准正态分布</p>
-<p><b>为什么用这个就能得到置信区间和检验结果呢？</b><br/> ・得益于中心极限定理，可以断言“X̄ 大致服从 N(μ, σ²/n)”<br/> ・在独立的样本中，SE = σ/√n。如果已知正态总体的σ值，那么X̄ ± 1.96 SE所包含的比例约为95%。对于其他分布，则可以使用正态近似。<br/> ・由于存在中心极限定理，检验的 z = (X̄−μ₀)/(σ/√n) 也可以通过 N(0,1) 分布表来进行判断<br/> ・也就是说，中心极限定理证明了“为何可以对样本均值进行正态近似”</p>
+<p><b>怎样估计均值的波动？</b><br/>从同一个方差有限的分布独立抽样，样本均值的标准误为 σ/√n。样本量足够大时，样本均值的分布近似于 N(μ, σ²/n)。多大才够，取决于原来的分布。</p>
 </div>
 <div class="detail-section">
 <h3>// 为什么取平均后，分布会越来越像正态分布？</h3>
-<p>从直觉上来说——当计算平均值时，那些较大的数值和较小的数值会相互抵消。n个正数和负数的偏差会相互抵消，从而使得极端平均值难以出现。这种“难以出现”的程度，与正态分布的钟形曲线恰好相符。</p>
+<p>样本量增大时，单个观测值对均值的影响会减小。试着选择偏斜的分布，比较 n = 5 和 n = 30 的图，看看还剩多少偏斜。</p>
 <p>通过上面的模拟来验证一下：<br/> ・选择指数分布（向右偏态），n=5 → 平均值分布仍然呈偏态。<br/> ・设为n=30 → 已经相当符合贝尔分布的特征了。无论原始分布有多扭曲，取平均值后就能接近正态分布。</p>
 <h3>// 样本量 n ≥ 30 就够了吗？</h3>
 <p>常见的教材上常写着“当n ≥ 30时，可以使用中心极限定理”，但实际上这并非数学上的阈值，只是经验法则而已。</p>
@@ -204,7 +204,7 @@
 <div class="misconception-box">
 <h3>// 常见的误解</h3>
 <div class="misc-item">
-<b>❌“中心极限定理指出，当原始数据服从正态分布时”</b>
+<b>❌「原始数据必须服从正态分布。」</b>
 <p>原始数据的形态没有任何变化。变成正态分布的是“样本均值的分布”。从指数分布中得到的数据仍然呈向右偏态。</p>
 </div>
 <div class="misc-item">
@@ -217,26 +217,26 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>中心极限定理并非仅局限于这一话题，它还是其他主题中反复出现的核心原理。同样的√n结构以不同的形式出现在其他主题中。</p>
+<h3>// 哪里会用到标准误？</h3>
+<p>换一批样本，估计值会变动多少？</p>
 <ul>
-<li><b>以置信区间的宽度再次出现</b>：总体均值的置信区间为 X̄ ± 1.96·σ/√n。其宽度由 σ/√n决定，这是因为中心极限定理保证 X̄ 接近 N(μ, σ²/n)。</li>
-<li><b>在总体比例的检验中再次出现</b>：1个样本的z检验的SE = √(p₀(1−p₀)/n)，若进行形式转换，其结构与σ/√n以及“离散程度/√n”相同。proptest的正则近似条件np ≥ 5，实际上是将中心极限定理的准则转化为比率领域的标准。</li>
-<li><b>以回归斜率的SE再次出现</b>β₁的标准误SE(β̂₁)也是以“解释变量的离散程度 × √n”作为分母的形式。当n增加时，回归模型的拟合优度也会提升，这也是因为√n起到了作用。</li>
-<li><b>“将 n 扩大为4倍，精度则提升为2倍”</b>：既然√n作为分母，精度只能随着样本量的平方根而提升。这是估计过程中普遍存在的“调查成本形式”。</li>
+<li><b>估计均值。</b>已知 σ 且适合用正态近似时，95% 置信区间为 X̄ ± 1.96·σ/√n。</li>
+<li><b>检验比例。</b>把赞成记为 1，反对记为 0。均值就是赞成比例，在原假设下标准误为 √(p₀(1−p₀)/n)。</li>
+<li><b>估计斜率。</b>斜率的标准误既受误差大小影响，也与自变量的取值有多分散有关。</li>
+<li><b>样本量增加到 4 倍。</b>若 σ 不变，√n 变为 2 倍，样本均值的标准误就减半。</li>
 </ul>
 <p class="pattern-companion">由中心极限定理所保障的“平均为正态”的区间，其宽度是多少 <a class="pattern-companion-link" href="/zh/topics/ci.html">置信区间</a>。</p></div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 无论分布类型如何，样本均值都会向正态分布靠拢，正态分布便实现了中心极限定理的目标。</li>
-<li><a href="/zh/topics/lln.html">大数定律</a> — 大数定律说明了样本均值会趋近于何值，而中心极限定理则说明了样本均值会在总体均值附近如何分布。</li>
-<li><a href="/zh/topics/ci.html">置信区间</a> — SE = σ/√n 的幅度由中心极限定理保证，而CI的倍率则叠加在其上。</li>
-<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 在通过中心极限定理进行正态计算后，当将σ替换为s时，t / χ² / F这一家族概念便出现了。</li>
-<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 当需要用正态项来近似两个变量时，中心极限定理 最早能够发挥作用的典型例子便出现了。</li>
-<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 在中心极限定理所保证的规范性基础上，将不同单位的z分数进行同一标准下的比较。</li>
-<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — “平均是规范的”，由中心极限定理作为支撑，而偏差值则作为日常化的工具立于其之上。</li>
-<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — SE = σ/√n 的幅度由中心极限定理来保证；而SD与SE就像位于不同楼层的两栋建筑一样并排排列，此时中心极限定理的意义就体现在SE的精度上，这是另一篇专栏的内容。</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 比较样本均值的分布之前，可以先看看正态分布的中心和宽度。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 分开看均值趋向的位置，以及重新抽样时样本均值的波动。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 使用样本均值的标准误决定区间宽度。</li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 由样本估计总体标准差时，可以看看在哪些条件下使用 t 分布。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 用正态分布近似二项分布，是观察增加试验次数后形状变化的一个例子。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 用熟悉的数值练习，把离均值的距离换成几个标准差。</li>
+<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 这里标准化的是每一个分数，可以和样本均值的分布区分开来。</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 用两张图比较个人数值与样本均值的离散程度。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>

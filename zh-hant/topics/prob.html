@@ -113,22 +113,22 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">機率的基本法則 — 用文氏圖理解機率</a></h1>
-<p class="topic-lead">P(A∪B)和P(A|B)都不是需要死記硬背的，只要從面積的角度來看就能輕鬆解決。其實只是兩個圓重疊在一起的問題罷了。</p>
+<p class="topic-lead">“A或B”和“已知B時的A”數的是不同區域。試著移動這兩個圓。</p>
 <section class="reveal in" data-messages='{"independent":"獨立","dependent":"不獨立","sampleSpace":"Ω（樣本空間）"}' id="prob">
 
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">機率的基本法則 <span class="sec-sub">— 用文氏圖理解機率</span></h2>
-<div class="story-bridge">看過常態曲線後，來<b>退一步</b>，看看這些面積背後的<span class="next">機率的基本法則</span>。加法公式、乘法公式和條件機率，都可以從<b>面積</b>上看出來。</div>
-<p class="sec-desc"> 先不急著記公式。看看兩個圓重疊的部分，能讀出幾個機率？<br/> <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> 就是把兩個圓的面積相加，再減去重複計算的部分。條件機率 P(A∣B) 則是 B 圓中與 A 重疊的面積佔比。點選<br/> <b>「設為相互獨立」</b>，圖形會自動調整到 P(A∩B) = P(A)·P(B)。這就是相互獨立的情形。 </p>
+<div class="story-bridge">“A 或 B”和“已知 B 發生時 A 也發生”涉及同樣兩個事件。兩次要看的區域有什麼不同？</div>
+<p class="sec-desc"> 試著移動兩個圓。算“A 或 B”時，重疊部分只算一次。已知 B 發生時，就把 B 的圓當作全部範圍。 </p>
 <div class="example-box"> <b>來看個例子</b><br/> 從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
 <ol>
-<li><b>步驟 1：</b> 設 P(A)=0.4，P(B)=0.3，P(A∩B)=0.12。看看圖下方的 <b>P(A∪B)</b> 是不是 <b>0.58</b> 。0.4+0.3−0.12 = 0.58，這就是加法公式。</li>
-<li><b>步驟 2：</b> 點選「設為相互獨立」，看看 P(A∩B) 怎樣自動變為 P(A)·P(B)。</li>
-<li><b>步驟 3：</b> P(A∩B) 的值 <b>0</b> 靠近一些 → 兩個圓會遠離。這就是「互斥」（不能同時發生）。</li>
-<li><b>步驟 4：</b> 讓 P(A∩B) 趨近於 P(B) → <b>P(A|B)</b> 欄位接近1。當B發生時，幾乎也會發生A。這就是這種關係。</li>
+<li><b>步驟 1</b>　先看初始值下的 P(A∪B)。減去重複計算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
+<li><b>步驟 2</b>　點選「設為相互獨立」，比較重疊部分的機率和 P(A) × P(B)。</li>
+<li><b>步驟 3</b>　把 P(A∩B) 調到接近 0。兩個圓不再重疊時，A 和 B 不能同時發生。</li>
+<li><b>步驟 4</b>　讓 P(A∩B) 接近 P(B)。這時 B 有多少落在 A 裡面？已知 B 發生時，A 也發生的機率接近 1。</li>
 </ol>
 </div>
 <div class="panel">
@@ -189,23 +189,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>做機率題時，經常會用到文氏圖的三個區域和幾個簡單的等式。</p>
+<h3>// 該看哪一塊麵積？</h3>
+<p>把機率相加或相除之前，先看清楚範圍。</p>
 <ul>
-<li><b>文氏圖的三個區域</b>當出現A、B、A∩B這三個數字時，P(A|B)和P(A∪B)就可以按照這種排列形式來表示。</li>
-<li><b>獨立判定形式</b>當P(A)=0.3，P(B)=0.4，P(A∩B)=0.12時，0.3×0.4=0.12與結果一致。這種「通過乘積來恢復」的驗證方式，通常會出現在這一行中。</li>
-<li><b>餘事象的重寫</b>「至少會中一次的機率」可以表示為1 − （完全不中的機率）。當情況多種多樣時，翻轉後就能立即看到結果。</li>
-<li><b>排反與獨立的對比</b>「不會同時發生」與「即使瞭解其中一方，機率也不會改變」是兩種不同的結構。兩者常常被混淆，這也是一種常見的現象。</li>
+<li><b>條件機率與聯集。</b>已知 B 時只看 B 裡面。算聯集時，把兩個圓的面積相加，再減去一次重疊部分。</li>
+<li><b>獨立。</b>若 P(A) = 0.3，P(B) = 0.4，兩者乘積為 0.12。若重疊部分的機率也是 0.12，兩個事件就相互獨立。</li>
+<li><b>至少一次。</b>用 1 減去一次也沒成功的機率。</li>
+<li><b>互斥和獨立。</b>互斥表示不能同時發生。獨立表示知道其中一個發生後，另一個發生的機率不變。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a> — 條件機率 P(A∣B) 與從先驗到後驗的更新，都以這些基本法則為基礎。</li>
-<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 從文氏圖中的面積走向連續分配，看看標準化怎樣計算機率。</li>
-<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 若將獨立試驗與排斥現象的組合應用起來，二項·卜瓦松指數就會出現。</li>
-<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 作為計算機率的第一個工具，標準正規化方法之前就出現了。</li>
-<li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 當將餘事象與獨立試驗相結合時，會產生違背直覺的機率，這是典型的例子。</li>
+<li><a href="/zh-hant/topics/bayes.html">貝氏定理</a> — 交換“患病時檢測為陽性”和“陽性時實際患病”的條件。</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 對於連續的數值，用曲線下的面積表示落在某個區間的機率。</li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 把多次獨立試驗的結果放在一起，得到成功次數的分配。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 比較區間內外的機率所對應的面積。</li>
+<li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 從完全沒有重複的機率，算出至少一對重複的機率。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
@@ -213,7 +213,7 @@
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">生日悖論 — 23人中超過50%</span>
-<span class="fr-desc">以事物現象的圖表，一次性解讀出「直覺被違背的機率」的經典專欄</span>
+<span class="fr-desc">從每個人生日都不相同的情況出發，計算至少兩人生日相同的機率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

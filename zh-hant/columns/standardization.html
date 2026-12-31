@@ -8,7 +8,7 @@
 <meta content="標準化，所謂標準化，指的是Z變換、Z分數、常態分配、統計、偏差值以及σ。" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>什麼是標準化？用 z 分數比較不同單位的資料 </title>
+<title>什麼是標準化？用 z 分數比較不同單位的資料 | StatPlay</title>
 <link href="https://statplay.net/zh-hant/columns/standardization.html" rel="canonical"/>
 <link href="https://statplay.net/columns/standardization.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/standardization.html" hreflang="en" rel="alternate"/>
@@ -427,10 +427,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
-<h1 id="heroTitle">什麼是標準化？<br/> StatPlay<em>哪一個離平均水平更遠？</em></h1>
+<h1 id="heroTitle">什麼是標準化？<br/>身高 182 公分和多益 860 分，<em>哪一個離平均水平更遠？</em></h1>
 <p class="hook-sub" id="heroSub">
-      雖然單位和平均數都差異很大，卻可以進行比較。<br/>
-      那個魔法的名字是，<strong>再通過標準化</strong>。
+      身高和分數的單位不同，該怎麼比較？<br/>
+      試著把兩個數都做一次<strong>標準化</strong>。
     </p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分鐘就能讀完</span>
@@ -448,10 +448,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    「身高182釐米」和「TOEIC 860分」——哪個更偏離「正常」水平呢？<br/>
-    本來比較 cm 和點並沒有什麼意義。<br/>
-    不過在統計學中，<b style="color:var(--cyan)">將所有數值都放在同一規則下進行翻譯的機器</b>有。<br/>
-    這就是「標準化」。
+    身高 182 公分和多益 860 分，哪個離各自的平均值更遠？光看數字很難判斷。<br/>
+    可以用<b style="color:var(--cyan)">幾個標準差</b>來表示它們各自與平均值的距離。這就是標準化。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
@@ -459,16 +457,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 單位不同，怎麼比較？</h2>
 <p>
-    例如，假設有這樣兩個數字排在一起。
+    看看這兩個數字分別在考試人群和成年男性中處於什麼位置。
   </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); color:var(--dim); font-style:italic; margin:20px 0;">
     「身高 182釐米」<br/>
     「TOEIC 860 分」
   </p>
 <p>
-    兩者都「很棒」，這一點大概能理解。<br/>
-    可達到這兩個分數的<b style="color:var(--yellow)">「距離每個平均數多少個標準差」</b>這樣是無法回答的。<br/>
-    因為——
+    即使算出與平均值的差，一個用公分表示，另一個用分數表示。先看看兩個參照群體各自的均值和標準差。
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>身高的單位是 <b style="color:var(--text)">cm</b>、TOEIC的評分單位是 <b style="color:var(--text)">分</b></li>
@@ -476,43 +472,42 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>身高離散程度 <b style="color:var(--text)">小</b>、TOEIC的離散程度 <b style="color:var(--text)">大</b></li>
 </ul>
 <p>
-    單位、平均數以及離散程度都各不相同。<b style="color:var(--cyan)">蘋果和橙子</b>是的。<br/>
-    將這種「比較不可能」的情況轉化為「比較可能」的，就是標準化的工作。
+    同樣相差 10，意義會隨群體的離散程度而變。以各自的一個標準差為單位，就能用同一種方式比較它們與平均值的距離。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ THE FORMULA ═══ -->
 <div class="col-section">
-<h2>// 這臺「翻譯器」到底是什麼？</h2>
-<p>標準化公式就只有這些了。</p>
+<h2>// 減去平均值，再除以標準差</h2>
+<p>標準化用到均值 μ 和標準差 σ。</p>
 <div class="col-formula">Z = (X − μ) ÷ σ</div>
 <p>
-    它的操作只有兩個步驟。
+    把公式拆成兩步來看看。
   </p>
 <p style="margin:16px 0;">
 <b style="color:var(--cyan)">步驟1：減去平均數</b><br/>
 <span style="color:var(--dim)">
-      用(X − μ)來表示「與平均數的偏離程度」。<br/>
-      這樣就好了<b style="color:var(--text)">基準點都歸零了</b>。
+      (X − μ) 表示數值與平均值相差多少。<br/>
+      等於平均值的數，減完就是 0。
     </span>
 </p>
 <p style="margin:16px 0;">
 <b style="color:var(--magenta)">步驟2：除以標準差</b><br/>
 <span style="color:var(--dim)">
-      通過除以σ，可以得到「釐米」、「點」、「圓」等<b style="color:var(--text)">單位消失了</b>。<br/>
-      剩下的就是「σ 多少個份」<b style="color:var(--text)">無維度數字</b>僅此而已。
+      標準差與原數值的單位相同，相除後單位就抵消了。<br/>
+      剩下的數表示與平均值相差幾個標準差。
     </span>
 </p>
 <p>
-    通過這2個步驟，任何資料都能被處理。<b style="color:var(--yellow)">「平均0・標準差1」的共同語言</b>被翻譯為。<br/>
-    翻譯後的數值 <b style="color:var(--cyan)">Z 分數</b>稱為（<a href="/zh-hant/topics/stdnorm.html">移動 N(0,1) 的圖表來確認一下</a>）。
+    只要原標準差大於0，這兩步就能把均值調為0、標準差調為1。<br/>
+    變換後的結果稱為 <b style="color:var(--cyan)">Z 分數</b>（<a href="/zh-hant/topics/stdnorm.html">移動 N(0,1) 的圖表來確認一下</a>）。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
 <!-- ═══ TRANSLATOR DEMO ═══ -->
 <div class="col-section" id="translatorSection">
-<h2>// 試著換算一下</h2>
-<p>試著將剛才的「身高182釐米」和「TOEIC 860分」進行標準化處理。</p>
+<h2>// 試著把身高和分數標準化</h2>
+<p>把182釐米的身高和託業860分都換成離均值幾個標準差，再比較看看。</p>
 <div class="translator-demo">
 <p style="font-family:'Courier New',monospace; font-size:12px; color:var(--dim); margin-bottom:16px; text-align:center;">▼ 身高（成年男性）</p>
 <div class="translator-row">
@@ -567,31 +562,29 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <p>
-    cm和分數都消失了。剩下的只有「σ多少個份」。<br/>
-    這就是標準化的力量——<b style="color:var(--cyan)">把蘋果和橙子放在同一個天平上</b>。
+    身高和分數都可以用<b style="color:var(--cyan)">與各自均值相差幾個標準差</b>來比較。試著看看兩個例子中哪個 z 分數更大。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ WHY IT'S DEEP ═══ -->
 <div class="col-section">
-<h2>// 為什麼這「有趣」呢？</h2>
+<h2>// 標準化之後，能看出什麼？</h2>
 <p>
-    標準化的有趣之處在於，它並非簡單的計算技巧。<br/>
-    請仔細思考一下。
+    用標準差的個數表示距離，就可以把單位不同的數放在一起比較。在檢驗中，同樣可以把觀測差異表示成幾個標準誤。
   </p>
 <p style="padding:16px; border-left:2px solid var(--yellow); margin:20px 0; line-height:1.8;">
 <b style="color:var(--yellow)">「通常」指的是什麼？</b><br/>
 <span style="color:var(--dim)">
-      標準化是將平均數設定為基準零點，以標準差來衡量與這個平均數的差距。<br/>
-      不過<b style="color:var(--text)">要用機率來描述珍奇性，分配形態也是必要的</b>是的。
+      標準化把均值作為0，離均值的距離用標準差的個數衡量。<br/>
+      如果要知道排在前百分之幾，還要看分配的形狀。
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--magenta); margin:20px 0; line-height:1.8;">
 <b style="color:var(--magenta)">單位消失了，也就是……</b><br/>
 <span style="color:var(--dim)">
-      將cm除以σ後，cm就會被約分為零而消失。<br/>
-      留下的是<b style="color:var(--text)">純粹的比例</b>物理學中的「無量綱量」。<br/>
-      標準化，是從資料中進行的<b style="color:var(--text)">僅提取「含義」的蒸餾器</b>是的。
+      用釐米表示的離均值距離除以同樣用釐米表示的標準差，單位就約掉了。<br/>
+      剩下的是離均值幾個標準差這一數值。<br/>
+      身高和考分的單位雖然不同，這個數字卻可以放在同一尺度上比較。
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); margin:20px 0; line-height:1.8;">
@@ -608,13 +601,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 偏差值的含義，再次說明</h2>
 <p>
-    順便說一下，每個日本人都熟悉的「偏差值」。<br/>
-    那個的真實身分是，<b style="color:var(--yellow)">只是對妝容進行了標準化處理</b>是的。
+    考試的偏差值也用到了標準化。它將 z 分數變換成<b style="color:var(--yellow)">均值為 50、標準差為 10</b>的刻度。
   </p>
 <div class="col-formula">偏差值 = 50 + 10 × Z</div>
 <p>
-    將標準化值（Z分數）乘以10後加上50。就如此而已。<br/>
-    為什麼要進行這樣的轉換呢——
+    z 分數乘以 10 後，刻度擴大十倍；加上 50 後，均值從 0 移到 50。
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>Z分數像是「-1.5」「+0.8」<b style="color:var(--text)">也有負數小數。</b></li>
@@ -622,8 +613,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>平均數為50，所以<b style="color:var(--text)">可以通過「50以上還是以下」來立即判斷。</b></li>
 </ul>
 <p>
-    也就是說，偏差值就是標準化後的數值。<b style="color:var(--cyan)">使用者友好版</b>。<br/>
-    本質相同。只是用來衡量「比平均數高或低多少σ」。
+    偏差值 60 對應 z 分數 1。兩者都表示<b style="color:var(--cyan)">比平均值高一個標準差</b>。
   </p>
 <table class="compare-table">
 <thead>
@@ -645,14 +635,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div style="font-family:'Courier New',monospace; font-size:11px; color:var(--magenta); letter-spacing:1px; margin-bottom:12px;">// 引文 — 來自姐妹專欄</div>
 <blockquote style="margin:0; padding:0; color:var(--text); line-height:1.85;">
 <p style="margin:0 0 10px; font-size:17px;">
-        「偏差值60和偏差值70，差距僅為10。但假設了常態分配。」<b style="color:var(--magenta)">人數比例</b>錯誤。」
+        「偏差值 60 和 70 只差 10 分。在常態分配下，達到這兩個分數的<b style="color:var(--magenta)">人數比例相差約 7 倍</b>。」
       </p>
 <p style="margin:10px 0 0; font-size:13px; color:var(--dim);">
         偏差值60屬於上游水平<b style="color:var(--text)">15.87%</b>（約6人中有1人）偏差值達到70的人屬於優秀群體<b style="color:var(--text)">2.28%</b>（以40人的班級中排名第一）。
       </p>
 </blockquote>
 <figcaption style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,0,170,.15); font-family:'Courier New',monospace; font-size:12px; text-align:right;">
-<a href="/zh-hant/columns/deviation.html" style="color:var(--cyan); text-decoration:none;">→ 姐妹專欄「偏差值是什麼？——3秒內就能看到『排名前○%』」的閱讀內容</a>
+<a href="/zh-hant/columns/deviation.html" style="color:var(--cyan); text-decoration:none;">→ 閱讀相關專欄《什麼是偏差值？60 和 70 差多少？》</a>
 </figcaption>
 </figure>
 <p style="margin-top:16px;">
@@ -696,7 +686,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <ul>
 <li>標準化值 Z=(X−μ)/σ，<b style="color:var(--cyan)">將所有資料轉換為「σ多少個」的形式</b></li>
 <li>減去平均數使基準值歸零，再除以σ即可消除單位——<b style="color:var(--yellow)">僅需2個步驟</b></li>
-<li>偏差值只是經過50+10×Z標準化處理後的結果。<b style="color:var(--magenta)">本質相同</b></li>
+<li><b style="color:var(--magenta)">偏差值為 50 + 10 × Z</b> 。群體中的排名順序不變。</li>
 <li>z檢定、t檢定、信賴區間——統計學的主要工具<b style="color:var(--cyan)">全部，在背後使用了標準化。</b></li>
 </ul>
 </div>
@@ -737,16 +727,16 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">標準化和歸一化有什麼區別？</button>
 <div class="faq-a">
-<p>此頁面的標準化 <b>(X−μ)/σ</b>規範化根據上下文可能表現為從0到1的轉換，或者將向量長度調整為1的操作。不要僅依據名稱來決定，應確認公式和目的。</p>
+<p>此頁面的標準化 <b>(X−μ)/σ</b>。歸一化因語境而異，例如換算到0至1，或讓向量長度變成1。可以看看公式究竟把什麼量調到了一起。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">標準化是統計學中的「羅塞塔石」。</p>
+<p class="cta-headline">用離均值幾個標準差來比較。</p>
 <p class="cta-sub">
-    使用這種通用語言，體驗一下常態分配的機率計算和假設檢定是如何進行的。<br/>
-    通過StatPlay的互動式教材，可以探索公式的更深層內容。
+    在常態分配上也試著用標準差為單位重新衡量離均值的距離。<br/>
+    動一動中心和寬度不同的曲線，就能看到為什麼可以用同一把尺來讀機率。
   </p>
 </div>
 <aside id="col-relations">
@@ -755,22 +745,22 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a class="col-card-topic-cta" href="/zh-hant/topics/stdnorm.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">觀察當z = (X−μ)/σ超過單位值的時刻</span>
-<span class="col-card-topic-cta__desc">當z = (X − μ)/σ超過單位範圍出現重疊時，可以通過在N(0,1)分配上移動滑桿來驗證。</span>
+<span class="col-card-topic-cta__title">重新測量到平均值的距離</span>
+<span class="col-card-topic-cta__desc">即使均值和標準差不同，點擊標準化按鈕後，曲線也會逐漸重合。請留意中間的變化。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">試著調整圖中的數值，看看剛才的例子會怎樣變化。</p>
 <ul>
-<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 當 z = (X−μ)/σ 趨近於「普通分配」時，通過 N(0,1) 的推導來描述其變化過程。</li>
-<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 常態分配 N(μ, σ²)與z尺度之間的互動過程，就在此處開始。</li>
-<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 在中央極限定理適用時，把樣本平均數標準化，就能用標準常態分配來近似計算機率。</li>
-<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 在大數法則實驗中，當進行多次觀測時，樣本平均數會趨近於母體平均數。</li>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將檢定的臨界值在標準常態範圍內進行測量的情況，作為標準化的最直觀應用來探討</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> ——使用同一翻譯工具，從標準常態分配中提取「中心 ± 1.96 × SE」的倍率，以此確定信賴區間的寬度。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 在標準常態分配上改變與均值的距離，看看面積如何變化。</li>
+<li><a href="/zh-hant/topics/normal.html">常態分配與標準化</a> — 均值和離散程度不同，也可以用同一套步驟求機率。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 重新抽樣，看看均值散佈的範圍。</li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 增加觀測次數，看看樣本均值趨向哪裡。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 改變顯著性水平，看看在哪個區域拒絕原假設。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 重新抽樣，看看區間如何移動。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -778,8 +768,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a class="fr-card" href="/zh-hant/columns/deviation.html">
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
-<span class="fr-title">什麼是偏差值？——3秒內就能看到「處於什麼比例水平」。</span>
-<span class="fr-desc">關於追蹤「z分數」作為日本特有的「偏差值」如何融入日常生活的專欄</span>
+<span class="fr-title">什麼是偏差值？60 和 70 差多少？</span>
+<span class="fr-desc">用偏差值比較均值和標準差不同的成績。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -787,7 +777,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <span aria-hidden="true" class="fr-icon">🎯</span>
 <span class="fr-body">
 <span class="fr-title">標準差與標準誤的區別——通過一張圖區分SD和SE</span>
-<span class="fr-desc">如果 z = (X−μ)/σ 是超過單位的橫向轉換因子，那麼 SE 則是從個體到平均數的縱向轉換因子，屬於成對的姐妹式專欄。</span>
+<span class="fr-desc">分開看個體數值的離散程度與樣本均值的離散程度。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

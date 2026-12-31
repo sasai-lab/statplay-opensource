@@ -98,7 +98,7 @@
 <section aria-labelledby="column-note-05" class="column-note-section reveal in">
 <h2 class="sec-title" id="column-note-05">把事件次数和观测时间放在一起看</h2>
 <div class="column-note-prose">
-<p>所推测的，是每小时平均发生的事件数量。在Gamma-Poisson更新中，既会考虑观测事件数，也会考虑观测时间，从而更新先验分布的分布。</p>
+<p>这里的发生率是指平均每小时发生多少次。用 Gamma–Poisson 模型更新时，观测次数和观测时长一起决定发生率的后验分布。</p>
 </div>
 </section>
 </details>
@@ -118,9 +118,9 @@
 <div class="metric"><span>更新后的均值（后验均值）</span><strong id="gpPosteriorMean">-</strong></div>
 <div class="metric"><span>95%可信区间</span><strong id="gpCredible">-</strong></div>
 </div></div><aside aria-label="实验条件" class="bp-lab-controls"><div aria-label="实验室05 操作流程" class="mini-guide">
-<span class="mini-guide__label">对比来看的话</span>
-<p class="mini-guide__prompt">固定件数后改变观察时间，黄色山峰的位置和宽度就会发生变化。</p>
-<p aria-live="polite" class="mini-guide__readout" id="gpGuideText">即使数量相同，观测时间发生变化时，估计的发生率也会随之改变。</p>
+<span class="mini-guide__label">试着比一比</span>
+<p class="mini-guide__prompt">保持事件数不变，试着改变观测时间。比较黄色曲线的位置和宽度。</p>
+<p aria-live="polite" class="mini-guide__readout" id="gpGuideText">即使事件数相同，观测时长改变后，估计的发生率也会改变。</p>
 </div><div aria-label="观测时间 预设定" class="preset-row preset-row--thirds control-preset">
 <button class="preset-btn" data-gp-preset="short" type="button">短</button>
 <button class="preset-btn" data-gp-preset="middle" type="button">标准</button>
@@ -147,7 +147,7 @@
 <section aria-labelledby="learn-after-05" class="learning-section learning-section--after reveal in">
 <h2 class="sec-title" id="learn-after-05">一次都没观测到，发生率就一定是 0 吗？</h2>
 <div class="column-note-prose">
-<p>如果观测次数为0，那么观测时间越长，发生率就越低，黄色区域的宽度也会更窄。仅因为观测次数为0，并不能断言发生率为0。</p>
+<p>一次也没观察到时，观察得越久，数据就越支持较低的发生率，黄色曲线也越窄。只凭 0 次，还不能断定发生率就是 0。</p>
 </div>
 </section>
 <nav aria-label="实验室页面跳转" class="lab-page-nav"><a href="/zh/bayesplay/lab-04.html">← 实验 04</a><a href="/zh/bayesplay/">返回目录</a><a href="/zh/bayesplay/lab-06.html">实验 06 →</a></nav>

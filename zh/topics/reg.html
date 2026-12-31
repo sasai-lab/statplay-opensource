@@ -114,20 +114,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">一元线性回归 — 用最小二乘法拟合直线</a></h1>
-<p class="topic-lead">只需增加一点点，直线就能完美地移动。当从几何学的角度理解最小二乘法时，β₁和R²就不再属于密码范畴了。</p>
+<p class="topic-lead">增加一个点后，直线会向哪边倾斜？看看各点到直线的垂直距离。</p>
 <section class="reveal in" data-messages='{"slope":"斜率 ","residual":"　新增点的残差 ","points":"点数　","remove":"移除新增的点","add":"添加一个离群点","newSlope":"移除该点后的斜率　","empty":"点击图表添加点","previous":"虚线是添加前的直线"}' id="reg">
 
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">一元线性回归 <span class="sec-sub">— 使用最小二乘法画直线</span></h2>
-<div class="story-bridge">至此为止 <b>一个变量</b>关于这个问题。现实中的问题就像“身高与体重”以及“广告费用与销售额”那样。<b>关系</b>来听一下。<span class="next">一元线性回归</span>只是在两个变量上画一条直线而已——不过，其斜率β̂背后，其实还有之前所做的事情。 <b>t 检验和置信区间</b> 又派上了用场。</div>
-<p class="sec-desc"> 只有一个解释变量的线性回归叫作<b>一元线性回归</b>假设当x增加1时，y仅会按β₁的规律变化。 <b>最小二乘法</b>这是一种选择能够最小化所有点与该直线在垂直方向上的差值（残差）平方和的直线的方法。画布<b>点击</b>于是会新增一点，回归直线就会“咔咔”地移动。绿色线条代表残差。R²则是衡量“直线能解释多少数据”的指标（0~1）。 </p>
+<div class="story-bridge">用一条直线来拟合所有点，怎样衡量它偏离各点的程度？先看看纵向的差距。</div>
+<p class="sec-desc"> 观测值与回归线在纵向上的差就是<b>残差</b>。最小二乘法选择残差平方和最小的直线。试着加一个点，看看残差和直线怎样一起变。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试</b>
 <ol>
-<li>增加1个偏差点，比较虚线与实线的倾斜度。</li>
-<li>从新增点到直线之间的纵向线条即为残差。点击其他位置即可看到差异。</li>
-<li>也可以随机选择20个点来测试。重置后，可以把点添加到任意位置。</li>
+<li>在远离其他点的地方加一个点。比较虚线和实线的斜率。</li>
+<li>看看新加的点到直线的竖线段。换个位置，比较两次的残差。</li>
+<li>试试随机生成 20 个点。重置后，再自己选位置加几个点。</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -182,23 +182,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>在一元线性回归方面，斜率的构建以及R²的读取方法，总是作为一个固定组合出现。</p>
+<h3>// 怎样读回归线？</h3>
+<p>既看斜率，也看看直线周围的点。</p>
 <ul>
-<li><b>β₁的组装形式</b>：β₁ = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² = 共变离散程度 / x 的离散程度。其中包含了“x的离散程度越大，分母越大，斜率的估计就越稳定”这一规律。</li>
-<li><b>R² 读法的形式</b>：当R² = 0.64时，可以理解为“y的方差中有64%可以通过x来解释”</li>
-<li><b>r与R²的对应关系</b>当R² = 0.64时，r = ±0.8。符号与β₁的方向一致，这种对应关系始终成立。</li>
-<li><b>残差的三条件</b>：等分散性、正态性、独立性。当这三者同时满足时，上述最小二乘图便可作为置信区间或检验的依据。</li>
+<li><b>斜率。</b>估计值为 Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²，表示 x 每增加 1，预测值改变多少。</li>
+<li><b>R²。</b>若 R² = 0.64，这条直线解释了这批数据中 y 变异的 64%。</li>
+<li><b>相关系数。</b>含截距的一元线性回归中，R² = 0.64 对应 r = +0.8 或 −0.8，符号与斜率一致。</li>
+<li><b>系数检验。</b>常规小样本检验假设均值和自变量有线性关系，误差相互独立、服从正态分布且方差相同。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/corr.html">相关系数</a> — r = β₁(s_x/s_y)，R² = r²，通过这种关系将 r 与 β₁联系起来，从而统一倾斜方向与相关性的符号。</li>
-<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 增加解释变量数量会导致β₁出现偏移，为了从统计上消除变量间的相关性，需要对回归模型进行扩展。</li>
-<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 回归系数的检验结果服从 t 分布，由此可以构建 t 值、p 值及置信区间</li>
-<li><a href="/zh/topics/test.html">假设检验</a> — 以“β₁ = 0”作为H₀假设，在拒绝域中进行判断的假设检验框架，决定了回归系数的显著性。</li>
-<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — “仅通过年龄就能解释收入水平吗？”通过实际数据来验证这一假设，从而凸显出一元线性回归的局限性以及多元线性回归的必要性。</li>
+<li><a href="/zh/topics/corr.html">相关系数</a> — 在含截距的一元回归中，R² = r²。用 r 的符号判断斜率方向。</li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 增加一个解释变量，试试同一组数据的斜率会怎样变。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 查看斜率检验使用的 t 分布及其自由度。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 用拒绝域和 p 值判断斜率是否为0。</li>
+<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 只用年龄预测年收入时，可以看看残差还剩多大的范围。</li>
 <li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能实现的事情》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
 </ul>
 </div><div class="further-reading">

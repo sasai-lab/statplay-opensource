@@ -121,21 +121,21 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">The Law of Large Numbers</a></h1>
-  <p class="topic-lead">Ten heads in a row? Not weird. Ten thousand flips? Almost exactly half. The reason data can ever count as evidence sits right here.</p>
+  <p class="topic-lead">A single toss can change the fraction of heads quite a bit early on. How much difference does it make after many tosses?</p>
   <section class="reveal in" data-messages='{"heads":"H","tails":"T","trials":"Trials (log scale)"}' id="lln">
 
 <div class="sec-tag">I.02 / LAW OF LARGE NUMBERS</div>
-<h2 class="sec-title">Law of Large Numbers <span class="sec-sub">— Converging to Truth</span></h2>
-<div class="story-bridge">The Central Limit Theorem showed that averages become normal. But does the <b>sample mean</b> actually <b>converge</b> to the true mean as n grows? That guarantee is <span class="next">the Law of Large Numbers</span>. The Central Limit Theorem describes the <i>shape</i>; LLN says <b>the center won't run away</b>.</div>
-<p class="sec-desc"> 10 heads in a row at the start of a coin-flip? Not that weird. But flip it <b>10,000 times</b> and the head-ratio locks onto <b>almost exactly 0.5</b>.<br/> That's the <b>Law of Large Numbers</b> — the more samples you draw, the more observed values get pulled toward the truth. <b>This is why statistics counts as evidence, not a vague hunch.</b> </p>
+<h2 class="sec-title">Law of Large Numbers <span class="sec-sub">— Where does the running average settle?</span></h2>
+<div class="story-bridge">What happens to the proportion of heads as you keep tossing the same coin independently? The <span class="next">law of large numbers</span> describes how it approaches the probability of heads.</div>
+<p class="sec-desc"> One more head can change the proportion quite a bit in the first few tosses. Try a few runs and compare the size of the changes near the beginning and near the end. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Set p=0.5, hit ▶ → the line wobbles wildly at first, then gets pulled toward 0.5.</li>
-<li><b>Step 2:</b> RESET and run again → the early path is different every time, but it always converges.</li>
-<li><b>Step 3:</b> Change p to <b>0.8</b> and simulate → the red line now converges to 0.8.</li>
-<li><b>Step 4:</b> Set p to <b>0.05</b> (rare event) → it hugs zero early on, but still converges to p. The law holds.</li>
+<li><b>Step 1</b> Set p = 0.5 and select “▶ Simulate”. Watch the first few tosses.</li>
+<li><b>Step 2</b> Reset and try again. The paths start differently. Where do they settle after many tosses?</li>
+<li><b>Step 3</b> Try p = 0.8. The proportion now tends toward 0.8.</li>
+<li><b>Step 4</b> Try p = 0.05. Even if heads take a while to appear, the proportion tends toward 0.05 over many tosses.</li>
 </ol>
 </div>
 <div class="panel" data-autorun="llnRun">
@@ -182,21 +182,21 @@
 <div class="detail-section">
 <h3>// Formula used here</h3>
 <div class="formula" data-tex="P\!\left(|\bar{X}_n - \mu| \geq \varepsilon\right) \leq \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n\to\infty} 0"></div>
-<p><b>Left side in plain English</b><br/> • "The probability that the average height of n people deviates from the true population mean by ε cm or more"</p>
-<p><b>What the right side tells us</b><br/> • σ²/nε²: an upper bound on that probability. The actual probability may be smaller, but it's at most this value<br/> • n is in the denominator → as n grows, the upper bound shrinks toward zero<br/> • Translation: "collect more samples and the mean can be made as close to the truth as you like" — that's the Law of Large Numbers</p>
-<p><b>Worked example (coin flips)</b><br/> • p = 0.5 (probability of heads), σ² = 0.25, ε = 0.01 (within 1%)<br/> • n = 100: P ≤ 0.25/(100 × 0.0001) = 25 → the bound exceeds 1, so it says nothing useful<br/> • n = 100,000: P ≤ 0.025 → at most 2.5%<br/> • n = 1,000,000: P ≤ 0.0025 → at most 0.25%. The mean is virtually pinned to the truth<br/> • Chebyshev's inequality gives a loose bound; in practice convergence is much faster</p>
+<p><b>On the left</b> is the probability that the sample mean height differs from the population mean by at least ε cm.</p>
+<p><b>On the right,</b> σ²/(nε²) bounds that probability from above. Hold ε fixed and increase n. The bound approaches zero.</p>
+<p><b>Try a fair coin.</b> For a gap of at least one percentage point from 0.5, use σ² = 0.25 and ε = 0.01. At 100 tosses the bound is 25, which tells us no more than the fact that probabilities cannot exceed 1. At 100,000 tosses it is 0.025 and at a million it is 0.0025. These are bounds, not exact probabilities.</p>
 </div>
 <div class="detail-section">
-<h3>// Why this theorem is statistics' "license to operate"</h3>
-<p>It looks unassuming, but without the LLN, "inferring the whole from a sample" has no justification. The foundation of statistics crumbles.</p>
+<h3>// What can a sample tell us?</h3>
+<p>A survey rarely reaches everyone. With independent observations from the same population and a finite mean, the sample average approaches the population mean.</p>
 <ul>
-<li>A poll asks 1,000 people and reports "48% approval" — but without the LLN, there's no guarantee this is close to the real number</li>
-<li>A drug trial shows "high improvement rate" — could be pure chance</li>
-<li>An insurance company estimates accident rates from historical data to set premiums — that falls apart too</li>
+<li>A poll estimates support from the answers of the people selected.</li>
+<li>A trial uses participants’ outcomes to estimate the effect in the population of interest.</li>
+<li>Insurers use observed accident frequencies to estimate accident rates.</li>
 </ul>
-<p>The LLN guarantees that "as n grows, the sample mean approaches the population mean." That's what makes all of the above legitimate. A humble theorem, but everything breaks without it.</p>
+<p>A larger, well-chosen sample reduces sampling variation. A biased selection process can still give a biased estimate, however many people respond.</p>
 <h3>// Watch out for the gambler's fallacy</h3>
-<p>Five heads in a row doesn't make tails more likely on the sixth flip — it's still 0.5. The LLN doesn't say "the next one will balance things out." It says "over thousands of flips, the proportion converges to 0.5." Individual trials remain random.</p>
+<p>After five heads in a row, the next independent toss of a fair coin still has a 0.5 chance of tails. The proportion of heads is what approaches 0.5 over many tosses.</p>
 <h3>// LLN vs. Central Limit Theorem — easy to mix these up</h3>
 <div aria-label="Law of Large Numbers and Central Limit Theorem comparison" class="table-scroll" role="region" tabindex="0">
 <table>
@@ -222,41 +222,41 @@
 </tr>
 </table>
 </div>
-<p>In short: the LLN tells you the destination; the Central Limit Theorem tells you the shape of the road.</p>
+<p>The law of large numbers tells us what the mean approaches. The central limit theorem describes the limiting shape of the distribution of the mean’s deviation in standard-error units.</p>
 </div>
 <div class="misconception-box">
 <h3>// Common misconceptions</h3>
 <div class="misc-item">
 <b>❌ "100 flips should give exactly 50 heads"</b>
-<p>The LLN says the proportion approaches 0.5, not the count. The absolute gap |heads − 50| can actually grow. 100 flips: 48 heads (48%, gap 2). 10,000 flips: 4,950 heads (49.5%, gap 50). The proportion got closer, but the gap widened.</p>
+<p>Compare 48 heads in 100 tosses with 4,950 in 10,000. The <b>proportion</b> moves closer to 50%, even as the gap in counts grows from 2 to 50.</p>
 </div>
 <div class="misc-item">
 <b>❌ "If you have the LLN, you don't need the Central Limit Theorem"</b>
-<p>The LLN only says "the mean approaches the truth." It can't answer "how precise is it?" or "what's the shape of the error?" — that's the Central Limit Theorem's job. You need both.</p>
+<p>The law of large numbers describes convergence. The central limit theorem helps approximate the standardized deviation with a normal distribution.</p>
 </div>
 <div class="misc-item">
 <b>❌ "The LLN works for any distribution"</b>
-<p>It requires the mean to exist. For the Cauchy distribution, the mean is undefined, and the sample mean doesn't converge no matter how much data you collect.</p>
+<p>The Cauchy distribution has no finite mean. Its sample mean does not cluster around a single value as the sample grows.</p>
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Around the Law of Large Numbers, the same upper-bound formula and the same comparison with its "twin" theorem keep reappearing.</p>
+<h3>// How far can the sample mean stray?</h3>
+<p>Try holding the size of the gap fixed while increasing n.</p>
 <ul>
-<li><b>Chebyshev's upper bound shape</b>: with σ²=4 and n=100, P(|X̄−μ|≥1) ≤ 4/(100×1) = 0.04. "Variance ÷ (n × ε²)" is the structure, and n in the denominator shrinks the bound as n grows</li>
-<li><b>The question LLN answers</b>: "Does the sample mean approach the population mean?" — LLN appears as the answer to that question. Its shape is "guaranteeing the destination"</li>
-<li><b>How LLN and the Central Limit Theorem split the work</b>: "the value of the mean approaches the truth" belongs to LLN; "the shape of the mean's distribution becomes normal" belongs to the Central Limit Theorem. The two roles appear together as a paired shape</li>
+<li><b>An upper bound.</b> With σ² = 4 and n = 100, the probability of missing the mean by at least 1 is at most 4/(100 × 1²) = 0.04.</li>
+<li><b>Convergence.</b> As the sample grows under these conditions, the chance of missing the mean by a given positive amount tends to zero.</li>
+<li><b>Shape.</b> The central limit theorem goes on to describe the distribution after dividing the deviation by its standard error.</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./clt.html">Central Limit Theorem</a> — LLN points to the destination of convergence, CLT lays the distribution shape along that road — twin theorems</li>
-<li><a href="./normal.html">Normal Distribution</a> — the sample mean walks toward the truth and lands where the normal's center μ sits — both meet at the true mean</li>
-<li><a href="./ci.html">Confidence Interval</a> — LLN supplies the justification for inferring a population from a sample, and CIs build the interval width on top</li>
-<li><a href="./morep.html">Discrete &amp; Exponential</a> — facing the exponential's memorylessness or Cauchy's failure to converge, LLN's finite-mean prerequisite steps forward</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — on top of LLN's guarantee that sample means converge to truth, z-scores start unifying units across measurements</li>
-<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — draws the SE shrinking with √n on screen — the quantitative companion to LLN, showing how fast convergence to the truth actually happens</li>
+<li><a href="./clt.html">Central Limit Theorem</a> — Compare the shape of many sample means with one running average.</li>
+<li><a href="./normal.html">Normal Distribution</a> — Locate the mean and measure distances from it.</li>
+<li><a href="./ci.html">Confidence Interval</a> — Try estimating the mean using just 30 observations.</li>
+<li><a href="./morep.html">Discrete &amp; Exponential</a> — Compare the number of successes with the fraction of successes.</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — Express a difference from the mean in standard deviations.</li>
+<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — Check which measure of spread decreases when you collect more data.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -265,7 +265,7 @@
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-<span class="fr-desc">6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z</span>
+<span class="fr-desc">Which is farther above its own mean, a height of six feet or a math score of 720? Compare the two distances in standard deviations.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

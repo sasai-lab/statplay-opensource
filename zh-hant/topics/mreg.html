@@ -114,7 +114,7 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">多元線性迴歸 — 用多個變數預測成績</a></h1>
-<p class="topic-lead">無論是僅根據學習時間進行預測，還是加上睡眠時間來看。即使是相同的資料，學習時間的係數也可能發生變化。</p>
+<p class="topic-lead">先只用讀書時間預測分數，再加上睡眠時間。同一批資料中，讀書時間的係數也可能改變。</p>
 <section class="reveal in" data-messages='{"simple":"簡單迴歸  y ~ x₁","study":"學習時間 (h)","multiple":"多元迴歸  y ~ x₁ + x₂","adjusted":"學習時間 (h) · 已控制睡眠時間","perHour":" 分/h","studyAxis":"學習 (h)","sleepAxis":"睡眠 (h)","score":"分數","rotate":"↻ 拖曳旋轉","prediction":"學習 {study} h＋睡眠 {sleep}h → ","points":" 分"}' id="mreg">
 
 <div class="sec-tag">M2 / 多元線性迴歸</div>
@@ -177,12 +177,12 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>實驗指南 — 在3D環境中體驗迴歸平面</b>
+<b>試著轉動三維迴歸平面</b>
 <ol>
-<li><b>步驟 1：</b> 拖曳3D圖表進行旋轉。半透明的面就是迴歸平面——資料點就排列在這一平面上。</li>
-<li><b>步驟 2：</b> 移動學習時間的滑桿 → 預測點會移動到平面的「x₁方向」。傾斜度 = β₁。</li>
-<li><b>步驟 3：</b> 改變睡眠時間 → 向「x₂方向」移動。傾斜度 = β₂。可以看清兩個變數的各自貢獻。</li>
-<li><b>步驟 4：</b> 再次進行多次抽樣 → β₁、β₂、R²每次都會略有變化。估計值也存在「離散程度」。</li>
+<li><b>步驟 1</b>　拖曳圖形，讓它轉一轉。半透明平面表示不同學習時間和睡眠時間下的預測分數。</li>
+<li><b>步驟 2</b>　保持睡眠時間不變，調整學習時間。這個方向的斜率就是 β₁。</li>
+<li><b>步驟 3</b>　這次固定學習時間，調整睡眠時間。看看斜率 β₂ 在哪裡。</li>
+<li><b>步驟 4</b>　多點幾次「↺ 再次取樣」。點的位置改變時，β₁、β₂ 和 R² 有什麼變化？</li>
 </ol>
 </div>
 <div class="panel">
@@ -265,24 +265,24 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>在多元線性迴歸中，係數解釋與檢定的對比以相同的形式反覆出現。</p>
+<h3>// 多加一個解釋變數，什麼會變？</h3>
+<p>用同一批觀測值比較兩個模型。</p>
 <ul>
-<li><b>偏迴歸係數圖</b>當β₁=3時，可以理解為「固定x₂後，將x₁增加1，則y的平均數會增加3」。「停止其他變數的影響」這一條件，始終與這一模型緊密相關。</li>
-<li><b>在簡單線性迴歸和多元線性迴歸中，β₁會出現差異</b>如果各個變數之間存在相關性，那麼新增這些變數後，斜率會發生變化。如果將相關性設定為零，則兩個變數會更容易接近。</li>
-<li><b>R²與經自由度調整的R²對比</b>當加入某個變數時，R²值一定會上升，但經過調整後的數值可能會下降。此時就會出現「如果下降了，說明那個變數就是不合適的新增項」這種情況。</li>
-<li><b>F檢定與t檢定的分工</b>：F檢定是一種「所有偏迴歸係數均為0」的整體檢定方式，而t檢定則是「逐一檢查是否為0」的方式。關於整體模型與各個偏迴歸係數，兩種檢定方法有著不同的側重點。</li>
-<li><b>多重共線性訊號</b>VIF &gt; 10通常是一個參考標準，也是係數波動時的前兆。</li>
+<li><b>偏迴歸係數。</b>若 β₁ = 3，其他解釋變數固定時，x₁ 每增加 1，預測值就增加 3。</li>
+<li><b>斜率。</b>解釋變數之間有關聯時，加進一個解釋變數，另一個的估計斜率可能會變。</li>
+<li><b>調整後的 R²。</b>對同一批資料做最小平方迴歸，增加解釋變數不會使 R² 下降。改善較小時，調整後的 R² 卻可能下降。</li>
+<li><b>整體與單個係數。</b>F 檢定看所有斜率是否同時為 0，各個 t 檢定則分別看某個係數是否為 0。</li>
+<li><b>解釋變數之間的關聯。</b>VIF 較大時，這個解釋變數可能與其他解釋變數有較強的線性關係。也看看係數的標準誤。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 解析簡單線性迴歸的β₁與多元線性迴歸的β₁為何會得出不同的數值這一現象</li>
-<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 變數之間的相關性（多重共線性、混雜效應）導致β₁變得不穩定。</li>
-<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 多元線性迴歸的F檢定是在與ANOVA相同的框架內判斷整個模型的顯著性</li>
-<li><a href="/zh-hant/topics/dists.html#dists-f">三種常用的檢定分配</a> — F 分配提供了「所有偏迴歸係數均為零」的檢定臨界值。</li>
-<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 結合年齡、性別、都道府縣這3個變數，利用實際資料來分析收入水平的差異，即多元線性迴歸的應用場景。</li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 重新看看只有一個解釋變數時斜率表示什麼。</li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 用散點圖看看兩個解釋變數是怎樣排列的。</li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 這是另一個使用 F 檢驗的例子，比較組間和組內均方。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-f">三種常用的檢定分配</a> — 改變自由度，看檢驗整個模型用的 F 分配長什麼樣。</li>
+<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 用實際資料，將年齡之外的資訊也用於預測年收入。</li>
 <li><a href="/zh-hant/columns/multivariate_analysis.html">《多變量分析能實現的事情》專欄</a> — 從同一份問卷中，可以通過動態圖表來查看對結果的預測以及各項內容的彙總情況。</li>
 </ul>
 </div><div class="further-reading">

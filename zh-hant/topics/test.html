@@ -113,20 +113,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">假設檢定 — p值、α、拒絕域的視覺化</a></h1>
-<p class="topic-lead">檢定決定了審判的架構。H₀代表「無罪推定」，拒絕域則代表「有罪判決線」。判決結果取決於z值處於哪一方。</p>
+<p class="topic-lead">如果假設成立，觀測值有多罕見？看看應當計算分配的哪塊面積。</p>
 <section class="reveal in" data-messages='{"region":"拒絕域","reject":"拒絕 H₀","retain":"未能拒絕 H₀","nullWorld":"H₀ 成立時","alternativeWorld":"H₁ 成立時 (δ="}' id="test">
 
 <div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
 <h2 class="sec-title">假設檢定 <span class="sec-sub">— 拒絕還是不拒絕？</span></h2>
-<div class="story-bridge">信賴區間用一段範圍表示估計的不確定性，<span class="next">假設檢定</span>則幫助判斷，是否有足夠證據拒絕一個假設。<b>如果虛無假設成立</b>，看到這麼極端或更極端的資料有多大可能？機率足夠小，就拒絕虛無假設。同一組資料，<b>問法變了</b>。</div>
-<p class="sec-desc"> <b>把檢定想像成一場庭審</b>，就容易理解了。<br/> 「<code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）是「這種藥沒有效果」（相當於無罪推定）。根據資料算出 <b>檢定統計量 z</b> ，如果它落在 <b>事先劃定的拒絕域</b> ，就相當於判定有罪，也就是 <b>拒絕 H₀</b> 。<br/> 分兩幅圖來看。<b>① z 值與拒絕域的位置（雙尾、右側、左側）</b>、 <b>② 冤罪(α)與疏漏(β)的權衡關係</b>。 </p>
+<div class="story-bridge">如果原本沒有差異，觀察到這麼大的差異有多罕見？<span class="next">假設檢定</span>把這個問題轉化成曲線下的面積。</div>
+<p class="sec-desc"> <b>先想想什麼結果能提供證據</b>，讓我們有理由拒絕虛無假設。<br/> 假設 <code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）成立。算出 <b>檢定統計量 z</b> ，如果它落在 <b>事先選定的拒絕域</b>，就 <b>拒絕 H₀</b>。<br/> 試著比較<b>① z 和拒絕域的位置</b>，再看看 <b>② 兩類錯誤的機率</b>。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
 <ol>
-<li><b>步驟 1：</b> ① 當 z=1.96，α=0.05，雙尾檢定時，屬於拒絕域的邊界。p值≈0.05。這就是一個分水嶺。<br/><span class="inline-dim">α（顯著水準）＝「若超出此範圍則視為非偶然」的基準線。α決定了拒絕域的寬度。</span></li>
-<li><b>步驟 2：</b> 把 z 調到 <b>2.5</b> 進入拒絕域後，p值會變小，屬於「有力的證據」。</li>
-<li><b>步驟 3：</b> 將檢定型別切換至「右側」 → 即使z=1.96，拒絕域也集中在一側，p值也減半。</li>
+<li><b>步驟 1</b>　選擇「雙尾」，設 α = 0.05。把 z 移到 1.96 附近，顏色變化處的 p 值約為 0.05。</li>
+<li><b>步驟 2</b>　把 z 調到 2.5，進入拒絕域。p 值怎麼變？</li>
+<li><b>步驟 3</b>　保持 z 為正，切換到「右側」。只計算右尾，p 值是雙尾檢定的一半。</li>
 </ol>
 </div>
 <div class="panel">
@@ -178,15 +178,15 @@
 <div class="guided-steps">
 <b>實驗指南 — α・β・檢定力</b>
 <ol>
-<li><b>步驟 1：</b> 效應量δ <b>0</b> H₁ 與 H₀ 重合。檢定力並非為零，其數值與 α 相同。即使沒有差異，也會以一定的比例進行拒絕。</li>
-<li><b>步驟 2：</b> 把 δ 調到 <b>2→3</b> 幻燈片內容 → 紫色曲線(H₁)向右偏移，檢定力提升。</li>
-<li><b>步驟 3：</b> 把 α 調到 <b>0.01</b> 下降 → 冤案數量減少，但被忽視的情況卻增加。這便是權衡的代價。</li>
+<li><b>步驟 1</b>　把 δ 設為 0。H₁ 曲線與 H₀ 重合，落在拒絕域內的面積等於 α。</li>
+<li><b>步驟 2</b>　把 δ 從 <b>2 調到 3</b>。紫色的 H₁ 曲線右移，落在拒絕域內的面積增加。這塊面積就是檢定力。</li>
+<li><b>步驟 3</b>　把 α 降到 0.01。拒絕域縮小，漏掉效應的機率 β 隨之增大。</li>
 
 </ol>
 </div>
 <div class="panel" id="test_err">
 <h3 class="cy-head">▶ ② 兩類錯誤與檢定力</h3>
-<p class="sec-desc sec-desc--tight"> 這裡存在α（第一類錯誤）/β（第二類錯誤）/檢定力的權衡關係<b>可以觸控並感知的場域</b>。<br/> 如果感興趣就回來吧，沒問題。對概念的深入梳理（2×2矩陣中α和β為何是「另一個世界」的機率等）也是可以的。 <a class="ln-cyan" href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a>就在這裡彙總了。 <br/><i class="tip-line">提示：在圖表上左右拖曳，可以直接移動臨界值（α的邊界）。</i></p>
+<p class="sec-desc sec-desc--tight"> 移動臨界值，比較<b>α、β 和檢定力</b>在效應量固定時的變化。<br/> 四種可能的結果可參看 <a class="ln-cyan" href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a>。 <br/><i class="tip-line">提示：在圖表上左右拖曳，可以直接移動臨界值（α的邊界）。</i></p>
 <div class="controls">
 <div class="ctrl">
 <label><span>效應量 δ</span> = <span class="val" id="eDVal">2.0</span></label>
@@ -262,28 +262,28 @@
 <p class="mt-10">與檢定力相關的誤解（如「沒有差異=無差異」「降低α值越好」等） <a class="ln-cyan" href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a>在FAQ中進行了整理彙總。</p>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>在假設檢定方面，p值與α值的比較、雙尾/單尾選擇的確定方式，以及兩種錯誤型別的梳理，這些重複出現的要點始終存在。</p>
+<h3>// 怎樣看檢定結果？</h3>
+<p>先回到看資料前定下的問題和顯著水準。</p>
 <ul>
-<li><b>p值與α值的比較形式</b>：當p=0.03，α=0.01時，0.03大於0.01，因此屬於無法被拒絕的一側。這種「所觀測到的p值是否低於α」的判定方式，在每次檢定中都會出現。</li>
-<li><b>區分兩側和單尾使用</b>「想要看平均數是否上升」的情況只出現在單尾，而「想要看是否會在上下兩側發生變化」的情況則出現在雙尾，因此問題的方向也有所不同。</li>
-<li><b>錯誤以2×2的形式呈現</b>：H₀ 成立時卻拒絕它，犯的是第一類錯誤。H₀ 不成立時卻沒能拒絕它，犯的是第二類錯誤。任何假設檢定都可以用這張 2×2 表來理解。</li>
-<li><b>檢定力的定位</b>：1 − β =「在確實存在差異時，能夠被準確檢測到的機率」。作為第二種情況的對應形式，這種形態總是會出現。</li>
+<li><b>比較 p 和 α。</b>若 p = 0.03、α = 0.01，p 大於 α，證據不足以拒絕 H₀。</li>
+<li><b>單尾還是雙尾？</b>只關心是否升高時看右尾，兩個方向都關心時看雙尾。看結果前就要選好。</li>
+<li><b>兩類錯誤。</b>虛無假設成立卻被拒絕，是第一類錯誤。虛無假設不成立卻未被拒絕，是第二類錯誤。</li>
+<li><b>檢定力。</b>給定效應量，檢出該效應的機率為 1 − β。試著換個效應量比一比。</li>
 </ul>
 <p class="pattern-companion pattern-companion--mt">臨界值的確認<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=norm">互動式機率分配表</a>因此，可以將z值與t值與圖表同步起來進行查看。</p>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> ——檢定和CI是同一判斷，通過不同的影像呈現出來，最終結論必然一致。</li>
-<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a> — 從檢定的統計量中讀取 t/χ²/F的臨界值，從而確定判斷的界限</li>
-<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 母體比例的檢定中，SE的含義會從p̂變為p₀，從而呈現出檢定特有的結構。</li>
-<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 通過3個以上群體的平均比較，不再重複使用t值，而是將結果統一為F值，這就是檢定自然擴充套件的情況。</li>
-<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 在分類資料中，檢定統計量轉變為卡方值，從而進入家庭的另一個分支。</li>
-<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 檢定的臨界值與拒絕域均位於標準正域之上，這就是該檢定的故鄉。</li>
-<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 關於錯誤率的2×2、檢定力以及α與β的權衡關係，將相關內容排列成一篇專欄來解讀。</li>
-<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> ——關於將產生檢定臨界值的標準常態文本，作為「統一單位的翻譯器」的專欄，以及檢定倍率的來源</li>
-<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 在螢幕上可以確認，檢定統計量（x̄−μ₀)/SE 的分母所使用的 SE 元件與 CI 的 SE 元件相同。這便是重新構建檢定核心的要點所在，屬於一個專欄。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 在同樣假定下做雙側檢驗，可以檢視原假設的數值是否落在信賴區間內。</li>
+<li><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a> — 檢驗統計量不是 z 時，比較該在哪個分配上找臨界值。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 檢驗贊成比例時，從假設的比例 p₀ 出發計算標準誤。</li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 比較逐對檢驗三組與一次比較三組有什麼不同。</li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 對於分類計數，用 χ² 統計量衡量觀測頻數與期望頻數的差距。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 看看 z 檢驗的拒絕域對應標準常態分配的哪一塊。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 把判定和真實狀態分開，用一張表整理顯著性水平和漏檢。</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 用波動大小的單位重新衡量觀察到的差異。</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 區分檢驗統計量分母裡的標準誤和標準差。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>

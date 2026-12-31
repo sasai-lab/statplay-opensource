@@ -113,21 +113,21 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">置信区间的覆盖率 — 95% 到底指什么？</a></h1>
-<p class="topic-lead">95% 描述的是反复抽样时的长期覆盖率。生成 300 个区间，看看有多少个碰到了总体均值。</p>
+<p class="topic-lead">95%指用同一方法多次构造区间时的覆盖率。看看300个区间中有几个包含真实均值。</p>
 <section class="reveal in" data-messages='{"position":"区间 {index} / {count}","empty":"尚未生成区间","hit":"区间 {index}　[{low}, {high}]　包含总体均值 0。","miss":"区间 {index}　[{low}, {high}]　总体均值 0 在区间外。","summary":"包含总体均值 0 的区间有 {hits} 个，未包含的有 {misses} 个。","comparing":"样本均值的位置不变。","comparison":"同一批样本中覆盖总体均值的区间数　80% → 95%　{pair}","title":"{confidence}% 置信区间","caps":"虚线标出 80% 区间的两端","size":"样本量 n = {n}","ratio":"覆盖总体均值的区间数 / 总区间数","population":"总体均值 μ = 0","mean":"样本均值 {mean}","tinyGap":"小于 0.001","contains":"包含总体均值","distance":"距总体均值还差 {gap}","missCount":"未覆盖  {count}"}' id="ci">
 
 
 <div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
 <h2 class="sec-title">置信区间 <span class="sec-sub">— 95% 到底指什么？</span></h2>
-<div class="story-bridge">从均值为 0 的正态总体中独立抽样。根据大数定律，抽得越多，样本均值越接近 0。可要是手头只有 30 个数，能把总体均值估计到多窄的范围？试着以样本均值为中心，构造一个<span class="next">置信区间</span>看看。</div>
-<p class="sec-desc"><b>95% 置信区间</b>里的 95%，是个<b>很容易被误解</b>的数字。<br/> “总体均值有 95% 的概率落在这个区间里。” <b>这句话错在哪儿？</b>一旦区间算出来，它要么包含总体均值，要么不包含。95% 说的是同样的抽样和计算过程重复很多次，长期来看约有 95% 的区间能覆盖总体均值。<br/> 动手生成 300 个区间。粉色的线就是没能覆盖总体均值的区间。每次重做，它们的比例会 <b>在 5% 上下波动</b>。不妨多试几次。</p>
+<div class="story-bridge">从均值为 0 的正态分布独立抽样。大数定律告诉我们样本均值趋近哪里。手头只有 30 个值时，围绕样本均值画多宽的区间合适呢？</div>
+<p class="sec-desc">用同一方法反复抽样并构造 <b>95% 置信区间</b>，长期来看，约 95% 的区间会包含真实的总体均值。试着每次生成 300 个区间，看看没包含总体均值的粉色区间占比如何在 5% 附近波动。</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试</b>
 <ol>
-<li>竖虚线标出总体均值。生成几个区间，看看哪些线段碰到了它。</li>
+<li>先画一个区间，看看两端和 μ = 0 的虚线分别在哪里。</li>
 <li>点击“逐个查看未覆盖的区间”。区间端点离总体均值还差多少？</li>
-<li>生成 300 个区间，查看覆盖率。再改变置信水平或样本量，看看结果有什么变化。</li>
+<li>生成 300 个区间。再做几次，覆盖率有什么变化？</li>
 </ol>
 </div>
 <div class="panel lesson-panel ci-panel">
@@ -176,29 +176,29 @@
 <p>总体比例、方差、回归系数和两个均值之差都可以构造置信区间。很多常见区间采用“估计值 ± 临界值 × 标准误”的形式，也有不对称的区间。</p></div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>留意下面几个反复出现的关系。</p>
+<h3>// 怎样从均值算出区间两端？</h3>
+<p>从样本均值出发，向左右各延伸相同的距离。</p>
 <ul>
-<li><b>中心 ± 临界值 × 标准误</b>：x̄=50，σ=10，n=25 时，95% 置信区间为 50 ± 1.96×(10/5) = [46.08, 53.92]。</li>
-<li><b>宽度与样本量</b>：其他条件不变，宽度与 √n 成反比。要让宽度减半，样本量就得增加到 4 倍。</li>
-<li><b>置信区间与检验的关系</b>：如果 95% 置信区间为 [2.1, 4.3]，μ₀=2 不在区间内，那么相应的双侧检验在 α=0.05 时会拒绝该原假设。</li>
-<li><b>置信水平与倍率对应关系</b>：将置信水平从95%提升至99%，倍数也会从1.96扩大至2.576，这一变化会直接体现在幅度上。</li>
+<li><b>两个端点。</b>样本均值为 50、σ = 10、n = 25 时，95% 置信区间为 50 ± 1.96 × (10 ÷ 5)，即 [46.08, 53.92]。</li>
+<li><b>区间宽度。</b>固定 σ 和置信水平，将样本量增至 4 倍，标准误和区间宽度都会减半。</li>
+<li><b>与检验的关系。</b>若 95% 置信区间为 [2.1, 4.3]，2 在区间外，因此相应的 5% 双侧检验会拒绝 μ₀ = 2。</li>
+<li><b>置信水平。</b>从 95% 提高到 99% 时，标准正态临界值从 1.96 增到 2.576，区间随之变宽。</li>
 </ul>
-<p class="pattern-companion pattern-companion--mt">z = 1.96或2.576的依据是<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=norm&amp;mode=twosided">交互式概率分布表</a>可以通过两侧模式来确认</p>
+<p class="pattern-companion pattern-companion--mt">在<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=norm&amp;mode=twosided">交互式概率分布表</a>里，分别把中央面积设为 95% 和 99%，比较 1.96 和 2.576 的位置。</p>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/test.html">假设检验</a> — CI与检验用不同的图像呈现相同的判断结果，当μ₀从CI中逸出时，以及以α=0.05进行拒绝时，这两个时刻会重合。</li>
-<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 当 σ 未知，用 t 临界值代替 z 临界值。样本量越小，t 分布的尾部越厚，相同置信水平下所需的倍数也越大。</li>
-<li><a href="/zh/topics/clt.html">中心极限定理</a> — 中心极限定理提供了作为CI依据“平均值趋于正常”的情况，并确保了SE = σ/√n的波动范围。</li>
-<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — “中心值 ± 倍数 × SE”这三层结构，在比率的CI和检验中同样适用。</li>
-<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 从标准正态表中提取“中心 ± 1.96 × SE”的倍率，以此确定置信区间的宽度。</li>
-<li><a href="/zh/topics/lln.html">大数定律</a> — 利用样本均值进行估计的理由，可以通过大数定律的实验来验证。</li>
-<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 置信水平为95%时，与“排除概率为5%”的置信区间处于同一概率空间内，通过单一的α和CI即可解读该专栏</li>
-<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> ——产生1.96倍CI比例的z刻度，被作为“统一单位的翻译工具”的专栏</li>
-<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 可以通过实际数据感受出回归预测区间与置信区间之间的差异，正是CI的双重结构在实际工作中发挥着作用</li>
-<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 在专栏中，将“中心 ± 1.96 × SE”中的SE与标准差区分开，可以确认置信区间的范围来自SE这一领域。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 条件相同的双侧检验与区间估计中，假设值落在区间外对应拒绝原假设。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 总体标准差未知时改用 t 分布，区间会变宽多少？</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 多次取样本均值，看看标准误 σ/√n 在哪里出现。</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 把均值换成赞成比例后，标准误的公式也会变。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 95%区间里的倍数1.96，大致就是在两端合计留下5%的分界值。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 看看为什么样本均值可以用来估计总体均值。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 整理区间漏掉真值的比例与检验犯错的比例之间的联系。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 用标准化的逆变换，把1.96换回原始单位下的距离。</li>
+<li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 比较用于估计平均值的区间和用于预测下一个个体数值的区间。</li>
+<li><a href="/zh/columns/se_vs_sd.html">《标准差与标准误》专栏</a> — 把决定区间宽度的标准误与个体数值的标准差放在一起比较。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>

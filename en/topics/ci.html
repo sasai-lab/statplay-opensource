@@ -121,21 +121,21 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">95% Confidence Interval Coverage — Visualized</a></h1>
-  <p class="topic-lead">The 95% describes the long-run coverage of the procedure, not a probability assigned to one realized interval. Generate 300 intervals and see how the observed coverage varies.</p>
+  <p class="topic-lead">A 95% confidence level describes coverage across repeated samples. How many of 300 intervals contain the true mean this time?</p>
   <section class="reveal in" data-messages='{"position":"Interval {index} / {count}","empty":"No intervals","hit":"Interval {index}　[{low}, {high}]　contains μ = 0.","miss":"Interval {index}　[{low}, {high}]　misses μ = 0.","summary":"{hits} of 300 intervals contain μ = 0. Misses: {misses}.","comparing":"The sample means stay in place.","comparison":"Intervals covering μ, 80% → 95%: {pair}","title":"{confidence}% intervals","caps":"Dotted caps: 80%","size":"Sample size n = {n}","ratio":"cover μ / total","population":"Population μ = 0","mean":"Mean {mean}","tinyGap":"&lt; 0.001","contains":"Contains μ","distance":"Misses μ by {gap}","missCount":"MISSES  {count}"}' id="ci">
 
 
 <div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
 <h2 class="sec-title">Confidence Interval <span class="sec-sub">— What 95% Really Means</span></h2>
-<div class="story-bridge">LLN says "at infinity, you're right." But in practice we always have a <b>finite sample</b>. So instead of a single point, <b>drape a net around it</b> — that's a <span class="next">confidence interval</span>. Wider net, easier to catch; narrower, more precise. Watch the trade-off play out.</div>
-<p class="sec-desc">The <b>95% confidence interval</b> is <b>famously misunderstood</b>.<br/> It does <b>NOT</b> mean "the true value is inside with 95% probability". The correct reading: "repeat this sampling many times, and ~95% of the resulting intervals will capture the true value".<br/> The lab below brute-forces that intuition. Thin pink = the unlucky intervals that missed. With 300 intervals, watch the pink share <b>fluctuate around 5%</b>.</p>
+<div class="story-bridge">Draw independent observations from a normal distribution with mean 0. The law of large numbers tells us where the sample mean is headed. With just 30 values, how wide an interval would you draw around it?</div>
+<p class="sec-desc">Repeat the same sampling procedure many times. In the long run about 95% of the resulting <b>95% confidence intervals</b> contain the true mean. Generate 300 intervals at a time and watch the share of pink intervals that miss the mean fluctuate around 5%.</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment guide</b>
 <ol>
-<li>Watch how many intervals reach the dashed population mean.</li>
+<li>Draw one interval and compare its endpoints with the dashed line at μ = 0.</li>
 <li>Use “Inspect a miss” to see the gap between its nearest endpoint and the population mean.</li>
-<li>Generate 300 intervals and check coverage. Try a different confidence level or sample size.</li>
+<li>Generate 300 intervals. How does coverage change if you repeat the experiment?</li>
 </ol>
 </div>
 <div class="panel lesson-panel ci-panel">
@@ -171,42 +171,42 @@
 <h3>// Formula used here</h3>
 <div class="formula" data-tex="\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}"></div>
 <p><b>Each part</b><br/> • x̄ (sample mean): center of the interval — our best single guess<br/> • z<sub>α/2</sub>: width multiplier determined by confidence level (95% → 1.96, 99% → 2.576)<br/> • σ/√n (standard error): the estimation wobble. Larger σ widens it; larger n shrinks it</p>
-<p><b>How it fits together</b><br/> • "center ± multiplier × wobble" casts a net around the truth<br/> • Quadruple n → √n doubles → interval width halves. Precision costs data<br/> • Raising confidence increases the multiplier: wider net, but more likely to catch the true value</p>
+<p><b>From the center to the endpoints</b><br/>Multiply the standard error by the critical value. Extend that distance on either side of the sample mean. For a fixed confidence level and population standard deviation, quadrupling n halves the width.</p>
 <p><b>What if σ is unknown?</b><br/> The formula above assumes the population standard deviation σ is known. In practice, σ is almost never known — you replace it with the sample standard deviation s and swap z for the <b>t-distribution</b> critical value. As n grows, the t-distribution approaches the standard normal, so the z-interval becomes a good approximation. Details are in the <a class="ln-cyan" href="dists.html#dists-t">t-distribution section</a>.</p>
 </div>
 <div class="misconception-box">
 <h3>// Common misconceptions</h3>
-<div class="misc-item"><b>❌ "95% CI = 95% probability the true value is inside" — the most common trap</b>
-<p>The true value μ is a fixed constant — it's either inside the interval or it isn't. "95%" means "if we repeat this procedure 100 times, about 95 intervals will contain the truth." It's a statement about the method's long-run performance, not about one particular interval. In the simulation above, generate 300 intervals and watch the pink ones (misses) hover near 5%.</p></div>
+<div class="misc-item"><b>❌ “There’s a 95% chance the true mean is inside this particular interval.”</b>
+<p>The population mean μ is fixed. Once the endpoints have been calculated, the interval either contains μ or misses it. The 95% describes how often this procedure covers μ over repeated samples.</p></div>
 <div class="misc-item"><b>❌ "A narrow interval means a correct answer"</b>
 <p>Narrow means "precise," not "right." Lower the confidence level and the interval shrinks — but the chance of missing the true value grows. Narrowness reflects precision, not accuracy.</p></div>
 <div class="misc-item"><b>❌ "Confidence intervals only work for means"</b>
-<p>You can build confidence intervals for variances, proportions, regression coefficients, differences — any estimator. The structure is always the same: "estimate ± multiplier × standard error."</p></div>
+<p>You can also construct intervals for proportions, variances, regression coefficients and differences between means. Many intervals have the form “estimate ± critical value × standard error”. Others are asymmetric.</p></div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Confidence intervals keep rearranging the same set of parts.</p>
+<h3>// From a mean to two endpoints</h3>
+<p>Start at the sample mean and extend the same distance on either side.</p>
 <ul>
-<li><b>The "center ± multiplier × standard error" shape</b>: with x̄=50, σ=10, n=25, the 95% CI is 50 ± 1.96×(10/5) = [46.08, 53.92]. The numbers vary, the three-layer structure doesn't</li>
-<li><b>How width and n relate</b>: width shrinks as 1/√n. "Halve the width → quadruple n" is this proportional shape in disguise</li>
-<li><b>The CI–test twin relationship</b>: when 95% CI = [2.1, 4.3], μ₀ = 2 sits outside, and the two-sided test at α=0.05 lands on "reject." The two views are flip sides of the same decision</li>
-<li><b>Confidence level mirrors the multiplier</b>: switching 95% → 99% shifts the multiplier 1.96 → 2.576, and the wider interval follows directly</li>
+<li><b>Endpoints.</b> With sample mean 50, σ = 10 and n = 25, the 95% interval is 50 ± 1.96 × (10 ÷ 5), or [46.08, 53.92].</li>
+<li><b>Width.</b> With σ and the confidence level fixed, quadrupling n halves the standard error and the interval width.</li>
+<li><b>Testing.</b> If the 95% interval is [2.1, 4.3], the matching two-sided test at 5% rejects μ₀ = 2 because 2 is outside the interval.</li>
+<li><b>Confidence level.</b> Raising it from 95% to 99% increases the normal critical value from 1.96 to 2.576 and widens the interval.</li>
 </ul>
-<p class="pattern-companion pattern-companion--mt">See where z = 1.96 and 2.576 come from in <a class="pattern-companion-link ln-cyan" href="../tables/index.html?dist=norm&amp;mode=twosided">Interactive Distribution Tables</a> (two-sided mode)</p>
+<p class="pattern-companion pattern-companion--mt">Compare the central 95% and 99% areas in the <a class="pattern-companion-link ln-cyan" href="../tables/index.html?dist=norm&amp;mode=twosided">interactive distribution tables</a>. Where do 1.96 and 2.576 fall?</p>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./test.html">Hypothesis Testing</a> — CIs and tests project the same decision through different pictures — μ₀ leaving the 95% CI and rejection at α = 0.05 fire together</li>
-<li><a href="./dists.html#dists-t">Three Test Distributions</a> — with σ unknown, the multiplier shifts from z to t — and the smaller n is, the wider the t-tails stretch the CI</li>
-<li><a href="./clt.html">Central Limit Theorem</a> — CLT sets up the "sample mean approaches normal" scene that CIs rest on, guaranteeing the SE = σ/√n width</li>
-<li><a href="./proptest.html">Proportion Test</a> — the three-layer "center ± multiplier × SE" assembly carries straight over to proportion CIs and tests</li>
-<li><a href="./stdnorm.html">Standard Normal</a> — pulls the 1.96 multiplier off the standard normal table to lock down the CI width</li>
-<li><a href="./lln.html">Law of Large Numbers</a> — LLN supplies the right to infer a population from a sample, and the CI structure rises on top</li>
-<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — 95% confidence and a 5% miss rate share one probability space — the column that reads α and CI together</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — treats the z-scale that produces the 1.96 multiplier as a universal translator across units</li>
-<li><a href="../../en/columns/income_prediction.html">"Predicting Income" column</a> — where CIs split into prediction and confidence intervals — the two-tier structure shows up in real income data</li>
-<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — reframes the SE inside center ± 1.96 × SE as a quantity distinct from SD — confirms that the source of CI width lives on the SE floor</li>
+<li><a href="./test.html">Hypothesis Testing</a> — Check whether a proposed mean falls outside the matching two-sided interval.</li>
+<li><a href="./dists.html#dists-t">Three Test Distributions</a> — Compare interval widths using t and normal critical values.</li>
+<li><a href="./clt.html">Central Limit Theorem</a> — See why the standard error changes with sample size.</li>
+<li><a href="./proptest.html">Proportion Test</a> — Build an interval for a proportion instead of a mean.</li>
+<li><a href="./stdnorm.html">Standard Normal</a> — Find the two cutoffs that enclose 95% of the standard normal area.</li>
+<li><a href="./lln.html">Law of Large Numbers</a> — Watch what happens to the mean as more observations arrive.</li>
+<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — Connect the significance level to a false rejection.</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — Trace the role of the multiplier 1.96.</li>
+<li><a href="../../en/columns/income_prediction.html">"Predicting Income" column</a> — Compare a mean income interval with a prediction interval for one person.</li>
+<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — See which measure of spread determines the width.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -215,7 +215,7 @@
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-<span class="fr-desc">α, β, power, and effect size all live on a single 2×2 picture — confusion disappears</span>
+<span class="fr-desc">Where do α, β and power belong? Compare the decision with whether the null hypothesis is true.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

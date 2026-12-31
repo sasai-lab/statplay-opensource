@@ -114,20 +114,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">變異數分析（ANOVA）— F 值比較的是什麼？</a></h1>
-<p class="topic-lead">將差異不大的3個組分成2組進行比較。如果一次檢定的顯著水準為5%，那麼3次檢定中至少有一次出現「顯著」結果的比例會如何變化呢？</p>
+<p class="topic-lead">把母體平均數相同的三組兩兩比較，每次檢定的顯著水準為 5%。三次中至少一次出現顯著結果的機率是多少？</p>
 <section class="reveal in" data-messages='{"reject":"拒絕 H₀","retain":"不拒絕 H₀","strip":"條帶圖","group":"組","distribution":"F 分配","grandLabel":"M̄=","groupMean":"組平均數","grandMean":"總平均數","between":"組間差異","noFalsePositive":"● 無偽陽性","falsePositive":"■ 有偽陽性（至少一次“顯著”）","rate":"單次檢定水平 5%　｜　三組實測 "}' id="anova">
 
 <div class="sec-tag">I.07 / ANOVA</div>
-<h2 class="sec-title">變異數分析（ANOVA） <span class="sec-sub">— F 值比較的是什麼？</span></h2>
-<div class="story-bridge">卡方檢定衡量分類次數的偏差。那要比較三組或更多組的<b>平均數</b>，該怎麼做？兩兩反覆做 t 檢定，出現偽陽性的機會就多了。 <span class="next">變異數分析（ANOVA）</span>可以一次檢定所有組的母體平均數是否相同。</div>
-<p class="sec-desc"> ANOVA用於比較「群體間的差異」與「群體內的差異」。<br/> 如果差異比波動更大，則判定為「有區別」。可以通過滑桿來體驗一下。 </p>
+<h2 class="sec-title">變異數分析（ANOVA） <span class="sec-sub">— 組間差異有多大？</span></h2>
+<div class="story-bridge">要比較三組平均數，如果每次只比兩組，會怎樣？先試幾輪，再用變異數分析一起比較三組。</div>
+<p class="sec-desc"> 變異數分析把組間平均數的差異和組內的波動放在一起比較。保持平均數的差距不變，調整組內的分散程度。差異還明顯嗎？ </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 多重比較</b>
 <ol>
-<li><b>步驟 1：</b> 點選「▶ 100 次」。每次從三個平均數相同的母體中抽樣，做三次兩兩 t 檢定。</li>
-<li><b>步驟 2：</b> 方塊表示至少一次檢定出現了偽陽性。數一數，它們佔全部試驗的百分之幾？</li>
-<li><b>步驟 3：</b> ▶ 在1000次試驗中增加更多試驗次數。將實際測得的偽陽性率與僅進行1組檢定時的5%進行比較。</li>
+<li><b>步驟 1</b>　點選「▶ 100次」。每次都從母體平均數相同的三組抽樣，兩兩做 3 次 t 檢定。</li>
+<li><b>步驟 2</b>　數數有顏色的方格。每個這樣的方格都代表至少出現一次偽陽性的試驗。</li>
+<li><b>步驟 3</b>　點選「▶ 1000次」。比較至少出現一次偽陽性的試驗比例和單次檢定的 5% 顯著水準。</li>
 </ol>
 </div>
 <div class="panel">
@@ -163,16 +163,16 @@
 <div class="sim-layout">
 <div class="guided-steps">
 <p class="sim-warning">這種檢定能夠避免上述模擬中出現的「偽陽性現象」，也就是通過一次檢定就能實現這一點。</p>
-<b>實驗指南 — 體驗F值</b>
+<b>動手試試 — 比較各組平均數</b>
 <ol>
-<li><b>步驟 1：</b> 將群體間的差異歸零 → F值接近1。所有群體看起來像「同一個群體」。</li>
-<li><b>步驟 2：</b> 增加群體間的差異 → F值上升，p值下降。確認進入拒絕域的瞬間。</li>
-<li><b>步驟 3：</b> 群體內的離散程度增大 → 即使差異存在，F值也會降低。即「即使有差異也無法被檢測到」的情況。</li>
-<li><b>步驟 4：</b> 增加樣本數 → F值會升高。樣本越大，就能檢測到更小的差異（檢定力）。</li>
+<li><b>步驟 1</b>　把組間差異設為 0。重新抽樣幾次，看看 F 值怎麼變。</li>
+<li><b>步驟 2</b>　拉大組間差異。看看 F 值是否升高，p 值是否降低。</li>
+<li><b>步驟 3</b>　增大組內的分散程度。平均數差距相同時，F 值往往會降低。</li>
+<li><b>步驟 4</b>　增大樣本數。保持組間差異不變，比較 F 值和 p 值。</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head cy-head--compact">▶ 群體變異數 vs 個體變異數 — 通過滑桿感受F值</h3>
+<h3 class="cy-head cy-head--compact">▶ 組間變異與組內變異</h3>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>組間差異</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
@@ -309,23 +309,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>進行變異數分析時，會看到一些重複出現的結構。</p>
+<h3>// 怎樣從變異算出 F 值？</h3>
+<p>分別看看分子和分母是怎麼算出來的。</p>
 <ul>
-<li><b>變異數分析表的結構</b> — 當SS和df並排排列時，MS和F會自動填充在它們的旁邊。上面的具體例子就是這種模板的形式。</li>
-<li><b>自由度確定方式</b> — 群體數 = k−1，群體內數量 = N−k，總數量 = N−1。這三者必然成一組出現。</li>
-<li><b>t檢定的重複次數增加的原因</b> — 關於多重比較的問題。在反覆使用同一組樣本時，需要區分各個檢定以及整個實驗的偽陽性率。</li>
-<li><b>作為前提的3個條件</b> — 正定性、等變異數性、獨立性。當這三者都具備時，上述F分配的影像就成立。</li>
+<li><b>均方。</b>把各項平方和除以各自的自由度，得到均方。組間均方除以組內均方就是 F 值。</li>
+<li><b>自由度。</b>k 組共 N 個觀測值，組間為 k−1，組內為 N−k，總計 N−1。</li>
+<li><b>多次檢定。</b>單次檢定的偽陽性率為 5%，多次檢定中至少出現一次偽陽性的機率未必也是 5%。</li>
+<li><b>前提。</b>一般的單因子變異數分析假設觀測值相互獨立，各組誤差服從常態分配，各組變異數相同。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 當不重複進行3次，而是用1次F檢定時，ANOVA便自然地擴充套件了檢定的適用範圍</li>
-<li><a href="/zh-hant/topics/dists.html#dists-f">三種常用的檢定分配</a> — 以F分配作為ANOVA的核心，從其中提取出MSB/MSW的臨界值</li>
-<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 多元線性迴歸的F檢定（整個模型的顯著性）與ANOVA具有相同的模型結構。</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 通過ANOVA檢測到群間差異後，通過各群平均數的CI，以區間的形式來解讀「各個群之間的差異有多大」。</li>
-<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 在多重比較導致 α 值膨脹的情況下，可以將效應量與檢定力的整理內容合併在一段中閱讀理解</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 從拒絕域看顯著性水平固定的是什麼。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-f">三種常用的檢定分配</a> — 分子與分母的兩個自由度共同決定 F 分配的形狀。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 同時檢驗多個解釋變數時，也用均方之比。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 看群體均值的區間時，可以檢查寬度由什麼決定。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 區分一次比較的偽陽性，與多次比較中出現至少一次錯誤。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>

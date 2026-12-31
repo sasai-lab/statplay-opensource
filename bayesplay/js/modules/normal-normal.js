@@ -54,7 +54,7 @@ function syncOutputs() {
     const sideJa = m.dataWeight >= 0.5 ? localize('マゼンタの観測側', "品红色的观测结果", "品紅色的觀測結果") : localize('シアンの出発点側', "青色的先验", "青色的先驗");
     const sideEn = m.dataWeight >= 0.5 ? 'the magenta observation' : 'the cyan prior';
     els.nnGuideText.textContent = text(
-      `${localize("観測の重みは ", "观测权重为 ", "觀測權重為 ")}${(m.dataWeight * 100).toFixed(0)}${localize("%。黄色の平均は ", "%。黄色标记的均值为 ", "%。黃色標記的平均數為 ")}${fixed(m.posteriorMean, 2)}${localize(" で、", "，更接近", "，更接近")}${sideJa}${localize("へ寄っている。", "。", "。")}`,
+      `${localize("観測の重みは ", "观测权重为 ", "觀測權重為 ")}${(m.dataWeight * 100).toFixed(0)}${localize("%。黄色の平均は ", "%。黄色标记的均值为 ", "%。黃色標記的平均數為 ")}${fixed(m.posteriorMean, 2)}${localize(" で、", "，更接近", "，更接近")}${sideJa}${localize("に近づいています。", "。", "。")}`,
       `The observations receive ${(m.dataWeight * 100).toFixed(0)}% of the weight. The yellow posterior mean is ${fixed(m.posteriorMean, 2)}, closer to ${sideEn}.`);
   }
 }

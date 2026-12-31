@@ -435,11 +435,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="hero-cinema" id="heroCinema">
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
-<div class="hero-impact" id="heroImpact"> StatPlay</div>
+<div class="hero-impact" id="heroImpact">±196萬</div>
 <h1 id="heroTitle">年齡、性別、居住地。<br/>只用這三項，<br/><em>能把年收入縮小到什麼範圍？</em></h1>
 <p class="hook-sub" id="heroSub">
-    統計並非「直接預測」的工具。<br/>
-<strong>誠實地展現不確定性</strong>這就是統計的誠實性。
+    同樣一組條件，估計平均年收入和預測個人年收入，<br/>
+<strong>兩種區間的寬度</strong>為什麼不同？
   </p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>5分鐘就能讀完</span>
@@ -577,9 +577,9 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <div class="interval-note" style="margin:10px 0 14px;padding:12px 16px;font-size:13px;line-height:1.7;color:var(--dim);border-left:3px solid rgba(0,243,255,.3);background:rgba(0,243,255,.03)">
-<b style="color:var(--cyan)">預測區間</b>（寬泛區間）：當選擇到1位屬於同一屬性的物件時，其年收入落在該範圍內的機率為95%。<br/>
-<b style="color:var(--yellow)">信賴區間</b>（狹窄區間）：屬於同一屬性的所有人「真實平均收入」處於該範圍內的機率為95%。<br/>
-<span style="font-size:12px">雖然估算100人的平均數相對簡單，但預測出下一個人的分數卻很困難。由於個人之間存在離散程度，預測區間總是比信賴區間更寬。<a href="/zh-hant/topics/ci.html">改變信賴區間本身</a>）。</span>
+<b style="color:var(--cyan)">預測區間</b>（較寬的色帶）：每次從條件相同的人當中另選一位，用相同的方法預測年收入。長期來看，約 95% 的預測區間會包含當次所選者的實際年收入。<br/>
+<b style="color:var(--yellow)">信賴區間</b>（較窄的色帶）：反覆抽樣，用同一個方法估計這群人的平均年收入。長期來看，約 95% 的信賴區間會包含真正的平均年收入。<br/>
+<span style="font-size:12px">估計 100 人的平均分數和猜下一個人的分數，哪一個比較難？每個人的分數都有差異，所以這裡的預測區間比信賴區間寬（<a href="/zh-hant/topics/ci.html">動手試試信賴區間</a>）。</span>
 </div>
 <div class="graph-share-bar">
 <button class="share-btn" data-kind="dl" data-share="incomeCanvas" data-title="年收入預測模擬器">💾 儲存圖片</button>
@@ -666,25 +666,25 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     再看看剛才的預測結果。
   </p>
 <p>
-    「與您屬於同一屬性的人的年收入，平均為○○萬日圓」<br/>
-    「95%的人處於△△萬日圓 ~ □□萬日圓之間」
+    「條件和你相同的人，平均年收入是 ○○ 萬日圓。」<br/>
+    「約 95% 的人，年收入在 △△ 萬到 □□ 萬日圓之間。」
   </p>
 <p>
-    這裡重要的是，這個範圍指的是「同一屬性人群中的分配」。
+    這個範圍有多寬，取決於條件相同的人之間，收入差距有多大。
   </p>
 <p>
     僅憑統計資料無法知道你個人位於其中的哪個位置。<br/>
     職位、工作年限、運氣、努力——<br/>
     因為有很多未被納入模型的要素。
   </p>
-<p>因此，統計結果可以說明如下。</p>
+<p>換個說法來看看。</p>
 <blockquote>
-    如果收集到100個與你有相同屬性的人，<br/>
-    其中95人位於△△萬日圓到□□萬日圓這個範圍內。
+    假設找來 100 位和你條件相同的人，<br/>
+    依照模型的估計，大約有 95 位的年收入在 △△ 萬到 □□ 萬日圓之間。
   </blockquote>
 <p>
-    並不是用點刺法來操作的。<br/>
-    不過，你不覺得這比占卜更真誠嗎？
+    至於你的年收入究竟是多少，模型沒辦法準確說出來。<br/>
+    把可能的範圍也寫出來，讀起來是不是更踏實些？
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
@@ -692,31 +692,31 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 信賴區間與預測區間的區別</h2>
 <p>
-    圖表<b style="color:var(--cyan)">較寬的色帶</b>和<b style="color:var(--yellow)">較窄的色帶</b>這是不同的「問題」在尋求的答案。
+    圖中<b style="color:var(--cyan)">較寬的色帶</b>和<b style="color:var(--yellow)">較窄的色帶</b>，分別回答了兩個問題。
   </p>
 <p>
 <b style="color:var(--cyan)">預測區間</b>回答的問題：<br/>
-    「隨機選出一名屬於同一屬性的人，那個人的年收入大概在什麼範圍呢？」
+    「從條件相同的人當中隨機選一位，這個人的年收入大概是多少？」
   </p>
 <p>
 <b style="color:var(--yellow)">信賴區間</b>回答的問題：<br/>
-    「當把所有屬於同一屬性的人聚集起來時，這些人的平均年收入實際上是多少？」
+    「所有符合這些條件的人，平均年收入究竟是多少？」
   </p>
 <p>
     請試著想像一下。<br/>
-    假設有1萬人擁有與您相同的屬性。
+    假設有 1 萬人和你的條件相同。
   </p>
 <blockquote>
-    1萬人<b>平均年收入</b>進行估計 → 大概在580萬日圓到620萬日圓之間（信賴區間）<b style="color:var(--yellow)">狹窄的</b>）<br/>
-    1萬人中的<b>指向一個人</b>預測收入 → 404萬日圓至796萬日圓（預測區間）<b style="color:var(--cyan)">一直很寬敞</b>）
+    估計這 1 萬人的<b>平均年收入</b> → 580 萬至 620 萬日圓（信賴區間，<b style="color:var(--yellow)">較窄</b>）<br/>
+    從這 1 萬人中<b>選一位</b>，預測這位的年收入 → 404 萬至 796 萬日圓（預測區間，<b style="color:var(--cyan)">寬得多</b>）
   </blockquote>
 <p>
-    平均數會隨著資料量的增加而更加穩定，但由於每個人不同，離散程度則較大。<br/>
-    因此，「預測單個數值的幅度」總是比「估算平均數所需的幅度」更寬。
+    樣本越大，平均收入的估計越穩定。可是，人與人之間的收入差距還在。<br/>
+    所以，預測一個人的收入，區間會比估計平均收入時寬。
   </p>
 <p>
-    不少解釋會混淆兩者，聲稱「有95%的可靠性」。<br/>
-    如果能清晰地區分這些，對資料的解讀能力也會提升一個檔次。
+    只說「有 95% 的把握」，很容易把兩種區間混在一起。<br/>
+    下次看到 95%，可以先問一句，估的是一群人的平均收入，還是一個人的收入？
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">05</span></div>
@@ -784,7 +784,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">統計數字並非精準的預測。</p>
+<p class="cta-headline">比較平均收入的估計與個人收入的預測</p>
 <p class="cta-sub">
     一種能夠誠實地用區間來表示「大概在這一區間有多少百分比的機率」的工具。<br/>
     「直接命中」其實不如「誠實地展現不確定性」更有用。<br/>
@@ -797,20 +797,20 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a class="col-card-topic-cta" href="/zh-hant/topics/mreg.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">通過多元線性迴歸，將年收入中的離散程度按各個變數進行劃分</span>
-<span class="col-card-topic-cta__desc">同時調整年齡、性別和都道府縣這3個變數，觀察偏迴歸係數與相關性之間的關係，就能看到專欄中的討論作為預測區間顯現出來。</span>
+<span class="col-card-topic-cta__title">調整有兩個解釋變量的預測</span>
+<span class="col-card-topic-cta__desc">固定學習時長，只改變睡眠時長。你會看到迴歸平面上的預測成績隨之移動。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">試著調整圖中的數值，看看剛才的例子會怎樣變化。</p>
 <ul>
-<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 以年齡↔年收入為變數，對簡單線性迴歸模型y = β₀ + β₁x進行實際擬合，感受一下斜率和截距。</li>
-<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> ——結合年齡、性別、都道府縣這3個變數來分析年收入，這就是多元線性迴歸的實際應用。</li>
-<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 觀察變數之間之間的相關性如何影響β₁，從而建立理解變數相關性的基礎。</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 在將「預測區間」與「信賴區間」作為兩個層次來劃分並操作的場景中，專欄內容的結構依然保持原樣。</li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 移動散點，看看直線的位置與殘差長度。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 在年齡之類的變數之外，再加一個解釋變數做迴歸。</li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 將散點圖的形狀與相關係數的值對照。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 重新抽樣，看看區間如何移動。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -819,7 +819,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
-<span class="fr-desc">在判斷迴歸係數的顯著性時，第1種與第2種框架總會發揮作用，其判斷邏輯與其他專欄共享。</span>
+<span class="fr-desc">區分錯誤拒絕原假設與沒有發現實際差異。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

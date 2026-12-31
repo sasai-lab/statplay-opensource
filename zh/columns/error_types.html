@@ -8,7 +8,7 @@
 <meta content="第一类错误、第二类错误，类型1错误、类型2错误，检验功效，显著性水平，α，β，假设检验" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>第一类错误和第二类错误差在哪儿？看一张 2×2 表 </title>
+<title>第一类错误和第二类错误差在哪儿？看一张 2×2 表 | StatPlay</title>
 <link href="https://statplay.net/zh/columns/error_types.html" rel="canonical"/>
 <link href="https://statplay.net/columns/error_types.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/error_types.html" hreflang="en" rel="alternate"/>
@@ -531,7 +531,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "α和β相加后会是多少？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "分情况看就清楚了。α 是 H₀ 成立时拒绝 H₀ 的概率，β 是在给定的备择假设下未能拒绝 H₀ 的概率。两者的条件不同，相加没有直接的概率解释。表格中，每一行的“拒绝”和“不拒绝”加起来才是 1。"
+            "text": "可以分情况看。α 是零假设为真时拒绝它的概率，β 是另一个特定假设成立时未拒绝零假设的概率。两者的条件不同，所以相加没有直接的概率解释。对于同一条件，拒绝与不拒绝的概率之和才是 1。"
           }
         },
         {
@@ -539,7 +539,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "样本量较少会如何影响误差呢？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "从不同情况来看，便于整理。α是预先确定的固定值，不会变化。变化的只有β，当样本量n较小时，标准误σ/√n会变大，H₀分布与H₁分布的重叠程度增加，导致β上升。结果就是检验功效1−β降低。这就是“当样本量较少时，即使真正有效的药物，也难以出现显著差异”的实际情况。"
+            "text": "固定显著性水平 α 时，人数减少会增大漏检差异的概率 β。标准误增大，存在差异和不存在差异时的分布更难区分。"
           }
         },
         {
@@ -547,7 +547,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "为什么不能说“无意为之=没有差异”？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "按情况分类来看，就能更轻松地进行整理。所谓“无显著差异”的结果，既可能真的没有差异，也可能存在差异，但由于检验功效不足而无法被检测到（即β值较大=检验功效不足）。同一个“无法被拒绝”的结果，可能由两种原因导致。因此，若要声称“没有差异”，就必须另行证明检验功效是足够的。"
+            "text": "「不显著」表示现有数据提供的证据还不足以断定存在差异。即使确有差异，检验功效较低时，漏检概率 β 也会较高。还可以结合估计值的置信区间，看看多小的差异与数据相容。"
           }
         }
       ]
@@ -597,16 +597,16 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-eyebrow hero-in-target">// 第一类错误与第二类错误</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-alpha">α</span><span class="hi-beta">β</span></div>
 <div aria-hidden="true" class="hero-mat">
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−α</span><span class="hm-prob"> StatPlay</span><span class="hm-note">置信水平</span></div>
+<div class="hero-mat-cell phase-2"><span class="hm-tag">1−α</span><span class="hm-prob">判断正确</span><span class="hm-note">置信水平</span></div>
 <div class="hero-mat-cell phase-1"><span class="hm-tag">α</span><span class="hm-prob">错判无辜</span><span class="hm-note">第一种</span></div>
 <div class="hero-mat-cell phase-1"><span class="hm-tag">β</span><span class="hm-prob">真凶逃走了</span><span class="hm-note">第二种</span></div>
 <div class="hero-mat-cell phase-2"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">检验功效</span></span><span class="hm-note">检验功效</span></div>
 </div>
 <h1 class="hero-in-target" id="heroTitle">“冤枉好人”和“放过真凶”<br/><em>是两种不同的错误</em>。</h1>
 <p class="hook-sub hero-in-target" id="heroSub">
-“第一类错误”“第二类错误”。知道这些名称，也看过相关公式。<br/>
-然而，<strong>一旦面对问题，每次都会出现标签错误。</strong>。<br/>
-这个专栏记录了那种波动。 <strong>按情况分类，2×2的表格1张</strong>是一种重新放置的尝试。
+第一类错误和第二类错误，名字听起来很像。<br/>
+读到具体例子，<strong>有时反而分不清哪一个是 α、哪一个是 β</strong>。<br/>
+试着把四种情况放进 <strong>一张 2×2 表</strong>里，逐格看一遍。
 </p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5分钟就能读完</span>
@@ -628,19 +628,19 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="col-section">
 <h2>// α、β 和检验功效，你分得清吗？</h2>
 <p>
-第一类错误、第二类错误、检验功效。虽然知道公式，但面对问题时，α、β以及“拒绝/不拒绝”和“真/假”这些因素就纷纷出现，让人难以分辨哪个是哪种。<b style="color:var(--yellow)">那样的时刻，没有吗？</b>。
+原假设是否成立，以及检验是否拒绝原假设，是两个问题。<b style="color:var(--yellow)">不妨先把问题拆成两步</b>。
 </p>
 <p>
-StatPlay中也有处理错误问题的部分，但如果只是简单地标注“α在这里，β在这里，然后就会发生变化”，那其实并没有揭示出波动的真正原因。<b style="color:var(--cyan)">看也看不过去，就从眼前溜走了</b>这是容易发生事情的地方。
+在 StatPlay 的检验图里，α 和 β 各有一块阴影。<b style="color:var(--cyan)">只看面积大小</b>，容易忽略它们各自的前提。
 </p>
 <p>
-这个专栏记录了那种波动。 <b style="color:var(--text)">“按情况分类整理”</b> 这是一种从方向上进行重新审视的尝试。以“H₀为真/假”和“拒绝/不拒绝”两个维度来看待所发生的情况。 <b style="color:var(--magenta)">将分为4种情况来讨论</b>。先这样分一分，再看 α 和 β，是不是清楚多了？
+试着把四种情况放进 <b style="color:var(--text)">同一张表</b> 。把「H₀ 是否成立」和「是否拒绝 H₀」交叉起来，就能 <b style="color:var(--magenta)">列出四种情况</b>。看看 α 和 β 分别在哪一格。
 </p>
 </div>
 <!-- ═══ 02. ONE AXIS ═══ -->
 <div class="col-divider"><span class="divider-num">02</span></div>
 <div class="col-section">
-<h2>// 从一轴的角度来考虑，肯定会出现偏差</h2>
+<h2>// 先分清两个问题</h2>
 <p>
 错误问题容易引发波动，原因很简单。<b style="color:var(--cyan)">将错误当作“一个概率”来讨论</b>因此。
 </p>
@@ -660,7 +660,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <!-- ═══ 03. 2x2 MATRIX ═══ -->
 <div class="col-divider"><span class="divider-num">03</span></div>
 <div class="col-section">
-<h2>// 重新放入 2×2 矩阵中 — 这个专栏的“脊梁”</h2>
+<h2>// 把四种情况放进一张 2×2 表</h2>
 <p>关于错误的内容，最终都集中在这张表格上。</p>
 <table aria-label="第一类与第二类错误2×2矩阵" class="error-matrix">
 <thead>
@@ -672,9 +672,9 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 </thead>
 <tbody>
 <tr>
-<th class="row-h0" scope="row">H₀为真<br/><span class="row-sub">（差异不大）</span></th>
+<th class="row-h0" scope="row">H₀为真<br/><span class="row-sub">（没有差异）</span></th>
 <td class="cell-correct">
-<div class="cell-tag"> StatPlay</div>
+<div class="cell-tag">判断正确</div>
 <div class="cell-prob">1 − α</div>
 <div class="cell-note">置信水平</div>
 </td>
@@ -692,7 +692,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <div class="cell-note">≒ 真凶逃走了</div>
 </td>
 <td class="cell-correct cell-power">
-<div class="cell-tag"> StatPlay</div>
+<div class="cell-tag">判断正确</div>
 <div class="cell-prob">1 − β</div>
 <div class="cell-note">检验功效</div>
 </td>
@@ -708,7 +708,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <!-- ═══ 04. INTERACTIVE 1 ═══ -->
 <div class="col-divider"><span class="divider-num">04 · 动手试试</span></div>
 <div class="col-section">
-<h2>// 尝试触摸一下——4个格子分别位于分布的哪个位置？</h2>
+<h2>// 表里四个格子对应图上的哪些区域？</h2>
 <p>
 至此，“错误是2×2”这一框架已经形成。但仅看表格的话，无法知道这4个位置对应着分布中的哪个区域。在下面的迷你可视化中，点击表格上的4个位置后，对应的分布区域会被高亮显示。<b style="color:var(--cyan)">首先进行预测。</b>请点击一下吧。“这里可能是α”“这里可能是β”这种猜测的感觉，之后会派上用场。
 </p>
@@ -723,7 +723,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <tr>
 <th class="row-h0" scope="row">H₀ 真实</th>
 <td aria-pressed="true" class="cell-clickable judge-cell-correct" data-cell="00" role="button" tabindex="0">
-<div class="cb-tag">1−α</div><div class="cb-prob"> StatPlay</div>
+<div class="cb-tag">1−α</div><div class="cb-prob">判断正确</div>
 </td>
 <td aria-pressed="false" class="cell-clickable judge-cell-error" data-cell="01" role="button" tabindex="0">
 <div class="cb-tag">α</div><div class="cb-prob">错判无辜</div>
@@ -755,7 +755,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <!-- ═══ 05. DIFFERENT WORLDS ═══ -->
 <div class="col-divider"><span class="divider-num">05</span></div>
 <div class="col-section">
-<h2>// α和β代表“另一个世界”的概率</h2>
+<h2>// 计算 α 和 β 时，假设的条件有什么不同？</h2>
 <p>这是这个专栏最值得关注的部分。也是最能发挥不同情况作用的环节。</p>
 <p>α和β是，<b style="color:var(--yellow)">原本是在其他前提条件下定义的概率</b>。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
@@ -777,9 +777,9 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <!-- ═══ 06. INTERACTIVE 2 ═══ -->
 <div class="col-divider"><span class="divider-num">06 · 动手试试</span></div>
 <div class="col-section">
-<h2>// 尝试触摸一下——只有加入δ后，才能画出β。</h2>
+<h2>// 试着改变 δ，看看 β 对应的面积</h2>
 <p>
-“如果无法确定H₁的位置，就无法画出β”这是最易触及的部分。在下面的图中，α和效应量δ可以独立变化。当改变其中一个时，另一个则保持不动。<b style="color:var(--cyan)">FIXED 表示是“正在固定中”的信号</b>是的（它并没有被锁定，因此随时可以移动另一侧）。<b style="color:var(--magenta)">首先只移动α部分。</b> 请看看β会如何变化。接下来是 <b style="color:var(--magenta)">α固定不变，只有δ可以移动。</b> 请观察β的变化情况。通过两者的行为差异，就能明白在“H₀世界量”和“H₁世界量”之间有什么不同。
+“如果无法确定H₁的位置，就无法画出β”这是最易触及的部分。在下面的图中，α和效应量δ可以独立变化。当改变其中一个时，另一个则保持不动。<b style="color:var(--cyan)">FIXED 表示是“正在固定中”的信号</b>是的（它并没有被锁定，因此随时可以移动另一侧）。<b style="color:var(--magenta)">首先只移动α部分。</b> 看看 β 会怎么变。然后 <b style="color:var(--magenta)">α固定不变，只有δ可以移动。</b> 看看 β 会怎么变。比较两次的变化，可区分哪些量在 H₀ 条件下定义，哪些量在 H₁ 条件下定义。
 </p>
 <canvas aria-busy="true" aria-label="α・δ独立滑块联动分布" id="deltaAlphaCanvas"></canvas>
 <div class="slider-pair">
@@ -801,7 +801,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <div class="stat"><span class="stat-label">临界值</span><span class="stat-val" data-stat="crit">—</span></div>
 </div>
 <div class="iso-buttons">
-<button id="etIsoAlpha" type="button">先只改变 α</button>
+<button id="etIsoAlpha" type="button">只改变 α</button>
 <button id="etIsoDelta" type="button">再只改变 δ</button>
 </div>
 <p style="margin-top:24px">把图里看到的变化用一句话说出来。</p>
@@ -831,7 +831,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <!-- ═══ 08. INTERACTIVE 3 ═══ -->
 <div class="col-divider"><span class="divider-num">08 · 动手试试</span></div>
 <div class="col-section">
-<h2>// 尝试触摸一下——将 n 增加后，会发生什么变化？</h2>
+<h2>// 增大 n 会有什么变化？</h2>
 <p>
 最后还有一点，想要提及的数量。样本大小 <code>n</code> 是的。经常听到“α和β是相互制约的，降低其中一个，另一个就会上升”这样的说法，但其中也有其背后的机制。<b style="color:var(--magenta)">增加n值后，这种权衡关系本身就会变得宽松。</b>在下面的图中，请只移动n这个位置。<b style="color:var(--cyan)">α为固定值（0.05）</b>。
 </p>
@@ -905,13 +905,13 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">样本量较少会如何影响误差呢？</button>
 <div class="faq-a">
-<p>按不同情况分类的话，就更容易整理。α是<b style="color:var(--cyan)">不動</b>（以事先确定的数值固定）。会动的。<b style="color:var(--yellow)">β</b>因此，当样本量较小时，标准误 σ/√n 会变大，H₀ 分布与 H₁ 分布的重叠程度增加，导致 β 值上升。结果就是检验功效 1−β 降低。这就是“样本量较少时，即使真正有效的药物也难以出现显著差异”的情况。</p>
+<p>固定显著性水平 α，减少人数时，漏检差异的概率 <b style="color:var(--yellow)">β 会增大</b>。标准误增大，使得存在差异和不存在差异时的分布更难区分。</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">为什么不能说“无意为之=没有差异”？</button>
 <div class="faq-a">
-<p>按情况分类后就能更方便地整理。“无意义”的结果。<b style="color:var(--text)">如果实际上没有差异的话</b>以及，<b style="color:var(--magenta)">虽然存在差异，但当 n 不足导致无法被检测时（β值较大=检验功效不足）</b>在两者身上都会出现这种情况。相同的“无法被拒绝”这一结果，包含了两种不同的原因。因此，要声称“没有差异”是不成立的。<b style="color:var(--text)">需要单独说明检验功效是否足够。</b>（事先的功率分析、置信区间的宽度确认等）。</p>
+<p>「不显著」表示<b style="color:var(--text)">现有数据还不足以断定存在差异</b>。即使确有差异，检验功效较低时，漏检概率 β 也会较高。还可以结合估计值的置信区间，看看多小的差异与数据相容。</p>
 </div>
 </div>
 </div>
@@ -929,22 +929,22 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <a class="col-card-topic-cta" href="/zh/topics/test.html#test_err">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">确保α和β在2×2矩阵中不会被混淆。</span>
-<span class="col-card-topic-cta__desc">同时调整效应量δ・α・n后，整理后的2×2表格会作为α和β的面积在屏幕上持续显示。</span>
+<span class="col-card-topic-cta__title">改变显著性水平，比较两类错误</span>
+<span class="col-card-topic-cta__desc">固定效应大小，降低显著性水平。错误拒绝与漏检差异所对应的面积会向相反方向变化。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通过触摸并操作主题，可以实际确认专栏的内容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">试着调整图中的数值，看看刚才的例子会怎样变化。</p>
 <ul>
-<li><a href="/zh/topics/test.html">假设检验</a> — 在假设检验的5个步骤以及拒绝域变动的情况下，会产生第一类和第二类的错误。</li>
-<li><a href="/zh/topics/ci.html">置信区间</a> — 置信水平为95%与“排除概率5%”处于同一概率空间中，α与CI被并排显示在同一页上</li>
-<li><a href="/zh/topics/bayes.html">贝叶斯定理</a> — 在贝叶斯模型的分母上，会观察到假阳性（接近第一种量）实际上会降低PPV的情况。</li>
-<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> ——选取了在多重比较中α值不断扩大的情况，以此构建出错误的一种扩展形式。</li>
-<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 无论是比率检验，α、β、检验功效的框架都保持不变，错误2×2的情况也适用于比率领域。</li>
-<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 在计算检验功效 1 - β 时，需要将 t / F / χ² 分布作为 H₁ 的分布来使用。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 改变显著性水平，看看在哪个区域拒绝原假设。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 重新抽样，看看区间如何移动。</li>
+<li><a href="/zh/topics/bayes.html">贝叶斯定理</a> — 用人数来看看，阳性结果中有多少是假阳性。</li>
+<li><a href="/zh/topics/anova.html">方差分析（ANOVA）</a> — 重复进行检验，看看整个实验出现假阳性的频率。</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 比例差相同时，用不同样本量比较判定如何变化。</li>
+<li><a href="/zh/topics/dists.html">三种常用的检验分布</a> — 改变自由度，比较 t、χ²、F 分布。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -953,7 +953,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">生日悖论 — 23人中超过50%</span>
-<span class="fr-desc">违背概率直觉的经典专栏开始运作，与第一类、第二类混乱现象属于同一脉络。</span>
+<span class="fr-desc">从所有人的生日都不重复的概率，求出至少有一对生日重合的概率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -961,7 +961,7 @@ StatPlay中也有处理错误问题的部分，但如果只是简单地标注“
 <span aria-hidden="true" class="fr-icon">🎯</span>
 <span class="fr-body">
 <span class="fr-title">标准差与标准误的区别——通过一张图区分SD和SE</span>
-<span class="fr-desc">检验统计量（x̄−μ₀)/SE 的分母中包含了 SE 因素，而误差的 2×2 结构以及 SD/SE 的二阶结构都采用了“通过增加轴来提升效果”相同的整理策略。</span>
+<span class="fr-desc">分开看个体数值的离散程度与样本均值的离散程度。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

@@ -1,6 +1,6 @@
 # StatPlay
 
-**[StatPlay 公式サイト / Live site](https://statplay.net/)** · [高校数学](https://statplay.net/math/) · [ベイズ統計](https://statplay.net/bayesplay/) · v4.0.9
+**[StatPlay 公式サイト / Live site](https://statplay.net/)** · [高校数学](https://statplay.net/math/) · [ベイズ統計](https://statplay.net/bayesplay/) · v4.0.10
 
 2026年12月30日に公開サイトを **https://statplay.net/** に移転しました。旧ドメインのリンクからも各教材を引き続き開けます。新しく共有するときは `statplay.net` のURLをお使いください。
 

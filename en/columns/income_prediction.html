@@ -584,8 +584,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <div class="interval-note" style="margin:10px 0 14px;padding:12px 16px;font-size:13px;line-height:1.7;color:var(--dim);border-left:3px solid rgba(0,243,255,.3);background:rgba(0,243,255,.03)">
-<b style="color:var(--cyan)">Prediction interval</b> (wide band): pick one person with your attributes at random — 95% chance their income falls here.<br/>
-<b style="color:var(--yellow)">Confidence interval</b> (narrow band): the true average income for everyone with your attributes is 95% likely to be here.<br/>
+<b style="color:var(--cyan)">Prediction interval</b> (wide band): over repeated samples and new individuals with the same attributes, about 95% of intervals constructed this way would contain the new individual's income.<br/>
+<b style="color:var(--yellow)">Confidence interval</b> (narrow band): if we drew new samples and used the same procedure each time, about 95% of those intervals would contain the true mean income for people with those attributes.<br/>
 <span style="font-size:12px">Estimating a group average is easier than predicting one individual's outcome. That's why the prediction interval is always wider (<a href="../../en/topics/ci.html">drag the confidence interval itself</a>).</span>
 </div>
 <div class="graph-share-bar">
@@ -801,13 +801,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">Statistics isn't fortune-telling.</p>
-<p class="cta-sub">
-    It's a tool that honestly shows "there's roughly an X% chance you fall in this range."<br/>
-    Being honest about uncertainty is, in the end, more useful than
-    pretending to predict pinpoints.<br/>
-    That's the main thing this column wants to convey.
-  </p>
+<p class="cta-headline">Why is the band for one person wider?</p>
+<p class="cta-sub">Compare repeated estimates of a group mean, then see what changes when you predict an individual income.</p>
 </div>
 
 <aside id="col-relations">
@@ -816,8 +811,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="../topics/mreg.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">Slice income variability across predictors with multiple regression</span>
-    <span class="col-card-topic-cta__desc">Move age, gender, and prefecture together — partial coefficients and confounder control turn the column's argument into a visible prediction interval</span>
+    <span class="col-card-topic-cta__title">Predict a score from two variables</span>
+    <span class="col-card-topic-cta__desc">Keep study hours fixed and change sleep hours. Follow the predicted score on the regression plane.</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -825,12 +820,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 
 <div class="related-topics">
 <h3>// Related topics</h3>
-<p style="margin:0 0 10px;color:var(--dim)">Apply what you just read by dragging through the matching interactive topics.</p>
+<p style="margin:0 0 10px;color:var(--dim)">Try the same idea in these interactive examples.</p>
 <ul>
-<li><a href="../topics/reg.html">Simple Regression</a> &mdash; puts the simple-regression mechanics y = β₀ + β₁x in motion against age vs. income — slope and intercept become tangible</li>
-<li><a href="../topics/mreg.html">Multiple Regression</a> &mdash; wires age, gender, and prefecture together to read income — where multiple regression runs in earnest</li>
-<li><a href="../topics/corr.html">Correlation</a> &mdash; watch predictor correlation push β₁ around — the scaffolding for understanding confounding</li>
-<li><a href="../topics/ci.html">Confidence Interval</a> &mdash; separates and runs the two-tier structure of prediction vs. confidence intervals — where the column's main argument lives</li>
+<li><a href="../topics/reg.html">Simple Regression</a> &mdash; Start with a single predictor and inspect the residuals.</li>
+<li><a href="../topics/mreg.html">Multiple Regression</a> &mdash; Change one predictor while holding the others fixed.</li>
+<li><a href="../topics/corr.html">Correlation</a> &mdash; Inspect a scatterplot before fitting a line.</li>
+<li><a href="../topics/ci.html">Confidence Interval</a> &mdash; Check what repeated coverage means for a mean.</li>
 </ul>
 </div>
 
@@ -840,7 +835,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">⚠️</span>
   <span class="fr-body">
     <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-    <span class="fr-desc">the Type I/II framework kicks into motion every time regression coefficient significance is judged — the sister column that shares the decision logic</span>
+    <span class="fr-desc">Compare missed effects with false alarms.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -848,7 +843,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">📊</span>
   <span class="fr-body">
     <span class="fr-title">Multivariate Analysis: What Can It Do?</span>
-    <span class="fr-desc">Explore several ways to analyze multiple variables using the same survey.</span>
+    <span class="fr-desc">Explore different uses of several variables in the same dataset.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

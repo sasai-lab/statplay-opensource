@@ -4,11 +4,11 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="偏差值为70的人仅占100人中的2人。只需花3分钟就能明白这个偏差值的含义。只需移动滑块，就能知道你的偏差值处于正态分布的哪个位置。" name="description"/>
+<meta content="得分服从正态分布时，偏差值 70 约位于前 2%。试着改变偏差值，看看排名比例如何变化。" name="description"/>
 <meta content="偏差值，什么是偏差值？如何计算偏差值？正态分布、统计学，以及占比例的多少？" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>什么是偏差值？看看你排在前百分之几 </title>
+<title>什么是偏差值？60 和 70 差多少？ | StatPlay</title>
 <link href="https://statplay.net/zh/columns/deviation.html" rel="canonical"/>
 <link href="https://statplay.net/columns/deviation.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/deviation.html" hreflang="en" rel="alternate"/>
@@ -16,7 +16,7 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="偏差值 70，在 100 人里大约有几人能达到？" property="og:title"/>
-<meta content="只需3分钟就能明白偏差值的含义。只需移动滑块，就能知道你的偏差值处于正态分布的哪个位置。" property="og:description"/>
+<meta content="试着改变偏差值，看看排名比例如何变化。" property="og:description"/>
 <meta content="https://statplay.net/zh/columns/deviation.html" property="og:url"/>
 <meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
 <meta content="StatPlay — 偏差值是什么？" property="og:image:alt"/>
@@ -24,7 +24,7 @@
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="偏差值 70，在 100 人里大约有几人能达到？" name="twitter:title"/>
-<meta content="只需3分钟就能明白偏差值的含义。只需移动滑块，就能知道你的偏差值处于正态分布的哪个位置。" name="twitter:description"/>
+<meta content="试着改变偏差值，看看排名比例如何变化。" name="twitter:description"/>
 <meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
@@ -416,8 +416,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   "@graph": [
     {
       "@type": "Article",
-      "headline": "什么是偏差值？——“排名前○%”能在3秒内被看到",
-      "description": "偏差值为70的人仅占100人中的2人。只需花3分钟就能明白这个偏差值的含义。只需移动滑块，就能知道你的偏差值处于正态分布的哪个位置。",
+      "headline": "什么是偏差值？60 和 70 差多少？",
+      "description": "得分服从正态分布时，偏差值 70 约位于前 2%。试着改变偏差值，看看排名比例如何变化。",
       "inLanguage": "zh-Hans",
       "isPartOf": {
         "@type": "WebSite",
@@ -460,7 +460,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "偏差值为 60，能排在前百分之几？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "偏差值为60的占比例约为15.87%（约每6人中就有1人）。偏差值为65的占比例为6.68%，偏差值为70的占比例为2.28%。偏差值每增加10，稀有度就急剧上升。"
+            "text": "偏差值 60 约位于前 15.87%（约六人中一人），65 位于前 6.68%，70 位于前 2.28%。假设得分服从正态分布，偏差值 70 以上的比例约是 60 以上的七分之一。"
           }
         },
         {
@@ -468,7 +468,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "偏差值与排名相同吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不对。偏差值表示与平均值的差距大小。排名则是根据实际分数进行排序得出的。要从偏差值中得知排名比例，还需要了解分布形态。"
+            "text": "偏差值表示与均值相差几个标准差。名次由实际分数排序决定。即使偏差值相同，分布形状不同，排在前面的比例也会变。"
           }
         },
         {
@@ -533,10 +533,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">7x</div>
-<h1 id="heroTitle"> StatPlay<br/>只差 10 分。<br/>可达到这两个分数的<em>人数比例</em>却相差约 7 倍。</h1>
+<h1 id="heroTitle">偏差值 60 和 70，<br/>只差 10 分。<br/>在正态分布下，达到这两个分数的<em>人数比例相差约 7 倍</em>。</h1>
 <p class="hook-sub" id="heroSub">
-      偏差值并非“智力得分”。<br/>
-      它的真实身份是，<strong>正态分布中的“你的位置”</strong>是的。
+      偏差值表示一项成绩在这群人中的相对位置。<br/>
+      要从偏差值推算<strong>排在前百分之几</strong>，还得看分布的形状。
     </p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分钟就能读完</span>
@@ -554,18 +554,17 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    “偏差值越高，人就越聪明。”你也这样想过吗？<br/>
-    但一旦被问到“什么是偏差值？”时，就难以用合适的词语来表达。<br/>
-    本页中包含了偏差值的相关内容。<b style="color:var(--cyan)">正体</b>在3分钟内就能完成。<br/>
-    首先来试试触摸这个图表。
+    偏差值是个常见的数字，但同样考70分，班级平均分不同，偏差值也会变。<br/>
+    如果平均分相同，分数的离散程度还会影响结果吗？<br/>
+    保持分数不变，分别改变平均分和标准差试试看。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ SIMULATOR (first — graphical hook) ═══ -->
 <div class="col-section" id="simulator">
 <h2>// 动手模拟</h2>
-<p>可以通过滑块自由调整，也可以在右侧表格中选择预设值。所有图表和数值都是相互关联的。</p>
-<canvas aria-label="偏差值模拟器：显示你在正态分布上的位置。可通过滑块或稀有度表进行操作。" height="280" id="devCanvas"></canvas>
+<p>试着拖动滑块或在表中选择一个偏差值。曲线的位置和下方的数值会一起变化。</p>
+<canvas aria-label="偏差值模拟器：显示你在正态分布中的位置，可通过滑块或偏差值速查表操作" height="280" id="devCanvas"></canvas>
 <div class="sim-result">
 <div class="sim-item">
 <span class="sim-label">偏差值</span>
@@ -602,7 +601,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <div class="sim-rarity">
-<div class="sim-panel-label">▶ 稀有度预设</div>
+<div class="sim-panel-label">▶ 偏差值速查表</div>
 <table class="rarity-table">
 <thead>
 <tr><th>偏差值</th><th>排在前 %</th><th>直观感受</th></tr>
@@ -630,12 +629,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ FORMULA ═══ -->
 <div class="col-section">
-<h2>// 偏差值的含义</h2>
-<p>在上述模拟器上使用的“偏差值”的计算方式就只有这些。</p>
+<h2>// 如何计算偏差值？</h2>
+<p>上图中的偏差值可以用个人分数、平均分和标准差算出。</p>
 <div class="col-formula">偏差值 = 50 + 10 × （你的分数 − 平均分）÷ 标准差</div>
 <p>
-    做法很简单：平均值设为50，标准差（离散程度）设为10。<b>尺度变换</b>只是那样做而已。<br/>
-    也就是说“<b style="color:var(--cyan)">一种能够用相同的测量标准来测量任何测试结果的数值</b>”——这就是偏差值。<a href="/zh/topics/stdnorm.html">通过调整基础z分贝来确认一下</a>）。
+    先把与平均分的距离表示成几个标准差，再乘以 10 并加上 50。变换后的均值是 50，标准差是 10。<br/>
+    这就是偏差值。即使试卷的平均分不同，也可以比较各自离群体平均分有多远（<a href="/zh/topics/stdnorm.html">试着调整 z 分数图</a>）。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
@@ -670,11 +669,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ PITFALL ═══ -->
 <div class="col-section" id="pitfall">
-<h2>// 陷阱：当偏差值撒谎时</h2>
+<h2>// 偏差值相同，排名比例也会变吗？</h2>
 <p>
-    所谓偏差值，实际上都是基于“分数呈现正态分布”这一前提来计算的。<br/>
-    但是，现实中的测试结果往往不会呈现出那么完美的曲线。<br/>
-<b style="color:var(--yellow)">将歪斜滑块向右移动</b>在保持平均值和标准差不变的情况下，比较不同分布形态下的最高比例如何变化。
+    偏差值可以用均值和标准差计算，不受分布形状的限制。<br/>
+    要知道排在前百分之几，还得看看分数是如何分布的。<br/>
+<b style="color:var(--yellow)">将歪斜滑块向右移动</b>，保持均值和标准差不变，比较分布形状如何改变高分段的比例。
   </p>
 <div class="skew-controls">
 <div class="sim-ctrl">
@@ -704,10 +703,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     偏差幅度：<strong id="skewGap">—</strong><span class="skew-unit">要点</span>
 </div>
 <div class="graph-share-bar">
-<button class="share-btn" data-kind="dl" data-share="skewCanvas" data-title="当偏差值撒谎时">💾 保存图片</button>
-<button class="share-btn" data-kind="url" data-share="skewCanvas" data-title="当偏差值撒谎时">🔗 复制链接</button>
-<button class="share-btn" data-kind="x" data-share="skewCanvas" data-title="当偏差值撒谎时">分享到 𝕏</button>
-<button class="share-btn" data-kind="native" data-share="skewCanvas" data-title="当偏差值撒谎时">📤 分享</button>
+<button class="share-btn" data-kind="dl" data-share="skewCanvas" data-title="分布不同，位于前面的比例也会改变">💾 保存图片</button>
+<button class="share-btn" data-kind="url" data-share="skewCanvas" data-title="分布不同，位于前面的比例也会改变">🔗 复制链接</button>
+<button class="share-btn" data-kind="x" data-share="skewCanvas" data-title="分布不同，位于前面的比例也会改变">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="skewCanvas" data-title="分布不同，位于前面的比例也会改变">📤 分享</button>
 </div>
 </div>
 <!-- ═══ TAKEAWAY ═══ -->
@@ -717,7 +716,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>偏差值并非“分数”，<b style="color:var(--cyan)">在群体中的位置</b>表示</li>
 <li>计算的内容仅仅是“将平均值调整为50，标准差调整为10”而已。</li>
 <li>在正态分布下，偏差值为60的群体占据约15.87%的顶端位置，偏差值为70的群体占据约2.28%的顶端位置。<b style="color:var(--yellow)">较高比例约为7倍</b></li>
-<li>如果分布有偏，同一个偏差值对应的排名比例就会<b style="color:var(--magenta)">嘘，闭嘴</b></li>
+<li>分布不同时，<b style="color:var(--magenta)">即使偏差值相同，排名比例也可能改变</b>。</li>
 </ul>
 </div>
 <div class="col-divider"><span class="divider-num">常见问题</span></div>
@@ -740,13 +739,13 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">偏差值为 60，能排在前百分之几？</button>
 <div class="faq-a">
-<p>偏差值60是<b style="color:var(--cyan)">占上位约15.87%</b>（约6人中有1人）。如果偏差值为65，则属于前6.68%；如果偏差值为70，则属于前2.28%。偏差值每提高10，稀有度就会急剧上升。</p>
+<p>偏差值60是<b style="color:var(--cyan)">前 15.87% 左右</b>（约六人中一人）。偏差值 65 位于前 6.68%，70 位于前 2.28%。假设得分服从正态分布，偏差值 70 以上的比例约是 60 以上的七分之一。</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">偏差值与排名相同吗？</button>
 <div class="faq-a">
-<p>不对。偏差值表示与平均值的差距大小。排名则是根据实际分数进行排序得出的。即使偏差值相同，如果分布形态不同，排名比例也会发生变化。你可以在本页的“陷阱”部分体验到这一点。</p>
+<p>偏差值表示与均值相差几个标准差。名次由实际分数排序决定。即使偏差值相同，分布形状不同，排在前面的比例也会变。<a href="#pitfall">「偏差值相同，排名比例也会变吗？」</a>中试着改变分布的形状。</p>
 </div>
 </div>
 <div class="faq-item">
@@ -771,10 +770,9 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">其背后存在着“正态分布”。</p>
+<p class="cta-headline">如果是正态分布，怎样读出前百分之几？</p>
 <p class="cta-sub">
-    更深入地理解一下在这一页中看到的贝尔曲线究竟是什么。<br/>
-    作为StatPlay的互动式教材，可以“触摸”式地理解统计知识。
+    调整标准正态分布图上的范围，可以用面积读出超过界限的比例。
   </p>
 </div>
 <aside id="col-relations">
@@ -783,19 +781,19 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a class="col-card-topic-cta" href="/zh/topics/stdnorm.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">在 N(0,1) 上运行偏差值翻译器</span>
-<span class="col-card-topic-cta__desc">通过用滑块移动作为偏差值来源的N(0,1)，可以在屏幕上追踪到z × 10 + 50这一表达式形成的瞬间。</span>
+<span class="col-card-topic-cta__title">用面积读出排名比例</span>
+<span class="col-card-topic-cta__desc">偏差值 60 对应 z = 1，70 对应 z = 2。试着比较这两个位置右侧的面积。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通过触摸并操作主题，可以实际确认专栏的内容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">试着调整图中的数值，看看刚才的例子会怎样变化。</p>
 <ul>
-<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 通过用滑块移动生成偏差值 = z × 10 + 50的原始N(0,1分布，从而观察这种转换发生的时刻</li>
-<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 通常从正态的 N(μ, σ²)分布开始，以 z 尺度为基准向下流动，进而构成偏差值的前段。</li>
-<li><a href="/zh/topics/clt.html">中心极限定理</a> — “平均值遵循规律”这一中心极限定理的保证持续发挥作用，为偏差值保持稳定运作提供了基础。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 在标准正态分布上改变与均值的距离，看看面积如何变化。</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 均值和离散程度不同，也可以用同一套步骤求概率。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 重新抽样，看看均值散布的范围。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -804,7 +802,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">什么是标准化？用 z 分数比较不同单位的数据</span>
-<span class="fr-desc">那本作为“用于比较不同单位的翻译器”的姐妹专栏，以降低一个抽象层次的偏差值来进行呈现</span>
+<span class="fr-desc">用与均值相差几个标准差来重新表示数值。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

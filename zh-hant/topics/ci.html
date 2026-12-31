@@ -113,21 +113,21 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">信賴區間的涵蓋率 — 95% 到底指什麼？</a></h1>
-<p class="topic-lead">95% 描述的是反覆抽樣時的長期涵蓋率。產生 300 個區間，看看有幾個碰到了母體平均數。</p>
+<p class="topic-lead">95%指用同一方法多次構造區間時的覆蓋率。看看300個區間中有幾個包含真正的平均數。</p>
 <section class="reveal in" data-messages='{"position":"區間 {index} / {count}","empty":"尚未產生區間","hit":"區間 {index}　[{low}, {high}]　包含母體平均數 0。","miss":"區間 {index}　[{low}, {high}]　母體平均數 0 在區間外。","summary":"包含母體平均數 0 的區間有 {hits} 個，未包含的有 {misses} 個。","comparing":"樣本平均數的位置不變。","comparison":"同一批樣本中覆蓋母體平均數的區間數　80% → 95%　{pair}","title":"{confidence}% 信賴區間","caps":"虛線標出 80% 區間的兩端","size":"樣本數 n = {n}","ratio":"覆蓋母體平均數的區間數 / 總區間數","population":"母體平均數 μ = 0","mean":"樣本平均數 {mean}","tinyGap":"小於 0.001","contains":"包含母體平均數","distance":"距母體平均數還差 {gap}","missCount":"未涵蓋  {count}"}' id="ci">
 
 
 <div class="sec-tag">I.03 / CONFIDENCE INTERVAL</div>
 <h2 class="sec-title">信賴區間 <span class="sec-sub">— 95% 到底指什麼？</span></h2>
-<div class="story-bridge">從平均數為 0 的常態母體中獨立抽樣。根據大數法則，抽得越多，樣本平均數越接近 0。可要是手頭只有 30 個數，能把母體平均數估計到多窄的範圍？試著以樣本平均數為中心，構造一個<span class="next">信賴區間</span>看看。</div>
-<p class="sec-desc"><b>95% 信賴區間</b>裡的 95%，是個<b>很容易被誤解</b>的數字。<br/> 「母體平均數有 95% 的機率落在這個區間裡。」 <b>這句話錯在哪兒？</b>一旦區間算出來，它要麼包含母體平均數，要麼不包含。95% 說的是同樣的抽樣和計算過程重複很多次，長期來看約有 95% 的區間能覆蓋母體平均數。<br/> 動手產生 300 個區間。粉色的線就是沒能覆蓋母體平均數的區間。每次重做，它們的比例會 <b>在 5% 上下波動</b>。不妨多試幾次。</p>
+<div class="story-bridge">從平均數為 0 的常態分配獨立抽樣。大數法則告訴我們樣本平均數趨近哪裡。手頭只有 30 個值時，圍繞樣本平均數畫多寬的區間合適呢？</div>
+<p class="sec-desc">用同一方法反覆抽樣並構造 <b>95% 信賴區間</b>，長期來看，約 95% 的區間會包含真實的母體平均數。試著每次產生 300 個區間，看看沒包含母體平均數的粉色區間佔比如何在 5% 附近波動。</p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試</b>
 <ol>
-<li>豎虛線標出母體平均數。產生幾個區間，看看哪些線段碰到了它。</li>
+<li>先畫一個區間，看看兩端和 μ = 0 的虛線分別在哪裡。</li>
 <li>點選「逐個查看未涵蓋的區間」。區間端點離母體平均數還差多少？</li>
-<li>產生 300 個區間，查看涵蓋率。再改變信賴水準或樣本數，看看結果有什麼變化。</li>
+<li>產生 300 個區間。再做幾次，涵蓋率有什麼變化？</li>
 </ol>
 </div>
 <div class="panel lesson-panel ci-panel">
@@ -176,29 +176,29 @@
 <p>母體比例、變異數、迴歸係數和兩個平均數之差都可以構造信賴區間。很多常見區間採用「估計值 ± 臨界值 × 標準誤」的形式，也有不對稱的區間。</p></div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>留意下面幾個反覆出現的關係。</p>
+<h3>// 怎樣從平均數算出區間兩端？</h3>
+<p>從樣本平均數出發，向左右各延伸相同的距離。</p>
 <ul>
-<li><b>中心 ± 臨界值 × 標準誤</b>：x̄=50，σ=10，n=25 時，95% 信賴區間為 50 ± 1.96×(10/5) = [46.08, 53.92]。</li>
-<li><b>寬度與樣本數</b>：其他條件不變，寬度與 √n 成反比。要讓寬度減半，樣本數就得增加到 4 倍。</li>
-<li><b>信賴區間與檢定的關係</b>：如果 95% 信賴區間為 [2.1, 4.3]，μ₀=2 不在區間內，那麼相應的雙尾檢定在 α=0.05 時會拒絕該虛無假設。</li>
-<li><b>信賴水準與倍率對應關係</b>：將信賴水準從95%提升至99%，倍數也會從1.96擴大至2.576，這一變化會直接體現在幅度上。</li>
+<li><b>兩個端點。</b>樣本平均數為 50、σ = 10、n = 25 時，95% 信賴區間為 50 ± 1.96 × (10 ÷ 5)，即 [46.08, 53.92]。</li>
+<li><b>區間寬度。</b>固定 σ 和信賴水準，將樣本數增至 4 倍，標準誤和區間寬度都會減半。</li>
+<li><b>與檢定的關係。</b>若 95% 信賴區間為 [2.1, 4.3]，2 在區間外，因此相應的 5% 雙尾檢定會拒絕 μ₀ = 2。</li>
+<li><b>信賴水準。</b>從 95% 提高到 99% 時，標準常態臨界值從 1.96 增到 2.576，區間隨之變寬。</li>
 </ul>
-<p class="pattern-companion pattern-companion--mt">z = 1.96或2.576的依據是<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=norm&amp;mode=twosided">互動式機率分配表</a>可以通過兩側模式來確認</p>
+<p class="pattern-companion pattern-companion--mt">在<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=norm&amp;mode=twosided">互動式機率分配表</a>裡，分別把中央面積設為 95% 和 99%，比較 1.96 和 2.576 的位置。</p>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — CI與檢定用不同的影像呈現相同的判斷結果，當μ₀從CI中逸出時，以及以α=0.05進行拒絕時，這兩個時刻會重合。</li>
-<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 當 σ 未知，用 t 臨界值代替 z 臨界值。樣本數越小，t 分配的尾部越厚，相同信賴水準下所需的倍數也越大。</li>
-<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 中央極限定理提供了作為CI依據「平均數趨於正常」的情況，並確保了SE = σ/√n的波動範圍。</li>
-<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 「中心值 ± 倍數 × SE」這三層結構，在比率的CI和檢定中同樣適用。</li>
-<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 從標準常態表中提取「中心 ± 1.96 × SE」的倍率，以此確定信賴區間的寬度。</li>
-<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 利用樣本平均數進行估計的理由，可以通過大數法則的實驗來驗證。</li>
-<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 信賴水準為95%時，與「排除機率為5%」的信賴區間處於同一機率空間內，通過單一的α和CI即可解讀該專欄</li>
-<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> ——產生1.96倍CI比例的z刻度，被作為「統一單位的翻譯工具」的專欄</li>
-<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 可以通過實際資料感受出迴歸預測區間與信賴區間之間的差異，正是CI的雙重結構在實際工作中發揮著作用</li>
-<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 在專欄中，將「中心 ± 1.96 × SE」中的SE與標準差區分開，可以確認信賴區間的範圍來自SE這一領域。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 條件相同的雙側檢驗與區間估計中，假設值落在區間外對應拒絕原假設。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 總體標準差未知時改用 t 分配，區間會變寬多少？</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 多次取樣本均值，看看標準誤 σ/√n 在哪裡出現。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 把均值換成贊成比例後，標準誤的公式也會變。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 95%區間裡的倍數1.96，大致就是在兩端合計留下5%的分界值。</li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 看看為什麼樣本均值可以用來估計總體均值。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 整理區間漏掉真值的比例與檢驗犯錯的比例之間的聯絡。</li>
+<li><a href="/zh-hant/columns/standardization.html">《什麼是標準化？》專欄</a> — 用標準化的逆變換，把1.96換回原始單位下的距離。</li>
+<li><a href="/zh-hant/columns/income_prediction.html">《年收入與統計》專欄</a> — 比較用於估計平均值的區間和用於預測下一個個體數值的區間。</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 把決定區間寬度的標準誤與個體數值的標準差放在一起比較。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>

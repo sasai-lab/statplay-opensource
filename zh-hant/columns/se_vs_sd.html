@@ -906,14 +906,14 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// 標準誤與標準差</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
-<h1 class="hero-in-target" id="heroTitle">「離散程度」<br/><em>「離散程度」</em>雖然相似，但不是同一東西。</h1>
+<h1 class="hero-in-target" id="heroTitle">單個資料有多分散？<br/><em>樣本平均數</em>又會變動多少？</h1>
 <p class="hook-sub hero-in-target" id="heroSub">
 
-標準差和標準誤，無論是文字還是公式都十分相似。<br/>
+標準差和標準誤，名字很像。<br/>
 
-但是其中一方是 <strong class="sd">當前資料的覆蓋範圍</strong>、另一部分則是 <strong class="se">推測的波動</strong>。<br/>
+一個描述 <strong class="sd">這批資料的分散程度</strong>，另一個描述 <strong class="se">反覆抽樣時估計值的波動</strong>。<br/>
 
-當移動n時，兩個會朝不同的方向移動。
+試著增大 n，哪個會變小？
 
 </p>
 <div class="article-meta hero-in-target" id="heroMeta">
@@ -932,35 +932,35 @@ body.theme-light .progress-bar { box-shadow: none; }
 <!-- ═══ 01. INTRO ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>被稱為相同「離散程度」的另一種量</h2>
+<h2>說到波動，指的是哪個量？</h2>
 <p>
 
-標準差（SD）與標準誤（SE）。文字和公式都一模一樣，兩者都被稱為「離散程度」。<b style="color:var(--yellow)">然而，根據語境，主角會突然改變。</b>不會遇到這種情況吧。
+標準差（SD）和標準誤（SE）都用來描述波動。<b style="color:var(--yellow)">讀到這裡，不妨先想一想，</b>究竟是什麼在變？
 
 </p>
 <p>
 
-文字和形式都相似，兩者都被稱為「離散程度」，在文本中無法區分，混在一起使用。<b style="color:var(--magenta)">即使增加n的值，下面的影像幾乎不會移動，只有上面的影像會隨著√n而變瘦。</b> ──有時，從相同資料中會突然出現這樣的非對稱現象。下層是「各個資料」，上層則是「如果再次進行同樣的實驗，平均數會波動多少」。<b style="color:var(--magenta)">「兩層樓」</b> 如果重新排列一下，那些看起來相似的兩個物體其實住在不同的樓層，因此它們的外觀也會發生變化。
+試著增加每次抽樣的人數。<b style="color:var(--magenta)">下圖中各個觀測值的分散程度變化不大，上圖中樣本平均數的分配卻變窄了。</b> 如果每次都換一組人來測量，平均身高會變動多少？把<b style="color:var(--magenta)">這兩張圖</b> 放在一起，看看各自的寬度。
 
 </p>
 <p>
 
-本文中始終堅持這一立場。<b style="color:var(--magenta)">SD（個體擴散）</b>和 <b style="color:var(--cyan)">SE（平均精度）</b>用不同的顏色進行疊加處理。以兩種顏色的對比效果來閱讀的話，後半部分的互動元素或許會更容易被理解。
+圖中用兩種顏色區分<b style="color:var(--magenta)">SD（單個值的分散程度）</b>和 <b style="color:var(--cyan)">SE（樣本平均數的標準誤）</b>。調整樣本數時，留意這兩種顏色各自對應的範圍。
 
 </p>
 <p>
 
-這個專欄想要到達的地方是……<b style="color:var(--text)">可以用一句話說明SD和SE的區別</b>「公式相似」「兩者離散程度相同」這兩項被重新定義為不同功能的量後，回到教材中時，往往不會在同一個位置出現障礙。
+看完圖以後，試著<b style="color:var(--text)">用一句話說說 SD 和 SE 的區別</b>。再讀到“波動”時，先看看說的是單個觀測值還是樣本平均數。
 
 </p>
 </div>
 <!-- ═══ 02. TWO-TIER STRUCTURE ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>// 從二階視角來看——資料世界與平均世界</h2>
+<h2>// 對照兩張圖，看單個觀測值和樣本平均數</h2>
 <p>
 
-SD和SE指的是所居住的「世界」不同的程度。
+SD 描述單個取值的波動，SE 描述重新抽樣時估計值的波動。
 
 </p>
 <div class="tier-figure">
@@ -1004,7 +1004,7 @@ SD和SE指的是所居住的「世界」不同的程度。
 
 </p>
 <div class="col-formula">
-<span class="sd">SD（個體擴散）</span> ≈ σ    /    <span class="se">SE（平均精度）</span> = σ / √n
+<span class="sd">SD（單個值的分散程度）</span> ≈ σ    /    <span class="se">SE（樣本平均數的標準誤）</span> = σ / √n
 
 </div>
 <p style="font-size:13px;color:var(--dim);margin-top:-6px;">
@@ -1021,7 +1021,7 @@ SD和SE指的是所居住的「世界」不同的程度。
 <!-- ═══ 03. INTERACTIVE A ═══ -->
 <div class="col-divider"><span class="divider-num">動手試試</span></div>
 <div class="col-section">
-<h2>// 嘗試觸控一下——移動 n 時，哪裡會縮小？</h2>
+<h2>// 增大 n，哪張圖會變窄？</h2>
 <p>
 
 主題是 <b style="color:var(--text)">30名學生身體測量（身高）</b>。母體 <code>μ=172cm, σ=6cm</code> 常態分配<b style="color:var(--text)">μ</b>＝「μ」，表示母體平均值的希臘字母）。通過滑桿進行 <code>n</code>請嘗試調整「每次收集的人數＝樣本數」這一數值。
@@ -1068,7 +1068,7 @@ SD和SE指的是所居住的「世界」不同的程度。
 <!-- ═══ 04. WHY √n ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>// √n 的本質——雖然增加了量，但並非完全有效</h2>
+<h2>// 樣本數增加到 4 倍，標準誤為什麼只減半？</h2>
 <p>
 
 SE = σ/√n <b style="color:var(--magenta)">√n</b> 是，<b style="color:var(--text)">「當樣本數增加後，平均精度會提升多少？」</b>決定速率的部分。具體輸入數值後，就能更直觀地感知到效果如何。
@@ -1101,7 +1101,7 @@ n=900  →  SE ≈ 6/√900 ≈ <span class="se">0.20</span> cm
 <!-- ═══ 05. INTERACTIVE B ═══ -->
 <div class="col-divider"><span class="divider-num">動手試試</span></div>
 <div class="col-section">
-<h2>// 嘗試觸控一下 — 同樣的「SE條」既用於區間估計，也用於檢定。</h2>
+<h2>// 使用標準誤的兩種場合</h2>
 <aside class="col-aside" style="margin-top:0;">
 <span class="col-aside-tag">// 本部分的前提條件</span>從這裡開始，<b style="color:var(--cyan)">區間推定</b>和 <b style="color:var(--magenta)">檢定</b>會出現它。<b>區間推定</b>＝「那個可能處於這個區間的真正平均數所在的樂隊」<b>檢定</b>只需將「它是用來判斷觀測值是否屬於隨機波動的工具」作為重點即可（深入討論請參考相關主題「信賴區間」「假設檢定」。本部分將介紹這些內容）。<b style="color:var(--yellow)">「兩者中都有相同的SE條作為零件被填入其中。」</b>只要能看到「事情」即可，沒問題。
 
@@ -1196,12 +1196,12 @@ SE很少單獨使用，通常會與其他元素一起使用。 <b style="color:v
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">接下來，就是觸控在信賴區間內移動的SE線。</p>
+<p class="cta-headline">標準誤怎樣影響信賴區間的寬度？</p>
 <p class="cta-sub">
 
-SE與其說是單獨使用的量，不如說更像是區間估計的幅度或檢定的分母。<br/>
+標準誤既影響區間寬度，也會出現在檢定統計量的分母裡。<br/>
 
-通過觸控來移動區間的估計，改變信賴水準後，請觀察±k·SE如何隨之伸縮的情況。
+試著調整信賴水準，看看區間兩端如何隨 ±k·SE 變化。
 
 </p>
 </div>
@@ -1211,21 +1211,21 @@ SE與其說是單獨使用的量，不如說更像是區間估計的幅度或檢
 <a class="col-card-topic-cta" href="/zh-hant/topics/ci.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">「觸控以移動」信賴區間</span>
-<span class="col-card-topic-cta__desc">調整信賴水準時，寬度會按±k·SE的變化幅度進行滑動，且SE作為CI的核心部分在介面上清晰可見。</span>
+<span class="col-card-topic-cta__title">比較標準誤和信賴區間寬度</span>
+<span class="col-card-topic-cta__desc">保持信賴水準不變，增大樣本量。標準誤會減小，區間也會變窄。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">試著調整圖中的數值，看看剛才的例子會怎樣變化。</p>
 <ul>
-<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 因為中央極限定理提出了「樣本平均數是規則的」這一保證，因此SE = σ/√n具有意義，這就是SE的起源所在。</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 「中心值 ± 1.96 × SE」中的SE在此被具體化，信賴區間有寬度，原因便來自SE的層級結構。</li>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 檢定統計量（x̄−μ₀)/SE 的分母為 SE，可見 CI與檢定由同一部分構成</li>
-<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 通過大數法則來確認樣本平均數的走向，再用標準誤來衡量其離散程度</li>
-<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 當σ未知時，會轉換為s/√n，比例也由z變為t；此時SE的運作方式變得更為現實。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 重新抽樣，看看均值散佈的範圍。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 重新抽樣，看看區間如何移動。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 改變顯著性水平，看看在哪個區域拒絕原假設。</li>
+<li><a href="/zh-hant/topics/lln.html">大數法則</a> — 增加觀測次數，看看樣本均值趨向哪裡。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-t">三種常用的檢定分配</a> — 改變自由度，比較 t、χ²、F 分配。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -1234,7 +1234,7 @@ SE與其說是單獨使用的量，不如說更像是區間估計的幅度或檢
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">什麼是標準化？用 z 分數比較不同單位的資料</span>
-<span class="fr-desc">如果 z = (X−μ)/σ 是超過單位的橫向轉換因子，那麼 SE 則是從個體到平均數的縱向轉換因子，屬於成對的姐妹式專欄。</span>
+<span class="fr-desc">用與均值相差幾個標準差來重新表示數值。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -1242,7 +1242,7 @@ SE與其說是單獨使用的量，不如說更像是區間估計的幅度或檢
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
-<span class="fr-desc">在α・β的區分機制中，檢定的分母裡存在SE因素，採用「通過增加軸來實現」的相同整理策略。</span>
+<span class="fr-desc">區分錯誤拒絕原假設與沒有發現實際差異。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

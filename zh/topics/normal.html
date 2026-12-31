@@ -113,21 +113,21 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">正态分布与标准化 — 看看 μ 和 σ 各管什么</a></h1>
-<p class="topic-lead">身高在165〜175厘米的男性占百分比是多少？答案是约59.6%。只需调整μ和σ，就能让“比例”以面积的形式清晰可见。</p>
+<p class="topic-lead">身高落在165至175厘米之间的比例取决于均值和标准差。改变两者并比较面积。</p>
 <section class="reveal in" data-messages="{}" id="normal">
 
 <div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
-<h2 class="sec-title">正态分布与标准化 <span class="sec-sub">— 调整均值和离散程度</span></h2>
-<div class="story-bridge">标准正态分布的 μ=0、σ=1。现实数据的<b>均值和离散程度则各不相同</b>。<span class="next">调一调 μ 和 σ</span> ，试着用正态分布描述数据。<b>再通过标准化</b>得到 Z，就能在任意正态分布和标准正态分布之间转换。</div>
-<p class="sec-desc"> 刚才那条标准正态曲线的 <b>一般形式</b>就是正态分布 <code>N(μ, σ²)</code>。 <code>μ</code> 决定中心的位置，<code>σ</code> 决定曲线的宽窄。拖动滑块，曲线会跟着变化。落在区间 <code>[a, b]</code> 内的概率就是实时显示的粉色面积。<br/> <b>这片面积代表了落在区间内的比例。</b> 比如，假设成年男性的身高服从 <code>N(170, 36)</code>（均值 170 cm，σ=6 cm），那么 <b>身高在 165～175 cm 之间的有多少人？</b> → 标准化后算出两个端点的 z 值，就能得到答案： <b>约 59.6%</b> 。偏差值、考试成绩、测量误差……只要可以用正态分布近似，<b>都能用同样的方法算面积</b>，求出落在某个范围内的比例。先在下图中把 μ、σ 设在 0 和 1 附近试试。 <br/><i class="tip-line">提示：直接在图上拖动，离手指更近的 <code>a</code>/<code>b</code> 边界会跟着移动。</i> </p>
+<h2 class="sec-title">正态分布与标准化 <span class="sec-sub">— 阴影面积受什么影响？</span></h2>
+<div class="story-bridge">即使均值相同，落在同一区间内的比例也可能很不一样。试着分别调整 μ 和 σ。</div>
+<p class="sec-desc"> 在正态分布 N(μ, σ²) 中，μ 表示中心，σ 表示分散程度。要看身高在 165 至 175 厘米之间的概率，就看这两个端点之间曲线下的面积。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
 <ol>
-<li><b>步骤 1：</b> 保持 μ=0、σ=1，把 a 设为 −1、b 设为 1。面积约为 68.3%，也就是大约七成。</li>
-<li><b>步骤 2：</b> 把 σ 设为 <b>0.5</b> 。还是 [−1, 1] 这个区间，粉色面积却大了很多。数据更集中，几乎全落在里面了。</li>
-<li><b>步骤 3：</b> 把 μ 设为 <b>2</b> 。曲线整体移动。a、b 都没变，面积却变了很多。</li>
-<li><b>步骤 4：</b> 直接拖动图形，较近的边界 a 或 b 会跟着移动。</li>
+<li><b>步骤 1</b>　保持 μ = 0、σ = 1，把区间设为 [−1, 1]。这段面积约占 68.3%。</li>
+<li><b>步骤 2</b>　把 σ 调到 0.5。曲线变窄，同一区间内的面积约占 95.4%。</li>
+<li><b>步骤 3</b>　把 μ 移到 2。这时中心已经移到区间外，阴影面积有什么变化？</li>
+<li><b>步骤 4</b>　试着在图上拖动边界。离得较近的端点 a 或 b 会跟着移动。</li>
 </ol>
 </div>
 <div class="panel">
@@ -184,25 +184,25 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>在正态分布的周围，以标准化和统计推断为轴的相关过程会反复出现。</p>
+<h3>// 原始分数和 z 值怎么换算？</h3>
+<p>从已知的量出发，留意换算前后的单位。</p>
 <ul>
-<li><b>从Z变换到信号提取的流程</b>当N(50, 10²)且X ≥ 65时，需将z调整为z = (65−50)/10 = 1.5的形式。处理概率问题时，同样会反复出现“一般正态 → z尺度转换”这一过程。</li>
-<li><b>上侧与下侧的α%点形状</b>：x = μ + z_α·σ。这种“中心值 + 倍数 × 离散程度”的三层结构，在这里也显现出来。</li>
-<li><b>正态分布的加法性</b>：将独立的 X～N(μ₁,σ₁²) 和 Y～N(μ₂,σ₂²) 相加后，X+Y～N(μ₁+μ₂, σ₁²+σ₂²)。平均值直接相加，方差也直接相加（标准差则不是直接相加）。</li>
-<li><b>标准化图案</b>：z = (x−μ)/σ。那种“以离散程度为单位来衡量与中心点的偏差”的概念，也体现在t统计量与检验统计量中。</li>
+<li><b>从分数到 z。</b>在 N(50, 10²) 中，65 分对应 z = (65−50)/10 = 1.5。要算至少得 65 分的概率，就看右尾。</li>
+<li><b>从 z 回到分数。</b>用 x = μ + zσ，就能把某个百分位对应的 z 换回原来的分数。</li>
+<li><b>两个独立正态变量相加。</b>均值相加，方差也相加。对方差之和开平方，才得到新的标准差。</li>
+<li><b>用标准误衡量差距。</b>检验均值时，把差值除以标准误，就能看出两个值相差几个标准误。</li>
 </ul>
 <p class="pattern-companion">当只想单独处理 N(0,1) 的基础时 <a class="pattern-companion-link" href="/zh/topics/stdnorm.html">标准正态分布</a>。</p></div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — z = (x−μ)/σ 是实现一般正则性的起点。此处通过表格提取概率值。</li>
-<li><a href="/zh/topics/clt.html">中心极限定理</a> — 无论何种分布的均值，只要能趋近于正态分布，就能大幅拓展正态分布的适用范围。</li>
-<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 在无法判断σ的情况下，会出现t / χ² / F这种形式，而不是常规形式。</li>
-<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 当n变大时，二项或指数项上会重叠出现正态近似，从而将离散与连续连接起来。</li>
-<li><a href="/zh/topics/lln.html">大数定律</a> — 当对正态分布进行重复观测时，样本均值会趋近于正态分布的中心点，即总体均值 μ。</li>
-<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 作为正态分布的应用，将身高和TOEIC分数用z值进行相同处理后进行比较。</li>
-<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 用 z 来表示10点差的含义，将偏差值转化为正态分布的近似形态</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 看看把均值调成0、标准差调成1时的面积。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 把原分布与样本均值的分布并排比较。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 从样本估计总体标准差时，看 t 分布的尾部怎样影响结果。</li>
+<li><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a> — 把二项分布的柱子和正态近似曲线放在一起比较。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 重复进行独立观测，看看样本均值会接近哪里。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 用标准差的个数重新衡量身高或考分。</li>
+<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 同样相差10分，群体的离散程度不同，成绩的位置也会不同。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>
@@ -217,8 +217,8 @@
 <a class="fr-card" href="/zh/columns/deviation.html">
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
-<span class="fr-title">什么是偏差值？——3秒内就能看到“处于什么比例水平”。</span>
-<span class="fr-desc">偏差值60和70的差仅为10，但稀有度是5倍。z = (X−μ)/σ 是最为常见的应用案例。</span>
+<span class="fr-title">什么是偏差值？60 和 70 差多少？</span>
+<span class="fr-desc">当得分服从正态分布时，偏差值 60 约位于前 16%，70 约位于前 2%。可以用曲线下的面积确认。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

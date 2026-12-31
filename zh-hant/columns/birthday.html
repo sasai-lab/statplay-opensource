@@ -8,7 +8,7 @@
 <meta content="生日悖論，生日機率，23人，機率，統計，剩餘事件，生日悖論" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>生日悖論 — 為什麼只要 23 人，機率就超過一半？ </title>
+<title>生日悖論 — 為什麼只要 23 人，機率就超過一半？ | StatPlay</title>
 <link href="https://statplay.net/zh-hant/columns/birthday.html" rel="canonical"/>
 <link href="https://statplay.net/columns/birthday.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/birthday.html" hreflang="en" rel="alternate"/>
@@ -398,7 +398,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
           "name": "為什麼23人就能超過50%？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "與23人相比，配對數量為23×22÷2＝253對。人們往往會考慮「自己與某個人被匹配的機率」，但實際上只要所有配對中有一對被匹配即可，因此配對的數量增加會提升這種機率。"
+            "text": "在 23 人中，只把自己和別人比較有 22 對。若任意兩人都算，就有 23 × 22 ÷ 2 = 253 對。"
           }
         },
         {
@@ -455,10 +455,10 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">23</div>
-<h1 id="heroTitle"> StatPlay<br/>至少兩個人生日相同的機率<br/><em>就超過了 50%。</em></h1>
+<h1 id="heroTitle">教室裡只有 23 人，<br/>至少兩個人生日相同的機率<br/><em>就超過了 50%。</em></h1>
 <p class="hook-sub" id="heroSub">
-      大多數人會回答：「大約183人？」<br/>
-      正確答案就是那個。<strong>8分之一</strong>感受一下直覺會偏離多少。
+      如果只找和自己同一天生日的人，能比較 22 次。<br/>
+      考慮任意兩個人，就有<strong>253 對</strong>可以比較。
     </p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分鐘就能讀完</span>
@@ -474,23 +474,23 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">生日悖論</span></div>
 <main>
 <aside class="col-precede">
-<span class="precede-label">// 觸控後閱讀？</span>
-<a class="col-link-strong" data-target="topic" href="/zh-hant/topics/prob.html">嘗試改變機率的基本法則</a>
-<span class="precede-note">— 本專欄中使用的「餘事象」與「配對乘積」，在主題的操作中會先被呈現出來。</span>
+<span class="precede-label">// 想先試一試嗎？</span>
+<a class="col-link-strong" data-target="topic" href="/zh-hant/topics/prob.html">在圖上試試機率的基本規則</a>
+<span class="precede-note">— 先算所有人生日都不同的機率，再從 1 中減去它。看看圖中對應的是哪塊面積。</span>
 </aside>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    「如果聚集一些人，會出到有同一生日的人吧？」<br/>
-    有365天，所以需要相當多的人——這種感覺是很自然的。<br/>
-    不過機率是，<b style="color:var(--cyan)">與直覺完全不符的答案</b>發出它。
+    多少人聚在一起時，至少有兩人同一天生日的機率會超過一半？<br/>
+    一年有365天，聽起來似乎需要不少人。<br/>
+    先數一數房間裡<b style="color:var(--cyan)">可以組成多少個兩人組合</b>。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ 01 INTUITION TEST ═══ -->
 <div class="col-section">
-<h2>// 首先來預測一下吧</h2>
-<p>有50%的機率會撞上生日，<b style="color:var(--yellow)">至少需要多少人</b>認為有必要嗎？</p>
+<h2>// 先猜一下</h2>
+<p>要讓至少兩個人生日相同的機率超過 50%，<b style="color:var(--yellow)">最少需要</b>多少人？</p>
 <div class="guess-wrap">
 <input aria-label="猜猜需要多少人" id="guessSlider" max="200" min="2" step="1" type="range" value="50"/>
 <span class="guess-val" id="guessVal">50</span>
@@ -499,14 +499,14 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <button class="guess-btn" id="guessBtn" type="button">查看答案</button>
 <div class="guess-reveal" id="guessReveal">
 <p id="guessMsg"></p>
-<p style="margin-top:8px;color:var(--dim);font-size:13px">為什麼會變成這樣呢？通過下面的模擬來體驗一下。</p>
+<p style="margin-top:8px;color:var(--dim);font-size:13px">為什麼是這樣？在下方的模擬中試試看。</p>
 </div>
 </div>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ 02 STEP-BY-STEP CALENDAR ═══ -->
 <div class="col-section" id="step-sim">
 <h2>// 動手模擬</h2>
-<p>試著讓每個人進入一個房間。在365天的日曆上，會顯示出生日。<br/><b style="color:var(--magenta)">有兩道光亮的日子</b>如果有，那就是「一致」。</p>
+<p>試著一次讓一人進房間。日曆上會標出他們的生日。<br/><b style="color:var(--magenta)">有兩道光亮的日子</b>表示這一天的生日重合了。</p>
 <div class="step-controls">
 <button class="step-btn" id="bdayAuto" type="button">▶ 開始</button>
 <button class="step-btn" id="bdayReset" type="button">↺ 重設</button>
@@ -524,11 +524,11 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="col-divider"><span class="divider-num">03</span></div>
 <!-- ═══ 03 PAIR EXPLOSION ═══ -->
 <div class="col-section" id="pairs">
-<h2>// 為什麼？人數一多，配對數就猛增</h2>
+<h2>// 多來一個人，會多出多少對？</h2>
 <p>
-    直覺喪失的原因很簡單。<br/>
-    人會說「<b>自己和誰</b>」考慮其發生的機率，但實際上是『<b style="color:var(--cyan)">與誰與誰</b>所有「」的配對都屬於目標範圍。<a href="/zh-hant/topics/prob.html">用獨立試驗和文氏圖驗證</a>）。<br/>
-<b style="color:var(--yellow)">增加人數</b>看看人數增加時，連線（配對）的數量增加得有多快。
+    若只想找和自己同一天生日的人，就只需把自己和其他人比較。<br/>
+    在這個問題裡，<b style="color:var(--cyan)">任意兩人同一天生日</b>，都算作一對生日相同的人（<a href="/zh-hant/topics/prob.html">用獨立試驗和文氏圖驗證</a>）。<br/>
+<b style="color:var(--yellow)">增加人數</b>，看看代表兩人一組的線每次增加多少條。
   </p>
 <div class="sim-ctrl">
 <label>人數 n</label>
@@ -541,21 +541,21 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <span class="pair-val" id="pairCount">10</span>
 </div>
 <div class="graph-share-bar">
-<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="搭檔的爆炸">💾 儲存圖片</button>
-<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="搭檔的爆炸">🔗 複製連結</button>
-<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="搭檔的爆炸">分享到 𝕏</button>
-<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="搭檔的爆炸">📤 分享</button>
+<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="人數與組合數">💾 儲存圖片</button>
+<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="人數與組合數">🔗 複製連結</button>
+<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="人數與組合數">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="人數與組合數">📤 分享</button>
 </div>
 <div class="col-formula">
     23人 → 23 × 22 ÷ 2 = <b>253組</b><br/>
-<span style="font-size:13px;color:var(--dim)">當253次「中獎機會」累積起來後，至少能中一次是很自然的。</span>
+<span style="font-size:13px;color:var(--dim)">即使只有 23 人，也有 253 對生日可以比較。</span>
 </div>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ 04 PROBABILITY CURVE ═══ -->
 <div class="col-section" id="curve">
 <h2>// 機率曲線</h2>
-<p>橫軸為人數，縱軸為「至少有一組一致的機率」。<b style="color:var(--yellow)">23人達到50%線</b>來確認一下超過那個點的瞬間。</p>
+<p>橫軸為人數，縱軸為「至少有一組一致的機率」。<b style="color:var(--yellow)">23人達到50%線</b>，試著把滑塊移到越過這條線的位置。</p>
 <div class="sim-ctrl">
 <label>人數 n</label>
 <input aria-label="人數 n" id="bdayN" max="50" min="1" step="1" type="range" value="23"/>
@@ -591,7 +591,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <!-- ═══ 05 MASS SIMULATION ═══ -->
 <div class="col-section" id="mass-sim">
 <h2>// 進行1000次實驗</h2>
-<p>不是理論值，實際進行1000次模擬。<br/>會繪製出「首次過生日的人數」的直方圖。</p>
+<p>實際做1,000次模擬試試。<br/>會繪製出「首次過生日的人數」的直方圖。</p>
 <button class="mass-sim-btn" id="bdaySim" type="button">▶ 模擬 1,000 次</button>
 <canvas aria-label="1000次模擬的結果——歷史圖。首次生日一致的人數分配。" id="bdayHistCanvas"></canvas>
 <div class="mass-result">
@@ -615,10 +615,10 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="takeaway">
 <h3>// 要點</h3>
 <ul>
-<li>23人同時過生日的機率<b style="color:var(--yellow)">50.7%</b>。如果是57人<b style="color:var(--yellow)">99%超</b></li>
-<li>直覺消失的原因<b style="color:var(--cyan)">配對數量爆炸</b>——有23人時，配對數量就達到253對</li>
-<li>計算的核心<b style="color:var(--magenta)">餘事件</b>「全員各不相識的機率」，從1中減去那個數值</li>
-<li>不是「自己與某個人」，而是「<b style="color:var(--cyan)">與誰與誰</b>」——只需改變視角，機率就會發生巨大變化。</li>
+<li>23 人中至少有兩人生日相同的機率約為<b style="color:var(--yellow)">50.7%</b>。有 57 人時則<b style="color:var(--yellow)">超過 99%</b></li>
+<li>23 人一共可以組成<b style="color:var(--cyan)">253 對</b>來比較。</li>
+<li>可以先算<b style="color:var(--magenta)">餘事件</b>的機率。用 1 減去所有人生日都不同的機率，就得到至少有一對生日相同的機率。</li>
+<li>從「有人和我生日相同」換成「<b style="color:var(--cyan)">任意兩個人生日相同</b>」，能比較的組合就多了許多。</li>
 </ul>
 </div>
 <div class="col-divider"><span class="divider-num">常見問題</span></div>
@@ -634,22 +634,21 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="faq-item">
 <button class="faq-q" type="button">為什麼23人就能超過50%？</button>
 <div class="faq-a">
-<p>與23人相比，配對數為23×22÷2＝ <b style="color:var(--yellow)">253組</b>人們往往會考慮「自己與某人相遇的機率」，但實際上只要有一對配對就足夠了，因此配對的數量增加就會提升這種機率。</p>
+<p>與23人相比，配對數為23×22÷2＝ <b style="color:var(--yellow)">253組</b>。只找和自己同一天生日的人時，需要比較 22 人。如果任意兩人生日相同都算，需要比較的組合就多得多。</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">有70人時，機率是多少？</button>
 <div class="faq-a">
-<p><b style="color:var(--magenta)">超過99.9%。</b>57人時為99%，40人時為89%。隨著人數增加，機率會急劇上升。通過滑桿上的機率曲線來觀察一下。</p>
+<p><b style="color:var(--magenta)">超過99.9%。</b>57人時約99%，40人時約89%。人數增加後機率迅速上升，試著用上方的滑塊看這條曲線。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">若能熟練運用「餘事象」，那麼機率就不可怕了。</p>
+<p class="cta-headline">用重疊的圖形看看「至少有一對相同」</p>
 <p class="cta-sub">
-    更深入地理解本頁中使用的機率概念。<br/>
-    作為StatPlay的互動式教材，可以「觸控」式地理解統計知識。
+    這裡先算的是「所有人的生日都不同」的機率。在文氏圖中計算圓外的區域時，也可以用這種思路。
   </p>
 </div>
 <aside id="col-relations">
@@ -658,19 +657,19 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <a class="col-card-topic-cta" href="/zh-hant/topics/prob.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">用文氏圖理解「至少兩人生日相同」的機率</span>
-<span class="col-card-topic-cta__desc">試試用餘事件來計算：1 − P（所有人的生日都不同）。在文氏圖中觀察對應的區域。</span>
+<span class="col-card-topic-cta__title">從圖形的外側讀出機率</span>
+<span class="col-card-topic-cta__desc">移動兩個圓，看看「至少發生一個」和「兩個都不發生」分別在圖的哪裡。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通過觸控並操作主題，可以實際確認專欄的內容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">試著調整圖中的數值，看看剛才的例子會怎樣變化。</p>
 <ul>
-<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 結合文氏圖和獨立試驗，算算至少有一對生日相同的機率。</li>
-<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 二項分配與卜瓦松近似在生日碰撞機率的公式中互為關聯。</li>
-<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 「被觀測到的碰撞是否真的只是偶然？」通過與期望機率的偏差來判斷，這與適合度檢定的理念相關。</li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 在圖中檢視條件機率和補事件。</li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 比較獨立試驗次數與單位時間內發生次數的區別。</li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 對照觀測頻數和假設下的期望頻數。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -679,7 +678,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">第一類錯誤和第二類錯誤有什麼區別呢？——在2×2的表格中就能看清楚。</span>
-<span class="fr-desc">作為「違背直覺的機率」系列的另一個典型例子，它與第一類、第二類的混亂現象屬於同一脈絡。</span>
+<span class="fr-desc">區分錯誤拒絕原假設與沒有發現實際差異。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

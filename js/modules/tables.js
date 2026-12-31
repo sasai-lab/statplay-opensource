@@ -2,19 +2,17 @@ import { localize } from './localize.js';
 // StatPlay — module: Interactive Distribution Tables
 import { $, normCDF, normPDF, tPDF, chi2PDF, fPDF,
          resizeCanvas, drawGrid, neonLine, neonFill, themeColors,
-         withAlpha, throttledDraw, tCDF, chi2CritVal, fCritVal, isEn } from '../utils.js';
+         withAlpha, throttledDraw, tCrit, chi2CritVal, fCritVal, isEn } from '../utils.js';
 
 /* ─── CDF / critical-value helpers ─── */
 
 function tCritOne(alpha, df) {
-  if (df > 1e6) {
+  if (df >= 1e6) {
     let lo = 0, hi = 8;
     for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (1 - normCDF(m) > alpha) lo = m; else hi = m; }
     return (lo + hi) / 2;
   }
-  let lo = 0, hi = 100;
-  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (1 - tCDF(m, df) > alpha) lo = m; else hi = m; }
-  return (lo + hi) / 2;
+  return tCrit(Math.min(1, 2 * alpha), df);
 }
 
 const chi2Crit = chi2CritVal;
@@ -22,6 +20,8 @@ const fCrit = fCritVal;
 
 /* ─── Constants ─── */
 const ALPHAS = [0.10, 0.05, 0.025, 0.01, 0.005];
+const MAX_NORMAL_Z = 3.49;
+const normMinZ = () => S.norm.mode === 'twosided' ? 0 : -MAX_NORMAL_Z;
 const T_DFS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25,30,40,60,120,Infinity];
 const CHI2_DFS = Array.from({length: 30}, (_, i) => i + 1);
 const F_D1 = [1,2,3,4,5,6,8,10,12,15,20,30];
@@ -88,8 +88,14 @@ function initNormTab() {
   if (!cv || !tbl) return;
   let hZ = null;
 
-  zIn.value = S.norm.z.toFixed(2);
-  if (zText) zText.value = S.norm.z.toFixed(2);
+  function syncZControls() {
+    for (const input of [zIn, zText]) {
+      if (!input) continue;
+      input.min = normMinZ();
+      input.value = S.norm.z.toFixed(2);
+    }
+  }
+  syncZControls();
   const mr = document.querySelector(`input[name="normMode"][value="${S.norm.mode}"]`);
   if (mr) mr.checked = true;
 
@@ -120,7 +126,7 @@ function initNormTab() {
   }
   tbl.addEventListener('mouseleave', () => { hZ = null; sched(); info(); });
 
-  function pick(z) { S.norm.z = z; zIn.value = z.toFixed(2); if (zText) zText.value = z.toFixed(2); hl(); sched(); info(); writeURL(); }
+  function pick(z) { S.norm.z = z; syncZControls(); hl(); sched(); info(); writeURL(); }
   function hl() {
     tbl.querySelectorAll('td.selected').forEach(t => t.classList.remove('selected'));
     const td = tbl.querySelector('td[data-z="' + S.norm.z.toFixed(2) + '"]');
@@ -181,16 +187,21 @@ function initNormTab() {
     ctx.textAlign = 'start';
   }
 
-  zIn.addEventListener('input', () => {
-    const v = parseFloat(zIn.value);
-    if (!isNaN(v) && v >= 0 && v <= 3.49) { S.norm.z = Math.round(v * 100) / 100; if (zText) zText.value = S.norm.z.toFixed(2); hl(); sched(); info(); writeURL(); }
-  });
-  if (zText) zText.addEventListener('input', () => {
-    const v = parseFloat(zText.value);
-    if (!isNaN(v) && v >= 0 && v <= 3.49) { S.norm.z = Math.round(v * 100) / 100; zIn.value = S.norm.z.toFixed(2); hl(); sched(); info(); writeURL(); }
-  });
+  for (const input of [zIn, zText]) {
+    input?.addEventListener('input', () => {
+      const v = parseFloat(input.value);
+      if (v >= normMinZ() && v <= MAX_NORMAL_Z) {
+        S.norm.z = Math.round(v * 100) / 100;
+        const other = input === zIn ? zText : zIn;
+        if (other) other.value = S.norm.z.toFixed(2);
+        hl(); sched(); info(); writeURL();
+      }
+    });
+  }
   document.querySelectorAll('input[name="normMode"]').forEach(r => r.addEventListener('change', () => {
-    S.norm.mode = r.value; rebuildVals(); hl(); sched(); info();
+    S.norm.mode = r.value;
+    if (r.value === 'twosided') S.norm.z = Math.abs(S.norm.z);
+    syncZControls(); rebuildVals(); hl(); sched(); info(); writeURL();
   }));
   $('normCopy')?.addEventListener('click', async () => {
     const ok = await clip('z = ' + S.norm.z.toFixed(2) + ', P = ' + getP(S.norm.z).toFixed(4));
@@ -203,6 +214,12 @@ function initNormTab() {
 
   const invIn = $('inverseP'), invRes = $('inverseResult'), invPVal = $('inversePVal');
   if (invIn) {
+    const invLabel = $('inverseProbabilityLabel');
+    const syncInverseMode = () => {
+      if (invLabel) invLabel.textContent = S.norm.mode === 'upper' ? 'P(Z ≥ z)'
+        : S.norm.mode === 'twosided' ? 'P(|Z| ≤ z)' : 'P(Z ≤ z)';
+      invIn.value = Math.max(0.001, Math.min(0.999, getP(S.norm.z))).toFixed(3);
+    };
     const calcInverse = () => {
       const p = parseFloat(invIn.value);
       if (invPVal) invPVal.textContent = p.toFixed(3);
@@ -216,12 +233,14 @@ function initNormTab() {
       if (invRes) invRes.textContent = 'z = ' + z.toFixed(2) + (isEn() ? '  (click to apply)' : localize('  (クリックで適用)', " （点击应用）", " （點選應用）"));
     };
     invIn.addEventListener('input', calcInverse);
-    document.querySelectorAll('input[name="normMode"]').forEach(r => r.addEventListener('change', calcInverse));
+    document.querySelectorAll('input[name="normMode"]').forEach(r => r.addEventListener('change', () => {
+      syncInverseMode(); calcInverse();
+    }));
     if (invRes) invRes.addEventListener('click', () => {
       const m = invRes.textContent.match(/z = ([\d.-]+)/);
       if (m) pick(parseFloat(m[1]));
     });
-    calcInverse();
+    syncInverseMode(); calcInverse();
   }
 
   window.addEventListener('resize', sched);
@@ -286,13 +305,15 @@ function initTTab() {
     if (!ctx) return;
     const tc = themeColors(); drawGrid(ctx, w, h);
     const rDf = hDf ?? S.t.df, df = cdf(rDf), a = hA ?? S.t.alpha, side = S.t.side, tc2 = tCritOne(a, df);
-    const lo = -5, hi = 5, pk = Math.max(tPDF(0, df), normPDF(0)), mt = 30, mb = 22, baseY = h - mb;
+    const hi = Math.max(5, Math.min(120, Math.ceil(tc2 * 1.15))), lo = -hi;
+    const pk = Math.max(tPDF(0, df), normPDF(0)), mt = 30, mb = 22, baseY = h - mb;
     const xP = x => (x - lo) / (hi - lo) * w, yP = y => mt + (1 - y / pk) * (h - mt - mb);
 
     ctx.strokeStyle = withAlpha(tc.cyan, .3); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, baseY); ctx.lineTo(w, baseY); ctx.stroke();
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"'; ctx.textAlign = 'center';
-    for (let x = -4; x <= 4; x += 2) ctx.fillText(String(x), xP(x), h - 8);
+    const tick = Math.ceil(hi / 2.5);
+    for (let x = -2 * tick; x <= 2 * tick; x += tick) ctx.fillText(String(x), xP(x), h - 8);
     ctx.textAlign = 'start';
 
     const pts = [];
@@ -494,7 +515,7 @@ function initFTab() {
     if (!ctx) return;
     const tc = themeColors(); drawGrid(ctx, w, h);
     const df1 = hD1 ?? S.f.df1, df2 = hD2 ?? S.f.df2, alpha = S.f.alpha, cr = fCrit(alpha, df1, df2);
-    const xmax = Math.max(4, cr * 1.8);
+    const xmax = Math.max(4, Math.min(10000, cr * 1.8));
     const xP = x => x / xmax * w;
     let pk = 0;
     for (let x = 0.01; x <= xmax; x += xmax / 300) { const y = fPDF(x, df1, df2); if (y > pk) pk = y; }
@@ -508,14 +529,18 @@ function initFTab() {
     const pts = [];
     for (let px = 1; px <= w; px++) { const x = px / w * xmax; pts.push([px, yP(fPDF(x, df1, df2))]); }
 
-    const fp = [[xP(cr), baseY]];
-    for (let px = 0; px <= w; px++) { const x = px / w * xmax; if (x >= cr) fp.push([px, yP(fPDF(x, df1, df2))]); }
-    fp.push([w, baseY]); neonFill(ctx, fp, tc.magenta, .3);
+    if (cr < xmax) {
+      const fp = [[xP(cr), baseY]];
+      for (let px = 0; px <= w; px++) { const x = px / w * xmax; if (x >= cr) fp.push([px, yP(fPDF(x, df1, df2))]); }
+      fp.push([w, baseY]); neonFill(ctx, fp, tc.magenta, .3);
+    }
     neonLine(ctx, pts, tc.yellow, 14, 2.5);
 
-    ctx.strokeStyle = tc.yellow; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
-    ctx.beginPath(); ctx.moveTo(xP(cr), mt); ctx.lineTo(xP(cr), baseY); ctx.stroke();
-    ctx.setLineDash([]);
+    if (cr <= xmax) {
+      ctx.strokeStyle = tc.yellow; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(xP(cr), mt); ctx.lineTo(xP(cr), baseY); ctx.stroke();
+      ctx.setLineDash([]);
+    }
 
     ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"'; ctx.textAlign = 'center';
     const ts = xmax <= 5 ? 1 : xmax <= 10 ? 2 : Math.ceil(xmax / 5);
@@ -559,8 +584,9 @@ function initFTab() {
 function readURL() {
   const p = new URLSearchParams(location.search);
   if (p.has('dist') && ['norm', 't', 'chi2', 'f'].includes(p.get('dist'))) S.tab = p.get('dist');
-  if (p.has('z')) S.norm.z = Math.max(0, Math.min(3.49, parseFloat(p.get('z')) || 1.96));
   if (p.has('mode') && ['lower', 'upper', 'twosided'].includes(p.get('mode'))) S.norm.mode = p.get('mode');
+  const z = parseFloat(p.get('z'));
+  if (Number.isFinite(z)) S.norm.z = Math.max(normMinZ(), Math.min(MAX_NORMAL_Z, z));
   if (p.has('df')) { const r = p.get('df'); if (r === 'inf') S.t.df = Infinity; else { const v = parseInt(r); if (v > 0) S.t.df = v; } }
   if (p.has('alpha')) { const v = parseFloat(p.get('alpha')); if (v > 0 && v < 1) S.t.alpha = v; }
   if (p.has('side') && ['one', 'two'].includes(p.get('side'))) S.t.side = p.get('side');

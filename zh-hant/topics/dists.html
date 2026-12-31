@@ -114,26 +114,26 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">t、χ² 和 F 分配 — 三種檢定分配有什麼區別？</a></h1>
-<p class="topic-lead">t表示平均數，χ²表示變異數，F表示變異數的比值。這些都源自標準常態分配，若改變自由度，就能看到相應的影像。</p>
+<p class="topic-lead">總體變異數未知時檢驗均值，也可以檢驗頻數偏差或變異數比。試著比較這些問題各自使用的分配。</p>
 <section class="reveal in" data-messages='{"expected":"期望值","chiMean":"平均數 = k = ","mode":"眾數 k−2","approx":" ≈ 接近常態分配","skew":" 右偏","biased":"有偏差 (p&lt;0.05)","fair":"未發現偏差（在誤差範圍內）","fMean":"平均數 = ","normalApprox":"近似常態","different":"離散程度差異顯著","similar":"離散程度相近","groupA":"A 組：","groupB":"B 組：","tails":" 厚尾","tail":"↑ 厚尾","tLabel":"t 分配：","normalLabel":"常態分配：","warning":"  ⚠ 過於自信","wider":" ({pctWider}% 更寬)"}' id="dists">
 
 <div class="sec-tag">I.05 / t · χ² · F DISTRIBUTIONS</div>
 <h2 class="sec-title">三種常用的檢定分配 <span class="sec-sub">— t、χ² 和 F 分配是怎麼來的？</span></h2>
 <div class="story-bridge">前面檢定平均數時，假設已知母體標準差 σ。現實中，往往連 <b>σ 也得靠樣本估計</b>。從常態母體獨立抽樣時，用樣本標準差代替 σ，檢定統計量就從標準常態分配變成了<span class="next"> t 分配</span>。要檢定母體變異數，用 <b>χ²</b>；要比較兩個獨立常態母體的變異數，用 <b>F</b>。這三種分配都可以由 <span class="term-gloss" title="N(0,1)：平均數為0、標準差為1的標準常態分配。這是所有常態分配的基準。">N(0,1)</span> 構造出來。關鍵是看<b>哪些量未知</b>，以及要比較什麼。</div>
-<p class="sec-desc"><b>t、χ²、F</b> 都可以看作<b>從常態分配推匯出的分配</b>。從樣本中估計變異數時會引入額外的不確定性。這些分配能把它反映在計算中。<br/> 簡單地說， <b>t</b>：在不知道母體變異數的情況下進行平均數的檢定（＝實際的平均數檢定幾乎總是如此）。 <b>χ²</b>：變異數本身的檢定、獨立性及適合度（分類性）。 <b>F</b>：變異數比檢定（變異數分析ANOVA、迴歸整體F檢定）。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在約束下仍能獨立變化的數值個數。這裡用樣本平均數估計母體平均數後，剩下 n−1 個自由度。自由度越小，t 分配的尾部越厚。">自由度</span> 當改變 df的值時，t在df→∞時趨近於N(0,1)，而χ²／F則隨著df增大而趨近於對稱的貝勒曲線。這背後實際上體現了中央極限定理的作用。</span></p>
+<p class="sec-desc"><b>t、χ² 和 F 分配</b> 都可以從<b>相互獨立的標準常態變數</b>出發推導出來。該選哪一個呢？<br/> 可以試試 <b>t</b> 檢定母體變異數未知時的平均數，用 <b>χ²</b> 檢定變異數或比較實際與預期的次數，用 <b>F</b> 比較兩個變異數的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在約束下仍能獨立變化的數值個數。這裡用樣本平均數估計母體平均數後，剩下 n−1 個自由度。自由度越小，t 分配的尾部越厚。">自由度</span>改變時，三條曲線的尾部各有什麼變化？</span></p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — t分配</b>
 <ol>
-<li><b>步驟 1：</b> n=<b>3</b> → 自由度為 2。對比兩條曲線，看看 t 分配的尾部比常態分配厚多少。</li>
-<li><b>步驟 2：</b> n=<b>10</b> → 尾部仍比常態分配厚，但兩條曲線已相當接近。</li>
-<li><b>步驟 3：</b> n=<b>31</b> → 幾乎無法與 N(0,1) 區分開來。信賴區間的兩條邊界也幾乎重合。</li>
+<li><b>步驟 1</b>　試試 n = <b>3</b>，自由度為 2。把兩端和常態曲線的虛線比一比。</li>
+<li><b>步驟 2</b>　把 n 增到 <b>10</b>。自由度為 9 時，尾部仍比常態分配厚。差距縮小了嗎？</li>
+<li><b>步驟 3</b>　試試 n = <b>31</b>。比較 t 曲線和 N(0, 1)，再看看兩個區間的寬度。</li>
 </ol>
-<b>信賴區間的體驗</b>
+<b>比較區間寬度</b>
 <ol start="4">
-<li><b>步驟 A：</b> n=5、保持95% → t分配的範圍更大（與常態分配相比顯得更為寬泛）。</li>
-<li><b>步驟 B：</b> 設為n=50 → 在任何信賴水準下都幾乎一致。大樣本的優勢。</li>
-<li><b>步驟 C：</b> 將信賴水準提升至99% → 差異會進一步擴大（小樣本現象更為明顯）。</li>
+<li><b>步驟 A</b>　設 n = 5、信賴水準為 95%。哪個區間更寬？</li>
+<li><b>步驟 B</b>　把 n 增到 50，看看兩個區間的寬度如何接近。</li>
+<li><b>步驟 C</b>　把 n 調回較小的值，再把信賴水準調到 99%。差距更明顯了嗎？</li>
 </ol>
 </div>
 <div class="panel" id="dists-t">
@@ -180,7 +180,7 @@
 <strong id="tInfoRatio">1.416</strong>
 </div>
 </div>
-<p class="dist-caption"><span>當樣本數較少時，用常態分配計算出的信賴區間會過於狹窄。t分配則真實反映了這種不確定性。隨著樣本數n的增加，t分配會逐漸接近常態分配——這一點可以通過這兩個柱狀圖看出。</span></p>
+<p class="dist-caption"><span>這裡用樣本標準差估計母體標準差。從常態母體抽取的樣本較小時，t 臨界值較大，區間也較寬。試著增大 n，比較兩個區間的寬度。</span></p>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分配"><span>💾 儲存圖片</span></button>
 </div>
@@ -190,16 +190,16 @@
 <div class="guided-steps">
 <b>實驗指南 — χ²分配</b>
 <ol>
-<li><b>步驟 1：</b> 選「公平骰子」，多按幾次「擲骰子」。各點數出現的機率一樣，為什麼長條圖還是高低不齊？看看 χ² 統計量怎麼變。</li>
-<li><b>步驟 2：</b> 將選擇模式切換為「操縱」，進行嘗試 → 只有第1個值跳出，χ²進入拒絕域。</li>
-<li><b>步驟 3：</b> 增加試驗次數滑桿 → 樣本越多，即使是微小的偏差也能被檢測到（檢定力越高）。</li>
+<li><b>步驟 1</b>　選擇「公平骰子」，多點幾次「▶ 擲骰子」。即使各面出現的機率相同，次數和 χ² 也會變化。</li>
+<li><b>步驟 2</b>　改選「偏骰（1 較常出現）」再擲一次。看看點數 1 的柱子和 χ² 值。</li>
+<li><b>步驟 3</b>　增加投擲次數。相同程度的偏差會更容易看出來。</li>
 
 </ol>
-<b>以分配形式感知</b>
+<b>比較曲線形狀</b>
 <ol start="4">
-<li><b>步驟 A：</b> df滑桿<b>1</b>變成那樣 → 向右劇烈扭曲。</li>
-<li><b>步驟 B：</b> df=<b>30</b> → 接近貝爾型。確認平均數為df。</li>
-<li><b>步驟 C：</b> 在觀察與常態近似（紫色虛線）的匹配程度的同時調整df值。</li>
+<li><b>步驟 A</b>　把自由度調到 <b>1</b>。峰頂靠左，右邊的尾巴很長。</li>
+<li><b>步驟 B</b>　把自由度調到 <b>30</b>。曲線更接近對稱，標示平均數的線也向右移。</li>
+<li><b>步驟 C</b>　試著改變自由度。表示常態近似的虛線在哪些地方最接近這條曲線？</li>
 </ol>
 </div>
 <div class="panel" id="dists-chi">
@@ -213,7 +213,7 @@
 <div class="ctrl ctrl--narrow">
 <select aria-label="骰子型別" class="select-magenta" id="chiDieType">
 <option value="fair">公平骰子</option>
-<option value="loaded">不公正的骰子（⚅ 更常出現）</option>
+<option value="loaded">偏骰（1 較常出現）</option>
 </select>
 </div>
 <button class="btn" id="diceRandom"><span>▶ 擲骰子</span></button>
@@ -263,16 +263,16 @@
 <div class="guided-steps">
 <b>實驗指南 — F分配</b>
 <ol>
-<li><b>步驟 1：</b> 將A和B的SD設定為相同（例如：10和10）→ F≈1，不會被拒絕。</li>
-<li><b>步驟 2：</b> 僅將B的SD放大（例如：A=5, B=15）→F會變大並進入拒絕域。</li>
-<li><b>步驟 3：</b> 增加n值 → 即使相同的SD差異，p值也會降低（檢定力提升）。</li>
+<li><b>步驟 1</b>　把 A 和 B 的標準差都設為 10，這時變異數比 F 為 1。</li>
+<li><b>步驟 2</b>　把 A 的標準差改為 5，B 的改為 15。這裡用較大的變異數除以較小的變異數。</li>
+<li><b>步驟 3</b>　增大 n。保持變異數比不變，比較自由度和曲線的形狀。</li>
 
 </ol>
-<b>以分配形式感知</b>
+<b>比較曲線形狀</b>
 <ol start="4">
-<li><b>步驟 A：</b> n=<b>6</b> → 尾部很厚，極端值更容易出現。</li>
-<li><b>步驟 B：</b> n=<b>50</b> → 接近貝爾型結構。確認F=1的線。</li>
-<li><b>步驟 C：</b> 交替改變A和B的變異數，從而感受「變異數比」的含義。</li>
+<li><b>步驟 A</b>　把 n 調到 <b>6</b>，看看右邊的長尾。</li>
+<li><b>步驟 B</b>　把 n 調到 <b>50</b>，看看峰頂怎樣靠近 F = 1。</li>
+<li><b>步驟 C</b>　分別調整 A 和 B 的標準差。以 F = 1 的線為參照，看看變異數比落在哪裡。</li>
 </ol>
 </div>
 <div class="panel" id="dists-f">
@@ -402,30 +402,30 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>t・χ²・F這三個指標以相互關聯的形式經常出現。</p>
+<h3>// t、χ² 和 F 有什麼關係？</h3>
+<p>先從樣本變異數和自由度看起。</p>
 <ul>
-<li><b>自由度滑動的場景</b>：在1樣本t檢定中，若n=20，則df = n−1 = 19。即「每次對平均數進行估計，自由度就減少1」這一規律就體現在這裡。</li>
-<li><b>t分配的極限形式</b>：當自由度增大時，t分配會與N(0,1)分配重合。在上述模擬中，當移動滑桿時，這種重合過程會以影像的形式呈現出來。</li>
-<li><b>χ²(n−1)的出現方式</b>「(n−1)S²/σ² 服從 χ²(n−1)」這一規律在變異數檢定和信賴區間中反覆出現</li>
-<li><b>三分配的聯絡</b>t² 的分配與 F(1, k) 相同。這三個分配並非相互獨立，而是源自同一個 N(0,1) 分配的家族。</li>
+<li><b>單樣本 t 檢定。</b>n = 20 時，自由度為 19。每個值與樣本平均數的差加起來等於 0，所以只有 n−1 個差可以自由變化。</li>
+<li><b>比較尾部。</b>自由度增加時，t 分配的尾部越來越接近標準常態分配。</li>
+<li><b>常態母體的變異數。</b>獨立抽樣時，(n−1)S²/σ² 服從自由度為 n−1 的 χ² 分配。</li>
+<li><b>從 t 到 F。</b>自由度為 k 的 t 變數平方後，服從自由度為 (1, k) 的 F 分配。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 將 t / z / F / χ² 檢定統計量，放在此處排列的分配上進行判定</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 當無法得知σ的值時，CI會從z變為t；t分配的尾部寬度直接決定了信賴區間的寬度。</li>
-<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 以F分配作為變異數分析的核心，從其中提取出F = MSB/MSW的臨界值</li>
-<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — χ²分配為卡方檢定提供了基礎，改變自由度時，分配形態與檢定方法也會隨之變化</li>
-<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 無相關性的檢定以 t = r√(n−2)/√(1−r²)的形式落在 t 分配上，而相關性的檢定則排列於這個家族的分支中</li>
-<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 當自由度達到∞時，t分配會與標準常態分配重合，家庭的極限值就落在這裡。</li>
-<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 確認檢定中使用的正則近似與t、χ²、F分配的應用差異。</li>
-<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 迴歸係數的檢定滿足 t = β̂/SE(β̂)的條件，其值超過 t 分配的上限。家庭也會在迴歸領域露面。</li>
-<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 當中央極限定理將樣本平均數正常處理後，將σ替換為s的那一刻，落點就會變為t分配，家族入口點就落在了這裡。</li>
-<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 在通過多元線性迴歸的檢定中，從F分配中提取出多元線性迴歸整體檢定的臨界值F，以此來判斷整個模型的顯著性。</li>
-<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 在將 t/χ²/F 檢定統計量排列在拒絕域時，第一類和第二類的框架必然會開始運作</li>
-<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> ——當σ未知時，會轉變為s/√n的形式，比例從z變為t的過程也變得清晰起來。因此，t / χ² / F這一家族之所以佔據重要地位，原因也就顯而易見了。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 把檢驗統計量放到分配圖上，看看哪裡是拒絕域。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — t 分配的尾部較重時，看看相同信賴水平下區間寬度如何變化。</li>
+<li><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a> — 將組間與組內的均方之比與 F 分配對照。</li>
+<li><a href="/zh-hant/topics/chitest.html">卡方檢定</a> — 把頻數表的差距加總成 χ² 統計量，再與相應自由度的分配比較。</li>
+<li><a href="/zh-hant/topics/corr.html">相關係數</a> — 檢驗總體相關係數是否為0時，在相應條件下使用自由度為 n−2 的 t 分配。</li>
+<li><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a> — 自由度增大時，t 分配逐漸接近這條曲線。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 檢查比例檢驗使用常態近似的條件。</li>
+<li><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a> — 看看回歸直線的斜率除以其標準誤意味著什麼。</li>
+<li><a href="/zh-hant/topics/clt.html">中央極限定理</a> — 區分樣本均值的分配與標準化統計量的分配。</li>
+<li><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a> — 比較同時檢驗多個解釋變數的 F 檢驗與逐一檢驗係數的 t 檢驗。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 換一個分配，仍要區分錯誤拒絕和漏掉實際差異。</li>
+<li><a href="/zh-hant/columns/se_vs_sd.html">《標準差與標準誤》專欄</a> — 使用 t 分配時，從樣本估計標準誤。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>

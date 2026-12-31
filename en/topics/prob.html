@@ -121,22 +121,22 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Probability Rules — Venn Diagrams</a></h1>
-  <p class="topic-lead">P(A∪B), P(A|B) — none of it needs memorizing once you stop seeing formulas and start seeing two overlapping circles.</p>
+  <p class="topic-lead">Which parts of the circles count for “A or B”? What changes when you already know B occurred?</p>
   <section class="reveal in" data-messages='{"independent":"Independent (Yes)","dependent":"Not Independent (No)","sampleSpace":"Ω (Sample Space)"}' id="prob">
 
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">Probability Rules <span class="sec-sub">— Intuition with Venn Diagrams</span></h2>
-<div class="story-bridge">You've got the shape of the normal. Now let's step back to the <b>foundations</b> — the probability rules that make all of it work. <span class="next">Addition, multiplication, and conditional probability</span> visualized as overlapping areas.</div>
-<p class="sec-desc"> Addition rule, multiplication rule, conditional probability — see them as areas before memorizing formulas.<br/> <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> is just "area of two circles minus the overlap." Conditional probability P(A|B) is "the fraction of B's circle occupied by A."<br/> Press the <b>Independence button</b> to snap P(A∩B) = P(A)·P(B) — that's what independence means. </p>
+<div class="story-bridge">“A or B” and “A given B” use the same two events. Which parts of the diagram count in each case?</div>
+<p class="sec-desc"> Try moving the circles. For A or B, count the overlap once. For A given B, the circle for B becomes the entire reference area. </p>
 <div class="example-box"> <b>Concrete example</b><br/> Draw one card from a 52-card deck. A = heart (13/52 = 0.25), B = face card (12/52 ≈ 0.23).<br/> A∩B = heart face card (3/52 ≈ 0.06). → P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>.<br/> <span class="inline-dim">Independence example: two dice. A = 1st is even, B = 2nd is ≥3. The 1st roll doesn't affect the 2nd, so independent. P(A∩B) = 1/2 × 2/3 = 1/3.</span> </div>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Set P(A)=0.4, P(B)=0.3, P(A∩B)=0.12 → check the <b>P(A∪B)</b> readout below the graph: it shows <b>0.58</b>. That's 0.4+0.3−0.12, the addition rule in action.</li>
-<li><b>Step 2:</b> Press "Set Independent" → P(A∩B) auto-adjusts to P(A)·P(B). That's what independence means.</li>
-<li><b>Step 3:</b> Drag P(A∩B) near <b>0</b> → the circles separate. This is "mutually exclusive" (can't happen together).</li>
-<li><b>Step 4:</b> Push P(A∩B) close to P(B) → the <b>P(A|B)</b> readout approaches 1. If B happens, A almost certainly happens too.</li>
+<li><b>Step 1</b> Check P(A∪B) at the starting values. Subtract the overlap once to get 0.4 + 0.3 − 0.12 = 0.58.</li>
+<li><b>Step 2</b> Select “Set Independent”. Compare the overlap with P(A) × P(B).</li>
+<li><b>Step 3</b> Move P(A∩B) toward 0. When the circles no longer overlap, the two events cannot occur together.</li>
+<li><b>Step 4</b> Move P(A∩B) toward P(B). How much of B is inside A now? P(A given B) approaches 1.</li>
 </ol>
 </div>
 <div class="panel">
@@ -197,23 +197,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Around basic probability, the three Venn regions and a small set of recurring rewrites keep reappearing.</p>
+<h3>// Which area counts?</h3>
+<p>Check the reference area before adding or dividing probabilities.</p>
 <ul>
-<li><b>The three-region Venn shape</b>: once "A only," "B only," and "A∩B" are pinned down, P(A|B) and P(A∪B) become rearrangements of those three numbers</li>
-<li><b>The independence-check shape</b>: with P(A)=0.3, P(B)=0.4, P(A∩B)=0.12, the product 0.3 × 0.4 lands at 0.12. "If multiplication recovers the joint, they're independent" is a check that appears on this single line</li>
-<li><b>The complement rewrite</b>: "probability of at least one hit" reshapes into 1 − P(all misses). When cases pile up, flipping to the complement collapses them into one picture</li>
-<li><b>Mutually exclusive vs. independent as a contrast</b>: "they don't co-occur" and "knowing one doesn't change the other" describe different structures. The very fact that they get confused is itself a recurring shape</li>
+<li><b>Conditional probability and union.</b> For A given B, look inside B. For A or B, count both circles and subtract their overlap once.</li>
+<li><b>Independence.</b> With P(A) = 0.3 and P(B) = 0.4, the product is 0.12. If the overlap is also 0.12, A and B are independent.</li>
+<li><b>At least once.</b> Subtract the probability of no successes from 1.</li>
+<li><b>Mutually exclusive or independent?</b> Mutually exclusive events cannot happen together. For independent events, learning that one occurred leaves the probability of the other unchanged.</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./bayes.html">Bayes' Theorem</a> — conditional probability P(A|B) and prior→posterior updating sit on these basic rules</li>
-<li><a href="./normal.html">Normal Distribution</a> — lifts the Venn-diagram rules into continuous distributions and bridges them to standardization</li>
-<li><a href="./morep.html">Discrete &amp; Exponential</a> — applying independent-trial and mutual-exclusion reasoning produces the binomial, Poisson, and exponential</li>
-<li><a href="./stdnorm.html">Standard Normal</a> — the standard normal steps forward as the first concrete tool for computing probabilities</li>
-<li><a href="../../en/columns/birthday.html">"Birthday Paradox" column</a> — stacks complement events with independent trials and watches a counter-intuitive probability rise — the classic showcase</li>
+<li><a href="./bayes.html">Bayes' Theorem</a> — Reverse the condition and compare two different denominators.</li>
+<li><a href="./normal.html">Normal Distribution</a> — Find a probability by measuring the area inside an interval.</li>
+<li><a href="./morep.html">Discrete &amp; Exponential</a> — Count successes over repeated independent trials.</li>
+<li><a href="./stdnorm.html">Standard Normal</a> — Compare the area inside an interval with the area outside it.</li>
+<li><a href="../../en/columns/birthday.html">"Birthday Paradox" column</a> — Find the chance of a match by first counting cases with no matches.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -222,7 +222,7 @@
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">The Birthday Paradox — 50% with Just 23 People</span>
-<span class="fr-desc">The complement-event picture exposes how badly intuition fails on probability</span>
+<span class="fr-desc">In a room of 23 people there are 253 pairs. How many pairs include you, and how many are there altogether?</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

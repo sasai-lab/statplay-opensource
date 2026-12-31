@@ -357,7 +357,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
           "name": "What is the Birthday Paradox?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In a group of 23 people, the probability that at least two share a birthday exceeds 50%. It's called a 'paradox' not because of a logical contradiction, but because human intuition badly underestimates the probability."
+            "text": "In a group of 23 people, the probability that at least two share a birthday exceeds 50%. It's called a 'paradox' not because of a logical contradiction, but because it’s easy to overlook how many different pairs can match."
           }
         },
         {
@@ -410,10 +410,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">23</div>
 <h1 id="heroTitle">In a room of just 23 people,<br/>the chance of a shared birthday<br/><em>exceeds 50%.</em></h1>
-<p class="hook-sub" id="heroSub">
-      Most people guess "around 183."<br/>
-      The real answer is <strong>1/8th of that</strong>. See how far your intuition is off.
-    </p>
+<p class="hook-sub" id="heroSub">How many pairs can you make from 23 people?<br/>A match between <strong>any two</strong> of them counts.</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3 min read</span>
 <span>Interactive explainer</span>
@@ -433,11 +430,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <span class="precede-note">— the complement rule and pair-counting trick this column leans on are right there to drag.</span>
 </aside>
 <div class="col-section">
-<p>
-    "How many people does it take for two to share a birthday?"<br/>
-    With 365 days in a year, you'd think you need a lot.<br/>
-    But probability gives <b style="color:var(--cyan)">a completely different answer</b>.
-  </p>
+<p>How many people would you need in a room for the chance of a shared birthday to exceed 50%? A year has 365 days, so 23 people may sound like a small group. Try counting how many pairs they can form.</p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <div class="col-section">
@@ -474,12 +467,8 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
 <div class="col-section" id="pairs">
-<h2>// Why? — The Pair Explosion</h2>
-<p>
-    The reason your intuition fails is simple.<br/>
-    You think about "<b>me vs. someone</b>," but it's actually "<b style="color:var(--cyan)">anyone vs. anyone</b>" — every pair counts (<a href="../../en/topics/prob.html">confirm with independent trials and Venn diagrams</a>).<br/>
-<b style="color:var(--yellow)">Increase n</b> and watch the lines (pairs) explode.
-  </p>
+<h2>// How many pairs does one more person add?</h2>
+<p>If you look for someone who shares <b>your</b> birthday, there are 22 people to check. If <b>any pair</b> counts, there are 253 pairs in the same room.<br/>Increase n and see how many lines each new person adds. You can also start from the <a href="../../en/topics/prob.html">complement</a>, the case where all birthdays differ.</p>
 <div class="sim-ctrl">
 <label>People n</label>
 <input aria-label="Number of people n" id="pairN" max="20" min="2" step="1" type="range" value="5"/>
@@ -491,10 +480,10 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <span class="pair-val" id="pairCount">10</span>
 </div>
 <div class="graph-share-bar">
-<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="Pair Explosion">💾 Save image</button>
-<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="Pair Explosion">🔗 Copy URL</button>
-<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="Pair Explosion">Share on 𝕏</button>
-<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="Pair Explosion">📤 Share</button>
+<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="Counting pairs">💾 Save image</button>
+<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="Counting pairs">🔗 Copy URL</button>
+<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="Counting pairs">Share on 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="Counting pairs">📤 Share</button>
 </div>
 <div class="col-formula">
     23 people → 23 × 22 ÷ 2 = <b>253 pairs</b><br/>
@@ -539,7 +528,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="col-divider"><span class="divider-num">05</span></div>
 <div class="col-section" id="mass-sim">
 <h2>// 1,000 Trials</h2>
-<p>Theory is one thing. Run 1,000 actual simulations and see where<br/>the first match tends to land.</p>
+<p>Try 1,000 simulations. How many people are in the room when the first match occurs?</p>
 <button class="mass-sim-btn" id="bdaySim" type="button">▶ Run 1,000 Simulations</button>
 <canvas aria-label="Histogram of 1000 simulation trials showing distribution of first-match person count" id="bdayHistCanvas"></canvas>
 <div class="mass-result">
@@ -575,13 +564,13 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="faq-item">
 <button class="faq-q" type="button">What is the Birthday Paradox?</button>
 <div class="faq-a">
-<p>In a group of 23 people, the probability that at least two share a birthday exceeds 50%. It's called a "paradox" not because of a logical contradiction, but because <b style="color:var(--cyan)">human intuition badly underestimates the probability</b>.</p>
+<p>In a group of 23 people, the probability that at least two share a birthday exceeds 50%. It's called a "paradox" not because of a logical contradiction, but because <b style="color:var(--cyan)">it’s easy to overlook how many different pairs can match</b>.</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">Why do 23 people cross 50%?</button>
 <div class="faq-a">
-<p>With 23 people there are 23×22÷2 = <b style="color:var(--yellow)">253 possible pairs</b>. People think about "me vs. someone," but the real question is "anyone vs. anyone." The explosion of pairs drives the probability past 50%.</p>
+<p>With 23 people there are 23×22÷2 = <b style="color:var(--yellow)">253 possible pairs</b>. People think about "me vs. someone," but the real question is "anyone vs. anyone." Accounting for all the possible pairs brings the probability above 50%.</p>
 </div>
 </div>
 <div class="faq-item">
@@ -592,11 +581,8 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </div>
 </div>
 <div class="col-cta">
-<p class="cta-headline">Master the complement rule, and probability stops being scary.</p>
-<p class="cta-sub">
-    Dive deeper into the probability concepts from this page.<br/>
-    StatPlay's interactive tools let you learn statistics by touching.
-  </p>
+<p class="cta-headline">What if nobody shares a birthday?</p>
+<p class="cta-sub">Try shading the complement in a Venn diagram. The same idea lets you count groups with no match first.</p>
 </div>
 
 <aside id="col-relations">
@@ -605,8 +591,8 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <a href="../topics/prob.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">Build the "at least one match" probability on a Venn diagram</span>
-    <span class="col-card-topic-cta__desc">Stack 1 − P(all different) onto Venn diagrams and independent trials — and the 50% threshold at 23 people becomes a visible area</span>
+    <span class="col-card-topic-cta__title">Find the area outside both circles</span>
+    <span class="col-card-topic-cta__desc">Try moving the circles. Compare the region where at least one event occurs with the region where neither occurs.</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -614,11 +600,11 @@ body.theme-light .hero-scroll { color: #4a5568; }
 
 <div class="related-topics">
 <h3>// Related topics</h3>
-<p style="margin:0 0 10px;color:var(--dim)">Apply what you just read by dragging through the matching interactive topics.</p>
+<p style="margin:0 0 10px;color:var(--dim)">Try the same idea in these interactive examples.</p>
 <ul>
-<li><a href="../topics/prob.html">Probability Rules</a> &mdash; puts Venn-diagram and independent-trial machinery into motion to compute "at least one match" in one move</li>
-<li><a href="../topics/morep.html">Discrete & Exponential</a> &mdash; binomial and Poisson run as close mathematical cousins behind the collision probability</li>
-<li><a href="../topics/chitest.html">Chi-Squared Test</a> &mdash; the question "is this collision really random?" connects directly to goodness-of-fit testing via observed-vs-expected gaps</li>
+<li><a href="../topics/prob.html">Probability Rules</a> &mdash; Compare the chance of an event with its complement.</li>
+<li><a href="../topics/morep.html">Discrete & Exponential</a> &mdash; Try counting occurrences in a fixed number of trials.</li>
+<li><a href="../topics/chitest.html">Chi-Squared Test</a> &mdash; Compare observed counts with an expected pattern.</li>
 </ul>
 </div>
 
@@ -628,7 +614,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
   <span class="fr-icon" aria-hidden="true">⚠️</span>
   <span class="fr-body">
     <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-    <span class="fr-desc">another classic in the intuition-vs-probability series — moves along the same lineage as Type I/II confusion</span>
+    <span class="fr-desc">See how repeated comparisons affect the chance of a false positive.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

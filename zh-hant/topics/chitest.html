@@ -114,20 +114,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">卡方檢定 — 適合度與獨立性</a></h1>
-<p class="topic-lead">骰子公正性，以及出身地與血型之間的獨立性，都能由同一個公式來解釋。它是將觀測值與期望值之間的偏差壓縮為單個數字的工具。</p>
+<p class="topic-lead">把骰子點數或調查答案和預期頻數對照。先從圖上找出偏差最大的一類。</p>
 <section class="reveal in" data-messages='{"distribution":"分配（df={df})","region":"拒絕域","reject":"拒絕 H₀","retain":"不拒絕 H₀","roll":"▶ 自動試驗","stop":"■ 停止","editBars":"點選 +1 / Shift + 點選 −1","emptyBars":"點選柱子開始","column1":"第 1 列","column2":"第 2 列","total":"合計","row1":"第 1 行","row2":"第 2 行","editCells":"點選 +1 / Shift + 點選 −1","emptyCells":"點選單元格開始"}' id="chitest">
 
 <div class="sec-tag">I.06 / CHI-SQUARED TEST</div>
 <h2 class="sec-title">卡方檢定 <span class="sec-sub">— 將偏差量化為數值</span></h2>
-<div class="story-bridge">前面檢定的是平均數。可問卷選項、骰子點數，以及是否吸菸和是否罹病的組合，都可以按<b>類別</b>統計次數。要衡量實際次數和預期次數相差有多遠，可以用 <span class="next">卡方檢定</span>。相對於期望次數，偏差越大，χ² 統計量也越大。</div>
-<p class="sec-desc"> <b>適合度檢定</b>問的是「觀測到的分類次數和理論分配相符嗎？」比如，骰子是否公平？<br/> <b>獨立性檢定</b>問的是「兩個分類變數是否獨立？」計算列聯表中各格觀測次數與期望次數的差，按 χ² = Σ (O−E)²/E 相加。<br/> <span class="text-sub">為什麼用E除以？ → 「對10人的預期與2人的偏差」和「對1000人的預期與2人的偏差」具有不同的權重。用E除以就能體現這一點。<b>相對性的偏差</b>已經整理好了。<br/>兩者都使用遵循χ²分配的統計量，右尾面積即為p值。對於適合度，自由度為k−1；對於獨立性，則為(r−1)(c−1)。</span> </p>
+<div class="story-bridge">骰子各點數出現的次數，或問卷各選項的人數，與預期相差多少？先挑幾類比一比。</div>
+<p class="sec-desc"> 適合度檢定可以看骰子各面出現的機率是否相同。獨立性檢定可以看年齡組和問卷答案是否有關。兩者都用 <b>χ² = Σ (O−E)²/E</b> 比較實際次數 O 和期望次數 E。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 適合度檢定</b>
 <ol>
-<li><b>步驟 1：</b> 「公平的骰子」中，▶ 自動試驗 → 即使 n 增加，χ² 和 p 值仍會波動。即使是公平的骰子，也偶爾會出現拒絕的情況。</li>
-<li><b>步驟 2：</b> 切換到「操縱行為」進行自動測試 → χ²值急劇上升，p值低於α值。這就是異常檢測的時刻。</li>
-<li><b>步驟 3：</b> 將α值降至0.01後，判斷標準就會更嚴格。哪怕有微小的偏差，也不會被拒絕。</li>
+<li><b>步驟 1</b>　選擇「公平骰子」，點選「▶ 自動試驗」。即使骰子公平，χ² 和 p 值也會波動，有時仍會拒絕虛無假設。</li>
+<li><b>步驟 2</b>　換成更容易擲出 6 的骰子。隨著點數 6 出現得越來越多，χ² 和 p 值怎麼變？</li>
+<li><b>步驟 3</b>　把 α 降到 0.01。這時 p 值要多小，才會拒絕虛無假設？</li>
 
 </ol>
 </div>
@@ -189,9 +189,9 @@
 <div class="guided-steps">
 <b>實驗指南 — 獨立性檢定</b>
 <ol>
-<li><b>步驟 1：</b> 只需點選左上角的儲存格來產生偏差 → χ²值會大幅上升，從而證明獨立性被拒絕。</li>
-<li><b>步驟 2：</b> ↺ 重設後均勻點選每個儲存格 → χ²值很小。無偏倚 = 獨立。</li>
-<li><b>步驟 3：</b> 改變α值，確認「何種程度的偏差會被判定為獨立」。</li>
+<li><b>步驟 1</b>　在左上角的儲存格里增加幾次觀測。對照實際次數和期望次數，看看 χ² 的變化。</li>
+<li><b>步驟 2</b>　重設後給每格加上相同的次數。現在有足夠證據拒絕相互獨立的假設嗎？</li>
+<li><b>步驟 3</b>　試著調整 α。p 值不變時，判斷也可能改變嗎？</li>
 
 </ol>
 </div>
@@ -281,24 +281,24 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>在χ²檢定相關的場景中，反覆出現相同的部件。</p>
+<h3>// 比較實際次數和期望次數</h3>
+<p>從一張列聯表出發，看看 χ² 的每一項從哪裡來。</p>
 <ul>
-<li><b>自由度形態</b>：在獨立檢定中，必然會出現 (r−1)(c−1) 的形式。對於2×3表格來說，就會呈現為 (2−1)(3−1) = 2 的形式。</li>
-<li><b>期待度數的形式</b>「行總和 × 列總和 ÷ 總數」中，分母為總數，這種形式在假設獨立性的世界中表現為期望值。</li>
-<li><b>χ²的組合方式</b>以各類別的(O−E)²/E之和為基礎。即「將偏差的平方除以期望值後求和」這一相同步驟，在適合度與獨立性分析中也會反覆出現。</li>
-<li><b>期待度數為5以下的情況</b>可能會出現兩種選擇：要麼轉換為小頻率下的精確檢定，要麼採用分類整合的形式。</li>
+<li><b>自由度。</b>r 列 c 欄的獨立性檢定有 (r−1)(c−1) 個自由度。2 × 3 表的自由度是 2。</li>
+<li><b>期望次數。</b>假設相互獨立，每格的期望次數等於列合計乘以欄合計，再除以總數。</li>
+<li><b>統計量。</b>兩種檢定都把各類或各格的 (O−E)²/E 加起來。</li>
+<li><b>期望次數較小。</b>χ² 近似可能不夠準確。可根據表格和假設，考慮使用精確檢定。</li>
 </ul>
 <p class="pattern-companion pattern-companion--mt">χ²臨界值<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=chi2">互動式機率分配表</a>通過改變自由度來確認</p>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
-<li><a href="/zh-hant/topics/dists.html#dists-chi">三種常用的檢定分配</a> — 將標準常態平方項相加以構建χ²分配，以及讀取臨界值的操作順序。</li>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 假設檢定的5個步驟、拒絕域以及α的框架，在卡方檢定中同樣遵循相同的操作流程。</li>
-<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 在構建期望度並檢定獨立性時，機率的基本法則便作為基礎發揮作用。</li>
-<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 2×2 獨立性檢定與2個樣本的比例檢定得出相同的結果，可見χ²與z²之間的過渡現象。</li>
-<li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 「被觀測到的碰撞真的是偶然嗎？」這一問題，與通過χ²值來衡量檢定值與預期值差異的適合度檢定這一思路相關。</li>
+<li><a href="/zh-hant/topics/dists.html#dists-chi">三種常用的檢定分配</a> — 看看標準常態變數的平方相加後如何得到 χ² 分配。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 整理如何將觀察值與假設成立時的分配比較。</li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 獨立事件同時發生的機率可以用乘法求。這也是計算期望頻數的起點。</li>
+<li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 比較兩組比例時，如果不做連續性校正，z² 與 χ² 相對應。</li>
+<li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 這是透過機率計算來估計偶然重複次數的另一例子。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>
@@ -306,7 +306,7 @@
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">生日悖論 — 23人中超過50%</span>
-<span class="fr-desc">以事物現象的圖表，一次性解讀出「直覺被違背的機率」的經典專欄</span>
+<span class="fr-desc">從每個人生日都不相同的情況出發，計算至少兩人生日相同的機率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

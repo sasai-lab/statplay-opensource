@@ -906,14 +906,14 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// 标准误与标准差</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
-<h1 class="hero-in-target" id="heroTitle">“离散程度”<br/><em>“离散程度”</em>虽然相似，但不是同一东西。</h1>
+<h1 class="hero-in-target" id="heroTitle">单个数据有多分散？<br/><em>样本均值</em>又会变动多少？</h1>
 <p class="hook-sub hero-in-target" id="heroSub">
 
-标准差和标准误，无论是文字还是公式都十分相似。<br/>
+标准差和标准误，名字很像。<br/>
 
-但是其中一方是 <strong class="sd">当前数据的覆盖范围</strong>、另一部分则是 <strong class="se">推测的波动</strong>。<br/>
+一个描述 <strong class="sd">这批数据的分散程度</strong>，另一个描述 <strong class="se">反复抽样时估计值的波动</strong>。<br/>
 
-当移动n时，两个会朝不同的方向移动。
+试着增大 n，哪个会变小？
 
 </p>
 <div class="article-meta hero-in-target" id="heroMeta">
@@ -932,35 +932,35 @@ body.theme-light .progress-bar { box-shadow: none; }
 <!-- ═══ 01. INTRO ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>被称为相同“离散程度”的另一种量</h2>
+<h2>说到波动，指的是哪个量？</h2>
 <p>
 
-标准差（SD）与标准误（SE）。文字和公式都一模一样，两者都被称为“离散程度”。<b style="color:var(--yellow)">然而，根据语境，主角会突然改变。</b>不会遇到这种情况吧。
+标准差（SD）和标准误（SE）都用来描述波动。<b style="color:var(--yellow)">读到这里，不妨先想一想，</b>究竟是什么在变？
 
 </p>
 <p>
 
-文字和形式都相似，两者都被称为“离散程度”，在文本中无法区分，混在一起使用。<b style="color:var(--magenta)">即使增加n的值，下面的图像几乎不会移动，只有上面的图像会随着√n而变瘦。</b> ──有时，从相同数据中会突然出现这样的非对称现象。下层是“各个数据”，上层则是“如果再次进行同样的实验，平均值会波动多少”。<b style="color:var(--magenta)">“两层楼”</b> 如果重新排列一下，那些看起来相似的两个物体其实住在不同的楼层，因此它们的外观也会发生变化。
+试着增加每次抽样的人数。<b style="color:var(--magenta)">下图中各个观测值的分散程度变化不大，上图中样本均值的分布却变窄了。</b> 如果每次都换一组人来测量，平均身高会变动多少？把<b style="color:var(--magenta)">这两张图</b> 放在一起，看看各自的宽度。
 
 </p>
 <p>
 
-本文中始终坚持这一立场。<b style="color:var(--magenta)">SD（个体扩散）</b>和 <b style="color:var(--cyan)">SE（平均精度）</b>用不同的颜色进行叠加处理。以两种颜色的对比效果来阅读的话，后半部分的互动元素或许会更容易被理解。
+图中用两种颜色区分<b style="color:var(--magenta)">SD（单个值的分散程度）</b>和 <b style="color:var(--cyan)">SE（样本均值的标准误）</b>。调整样本量时，留意这两种颜色各自对应的范围。
 
 </p>
 <p>
 
-这个专栏想要到达的地方是……<b style="color:var(--text)">可以用一句话说明SD和SE的区别</b>“公式相似”“两者离散程度相同”这两项被重新定义为不同功能的量后，回到教材中时，往往不会在同一个位置出现障碍。
+看完图以后，试着<b style="color:var(--text)">用一句话说说 SD 和 SE 的区别</b>。再读到“波动”时，先看看说的是单个观测值还是样本均值。
 
 </p>
 </div>
 <!-- ═══ 02. TWO-TIER STRUCTURE ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>// 从二阶视角来看——数据世界与平均世界</h2>
+<h2>// 对照两张图，看单个观测值和样本均值</h2>
 <p>
 
-SD和SE指的是所居住的“世界”不同的程度。
+SD 描述单个取值的波动，SE 描述重新抽样时估计值的波动。
 
 </p>
 <div class="tier-figure">
@@ -1004,7 +1004,7 @@ SD和SE指的是所居住的“世界”不同的程度。
 
 </p>
 <div class="col-formula">
-<span class="sd">SD（个体扩散）</span> ≈ σ    /    <span class="se">SE（平均精度）</span> = σ / √n
+<span class="sd">SD（单个值的分散程度）</span> ≈ σ    /    <span class="se">SE（样本均值的标准误）</span> = σ / √n
 
 </div>
 <p style="font-size:13px;color:var(--dim);margin-top:-6px;">
@@ -1021,7 +1021,7 @@ SD和SE指的是所居住的“世界”不同的程度。
 <!-- ═══ 03. INTERACTIVE A ═══ -->
 <div class="col-divider"><span class="divider-num">动手试试</span></div>
 <div class="col-section">
-<h2>// 尝试触摸一下——移动 n 时，哪里会缩小？</h2>
+<h2>// 增大 n，哪张图会变窄？</h2>
 <p>
 
 主题是 <b style="color:var(--text)">30名学生身体测量（身高）</b>。总体 <code>μ=172cm, σ=6cm</code> 正态分布<b style="color:var(--text)">μ</b>＝“μ”，表示总体平均值的希腊字母）。通过滑块进行 <code>n</code>请尝试调整“每次收集的人数＝样本大小”这一数值。
@@ -1068,7 +1068,7 @@ SD和SE指的是所居住的“世界”不同的程度。
 <!-- ═══ 04. WHY √n ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>// √n 的本质——虽然增加了量，但并非完全有效</h2>
+<h2>// 样本量增加到 4 倍，标准误为什么只减半？</h2>
 <p>
 
 SE = σ/√n <b style="color:var(--magenta)">√n</b> 是，<b style="color:var(--text)">“当样本量增加后，平均精度会提升多少？”</b>决定速率的部分。具体输入数值后，就能更直观地感知到效果如何。
@@ -1101,7 +1101,7 @@ n=900  →  SE ≈ 6/√900 ≈ <span class="se">0.20</span> cm
 <!-- ═══ 05. INTERACTIVE B ═══ -->
 <div class="col-divider"><span class="divider-num">动手试试</span></div>
 <div class="col-section">
-<h2>// 尝试触摸一下 — 同样的“SE条”既用于区间估计，也用于检验。</h2>
+<h2>// 使用标准误的两种场合</h2>
 <aside class="col-aside" style="margin-top:0;">
 <span class="col-aside-tag">// 本部分的前提条件</span>从这里开始，<b style="color:var(--cyan)">区间推定</b>和 <b style="color:var(--magenta)">检验</b>会出现它。<b>区间推定</b>＝“那个可能处于这个区间的真正平均值所在的乐队”<b>检验</b>只需将“它是用来判断观测值是否属于随机波动的工具”作为重点即可（深入讨论请参考相关主题“置信区间”“假设检验”。本部分将介绍这些内容）。<b style="color:var(--yellow)">“两者中都有相同的SE条作为零件被填入其中。”</b>只要能看到“事情”即可，没问题。
 
@@ -1196,12 +1196,12 @@ SE很少单独使用，通常会与其他元素一起使用。 <b style="color:v
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">接下来，就是触摸在置信区间内移动的SE线。</p>
+<p class="cta-headline">标准误怎样影响置信区间的宽度？</p>
 <p class="cta-sub">
 
-SE与其说是单独使用的量，不如说更像是区间估计的幅度或检验的分母。<br/>
+标准误既影响区间宽度，也会出现在检验统计量的分母里。<br/>
 
-通过触摸来移动区间的估计，改变置信水平后，请观察±k·SE如何随之伸缩的情况。
+试着调整置信水平，看看区间两端如何随 ±k·SE 变化。
 
 </p>
 </div>
@@ -1211,21 +1211,21 @@ SE与其说是单独使用的量，不如说更像是区间估计的幅度或检
 <a class="col-card-topic-cta" href="/zh/topics/ci.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">“触摸以移动”置信区间</span>
-<span class="col-card-topic-cta__desc">调整置信水平时，宽度会按±k·SE的变化幅度进行滑动，且SE作为CI的核心部分在界面上清晰可见。</span>
+<span class="col-card-topic-cta__title">比较标准误和置信区间宽度</span>
+<span class="col-card-topic-cta__desc">保持置信水平不变，增大样本量。标准误会减小，区间也会变窄。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通过触摸并操作主题，可以实际确认专栏的内容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">试着调整图中的数值，看看刚才的例子会怎样变化。</p>
 <ul>
-<li><a href="/zh/topics/clt.html">中心极限定理</a> — 因为中心极限定理提出了“样本均值是规则的”这一保证，因此SE = σ/√n具有意义，这就是SE的起源所在。</li>
-<li><a href="/zh/topics/ci.html">置信区间</a> — “中心值 ± 1.96 × SE”中的SE在此被具体化，置信区间有宽度，原因便来自SE的层级结构。</li>
-<li><a href="/zh/topics/test.html">假设检验</a> — 检验统计量（x̄−μ₀)/SE 的分母为 SE，可见 CI与检验由同一部分构成</li>
-<li><a href="/zh/topics/lln.html">大数定律</a> — 通过大数定律来确认样本均值的走向，再用标准误来衡量其离散程度</li>
-<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 当σ未知时，会转换为s/√n，比例也由z变为t；此时SE的运作方式变得更为现实。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 重新抽样，看看均值散布的范围。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 重新抽样，看看区间如何移动。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 改变显著性水平，看看在哪个区域拒绝原假设。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 增加观测次数，看看样本均值趋向哪里。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 改变自由度，比较 t、χ²、F 分布。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -1234,7 +1234,7 @@ SE与其说是单独使用的量，不如说更像是区间估计的幅度或检
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">什么是标准化？用 z 分数比较不同单位的数据</span>
-<span class="fr-desc">如果 z = (X−μ)/σ 是超过单位的横向转换因子，那么 SE 则是从个体到平均值的纵向转换因子，属于成对的姐妹式专栏。</span>
+<span class="fr-desc">用与均值相差几个标准差来重新表示数值。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -1242,7 +1242,7 @@ SE与其说是单独使用的量，不如说更像是区间估计的幅度或检
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
-<span class="fr-desc">在α・β的区分机制中，检验的分母里存在SE因素，采用“通过增加轴来实现”的相同整理策略。</span>
+<span class="fr-desc">区分错误拒绝原假设与没有发现实际差异。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

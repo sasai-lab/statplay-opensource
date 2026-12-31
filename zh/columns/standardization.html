@@ -8,7 +8,7 @@
 <meta content="标准化，所谓标准化，指的是Z变换、Z分数、正态分布、统计、偏差值以及σ。" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>什么是标准化？用 z 分数比较不同单位的数据 </title>
+<title>什么是标准化？用 z 分数比较不同单位的数据 | StatPlay</title>
 <link href="https://statplay.net/zh/columns/standardization.html" rel="canonical"/>
 <link href="https://statplay.net/columns/standardization.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/standardization.html" hreflang="en" rel="alternate"/>
@@ -427,10 +427,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
-<h1 id="heroTitle">什么是标准化？<br/> StatPlay<em>哪一个离平均水平更远？</em></h1>
+<h1 id="heroTitle">什么是标准化？<br/>身高 182 厘米和托业 860 分，<em>哪一个离平均水平更远？</em></h1>
 <p class="hook-sub" id="heroSub">
-      虽然单位和平均值都差异很大，却可以进行比较。<br/>
-      那个魔法的名字是，<strong>再通过标准化</strong>。
+      身高和分数的单位不同，该怎么比较？<br/>
+      试着把两个数都做一次<strong>标准化</strong>。
     </p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分钟就能读完</span>
@@ -448,10 +448,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
-    “身高182厘米”和“TOEIC 860分”——哪个更偏离“正常”水平呢？<br/>
-    本来比较 cm 和点并没有什么意义。<br/>
-    不过在统计学中，<b style="color:var(--cyan)">将所有数值都放在同一规则下进行翻译的机器</b>有。<br/>
-    这就是“标准化”。
+    身高 182 厘米和托业 860 分，哪个离各自的平均值更远？光看数字很难判断。<br/>
+    可以用<b style="color:var(--cyan)">几个标准差</b>来表示它们各自与平均值的距离。这就是标准化。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
@@ -459,16 +457,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 单位不同，怎么比较？</h2>
 <p>
-    例如，假设有这样两个数字排在一起。
+    看看这两个数字分别在考试人群和成年男性中处于什么位置。
   </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); color:var(--dim); font-style:italic; margin:20px 0;">
     “身高 182厘米”<br/>
     “TOEIC 860 分”
   </p>
 <p>
-    两者都“很棒”，这一点大概能理解。<br/>
-    可达到这两个分数的<b style="color:var(--yellow)">“距离每个平均值多少个标准差”</b>这样是无法回答的。<br/>
-    因为——
+    即使算出与平均值的差，一个用厘米表示，另一个用分数表示。先看看两个参照群体各自的均值和标准差。
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>身高的单位是 <b style="color:var(--text)">cm</b>、TOEIC的评分单位是 <b style="color:var(--text)">分</b></li>
@@ -476,43 +472,42 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>身高离散程度 <b style="color:var(--text)">小</b>、TOEIC的离散程度 <b style="color:var(--text)">大</b></li>
 </ul>
 <p>
-    单位、平均值以及离散程度都各不相同。<b style="color:var(--cyan)">苹果和橙子</b>是的。<br/>
-    将这种“比较不可能”的情况转化为“比较可能”的，就是标准化的工作。
+    同样相差 10，意义会随群体的离散程度而变。以各自的一个标准差为单位，就能用同一种方式比较它们与平均值的距离。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ THE FORMULA ═══ -->
 <div class="col-section">
-<h2>// 这台“翻译器”到底是什么？</h2>
-<p>标准化公式就只有这些了。</p>
+<h2>// 减去平均值，再除以标准差</h2>
+<p>标准化用到均值 μ 和标准差 σ。</p>
 <div class="col-formula">Z = (X − μ) ÷ σ</div>
 <p>
-    它的操作只有两个步骤。
+    把公式拆成两步来看看。
   </p>
 <p style="margin:16px 0;">
 <b style="color:var(--cyan)">步骤1：减去平均值</b><br/>
 <span style="color:var(--dim)">
-      用(X − μ)来表示“与平均值的偏离程度”。<br/>
-      这样就好了<b style="color:var(--text)">基准点都归零了</b>。
+      (X − μ) 表示数值与平均值相差多少。<br/>
+      等于平均值的数，减完就是 0。
     </span>
 </p>
 <p style="margin:16px 0;">
 <b style="color:var(--magenta)">步骤2：除以标准差</b><br/>
 <span style="color:var(--dim)">
-      通过除以σ，可以得到“厘米”、“点”、“圆”等<b style="color:var(--text)">单位消失了</b>。<br/>
-      剩下的就是“σ 多少个份”<b style="color:var(--text)">无维度数字</b>仅此而已。
+      标准差与原数值的单位相同，相除后单位就抵消了。<br/>
+      剩下的数表示与平均值相差几个标准差。
     </span>
 </p>
 <p>
-    通过这2个步骤，任何数据都能被处理。<b style="color:var(--yellow)">“平均0・标准差1”的共同语言</b>被翻译为。<br/>
-    翻译后的数值 <b style="color:var(--cyan)">Z 分数</b>称为（<a href="/zh/topics/stdnorm.html">移动 N(0,1) 的图表来确认一下</a>）。
+    只要原标准差大于0，这两步就能把均值调为0、标准差调为1。<br/>
+    变换后的结果称为 <b style="color:var(--cyan)">Z 分数</b>（<a href="/zh/topics/stdnorm.html">移动 N(0,1) 的图表来确认一下</a>）。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">03</span></div>
 <!-- ═══ TRANSLATOR DEMO ═══ -->
 <div class="col-section" id="translatorSection">
-<h2>// 试着换算一下</h2>
-<p>试着将刚才的“身高182厘米”和“TOEIC 860分”进行标准化处理。</p>
+<h2>// 试着把身高和分数标准化</h2>
+<p>把182厘米的身高和托业860分都换成离均值几个标准差，再比较看看。</p>
 <div class="translator-demo">
 <p style="font-family:'Courier New',monospace; font-size:12px; color:var(--dim); margin-bottom:16px; text-align:center;">▼ 身高（成年男性）</p>
 <div class="translator-row">
@@ -567,31 +562,29 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 </div>
 <p>
-    cm和分数都消失了。剩下的只有“σ多少个份”。<br/>
-    这就是标准化的力量——<b style="color:var(--cyan)">把苹果和橙子放在同一个天平上</b>。
+    身高和分数都可以用<b style="color:var(--cyan)">与各自均值相差几个标准差</b>来比较。试着看看两个例子中哪个 z 分数更大。
   </p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ WHY IT'S DEEP ═══ -->
 <div class="col-section">
-<h2>// 为什么这“有趣”呢？</h2>
+<h2>// 标准化之后，能看出什么？</h2>
 <p>
-    标准化的有趣之处在于，它并非简单的计算技巧。<br/>
-    请仔细思考一下。
+    用标准差的个数表示距离，就可以把单位不同的数放在一起比较。在检验中，同样可以把观测差异表示成几个标准误。
   </p>
 <p style="padding:16px; border-left:2px solid var(--yellow); margin:20px 0; line-height:1.8;">
 <b style="color:var(--yellow)">“通常”指的是什么？</b><br/>
 <span style="color:var(--dim)">
-      标准化是将平均值设定为基准零点，以标准差来衡量与这个平均值的差距。<br/>
-      不过<b style="color:var(--text)">要用概率来描述珍奇性，分布形态也是必要的</b>是的。
+      标准化把均值作为0，离均值的距离用标准差的个数衡量。<br/>
+      如果要知道排在前百分之几，还要看分布的形状。
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--magenta); margin:20px 0; line-height:1.8;">
 <b style="color:var(--magenta)">单位消失了，也就是……</b><br/>
 <span style="color:var(--dim)">
-      将cm除以σ后，cm就会被约分为零而消失。<br/>
-      留下的是<b style="color:var(--text)">纯粹的比例</b>物理学中的“无量纲量”。<br/>
-      标准化，是从数据中进行的<b style="color:var(--text)">仅提取“含义”的蒸馏器</b>是的。
+      用厘米表示的离均值距离除以同样用厘米表示的标准差，单位就约掉了。<br/>
+      剩下的是离均值几个标准差这一数值。<br/>
+      身高和考分的单位虽然不同，这个数字却可以放在同一尺度上比较。
     </span>
 </p>
 <p style="padding:16px; border-left:2px solid var(--cyan); margin:20px 0; line-height:1.8;">
@@ -608,13 +601,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-section">
 <h2>// 偏差值的含义，再次说明</h2>
 <p>
-    顺便说一下，每个日本人都熟悉的“偏差值”。<br/>
-    那个的真实身份是，<b style="color:var(--yellow)">只是对妆容进行了标准化处理</b>是的。
+    考试的偏差值也用到了标准化。它将 z 分数变换成<b style="color:var(--yellow)">均值为 50、标准差为 10</b>的刻度。
   </p>
 <div class="col-formula">偏差值 = 50 + 10 × Z</div>
 <p>
-    将标准化值（Z分数）乘以10后加上50。就如此而已。<br/>
-    为什么要进行这样的转换呢——
+    z 分数乘以 10 后，刻度扩大十倍；加上 50 后，均值从 0 移到 50。
   </p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
 <li>Z分数像是“-1.5”“+0.8”<b style="color:var(--text)">也有负数小数。</b></li>
@@ -622,8 +613,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>平均值为50，所以<b style="color:var(--text)">可以通过“50以上还是以下”来立即判断。</b></li>
 </ul>
 <p>
-    也就是说，偏差值就是标准化后的数值。<b style="color:var(--cyan)">用户友好版</b>。<br/>
-    本质相同。只是用来衡量“比平均值高或低多少σ”。
+    偏差值 60 对应 z 分数 1。两者都表示<b style="color:var(--cyan)">比平均值高一个标准差</b>。
   </p>
 <table class="compare-table">
 <thead>
@@ -645,14 +635,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div style="font-family:'Courier New',monospace; font-size:11px; color:var(--magenta); letter-spacing:1px; margin-bottom:12px;">// 引文 — 来自姐妹专栏</div>
 <blockquote style="margin:0; padding:0; color:var(--text); line-height:1.85;">
 <p style="margin:0 0 10px; font-size:17px;">
-        “偏差值60和偏差值70，差距仅为10。但假设了正态分布。”<b style="color:var(--magenta)">人数比例</b>错误。”
+        「偏差值 60 和 70 只差 10 分。在正态分布下，达到这两个分数的<b style="color:var(--magenta)">人数比例相差约 7 倍</b>。」
       </p>
 <p style="margin:10px 0 0; font-size:13px; color:var(--dim);">
         偏差值60属于上游水平<b style="color:var(--text)">15.87%</b>（约6人中有1人）偏差值达到70的人属于优秀群体<b style="color:var(--text)">2.28%</b>（以40人的班级中排名第一）。
       </p>
 </blockquote>
 <figcaption style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,0,170,.15); font-family:'Courier New',monospace; font-size:12px; text-align:right;">
-<a href="/zh/columns/deviation.html" style="color:var(--cyan); text-decoration:none;">→ 姐妹专栏“偏差值是什么？——3秒内就能看到‘排名前○%’”的阅读内容</a>
+<a href="/zh/columns/deviation.html" style="color:var(--cyan); text-decoration:none;">→ 阅读相关专栏《什么是偏差值？60 和 70 差多少？》</a>
 </figcaption>
 </figure>
 <p style="margin-top:16px;">
@@ -696,7 +686,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <ul>
 <li>标准化值 Z=(X−μ)/σ，<b style="color:var(--cyan)">将所有数据转换为“σ多少个”的形式</b></li>
 <li>减去平均值使基准值归零，再除以σ即可消除单位——<b style="color:var(--yellow)">仅需2个步骤</b></li>
-<li>偏差值只是经过50+10×Z标准化处理后的结果。<b style="color:var(--magenta)">本质相同</b></li>
+<li><b style="color:var(--magenta)">偏差值为 50 + 10 × Z</b> 。群体中的排名顺序不变。</li>
 <li>z检验、t检验、置信区间——统计学的主要工具<b style="color:var(--cyan)">全部，在背后使用了标准化。</b></li>
 </ul>
 </div>
@@ -737,16 +727,16 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">标准化和归一化有什么区别？</button>
 <div class="faq-a">
-<p>此页面的标准化 <b>(X−μ)/σ</b>规范化根据上下文可能表现为从0到1的转换，或者将向量长度调整为1的操作。不要仅依据名称来决定，应确认公式和目的。</p>
+<p>此页面的标准化 <b>(X−μ)/σ</b>。归一化因语境而异，例如换算到0至1，或让向量长度变成1。可以看看公式究竟把什么量调到了一起。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">标准化是统计学中的“罗塞塔石”。</p>
+<p class="cta-headline">用离均值几个标准差来比较。</p>
 <p class="cta-sub">
-    使用这种通用语言，体验一下正态分布的概率计算和假设检验是如何进行的。<br/>
-    通过StatPlay的互动式教材，可以探索公式的更深层内容。
+    在正态分布上也试着用标准差为单位重新衡量离均值的距离。<br/>
+    动一动中心和宽度不同的曲线，就能看到为什么可以用同一把尺来读概率。
   </p>
 </div>
 <aside id="col-relations">
@@ -755,22 +745,22 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a class="col-card-topic-cta" href="/zh/topics/stdnorm.html">
 <span aria-hidden="true" class="col-card-topic-cta__icon">▶</span>
 <span class="col-card-topic-cta__body">
-<span class="col-card-topic-cta__title">观察当z = (X−μ)/σ超过单位值的时刻</span>
-<span class="col-card-topic-cta__desc">当z = (X − μ)/σ超过单位范围出现重叠时，可以通过在N(0,1)分布上移动滑块来验证。</span>
+<span class="col-card-topic-cta__title">重新测量到平均值的距离</span>
+<span class="col-card-topic-cta__desc">即使均值和标准差不同，点击标准化按钮后，曲线也会逐渐重合。请留意中间的变化。</span>
 </span>
 <span aria-hidden="true" class="col-card-topic-cta__arrow">→</span>
 </a>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
-<p style="margin:0 0 10px;color:var(--dim)">通过触摸并操作主题，可以实际确认专栏的内容。</p>
+<p style="margin:0 0 10px;color:var(--dim)">试着调整图中的数值，看看刚才的例子会怎样变化。</p>
 <ul>
-<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 当 z = (X−μ)/σ 趋近于“普通分布”时，通过 N(0,1) 的推导来描述其变化过程。</li>
-<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 正态分布 N(μ, σ²)与z尺度之间的互动过程，就在此处开始。</li>
-<li><a href="/zh/topics/clt.html">中心极限定理</a> — 在中心极限定理适用时，把样本均值标准化，就能用标准正态分布来近似计算概率。</li>
-<li><a href="/zh/topics/lln.html">大数定律</a> — 在大数定律实验中，当进行多次观测时，样本均值会趋近于总体均值。</li>
-<li><a href="/zh/topics/test.html">假设检验</a> — 将检验的临界值在标准正态范围内进行测量的情况，作为标准化的最直观应用来探讨</li>
-<li><a href="/zh/topics/ci.html">置信区间</a> ——使用同一翻译工具，从标准正态分布中提取“中心 ± 1.96 × SE”的倍率，以此确定置信区间的宽度。</li>
+<li><a href="/zh/topics/stdnorm.html">标准正态分布</a> — 在标准正态分布上改变与均值的距离，看看面积如何变化。</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 均值和离散程度不同，也可以用同一套步骤求概率。</li>
+<li><a href="/zh/topics/clt.html">中心极限定理</a> — 重新抽样，看看均值散布的范围。</li>
+<li><a href="/zh/topics/lln.html">大数定律</a> — 增加观测次数，看看样本均值趋向哪里。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 改变显著性水平，看看在哪个区域拒绝原假设。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 重新抽样，看看区间如何移动。</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -778,8 +768,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a class="fr-card" href="/zh/columns/deviation.html">
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
-<span class="fr-title">什么是偏差值？——3秒内就能看到“处于什么比例水平”。</span>
-<span class="fr-desc">关于追踪“z分数”作为日本特有的“偏差值”如何融入日常生活的专栏</span>
+<span class="fr-title">什么是偏差值？60 和 70 差多少？</span>
+<span class="fr-desc">用偏差值比较均值和标准差不同的成绩。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -787,7 +777,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <span aria-hidden="true" class="fr-icon">🎯</span>
 <span class="fr-body">
 <span class="fr-title">标准差与标准误的区别——通过一张图区分SD和SE</span>
-<span class="fr-desc">如果 z = (X−μ)/σ 是超过单位的横向转换因子，那么 SE 则是从个体到平均值的纵向转换因子，属于成对的姐妹式专栏。</span>
+<span class="fr-desc">分开看个体数值的离散程度与样本均值的离散程度。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

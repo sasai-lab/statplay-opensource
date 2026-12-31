@@ -113,25 +113,25 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">直观理解标准正态分布</a></h1>
-<p class="topic-lead">如果熟悉数字1.96，那这就是概率论世界通用的语言。一条曲线就是检验、置信区间以及t分布，它们都是所有研究的起点。</p>
+<p class="topic-lead">检验里常见的1.96把曲线分在了哪里？比较一下标准正态分布的中央和两端。</p>
 <section class="reveal in" data-messages='{"standardNormal":"N(0,1)  标准正态分布","progress":"标准化进度 {t100}%  →  N({mean}, {sd}²)"}' id="stdnorm">
 
 <div class="sec-tag">P.01 / STANDARD NORMAL</div>
-<h2 class="sec-title">标准正态分布 <span class="sec-sub">— 从这里开始</span></h2>
-<div class="story-bridge">先来看看统计学里经常出现的<b>那条钟形曲线</b>— 它就是<span class="next">标准正态分布</span>。中心极限定理、假设检验和置信区间都跟它有关。现在就来<b>动手</b>试试。</div>
-<p class="sec-desc"> 说来有趣，如果少了 <b>这条曲线</b>，接下来要讲的检验、置信区间、t 分布和回归分析，<b>都得重新想办法解释</b>。<br/> <b>标准正态分布 <code>N(0, 1)</code></b> 的均值为 0，标准差为 1，形状像一口钟。任何正态分布只要经过 <code>z = (x − μ) / σ</code> ，就能和它重合。正因为这样， <b>一百年前的统计学家们</b>只用一张纸上的表，就能计算各种正态分布的概率。<br/> 所以，这条曲线是统计学的<b>起点</b>。弄懂了它，后面许多内容都可以看作标准正态分布的应用。 </p>
+<h2 class="sec-title">标准正态分布 <span class="sec-sub">— 中间有多少面积？</span></h2>
+<div class="story-bridge">检验和置信区间里常见的 <b>1.96</b>，在图上是哪个位置？试着改变<span class="next">标准正态曲线</span>下的阴影宽度，比较中间和两端的面积。</div>
+<p class="sec-desc"> 标准正态分布 N(0, 1) 的均值为 0，标准差为 1。把正态变量的值减去均值，再除以标准差，就能看出它高于或低于均值几个标准差。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
 <ol>
-<li><b>步骤 1：</b> 把滑块 k 调到 <b>1.0</b> ，面积约为 68%。这就是“约七成落在 ±1σ 内”。</li>
-<li><b>步骤 2：</b> 把 k 调到 <b>1.96</b> ，面积约为 95%。做检验、算置信区间时，你还会经常遇到这个数。</li>
-<li><b>步骤 3：</b> 把 k 调到 <b>3.0</b> ，面积接近 100%，外面只剩下一点点。</li>
+<li><b>步骤 1</b>　把 k 调到 <b>1.0</b>。均值左右各一个标准差的范围内，面积约占 68%。</li>
+<li><b>步骤 2</b>　把 k 调到 <b>2.0</b>，看看区间外还剩多少。左右两端合计约占 4.6%。</li>
+<li><b>步骤 3</b>　再试试 k = <b>3.0</b>。阴影面积现在约占 99.7%。</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head">▶ 看图就能理解 68、95 和 99.7 这三个数</h3>
-<p class="sec-desc sec-desc--tight-sm"> 拖动滑块，改变宽度 <code>k</code> 。蓝色区域的面积就是概率。±1σ 内约有七成，±2σ 内约有 95%，±3σ 内几乎全部都在了。<br/> <b>z = 1.96</b> 这个数是不是有点眼熟？它是双侧检验在 5% 显著性水平下的正临界值。算 95% 置信区间时也常用到它。 </p>
+<h3 class="cy-head">▶ 68–95–99.7 法则</h3>
+<p class="sec-desc sec-desc--tight-sm"> 试着调整 <code>k</code>。阴影面积表示与均值相差不超过 k 个标准差的概率。<b>k = 1.96</b> 时，中间约占 95%，两端各约占 2.5%。 </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>范围 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
@@ -162,15 +162,15 @@
 <div class="guided-steps">
 <b>实验指南 — 标准化动画</b>
 <ol>
-<li><b>步骤 1：</b> 点击“▶ 标准化”，看 μ=2、σ=1.5 的曲线逐渐变成 N(0,1)。</li>
-<li><b>步骤 2：</b> 把 μ 设为 <b>−2</b>，σ 设为 <b>2.5</b> ，再点 ▶。原来形状截然不同的曲线，又跟粉色曲线重合了。</li>
-<li><b>步骤 3：</b> 在过程中暂停进度滑块 → 观察转换过程中的状态。μ逐渐趋近于0，σ则趋近于1。</li>
+<li><b>步骤 1</b>　点击「▶ 标准化」，看看均值为 2、标准差为 1.5 的曲线如何逐渐与 N(0, 1) 重合。</li>
+<li><b>步骤 2</b>　把 μ 调到 −2、σ 调到 2.5，再做一次标准化。这次曲线最后落在哪里？</li>
+<li><b>步骤 3</b>　在中途停一下，看看均值离 0、标准差离 1 还有多远。</li>
 
 </ol>
 </div>
 <div class="panel" data-autorun="snAnim">
-<h3 class="cy-head">▶ 看看不同的正态分布如何变成同一条曲线</h3>
-<p class="sec-desc sec-desc--tight"> 身高、智商、血压、工厂零件尺寸的误差……这些近似服从正态分布的数据，均值和离散程度各不相同。可只要用 <b>z = (x − μ) / σ</b> 做一次变换，就都能和<b>那条粉色曲线</b>完全重合。<br/> 滚动到这里会自动播放，点击 ▶ 可以重看。这就是为什么一张标准正态分布表能派上这么多用场。 </p>
+<h3 class="cy-head">▶ 不同的正态曲线怎样重合？</h3>
+<p class="sec-desc sec-desc--tight"> 比较两条中心和宽度不同的正态曲线。用 <b>z = (x − μ) / σ</b> 标准化后，两条曲线的均值都为 0，标准差都为 1。 </p>
 <div class="controls">
 <div class="ctrl">
 <label>μ = <span class="val" id="snMuVal">2.0</span></label>
@@ -226,36 +226,36 @@
 </div>
 <div class="misc-item">
 <b>❌“标准正态分布只是理论上的概念”</b>
-<p>任何正态分布都可以通过 z = (x−μ)/σ 的变换转化为标准正态分布，因此只要了解这一种分布，就能计算所有概率。正因如此，“一切皆从这里开始”。</p>
+<p>正态变量经过 z = (x−μ)/σ 的变换，得到标准正态变量。无论均值是多少、σ 取哪个正数，都能用同一张表查概率。</p>
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>围绕标准正态分布，“标准化→数据提取”的流程及其变体总是反复出现。</p>
+<h3>// 怎样查标准正态分布表</h3>
+<p>查 z 值前，先看看表里给的是曲线哪一侧的面积。</p>
 <ul>
-<li><b>表格样式的不同</b>：即使是相同的z值，由于表格是表示“上侧概率”还是“累积概率”，所读取的数字也会有所不同，这就是这里的实际情况。</li>
-<li><b>区间概率以减法形式表示</b>：P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5)。这种“累积差异产生区间”的现象，在各种问题中反复出现。</li>
-<li><b>标准化后生成表格的流程</b>：若 X 服从 N(170, 6²)，要求 X ≥ 180 的概率，就先算 z = (180−170)/6 ≈ 1.67，再查表。其他正态分布也一样。</li>
-<li><b>反向拉形</b>当被问到“上侧5%点是多少？”时，会得出z = 1.645这个数值。这里呈现出与使用表格反向时相同的计算方式。</li>
+<li><b>先看表头。</b>同一个 z，累积概率表列出左侧面积，上尾概率表列出右侧面积。</li>
+<li><b>两个数之间。</b>从 1.5 左侧的面积减去 0.5 左侧的面积，就得到 P(0.5 ≤ Z ≤ 1.5) = Φ(1.5) − Φ(0.5)。</li>
+<li><b>换一个正态分布。</b>在 N(170, 6²) 中，180 对应 z = (180−170)/6 ≈ 1.67。要找 180 以上的概率，就看 1.67 右侧的面积。</li>
+<li><b>从面积反查。</b>让右侧面积占 5% 的 z 约为 1.645。</li>
 </ul>
-<p class="pattern-companion">一般正态N(μ,σ²) → z的翻译领域位于此处 <a class="pattern-companion-link" href="/zh/topics/normal.html">正态分布与标准化</a>。</p></div>
+<p class="pattern-companion">如果正态分布的均值不是 0 或标准差不是 1，请参阅 <a class="pattern-companion-link" href="/zh/topics/normal.html">正态分布与标准化</a>。</p></div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 通常，将正态的 N(μ, σ²) 通过 z = (x−μ)/σ 进行标准化转换的过程就从这里开始。</li>
-<li><a href="/zh/topics/ci.html">置信区间</a> — 从标准正态表中读取“中心 ± 1.96 × SE”的倍率，以此确定置信区间的宽度。</li>
-<li><a href="/zh/topics/test.html">假设检验</a> — 将检验的临界值与拒绝域排列在标准正态曲线上，从而确定判断的界限</li>
-<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 当自由度ν增大时，t分布会与标准正态分布重合，最终会达到这种状态并扩散开来。</li>
-<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — 通过 z × 10 + 50将标准规范转化为学校的分数，即偏差值。</li>
-<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 以z作为单位，将不同单位的数据进行比较，作为翻译器的标准规范</li>
+<li><a href="/zh/topics/normal.html">正态分布与标准化</a> — 改变均值和标准差，在分数和 z 值之间来回换算。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 让中央面积达到95%的约1.96，也是构造区间时用的系数。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 看同一条曲线两端的面积，判断在哪里拒绝原假设。</li>
+<li><a href="/zh/topics/dists.html#dists-t">三种常用的检验分布</a> — 增大自由度，看看 t 分布如何接近标准正态分布。</li>
+<li><a href="/zh/columns/deviation.html">『偏差值是什么？』专栏</a> — z 值乘以10再加50，就是日本常用的偏差值。</li>
+<li><a href="/zh/columns/standardization.html">《什么是标准化？》专栏</a> — 用各自与均值的距离比较单位不同的两项成绩。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>
 <a class="fr-card" href="/zh/columns/deviation.html">
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
-<span class="fr-title">什么是偏差值？——3秒内就能看到“处于什么比例水平”。</span>
-<span class="fr-desc">偏差值60和70的差仅为10，但稀有度是5倍。z = (X−μ)/σ 是最为常见的应用案例。</span>
+<span class="fr-title">什么是偏差值？60 和 70 差多少？</span>
+<span class="fr-desc">当得分服从正态分布时，偏差值 60 约位于前 16%，70 约位于前 2%。可以用曲线下的面积确认。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

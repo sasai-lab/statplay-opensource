@@ -53,7 +53,7 @@ function syncOutputs() {
   }
   if (els.gpGuideText) {
     els.gpGuideText.textContent = text(
-      `${state.events}${localize("件を ", " 件，观测时长为 ", " 件，觀測時長為 ")}${fixed(state.exposure, 1)}${localize(" の時間で観測。観測された発生率は ", "。观测发生率为 ", "。觀測發生率為 ")}${fixed(state.events / state.exposure, 2)}${localize("、更新後の平均は ", "，更新后的均值为 ", "，更新後的平均數為 ")}${fixed(m.posteriorMean, 2)}。`,
+      `${state.events}${localize("件を ", " 件，观测时间为 ", " 件，觀測時間為 ")}${fixed(state.exposure, 1)}${localize(" の時間で観測しました。観測された発生率は ", "。观测发生率为 ", "。觀測發生率為 ")}${fixed(state.events / state.exposure, 2)}${localize("、更新後の平均は ", "，更新后的均值为 ", "，更新後的平均數為 ")}${fixed(m.posteriorMean, 2)}${localize(" です。", "。", "。")}`,
       `${state.events} events over ${fixed(state.exposure, 1)} hours. The observed rate is ${fixed(state.events / state.exposure, 2)} per hour; the posterior mean is ${fixed(m.posteriorMean, 2)} per hour.`);
   }
 }

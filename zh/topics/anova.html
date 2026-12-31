@@ -114,20 +114,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">方差分析（ANOVA）— F 值比较的是什么？</a></h1>
-<p class="topic-lead">将差异不大的3个组分成2组进行比较。如果一次检验的显著性水平为5%，那么3次检验中至少有一次出现“显著”结果的比例会如何变化呢？</p>
+<p class="topic-lead">把总体均值相同的三组两两比较，每次检验的显著性水平为 5%。三次中至少一次出现显著结果的概率是多少？</p>
 <section class="reveal in" data-messages='{"reject":"拒绝 H₀","retain":"不拒绝 H₀","strip":"条带图","group":"组","distribution":"F 分布","grandLabel":"M̄=","groupMean":"组均值","grandMean":"总均值","between":"组间差异","noFalsePositive":"● 无假阳性","falsePositive":"■ 有假阳性（至少一次“显著”）","rate":"单次检验水平 5%　｜　三组实测 "}' id="anova">
 
 <div class="sec-tag">I.07 / ANOVA</div>
-<h2 class="sec-title">方差分析（ANOVA） <span class="sec-sub">— F 值比较的是什么？</span></h2>
-<div class="story-bridge">卡方检验衡量分类频数的偏差。那要比较三组或更多组的<b>均值</b>，该怎么做？两两反复做 t 检验，出现假阳性的机会就多了。 <span class="next">方差分析（ANOVA）</span>可以一次检验所有组的总体均值是否相同。</div>
-<p class="sec-desc"> ANOVA用于比较“群体间的差异”与“群体内的差异”。<br/> 如果差异比波动更大，则判定为“有区别”。可以通过滑块来体验一下。 </p>
+<h2 class="sec-title">方差分析（ANOVA） <span class="sec-sub">— 组间差异有多大？</span></h2>
+<div class="story-bridge">要比较三组均值，如果每次只比两组，会怎样？先试几轮，再用方差分析一起比较三组。</div>
+<p class="sec-desc"> 方差分析把组间均值的差异和组内的波动放在一起比较。保持均值的差距不变，调整组内的分散程度。差异还明显吗？ </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 多重比较</b>
 <ol>
-<li><b>步骤 1：</b> 点击“▶ 100 次”。每次从三个均值相同的总体中抽样，做三次两两 t 检验。</li>
-<li><b>步骤 2：</b> 方块表示至少一次检验出现了假阳性。数一数，它们占全部试验的百分之几？</li>
-<li><b>步骤 3：</b> ▶ 在1000次试验中增加更多试验次数。将实际测得的假阳性率与仅进行1组检验时的5%进行比较。</li>
+<li><b>步骤 1</b>　点击「▶ 100次」。每次都从总体均值相同的三组抽样，两两做 3 次 t 检验。</li>
+<li><b>步骤 2</b>　数数有颜色的方格。每个这样的方格都代表至少出现一次假阳性的试验。</li>
+<li><b>步骤 3</b>　点击「▶ 1000次」。比较至少出现一次假阳性的试验比例和单次检验的 5% 显著性水平。</li>
 </ol>
 </div>
 <div class="panel">
@@ -163,16 +163,16 @@
 <div class="sim-layout">
 <div class="guided-steps">
 <p class="sim-warning">这种检验能够避免上述模拟中出现的“假阳性现象”，也就是通过一次检验就能实现这一点。</p>
-<b>实验指南 — 体验F值</b>
+<b>动手试试 — 比较各组均值</b>
 <ol>
-<li><b>步骤 1：</b> 将群体间的差异归零 → F值接近1。所有群体看起来像“同一个群体”。</li>
-<li><b>步骤 2：</b> 增加群体间的差异 → F值上升，p值下降。确认进入拒绝域的瞬间。</li>
-<li><b>步骤 3：</b> 群体内的离散程度增大 → 即使差异存在，F值也会降低。即“即使有差异也无法被检测到”的情况。</li>
-<li><b>步骤 4：</b> 增加样本量 → F值会升高。样本越大，就能检测到更小的差异（检验功效）。</li>
+<li><b>步骤 1</b>　把组间差异设为 0。重新抽样几次，看看 F 值怎么变。</li>
+<li><b>步骤 2</b>　拉大组间差异。看看 F 值是否升高，p 值是否降低。</li>
+<li><b>步骤 3</b>　增大组内的分散程度。均值差距相同时，F 值往往会降低。</li>
+<li><b>步骤 4</b>　增大样本量。保持组间差异不变，比较 F 值和 p 值。</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head cy-head--compact">▶ 群体方差 vs 个体方差 — 通过滑块感受F值</h3>
+<h3 class="cy-head cy-head--compact">▶ 组间变异与组内变异</h3>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>组间差异</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
@@ -309,23 +309,23 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>进行方差分析时，会看到一些重复出现的结构。</p>
+<h3>// 怎样从变异算出 F 值？</h3>
+<p>分别看看分子和分母是怎么算出来的。</p>
 <ul>
-<li><b>方差分析表的结构</b> — 当SS和df并排排列时，MS和F会自动填充在它们的旁边。上面的具体例子就是这种模板的形式。</li>
-<li><b>自由度确定方式</b> — 群体数 = k−1，群体内数量 = N−k，总数量 = N−1。这三者必然成一组出现。</li>
-<li><b>t检验的重复次数增加的原因</b> — 关于多重比较的问题。在反复使用同一组样本时，需要区分各个检验以及整个实验的假阳性率。</li>
-<li><b>作为前提的3个条件</b> — 正定性、等方差性、独立性。当这三者都具备时，上述F分布的图像就成立。</li>
+<li><b>均方。</b>把各项平方和除以各自的自由度，得到均方。组间均方除以组内均方就是 F 值。</li>
+<li><b>自由度。</b>k 组共 N 个观测值，组间为 k−1，组内为 N−k，总计 N−1。</li>
+<li><b>多次检验。</b>单次检验的假阳性率为 5%，多次检验中至少出现一次假阳性的概率未必也是 5%。</li>
+<li><b>前提。</b>常规单因素方差分析假设观测值相互独立，各组误差服从正态分布，各组方差相同。</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/test.html">假设检验</a> — 当不重复进行3次，而是用1次F检验时，ANOVA便自然地扩展了检验的适用范围</li>
-<li><a href="/zh/topics/dists.html#dists-f">三种常用的检验分布</a> — 以F分布作为ANOVA的核心，从其中提取出MSB/MSW的临界值</li>
-<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 多元线性回归的F检验（整个模型的显著性）与ANOVA具有相同的模型结构。</li>
-<li><a href="/zh/topics/ci.html">置信区间</a> — 通过ANOVA检测到群间差异后，通过各群平均值的CI，以区间的形式来解读“各个群之间的差异有多大”。</li>
-<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 在多重比较导致 α 值膨胀的情况下，可以将效应量与检验功效的整理内容合并在一段中阅读理解</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 从拒绝域看显著性水平固定的是什么。</li>
+<li><a href="/zh/topics/dists.html#dists-f">三种常用的检验分布</a> — 分子与分母的两个自由度共同决定 F 分布的形状。</li>
+<li><a href="/zh/topics/mreg.html">多元线性回归</a> — 同时检验多个解释变量时，也用均方之比。</li>
+<li><a href="/zh/topics/ci.html">置信区间</a> — 看群体均值的区间时，可以检查宽度由什么决定。</li>
+<li><a href="/zh/columns/error_types.html">《错误的2×2》专栏</a> — 区分一次比较的假阳性，与多次比较中出现至少一次错误。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>

@@ -96,9 +96,9 @@ export function initBirthday() {
         } else {
           msgEl.innerHTML = ja()
             ? localize('あなたの予想：<b style="color:var(--cyan)">', "你猜的是 <b style=\"color:var(--cyan)\">", "你猜的是 <b style=\"color:var(--cyan)\">") + guess + localize('人</b>。正解は <b style="color:var(--cyan)">23人</b>。', " 人</b>。答案是 <b style=\"color:var(--cyan)\">23 人</b>。", " 人</b>。答案是 <b style=\"color:var(--cyan)\">23 人</b>。") +
-              (guess > 23 ? localize('ほとんどの人が多く見積もる。それが「パラドックス」の正体だ。', "大多数人都会猜得太多。这正是“悖论”有趣的地方。", "大多數人都會猜得太多。這正是“悖論”有趣的地方。") : localize('少なく見積もるのは珍しい！', "很少有人会猜得这么少！", "很少有人會猜得這麼少！"))
+              (guess > 23 ? localize('思ったより少ない人数でしたね。誰と誰が同じでも数えるので、比べる組は一気に増えます。', "人数比你猜的少。因为任意两人同一天生日都算，需要比较的组合很快就会变多。", "人數比你猜的少。因為任意兩人同一天生日都算，需要比較的組合很快就會變多。") : localize('少なく見積もるのは珍しい！', "试着数一数，23 人能组成多少对？", "試著數一數，23 人能組成多少對？"))
             : 'Your guess: <b style="color:var(--cyan)">' + guess + '</b>. Answer: <b style="color:var(--cyan)">23</b>. ' +
-              (guess > 23 ? 'Most people overestimate. That\'s the "paradox."' : 'Underestimating is rare!');
+              (guess > 23 ? 'Fewer than you expected? Every pair counts, so the number of comparisons grows quickly.' : 'Try counting all the pairs in a group of 23.');
         }
       });
     }

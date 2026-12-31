@@ -110,7 +110,7 @@
   <div class="hero-sub hero-sub--gap">[ <span>PROBABILITY</span> → <span>INFERENCE</span> → <span>MODELING</span> ]</div>
   <p data-lang="ja" class="hero-lead hero-lead--ja">
     統計って、じつはめっちゃ面白い。<br>
-    公式を暗記するやつじゃなくて、グラフで感じて「あ、そうだったのか！」と気づく学問だ。
+    式で止まったところを図にして、一つずつ動かしてみましょう。
   </p>
   <p data-lang="en" class="hero-lead">
     Statistics is way more fun than it looks.<br>
@@ -129,9 +129,9 @@
 <section class="reveal section-tight--lead">
   <div class="story-bridge story-bridge--lead" data-lang="ja">
     <b>▼ このサイトの立ち位置</b><br>
-    統計学を独習していて、参考書の数式を前に<b>「式は読める。でも何を見ているのかわからない」</b>で手が止まった人のための、最初の一歩。<br>
-    ここは<b>直感を掴む場所</b>で、体系的な学習や計算演習は良質な参考書・問題集に任せる。95%信頼区間の"よくある誤解"も、t分布が正規分布から生える理由も、<b>スライダーを動かせば一発で見える</b>。<br>
-    そこで「あ、こういうことか」が起きたら、自信を持って<b>参考書に戻ってください</b>。それがここの目的です。
+    参考書の数式は読めるのに、何を数えているのか浮かばない。そんなところから始められる統計の教材です。<br>
+    95%信頼区間なら、標本を取り直すたびに区間がどこに動くか。t分布なら、自由度を増やすと裾がどう変わるか。式と照らせるところを、図で試してみてください。<br>
+    図で見当がついたら、もう一度<b>参考書の式に戻ってみてください</b>。
   </div>
   <div class="story-bridge story-bridge--lead" data-lang="en">
     <b>▼ What this site is for</b><br>
@@ -145,7 +145,7 @@
 <section id="quick-start" class="reveal section-tight">
   <div class="story-bridge story-bridge--lead" data-lang="ja">
     <b>▼ 参考書のどこで止まった？</b><br>
-    順番に全部やる必要はないです。「ここで手が止まった」ところから触ってみてください。同じところで止まった人、たくさんいます。<br>
+    順番に全部やる必要はないです。「ここで手が止まった」ところから触ってみてください。<br>
     <span class="hub-link-list">
       <a href="#stdnorm">正規分布って結局何？</a>
       <span class="sep">|</span>
@@ -153,13 +153,13 @@
       <span class="sep">|</span>
       <a href="#test">検定って結局どうやるの？</a>
       <span class="sep">|</span>
-      <a href="#bayes">ベイズの定理が意味不明</a>
+      <a href="#bayes">「陽性なら病気」の確率は？</a>
       <span class="sep">|</span>
       <a href="#clt">中心極限定理がピンとこない</a>
       <span data-ja-only><span class="sep">|</span> <a data-exercise-link href="/practice/">集計すると順位が逆転？</a>
       <span class="sep">|</span> <a data-exercise-link href="/practice/sampling.html">900人でも調査は偏る？</a></span>
     </span><br>
-    <span class="hub-link-list-note">触ってみて「あ、そういうことか」が来たら、参考書に戻るとスッと読めるようになるはずです。</span>
+    <span class="hub-link-list-note">図で気づいたことを、参考書の式と照らしてみてください。</span>
   </div>
   <div class="story-bridge story-bridge--lead" data-lang="en">
     <b>▼ Where did your textbook lose you?</b><br>
@@ -183,21 +183,21 @@
 <section id="columns" class="reveal section-tight">
   <h2 class="sec-title sec-title--small" data-lang="ja">コラム</h2>
 <h2 class="sec-title sec-title--small" data-lang="en">Columns</h2>
-<div data-lang="ja" class="col-intro">統計は数式だけ眺めていても絵が浮かばない。身近な「あるある」から入ると、公式の意味がすっと見えてくる。</div>
+<div data-lang="ja" class="col-intro">数式だけ見ていると、何を比べているのか分かりにくいことがあります。偏差値や誕生日など、気になる例から読んでみてください。</div>
   <div data-lang="en" class="col-intro">Formulas alone rarely make the picture vivid. Start from everyday surprises and the math behind them becomes intuitive.</div>
 <div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
-    <a href="columns/deviation.html" class="col-card__title">偏差値って何？ &mdash; 「上位○%」が3秒で見える &rarr;</a><br>
-    <span class="col-card__desc">偏差値60と70の差はたった10。でもレア度は5倍。その正体をインタラクティブに掴む。</span>
+    <a href="columns/deviation.html" class="col-card__title">偏差値って何？ &mdash; 60と70はどれくらい違う？ &rarr;</a><br>
+    <span class="col-card__desc">得点が正規分布に従うとき、偏差値60は上位約16%、70は上位約2%。曲線の面積で確かめます。</span>
     <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--magenta)">
     <a href="columns/birthday.html" class="col-card__title">誕生日のパラドックス &mdash; 23人で50%超え？ &rarr;</a><br>
-    <span class="col-card__desc">23人集まれば誕生日が被る確率は50%超。直感を裏切る確率の世界をシミュレーションで体感。</span>
+    <span class="col-card__desc">同じ誕生日の人がいる確率は、23人で50%を超えます。人数を変えながら、どこで半分を超えるか見てみましょう。</span>
     <span class="col-card__related">関連: <a href="#prob">確率の基本法則</a> &middot; <a href="#morep">二項・ポアソン・指数分布</a> &middot; <a href="#chitest">カイ二乗検定</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--green)">
-    <a href="columns/standardization.html" class="col-card__title">標準化って何？ &mdash; 世界中の「ふつう」を比べる翻訳機 &rarr;</a><br>
-    <span class="col-card__desc">身長182cmとTOEIC 860点、どっちが「ふつう」から遠い？ Z=(X−μ)/σ で単位を超えて比較する方法を3分で掴む。</span>
+    <a href="columns/standardization.html" class="col-card__title">標準化とは？ &mdash; 異なる単位の値を比べる &rarr;</a><br>
+    <span class="col-card__desc">身長182 cmとTOEIC 860点は、それぞれの平均からどれくらい離れているでしょうか。標準偏差の個数で比べます。</span>
     <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a> &middot; <a href="#lln">大数の法則</a> &middot; <a href="#test">仮説検定</a> &middot; <a href="#ci">信頼区間</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">

@@ -121,21 +121,21 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Normal Distribution &amp; Standardization</a></h1>
-  <p class="topic-lead">What percent of men stand between 165 and 175 cm? About 59.6%. Move μ and σ — and a &#x27;percentage&#x27; shows up as visible area.</p>
+  <p class="topic-lead">What proportion of heights fall between 165 and 175 cm? Move the mean and standard deviation one at a time and compare the shaded areas.</p>
   <section class="reveal in" data-messages="{}" id="normal">
 
 <div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
-<h2 class="sec-title">Normal Distribution <span class="sec-sub">— Shaping Mean &amp; Spread</span></h2>
-<div class="story-bridge">The standard normal was fixed at μ=0, σ=1. Real data has <b>any mean and spread</b>. Move <span class="next">μ and σ</span> to wield the normal as a tool. <b>Standardization</b> maps it back to Z, so any normal connects to the standard normal.</div>
-<p class="sec-desc"> The <b>general version</b> of the standard normal is <code>N(μ, σ²)</code>. <code>μ</code> sets the center, <code>σ</code> sets the spread. Slide the parameters and the curve glides; the probability of falling inside <code>[a, b]</code> (pink area) updates live.<br/> <b>That pink area IS the "percentage" you hear in the news.</b> Say adult male heights follow <code>N(170, 36)</code> (mean 170cm, σ=6cm). <b>What share falls in 165–175cm?</b> Standardize and compute z-scores — you get <b>≈ 59.6%</b>. Test scores, measurement errors, IQ — anything roughly normal gets its "X% of people in this range" from <b>exactly this area</b>. The sliders below use a standardized scale (μ=0, σ=1 range) so you can feel the same principle. <br/><i class="tip-line">Tip: drag directly on the graph to move the <code>a</code>/<code>b</code> bounds — whichever handle is closest follows your finger.</i> </p>
+<h2 class="sec-title">Normal Distribution <span class="sec-sub">— What changes the shaded area?</span></h2>
+<div class="story-bridge">Two groups can have the same mean and very different proportions inside a given range. Try changing μ and σ one at a time.</div>
+<p class="sec-desc"> In N(μ, σ²), μ sets the center and σ sets the spread. For a fixed range such as 165–175 cm, the area under the curve between the two endpoints gives the probability. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Keep μ=0, σ=1, set a=−1, b=1 → ~68.3%. That's "±1σ covers ~70%."</li>
-<li><b>Step 2:</b> Shrink σ to <b>0.5</b> → the pink area for the same [−1, 1] explodes. Less spread = almost everyone is in range.</li>
-<li><b>Step 3:</b> Slide μ to <b>2</b> → the whole curve shifts. Same a,b, but area changes dramatically.</li>
-<li><b>Step 4:</b> Drag directly on the graph → the nearest a/b boundary follows your finger.</li>
+<li><b>Step 1</b> Keep μ = 0 and σ = 1. Set the interval to [−1, 1]. It covers about 68.3% of the area.</li>
+<li><b>Step 2</b> Try σ = 0.5. The curve narrows, and the same interval now covers about 95.4%.</li>
+<li><b>Step 3</b> Move μ to 2. The center is now outside the interval. What happens to the shaded area?</li>
+<li><b>Step 4</b> Drag a boundary on the graph. The nearer endpoint, a or b, moves with you.</li>
 </ol>
 </div>
 <div class="panel">
@@ -192,25 +192,25 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Around the normal distribution, the same standardize-and-look-up flow keeps reappearing.</p>
+<h3>// Moving between scores and z</h3>
+<p>Start with the quantity you know and see what the units tell you.</p>
 <ul>
-<li><b>The z-transform to table-lookup flow</b>: for X ~ N(50, 10²), looking at X ≥ 65 reshapes into z = (65−50)/10 = 1.5. "Translate a general normal onto the z-scale" is the same motion that returns whenever probabilities are in play</li>
-<li><b>The shape of upper/lower α-points</b>: x = μ + z_α·σ. The "center + multiplier × spread" three-layer structure shows up here too</li>
-<li><b>Additivity of normals</b>: with independent X ~ N(μ₁,σ₁²) and Y ~ N(μ₂,σ₂²), X+Y ~ N(μ₁+μ₂, σ₁²+σ₂²). Means add, variances add (standard deviations don't) — this pairing is its shape</li>
-<li><b>The standardization picture</b>: z = (x−μ)/σ. "Measure the gap from center in units of spread" is the same picture that carries over into t-statistics and test statistics</li>
+<li><b>From a score to z.</b> In N(50, 10²), a score of 65 gives z = (65−50)/10 = 1.5. The upper tail gives the probability of scoring at least 65.</li>
+<li><b>From z to a score.</b> Use x = μ + zσ to find the cutoff for a given percentile in the original units.</li>
+<li><b>Adding independent normal variables.</b> Add their means and their variances. Take the square root of the total variance to get the new standard deviation.</li>
+<li><b>Measuring a difference.</b> In a test of a mean, dividing the difference by its standard error tells you how many standard errors separate the two values.</li>
 </ul>
 <p class="pattern-companion">To touch only the N(0,1) base in isolation, see <a class="pattern-companion-link" href="./stdnorm.html">Standard Normal</a>.</p></div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./stdnorm.html">Standard Normal</a> — z = (x−μ)/σ lands the general normal here — where the table gets read to pull out probabilities</li>
-<li><a href="./clt.html">Central Limit Theorem</a> — any distribution's sample mean approaches normal — the flow that opens up where the normal works</li>
-<li><a href="./dists.html#dists-t">Three Test Distributions</a> — when σ is unknown, the t / χ² / F family steps forward in the normal's place</li>
-<li><a href="./morep.html">Discrete &amp; Exponential</a> — as n grows, the normal approximation lands on top of binomial and exponential — bridging discrete and continuous</li>
-<li><a href="./lln.html">Law of Large Numbers</a> — the LLN's convergence target meets the normal's center — both point to the true mean μ</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — puts heights and TOEIC scores onto the same z-yardstick to compare across units</li>
-<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — reads a 10-point gap through z and brings the normal down to Japan's everyday school score, hensachi</li>
+<li><a href="./stdnorm.html">Standard Normal</a> — Try the same interval on the z scale.</li>
+<li><a href="./clt.html">Central Limit Theorem</a> — Compare individual values with the distribution of their sample means.</li>
+<li><a href="./dists.html#dists-t">Three Test Distributions</a> — Compare a t curve with the normal curve as the sample grows.</li>
+<li><a href="./morep.html">Discrete &amp; Exponential</a> — Look for a bell shape in a distribution of counts.</li>
+<li><a href="./lln.html">Law of Large Numbers</a> — Watch a sample average move toward the population mean.</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — Measure a height and a test score in standard deviations.</li>
+<li><a href="../../en/columns/deviation.html">"What Is Hensachi?" column</a> — See how the same raw score can give different standard scores.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -219,7 +219,7 @@
 <span aria-hidden="true" class="fr-icon">🌍</span>
 <span class="fr-body">
 <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-<span class="fr-desc">6 ft vs. SAT Math 720 — which is farther from its mean in standard deviations? Compare across units via z</span>
+<span class="fr-desc">Which is farther above its own mean, a height of six feet or a math score of 720? Compare the two distances in standard deviations.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
@@ -227,7 +227,7 @@
 <span aria-hidden="true" class="fr-icon">📊</span>
 <span class="fr-body">
 <span class="fr-title">What Is Hensachi? — Japan's School Score Is Just a Rescaled z-Score</span>
-<span class="fr-desc">Japan's school-ranking score (hensachi) is just a rescaled z-score, 50 + 10·z — a 10-point gap holds about 5× the rarity</span>
+<span class="fr-desc">Under a normal distribution, about 16% score at least 60 and about 2% score at least 70 on the hensachi scale. What if the distribution is skewed?</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

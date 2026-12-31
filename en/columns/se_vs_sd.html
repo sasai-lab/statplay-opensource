@@ -493,7 +493,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// CASE FILE — STANDARD ERROR vs DEVIATION</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
-<h1 class="hero-in-target" id="heroTitle">Spread and uncertainty —<br/><em>closer cousins than they look.</em></h1>
+<h1 class="hero-in-target" id="heroTitle">How much do the values vary?<br/><em>How much does their mean vary?</em></h1>
 <p class="hook-sub hero-in-target" id="heroSub">
 SD and SE — nearly identical names and formulas.<br/>
 Yet one captures <strong class="sd">data spread</strong>, the other captures <strong class="se">estimate uncertainty</strong>.<br/>
@@ -532,7 +532,7 @@ The aim of this column is a single sentence you can keep: <b style="color:var(--
 <!-- ═══ 02. TWO-TIER STRUCTURE ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
-<h2>// Two tiers — the world of data and the world of means</h2>
+<h2>// Individual observations and sample means</h2>
 <p>
 SD and SE live in different "worlds."
 </p>
@@ -650,7 +650,7 @@ The intuition that "more data improves precision" is correct. But <b style="colo
 <!-- ═══ 05. INTERACTIVE B ═══ -->
 <div class="col-divider"><span class="divider-num">INTERACTIVE</span></div>
 <div class="col-section">
-<h2>// Try it — the same SE bar lives inside both interval estimation and tests</h2>
+<h2>// Where does the standard error enter an interval or a test?</h2>
 <aside class="col-aside" style="margin-top:0;">
 <span class="col-aside-tag">// What you need going in</span>The next section uses <b style="color:var(--cyan)">interval estimation</b> and <b style="color:var(--magenta)">hypothesis tests</b>. <b>Interval estimation</b> = "a band where the true mean probably sits." <b>Test</b> = "a tool that judges whether observed values are random fluctuation or a real effect." That's enough to follow along — the deeper write-ups live in the linked topics. The thing to see here is just <b style="color:var(--yellow)">"the same SE component is buried inside both."</b>
 </aside>
@@ -734,11 +734,8 @@ The interval estimate on top is <b style="color:var(--cyan)">"a band of ±1.96·
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">Next stop — drag the SE bar around inside an actual interval estimate.</p>
-<p class="cta-sub">
-SE is rarely used on its own — it shows up as the width of an interval estimate and as the denominator of a test.<br/>
-In the live confidence-interval interactive, try sliding the confidence level and watching ±k·SE stretch and contract in real time.
-</p>
+<p class="cta-headline">How does the standard error affect interval width?</p>
+<p class="cta-sub">Try four times the sample size at the same confidence level. What happens to the distance from the mean to either endpoint?</p>
 </div>
 
 <aside id="col-relations">
@@ -747,8 +744,8 @@ In the live confidence-interval interactive, try sliding the confidence level an
 <a href="../topics/ci.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">Drag the live confidence interval</span>
-    <span class="col-card-topic-cta__desc">Slide the confidence level and watch ±k·SE breathe — SE turns out to be the heart of every CI, visible in real time</span>
+    <span class="col-card-topic-cta__title">Compare standard error and interval width</span>
+    <span class="col-card-topic-cta__desc">Keep the confidence level fixed and increase the sample size. How does the width change as the standard error falls?</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -756,13 +753,13 @@ In the live confidence-interval interactive, try sliding the confidence level an
 
 <div class="related-topics">
 <h3>// Related topics</h3>
-<p style="margin:0 0 10px;color:var(--dim)">Apply what you just read by dragging through the matching interactive topics.</p>
+<p style="margin:0 0 10px;color:var(--dim)">Try the same idea in these interactive examples.</p>
 <ul>
-<li><a href="../topics/clt.html">Central Limit Theorem</a> &mdash; CLT is where SE = σ/√n earns its meaning — the guarantee that sample means go normal is the soil SE grows in</li>
-<li><a href="../topics/ci.html">Confidence Interval</a> &mdash; the SE inside center ± 1.96 × SE comes alive here — the very reason CIs have width is the layer SE belongs to</li>
-<li><a href="../topics/test.html">Hypothesis Testing</a> &mdash; SE drives the denominator of (x̄−μ₀)/SE — the moment CI and tests turn out to be built from the same piece</li>
-<li><a href="../topics/lln.html">Law of Large Numbers</a> &mdash; LLN's guarantee that sample means approach truth is exactly why SE shrinks with n</li>
-<li><a href="../topics/dists.html#dists-t">Three Test Distributions</a> &mdash; when σ is unknown, SE shifts to s/√n and the multiplier swaps z for t — SE in its real-world operating mode</li>
+<li><a href="../topics/clt.html">Central Limit Theorem</a> &mdash; Build a histogram of repeated sample means.</li>
+<li><a href="../topics/ci.html">Confidence Interval</a> &mdash; Change n and check how the interval width responds.</li>
+<li><a href="../topics/test.html">Hypothesis Testing</a> &mdash; Find the standard error in the test statistic.</li>
+<li><a href="../topics/lln.html">Law of Large Numbers</a> &mdash; Follow one average as observations accumulate.</li>
+<li><a href="../topics/dists.html#dists-t">Three Test Distributions</a> &mdash; Compare the estimated standard error in t with the known one in z.</li>
 </ul>
 </div>
 
@@ -772,7 +769,7 @@ In the live confidence-interval interactive, try sliding the confidence level an
   <span class="fr-icon" aria-hidden="true">🌍</span>
   <span class="fr-body">
     <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-    <span class="fr-desc">if z = (X−μ)/σ is the horizontal translator across units, SE is the vertical translator from individuals to means — the paired sister column</span>
+    <span class="fr-desc">Choose a scale for measuring distance from a mean.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -780,7 +777,7 @@ In the live confidence-interval interactive, try sliding the confidence level an
   <span class="fr-icon" aria-hidden="true">⚠️</span>
   <span class="fr-body">
     <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-    <span class="fr-desc">the SE lives inside the test denominator — same "add an axis to see" strategy in another guise</span>
+    <span class="fr-desc">Compare the chance of detecting an effect at different sample sizes.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>

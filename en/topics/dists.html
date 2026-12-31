@@ -122,26 +122,26 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">The Three Test Distributions — t, χ², and F</a></h1>
-  <p class="topic-lead">t for means, χ² for variances, F for variance ratios — three siblings born from the standard normal. Slide the degrees of freedom and the family resemblance comes into focus.</p>
+  <p class="topic-lead">Which curve fits a test of a mean, a discrepancy in counts or a ratio of variances? Try changing the degrees of freedom.</p>
   <section class="reveal in" data-messages='{"expected":"expected","chiMean":"mean = k = ","mode":"mode = k−2","approx":" ≈ normal","skew":" right-skewed","biased":"Biased (p&lt;0.05)","fair":"Fair (within error)","fMean":"mean = ","normalApprox":"normal approx","different":"Significantly different","similar":"Similar spread","groupA":"Group A:","groupB":"Group B:","tails":" fatter tails","tail":"↑ heavier tail","tLabel":"t-dist:","normalLabel":"Normal:","warning":"  ⚠ Overconfident","wider":" ({pctWider}% wider)"}' id="dists">
 
 <div class="sec-tag">I.05 / t · χ² · F DISTRIBUTIONS</div>
 <h2 class="sec-title">Three Test Distributions <span class="sec-sub">— Meet t, χ² &amp; F</span></h2>
-<div class="story-bridge">Up to now we've tested means assuming σ is known. In practice you must <b>estimate σ</b> too — and the moment you do, Z morphs into <span class="next">t</span>. Test a variance directly: <b>χ²</b>. Compare two variances: <b>F</b>. All descendants of N(0,1); the name changes based on <b>what you don't know</b>.</div>
-<p class="sec-desc"><b>t, χ², F</b> are all <b>derived from the normal</b>. Think of them as "the standard normal, scaled to reflect that we only ever see a sample".<br/> Use them for: <b>t</b> — testing a mean when the population variance is unknown (i.e. nearly every real test of a mean); <b>χ²</b> — testing a variance, independence, goodness-of-fit for categorical data; <b>F</b> — ratios of variances (ANOVA, the overall F in regression).<br/> <span class="text-sub">Slide df: t converges to N(0,1) as df→∞, and χ²/F get more symmetric with more df. The Central Limit Theorem is quietly doing the work under the hood.</span></p>
+<div class="story-bridge">To test a mean, what if we need to <b>estimate σ</b> from the same sample? For independent observations from a normal population, we use <span class="next">t</span>. To test the variance itself, try <b>χ²</b>, and for the ratio of variances in two independent normal samples, try <b>F</b>. Compare the shapes as you change the <b>degrees of freedom</b>.</div>
+<p class="sec-desc"><b>The t, χ² and F distributions</b> can all be built from <b>independent standard normal variables</b>. Which one fits the question at hand?<br/> Try  <b>t</b> for a mean with unknown population variance, <b>χ²</b> for a variance or for discrepancies in counts, and <b>F</b> for a ratio of variances.<br/> <span class="text-sub">Change the degrees of freedom and watch what happens to the tails of each curve.</span></p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — t distribution</b>
 <ol>
-<li><b>Step 1:</b> n=<b>3</b> → df=2. Compare the heavier tails with the normal curve.</li>
-<li><b>Step 2:</b> n=<b>10</b> → heavier tails than normal, but getting closer.</li>
-<li><b>Step 3:</b> n=<b>31</b> → nearly indistinguishable from N(0,1). The CI bars nearly overlap.</li>
+<li><b>Step 1</b> Try n = <b>3</b>, so df=2. Compare the tails with the dashed normal curve.</li>
+<li><b>Step 2</b> Raise n to <b>10</b>. At 9 degrees of freedom, the tails are still heavier than normal. Has the gap narrowed?</li>
+<li><b>Step 3</b> Try n = <b>31</b>. Compare the t curve with N(0, 1) and the widths of the two intervals.</li>
 </ol>
-<b>Feel it with confidence intervals</b>
+<b>Compare interval widths</b>
 <ol start="4">
-<li><b>Step A:</b> n=5, 95% confidence → the t bar is much wider (normal is overconfident).</li>
-<li><b>Step B:</b> Set n=50 → the bars nearly overlap at every confidence level.</li>
-<li><b>Step C:</b> Switch to 99% → the gap widens further (especially for small n).</li>
+<li><b>Step A</b> Set n = 5 and confidence to 95%. Which interval is wider?</li>
+<li><b>Step B</b> Increase n to 50. The two widths get closer.</li>
+<li><b>Step C</b> Return to a small sample and try 99% confidence. Is the gap easier to see?</li>
 </ol>
 </div>
 <div class="panel" id="dists-t">
@@ -188,7 +188,7 @@
 <strong id="tInfoRatio">1.416</strong>
 </div>
 </div>
-<p class="dist-caption"><span>With small samples, a normal-based CI is too narrow — overconfident. The t distribution honestly reflects that extra uncertainty. As n grows, t converges to normal — that's what the two bars show.</span></p>
+<p class="dist-caption"><span>Here the population standard deviation is estimated from the sample. With a small normal sample, the larger t critical value makes the interval wider. Compare the two widths as n grows.</span></p>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t-Distribution"><span>💾 Save image</span></button>
 </div>
@@ -198,16 +198,16 @@
 <div class="guided-steps">
 <b>Experiment Guide — χ² distribution</b>
 <ol>
-<li><b>Step 1:</b> Keep "Fair die" selected and press Roll a few times → even a fair die varies each time. Watch the bar chart and χ² statistic change.</li>
-<li><b>Step 2:</b> Switch to "Loaded" and roll → face 1 jumps out, χ² enters the rejection region.</li>
-<li><b>Step 3:</b> Increase the rolls slider → more samples detect smaller biases (higher power).</li>
+<li><b>Step 1</b> With “Fair die” selected, try “▶ Roll” a few times. The counts and χ² vary even when all faces are equally likely.</li>
+<li><b>Step 2</b> Switch to “Loaded (1 more likely)” and roll again. Compare the bar for 1 and the value of χ².</li>
+<li><b>Step 3</b> Increase the number of rolls. The same bias becomes easier to detect.</li>
 
 </ol>
-<b>Explore the distribution shape</b>
+<b>Compare the shapes</b>
 <ol start="4">
-<li><b>Step A:</b> Set df to <b>1</b> → sharply right-skewed.</li>
-<li><b>Step B:</b> df=<b>30</b> → approaches a bell shape. Confirm mean = df.</li>
-<li><b>Step C:</b> Move df and watch how the normal approximation (purple dashes) lines up.</li>
+<li><b>Step A</b> Try <b>1</b> degree of freedom. The peak sits on the left, with a long tail to the right.</li>
+<li><b>Step B</b> Move to <b>30</b> degrees of freedom. The curve becomes more symmetric and the line marking the mean moves right.</li>
+<li><b>Step C</b> Vary the degrees of freedom. Where does the dashed normal approximation follow the curve most closely?</li>
 </ol>
 </div>
 <div class="panel" id="dists-chi">
@@ -221,7 +221,7 @@
 <div class="ctrl ctrl--narrow">
 <select aria-label="Die type" class="select-magenta" id="chiDieType">
 <option value="fair">Fair die</option>
-<option value="loaded">Loaded (⚅ heavy)</option>
+<option value="loaded">Loaded (1 more likely)</option>
 </select>
 </div>
 <button class="btn" id="diceRandom"><span>▶ Roll</span></button>
@@ -271,16 +271,16 @@
 <div class="guided-steps">
 <b>Experiment Guide — F distribution</b>
 <ol>
-<li><b>Step 1:</b> Set both SDs equal (e.g. 10 and 10) → F≈1, stays outside rejection zone.</li>
-<li><b>Step 2:</b> Increase only B's SD (e.g. A=5, B=15) → F grows and enters the rejection zone.</li>
-<li><b>Step 3:</b> Increase n → the same SD gap gives a lower p-value (more power).</li>
+<li><b>Step 1</b> Set both standard deviations to 10. The variance ratio F is 1.</li>
+<li><b>Step 2</b> Set A’s standard deviation to 5 and B’s to 15. This panel divides the larger variance by the smaller one.</li>
+<li><b>Step 3</b> Increase n. Keep the ratio fixed and compare the degrees of freedom and the curve.</li>
 
 </ol>
-<b>Explore the distribution shape</b>
+<b>Compare the shapes</b>
 <ol start="4">
-<li><b>Step A:</b> n=<b>6</b> → heavy tails, unstable shape.</li>
-<li><b>Step B:</b> n=<b>50</b> → approaches a bell. Check the F=1 line.</li>
-<li><b>Step C:</b> Swap A and B's SD values to feel what "variance ratio" means.</li>
+<li><b>Step A</b> Try n = <b>6</b>. Follow the long tail on the right.</li>
+<li><b>Step B</b> Try n = <b>50</b>. The peak moves closer to F = 1.</li>
+<li><b>Step C</b> Adjust A and B separately. Where does the variance ratio fall relative to the line at F = 1?</li>
 </ol>
 </div>
 <div class="panel" id="dists-f">
@@ -410,30 +410,30 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>The t, χ², and F families show up in linked, recurring shapes.</p>
+<h3>// How do t, χ² and F fit together?</h3>
+<p>Start with the sample variance and its degrees of freedom.</p>
 <ul>
-<li><b>How df slides into place</b>: a one-sample t-test with n = 20 gives df = n−1 = 19. The shape "estimate one mean, lose one degree of freedom" appears here</li>
-<li><b>t distribution's limit shape</b>: push df up and the t curve melts into N(0,1). Moving the slider above shows that overlap as an image</li>
-<li><b>How χ²(n−1) enters</b>: the form (n−1)S²/σ² ~ χ²(n−1) keeps reappearing in variance tests and intervals</li>
-<li><b>The link across families</b>: t² and F(1, k) coincide. The three distributions aren't separate creatures — they're a family descended from the same N(0,1)</li>
+<li><b>One-sample t test.</b> At n = 20, df = 19. The deviations from the sample mean sum to zero, so only n−1 deviations can vary freely.</li>
+<li><b>Comparing tails.</b> As the degrees of freedom increase, the t tails approach those of the standard normal.</li>
+<li><b>Variance of a normal population.</b> For an independent sample, (n−1)S²/σ² follows a χ² distribution with n−1 degrees of freedom.</li>
+<li><b>From t to F.</b> Square a t variable with k degrees of freedom to get an F variable with degrees of freedom (1, k).</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./test.html">Hypothesis Testing</a> — every t / z / F / χ² test statistic gets placed on top of one of these distributions to make a call</li>
-<li><a href="./ci.html">Confidence Interval</a> — with σ unknown, CIs switch from z to t — the heavier t-tails directly set the interval width</li>
-<li><a href="./anova.html">ANOVA</a> — casts the F-distribution as ANOVA's lead actor — F = MSB/MSW critical values come straight from here</li>
-<li><a href="./chitest.html">Chi-Squared Test</a> — the χ² distribution backs the chi-squared test — change df and both the curve and the test choice shift</li>
-<li><a href="./corr.html">Correlation</a> — the test of zero correlation rides on t = r√(n−2)/√(1−r²) — correlation testing joins another branch of this family</li>
-<li><a href="./stdnorm.html">Standard Normal</a> — send df to ∞ and the t curve folds back into N(0,1) — the family's limit lands right here</li>
-<li><a href="./proptest.html">Proportion Test</a> — Compare the normal approximation for a proportion test with the uses of t, chi-squared, and F distributions.</li>
-<li><a href="./reg.html">Simple Regression</a> — regression slopes are tested with t = β̂/SE(β̂), running on this family's t curve — the door from variance to regression</li>
-<li><a href="./clt.html">Central Limit Theorem</a> — CLT lifts the sample mean to a normal, and the moment σ swaps for s the landing pad shifts onto t — the family's door opens right here</li>
-<li><a href="./mreg.html">Multiple Regression</a> — the overall F = (SSR/k)/(SSE/(n−k−1)) test in multiple regression pulls its critical value from the F-distribution — the family steps forward when the whole model is on trial</li>
-<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — lining up t / χ² / F test statistics against the rejection region triggers the Type I / Type II framework every time</li>
-<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — lays out the σ → s switch where SE becomes s/√n and the multiplier moves from z to t — the door through which the t / χ² / F family steps forward</li>
+<li><a href="./test.html">Hypothesis Testing</a> — Compare a test statistic with its rejection region.</li>
+<li><a href="./ci.html">Confidence Interval</a> — See how critical values affect interval width.</li>
+<li><a href="./anova.html">ANOVA</a> — Use an F statistic to compare several group means.</li>
+<li><a href="./chitest.html">Chi-Squared Test</a> — Build a χ² statistic from observed and expected counts.</li>
+<li><a href="./corr.html">Correlation</a> — Test a correlation against zero using t.</li>
+<li><a href="./stdnorm.html">Standard Normal</a> — Compare the tails of the t and standard normal curves.</li>
+<li><a href="./proptest.html">Proportion Test</a> — Try a z test for a population proportion.</li>
+<li><a href="./reg.html">Simple Regression</a> — Check the role of t in testing a slope.</li>
+<li><a href="./clt.html">Central Limit Theorem</a> — Follow the distribution of repeated sample means.</li>
+<li><a href="./mreg.html">Multiple Regression</a> — See how an F test assesses a regression model as a whole.</li>
+<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — Compare the probabilities of two kinds of mistakes.</li>
+<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — Explore the standard error in the denominator of a t statistic.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -442,7 +442,7 @@
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-<span class="fr-desc">α, β, power, and effect size all live on a single 2×2 picture — confusion disappears</span>
+<span class="fr-desc">Where do α, β and power belong? Compare the decision with whether the null hypothesis is true.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

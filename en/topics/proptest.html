@@ -122,21 +122,21 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Proportion Confidence Intervals and Z-Tests — One and Two Samples</a></h1>
-  <p class="topic-lead">Estimation uses p̂; testing uses p₀. A single character swaps the standard-error formula — and the whole proportion test pivots on that one letter.</p>
+  <p class="topic-lead">This interval uses the sample proportion p̂ to estimate the standard error. The test uses the hypothesized proportion p₀. What difference does that make?</p>
   <section class="reveal in" data-messages='{"responses":"{x} of {n} ({percent})","dragN":"← Drag: n →","zeroWidth":"All responses are the same. This normal approximation gives zero width even though the population proportion is still uncertain.","unreliable":"Fewer than five responses in one group. The normal approximation can give an unreliable interval.","region":"Rejection region","dragP":"← Drag: p̂ →","reject":"Reject H₀","retain":"Fail to reject H₀","dragFirst":"← Drag: p̂₁ →","hit":"contains p","miss":"misses p","trueP":"True p = "}' id="proptest">
 
 <div class="sec-tag">PROPORTION TEST &amp; ESTIMATION</div>
-<h2 class="sec-title">Proportion Test &amp; Estimation <span class="sec-sub">— from sample proportion to the truth</span></h2>
-<div class="story-bridge">The logic is exactly the same as when we did confidence intervals and hypothesis tests for means. The only twist: data is now "success or failure" counts instead of continuous measurements, so <span class="next">the standard error formula</span> changes shape. Play with the sliders here and the textbook formulas start to read like a recipe you've already followed.</div>
-<p class="sec-desc"> A world where every data point is just "success" or "failure." <b>The sample proportion p̂ = x/n</b> is the starting point, and when n is large enough the normal approximation kicks in (thanks to the Central Limit Theorem).<br/> We'll work through <b>① interval estimation</b> → <b>② one-sample test</b> → <b>③ two-sample test</b>. Compare each step with what you learned for means — spotting the similarities makes the differences easy to absorb. </p>
+<h2 class="sec-title">Proportion Test &amp; Estimation <span class="sec-sub">— How precise is the sample proportion?</span></h2>
+<div class="story-bridge">If 60% of respondents agree, how many people answered? Sample size affects precision. The standard error also depends on whether you’re estimating a proportion or testing a claim about it.</div>
+<p class="sec-desc"> Divide the number of successes x by the number of trials n to get the <b>sample proportion p̂ = x/n</b>. Try building an interval first, then see which proportion enters the standard error in a test. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> With 8 of 15 people in favour, the sample proportion is 53.3%. Read the endpoints of the 95% interval.</li>
-<li><b>Step 2:</b> Set the sample size to 150, then the count to 80. How does the width change at the same proportion?</li>
-<li><b>Step 3:</b> Set the count to 135 of 150. Compare the proportion and the width at the same sample size.</li>
-<li><b>Step 4:</b> Try 9 of 10. Only one person is against. Look for the note about the normal approximation.</li>
+<li><b>Step 1</b> Start with 8 of 15 in favor, or 53.3%. Find both ends of the 95% confidence interval.</li>
+<li><b>Step 2</b> Try 80 of 150. The proportion is unchanged. How wide is the interval now?</li>
+<li><b>Step 3</b> Try 135 of 150. Compare the widths at the same sample size.</li>
+<li><b>Step 4</b> Try 9 of 10. Only one person disagrees. Look for the warning about the normal approximation.</li>
 </ol>
 </div>
 <div class="panel">
@@ -187,8 +187,8 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>Simulation — verify what "95%" really means</b>
-<p>"What does a 95% CI actually mean?" — one of the easier spots to stall on. The answer: "if you repeated the same survey many times, about 95% of the intervals would capture the true proportion."<br/> Run it 200 times and see whether that 95% claim holds up.</p>
+<b>How often do the intervals cover the population proportion?</b>
+<p>With a good normal approximation, a 95% confidence interval procedure covers the population proportion about 95% of the time over repeated samples.<br/>Select “▶ Run” to find out how many of 200 intervals contain it.</p>
 </div>
 <div class="panel lesson-panel proportion-sim">
 <h3 class="cy-head">▶ ①-b CI simulation</h3>
@@ -236,15 +236,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — experience proportion testing</b>
 <ol>
-<li><b>Step 1:</b> n=100, p̂=0.60, p₀=0.50, α=0.05, two-sided → "Is 60% significantly different from 50%?"<br/><span class="inline-dim">α (significance level) = the threshold for "too extreme to be coincidence." It determines the size of the rejection region.</span></li>
-<li><b>Step 2:</b> Change p₀ to 0.55 → z shrinks and you can no longer reject. Small differences are hard to detect.</li>
-<li><b>Step 3:</b> Increase n to 400 → same p̂=0.60, p₀=0.55 but now you reject. The power of sample size.</li>
-<li><b>Step 4:</b> Switch test type to "Right" → one-sided test asking only "greater than 50%?" The p-value halves.</li>
+<li><b>Step 1</b> Try a two-sided test with n = 100, p̂ = 0.60, p₀ = 0.50 and α = 0.05. Compare the p-value with α.</li>
+<li><b>Step 2</b> Change p₀ to 0.55. As it gets closer to 0.60, the absolute value of z falls.</li>
+<li><b>Step 3</b> Raise n to 400. Compare p-values while keeping the difference in proportions fixed.</li>
+<li><b>Step 4</b> Return p₀ to 0.50 and choose “Right”. For this positive z, the p-value is half its two-sided value.</li>
 </ol>
 </div>
 <div class="panel">
 <h3 class="cy-head">▶ ② One-sample z-test for a proportion</h3>
-<p class="sec-desc sec-desc--tight"> Same flow as testing a population mean. Set up H₀: p = p₀, compute z from the sample, and check whether it lands in the rejection region.<br/> The only twist is that the standard error becomes √(p₀(1−p₀)/n). Nail that, and the rest is familiar. </p>
+<p class="sec-desc sec-desc--tight"> For the null hypothesis p = p₀, use <b>p₀</b> to compute the standard error. Compare the observed proportion with p₀ in standard-error units. </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>Sample size n</span> = <span class="val" id="ptTNVal">100</span></label>
@@ -299,15 +299,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — compare two groups</b>
 <ol>
-<li><b>Step 1:</b> n₁=n₂=100, p̂₁=0.60, p̂₂=0.45 → is the difference significant?</li>
-<li><b>Step 2:</b> Move p̂₂ toward 0.55 → z shrinks, rejection gets harder.</li>
-<li><b>Step 3:</b> Increase both to n₁=n₂=400 → same gap, more power.</li>
-<li><b>Step 4:</b> Try n₁=50, n₂=200 (asymmetric) → the smaller n is the bottleneck.</li>
+<li><b>Step 1</b> Set n₁ = n₂ = 100, p̂₁ = 0.60 and p̂₂ = 0.45. How unusual is the gap if the population proportions are equal?</li>
+<li><b>Step 2</b> Move p̂₂ toward 0.55. Watch the gap and the absolute value of z shrink.</li>
+<li><b>Step 3</b> Raise both sample sizes to 400. Keep the proportions fixed and compare p-values.</li>
+<li><b>Step 4</b> Try n₁ = 50 and n₂ = 200. Which group contributes more to the standard error?</li>
 </ol>
 </div>
 <div class="panel">
 <h3 class="cy-head">▶ ③ Two-proportion z-test</h3>
-<p class="sec-desc sec-desc--tight"> "Drug A vs. Drug B — which works better?" "Ad A vs. Ad B — is the click-through rate really different?" This test is for comparing two groups.<br/> The key idea: under H₀: p₁ = p₂, both samples are pooled into a single <b>pooled proportion</b> to build a shared SE. Get that, and the rest mirrors the one-sample test. </p>
+<p class="sec-desc sec-desc--tight"> If the two population proportions are equal, both groups help estimate that common proportion. Add up the successes and divide by the total number of trials. </p>
 <div class="controls">
 <div class="ctrl">
 <label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
@@ -411,24 +411,24 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Across proportion tests and intervals, the swap between the estimation SE and the testing SE — plus the normal-approximation check — keeps reappearing.</p>
+<h3>// Which proportion goes into the standard error?</h3>
+<p>Compare the interval and the test for the same sample.</p>
 <ul>
-<li><b>The CI assembly shape</b>: with 120 of 200 in favor, p̂ = 0.6, SE = √(0.6 × 0.4 / 200), and the 95% CI lands at 0.6 ± 1.96 × SE. The "center ± multiplier × standard error" three-layer structure carries straight over to proportions</li>
-<li><b>The test-statistic shape</b>: with 35 defects in 500, p̂ = 0.07, p₀ = 0.05, z = (0.07 − 0.05) / √(0.05 × 0.95 / 500). The "H₀-world SE in the denominator" is the distinguishing detail against the estimation case</li>
-<li><b>The normal-approximation condition</b>: np ≥ 5 and n(1−p) ≥ 5. With n = 20 and p₀ = 0.1, np₀ = 2 falls below the threshold — that's the shape this checkpoint takes</li>
-<li><b>The two-sample difference shape</b>: scenarios like "Group A: 60/100 improved, Group B: 45/100 improved" carry a distinctive structure — pooled proportion sitting inside the SE in the denominator</li>
+<li><b>Interval.</b> With 120 of 200 in favor, p̂ = 0.6. The approximate 95% interval is 0.6 ± 1.96 × √(0.6 × 0.4 / 200).</li>
+<li><b>Test.</b> For 35 defects in 500 items and a hypothesized rate of 5%, z = (0.07−0.05)/√(0.05 × 0.95 / 500).</li>
+<li><b>Normal approximation.</b> Check np and n(1−p). If you use 5 as a rough guide, n = 20 and p₀ = 0.1 give only 2 expected successes.</li>
+<li><b>Two proportions.</b> Under the null of equal rates, divide total successes by total trials to estimate the shared rate.</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./ci.html">Confidence Interval</a> — the "center ± multiplier × SE" three-layer assembly slides into motion for proportions too</li>
-<li><a href="./test.html">Hypothesis Testing</a> — carries testing's skeleton — H₀-world SE plus rejection region — straight into the proportion setting</li>
-<li><a href="./dists.html">Three Test Distributions</a> — step beyond the normal-approximation range and the exact binomial test moves forward — repositioning within the distribution family</li>
-<li><a href="./bayes.html">Bayes' Theorem</a> — sensitivity, specificity, and prevalence are estimated as proportions — the same proportion-test machinery powers the PPV assembly</li>
-<li><a href="./chitest.html">Chi-Squared Test</a> — the z² of a two-proportion test equals the χ² of a 2×2 independence test — proportion testing and chi-squared sit on the same coin</li>
-<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — the α / β / power framework keeps moving when applied to proportion tests — the error 2×2 fits without modification</li>
+<li><a href="./ci.html">Confidence Interval</a> — Compare intervals for a mean and a proportion.</li>
+<li><a href="./test.html">Hypothesis Testing</a> — Find the rejection region for a chosen significance level.</li>
+<li><a href="./dists.html">Three Test Distributions</a> — Compare the distributions used for other test statistics.</li>
+<li><a href="./bayes.html">Bayes' Theorem</a> — Check which group belongs in the denominator of a conditional proportion.</li>
+<li><a href="./chitest.html">Chi-Squared Test</a> — Compare proportions using counts in a two-way table.</li>
+<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — Check how the false positive rate differs from the probability of missing a change.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -437,7 +437,7 @@
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-<span class="fr-desc">α, β, power, and effect size all live on a single 2×2 picture — confusion disappears</span>
+<span class="fr-desc">Where do α, β and power belong? Compare the decision with whether the null hypothesis is true.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

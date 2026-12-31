@@ -121,7 +121,7 @@
   <div class="hero-sub hero-sub--gap">[ <span>PROBABILITY</span> → <span>INFERENCE</span> → <span>MODELING</span> ]</div>
   <p data-lang="ja" class="hero-lead hero-lead--ja">
     統計って、じつはめっちゃ面白い。<br>
-    公式を暗記するやつじゃなくて、グラフで感じて「あ、そうだったのか！」と気づく学問だ。
+    式で止まったところを図にして、一つずつ動かしてみましょう。
   </p>
   <p data-lang="en" class="hero-lead">
     Statistics is way more fun than it looks.<br>
@@ -140,9 +140,9 @@
 <section class="reveal section-tight--lead">
   <div class="story-bridge story-bridge--lead" data-lang="ja">
     <b>▼ このサイトの立ち位置</b><br>
-    統計学を独習していて、参考書の数式を前に<b>「式は読める。でも何を見ているのかわからない」</b>で手が止まった人のための、最初の一歩。<br>
-    ここは<b>直感を掴む場所</b>で、体系的な学習や計算演習は良質な参考書・問題集に任せる。95%信頼区間の"よくある誤解"も、t分布が正規分布から生える理由も、<b>スライダーを動かせば一発で見える</b>。<br>
-    そこで「あ、こういうことか」が起きたら、自信を持って<b>参考書に戻ってください</b>。それがここの目的です。
+    参考書の数式は読めるのに、何を数えているのか浮かばない。そんなところから始められる統計の教材です。<br>
+    95%信頼区間なら、標本を取り直すたびに区間がどこに動くか。t分布なら、自由度を増やすと裾がどう変わるか。式と照らせるところを、図で試してみてください。<br>
+    図で見当がついたら、もう一度<b>参考書の式に戻ってみてください</b>。
   </div>
   <div class="story-bridge story-bridge--lead" data-lang="en">
     <b>▼ What this site is for</b><br>
@@ -156,7 +156,7 @@
 <section id="quick-start" class="reveal section-tight">
   <div class="story-bridge story-bridge--lead" data-lang="ja">
     <b>▼ 参考書のどこで止まった？</b><br>
-    順番に全部やる必要はないです。「ここで手が止まった」ところから触ってみてください。同じところで止まった人、たくさんいます。<br>
+    順番に全部やる必要はないです。「ここで手が止まった」ところから触ってみてください。<br>
     <span class="hub-link-list">
       <a href="#stdnorm">正規分布って結局何？</a>
       <span class="sep">|</span>
@@ -164,13 +164,13 @@
       <span class="sep">|</span>
       <a href="#test">検定って結局どうやるの？</a>
       <span class="sep">|</span>
-      <a href="#bayes">ベイズの定理が意味不明</a>
+      <a href="#bayes">「陽性なら病気」の確率は？</a>
       <span class="sep">|</span>
       <a href="#clt">中心極限定理がピンとこない</a>
       <span data-ja-only><span class="sep">|</span> <a data-exercise-link href="/practice/">集計すると順位が逆転？</a>
       <span class="sep">|</span> <a data-exercise-link href="/practice/sampling.html">900人でも調査は偏る？</a></span>
     </span><br>
-    <span class="hub-link-list-note">触ってみて「あ、そういうことか」が来たら、参考書に戻るとスッと読めるようになるはずです。</span>
+    <span class="hub-link-list-note">図で気づいたことを、参考書の式と照らしてみてください。</span>
   </div>
   <div class="story-bridge story-bridge--lead" data-lang="en">
     <b>▼ Where did your textbook lose you?</b><br>
@@ -194,27 +194,27 @@
 <section id="columns" class="reveal section-tight">
   <h2 class="sec-title sec-title--small" data-lang="ja">コラム</h2>
 <h2 class="sec-title sec-title--small" data-lang="en">Columns</h2>
-<div data-lang="ja" class="col-intro">統計は数式だけ眺めていても絵が浮かばない。身近な「あるある」から入ると、公式の意味がすっと見えてくる。</div>
+<div data-lang="ja" class="col-intro">数式だけ見ていると、何を比べているのか分かりにくいことがあります。偏差値や誕生日など、気になる例から読んでみてください。</div>
   <div data-lang="en" class="col-intro">Formulas alone rarely make the picture vivid. Start from everyday surprises and the math behind them becomes intuitive.</div>
 <!-- source-column:multivariate_analysis -->
 <div data-lang="ja" class="col-card"><a href="columns/multivariate_analysis.html" class="col-card__title">多変量解析でできること →</a><br><span class="col-card__desc">カフェのアンケートを使って、予測する・まとめる・関係を探る・分ける動きを見てみます。</span>
     <span class="col-card__related">関連: <a href="#mreg">重回帰分析</a> &middot; <a href="#corr">相関係数</a></span></div>
-<div data-lang="en" class="col-card"><a href="en/columns/multivariate_analysis.html" class="col-card__title">Multivariate Analysis: What Can It Do? →</a><br><span class="col-card__desc">Explore prediction, dimensionality reduction, common factors, and clustering with a café survey.</span>
+<div data-lang="en" class="col-card"><a href="en/columns/multivariate_analysis.html" class="col-card__title">Multivariate Analysis: What Can It Do? →</a><br><span class="col-card__desc">Try four questions with one café survey. Which call for prediction, and which for grouping similar responses?</span>
     <span class="col-card__related">Related: <a href="#mreg">Multiple Regression</a> &middot; <a href="#corr">Correlation</a></span></div>
 <!-- /source-column:multivariate_analysis -->
 <div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
-    <a href="columns/deviation.html" class="col-card__title">偏差値って何？ &mdash; 「上位○%」が3秒で見える &rarr;</a><br>
-    <span class="col-card__desc">偏差値60と70の差はたった10。でもレア度は5倍。その正体をインタラクティブに掴む。</span>
+    <a href="columns/deviation.html" class="col-card__title">偏差値って何？ &mdash; 60と70はどれくらい違う？ &rarr;</a><br>
+    <span class="col-card__desc">得点が正規分布に従うとき、偏差値60は上位約16%、70は上位約2%。曲線の面積で確かめます。</span>
     <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--magenta)">
     <a href="columns/birthday.html" class="col-card__title">誕生日のパラドックス &mdash; 23人で50%超え？ &rarr;</a><br>
-    <span class="col-card__desc">23人集まれば誕生日が被る確率は50%超。直感を裏切る確率の世界をシミュレーションで体感。</span>
+    <span class="col-card__desc">同じ誕生日の人がいる確率は、23人で50%を超えます。人数を変えながら、どこで半分を超えるか見てみましょう。</span>
     <span class="col-card__related">関連: <a href="#prob">確率の基本法則</a> &middot; <a href="#morep">二項・ポアソン・指数分布</a> &middot; <a href="#chitest">カイ二乗検定</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--green)">
-    <a href="columns/standardization.html" class="col-card__title">標準化って何？ &mdash; 世界中の「ふつう」を比べる翻訳機 &rarr;</a><br>
-    <span class="col-card__desc">身長182cmとTOEIC 860点、どっちが「ふつう」から遠い？ Z=(X−μ)/σ で単位を超えて比較する方法を3分で掴む。</span>
+    <a href="columns/standardization.html" class="col-card__title">標準化とは？ &mdash; 異なる単位の値を比べる &rarr;</a><br>
+    <span class="col-card__desc">身長182 cmとTOEIC 860点は、それぞれの平均からどれくらい離れているでしょうか。標準偏差の個数で比べます。</span>
     <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a> &middot; <a href="#lln">大数の法則</a> &middot; <a href="#test">仮説検定</a> &middot; <a href="#ci">信頼区間</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">
@@ -291,22 +291,22 @@
 <a href="topics/stdnorm.html">▻ このトピックのページへ</a>
 </div>
 <div class="sec-tag">P1 / 標準正規分布</div>
-<h2 class="sec-title">標準正規分布 <span class="sec-sub">— すべてのはじまり</span></h2>
-<div class="story-bridge">統計のすべてを支配する<b>あの曲線</b>から始めよう——<span class="next">標準正規分布</span>。中心極限定理も仮説検定も信頼区間も、すべてここに帰ってくる。まずはベルカーブを<b>触って</b>みよう。</div>
-<p class="sec-desc"> ぶっちゃけ <b>この曲線ひとつ</b>がなければ、 この先に出てくる検定も、信頼区間も、t分布も、回帰分析も、<b>ぜんぶ成立しない</b>。<br/> <b>標準正規分布 <code>N(0, 1)</code></b> は、平均0・標準偏差1のベル型カーブ。 「どんな正規分布も <code>z = (x − μ) / σ</code> でここに重ねられる」という一行のトリックが、 <b>100年前の統計学者たち</b>に"紙の表ひとつで世界中の確率を計算する"力を与えた。<br/> つまりこれは、統計の<b>ラスボスじゃなくて、起源（オリジン）</b>。 ここさえ掴めれば、残りのページは"標準正規の応用"として一気通貫で読める。 </p>
+<h2 class="sec-title">標準正規分布 <span class="sec-sub">— 同じ曲線で確率を読む</span></h2>
+<div class="story-bridge">検定や信頼区間で <b>1.96</b> という数字が出てきます。何を区切る数字なんでしょうか。<span class="next">標準正規分布</span>の幅を動かして、面積からたどってみましょう。</div>
+<p class="sec-desc"> 標準正規分布 <code>N(0, 1)</code> は、平均0、標準偏差1の正規分布です。<br/>正規分布の値から平均を引き、標準偏差で割ると、単位が「平均から標準偏差の何個分か」に変わります。<b>平均や広がりが違っても、同じ曲線で確率を読める</b>のはそのためです。 </p>
 <a class="math-review" data-ja-only data-review="z-table" href="/math/z-table.html?from=hub-stdnorm"><span>高校数学で復習</span><strong>正規分布表の数字は、曲線の下のどの面積？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 平均からどこまで入る？</b>
 <ol>
-<li><b>Step 1:</b> k のスライダーを <b>1.0</b> にする → 面積は約68%。これが「±1σ に約7割」。</li>
-<li><b>Step 2:</b> k を <b>1.96</b> にする → 面積は約95%。この数字、検定や信頼区間で何度も出てくる。</li>
-<li><b>Step 3:</b> k を <b>3.0</b> まで広げる → ほぼ100%。外側はもうほとんどない。</li>
+<li><b>Step 1</b>　k を <b>1.0</b> にしてみてください。平均から標準偏差1個分ずつの範囲に、約68%が入ります。</li>
+<li><b>Step 2</b>　k を <b>2.0</b> に広げてみましょう。区間の外側に残る確率は、両端を合わせて約4.6%です。</li>
+<li><b>Step 3</b>　k を <b>3.0</b> にしてみてください。内側の面積は約99.7%です。</li>
 </ol>
 </div>
 <div class="panel">
-<h3 class="cy-head">▶ 「68 - 95 - 99.7」は暗記じゃなくて見て分かる</h3>
-<p class="sec-desc sec-desc--tight-sm"> スライダーで幅 <code>k</code> を伸び縮みさせると、青く塗られた面積がそのまま"確率"。 ± 1σ ですでに約7割、± 2σ で約95%、± 3σ でほぼ全部。<br/> <b>z = 1.96</b> という数字に見覚えがあれば、それは"両側5%"の臨界値。 検定も信頼区間もこの 1.96 から出発する — それくらい、この曲線が主役なのだ。 </p>
+<h3 class="cy-head">▶ 平均から何個分までに、何％入る？</h3>
+<p class="sec-desc sec-desc--tight-sm"> 青く塗られた面積が、指定した範囲に入る確率です。横幅を同じだけ広げても、端に近いところでは面積が少しずつしか増えません。<br/>両端に合計で5%を残す境目は、平均から約 <b>1.96</b> 標準偏差です。 </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>範囲 ±k σ</span> = <span class="val" id="snKVal">1.0</span></label>
@@ -330,17 +330,17 @@
 
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 平均からどこまで入る？</b>
 <ol>
-<li><b>Step 1:</b> ▶ 標準化する を押す → μ=2, σ=1.5 の曲線がスーッと N(0,1) に変身する。</li>
-<li><b>Step 2:</b> μ を <b>−2</b>、σ を <b>2.5</b> に変えて再度 ▶ → 全然違う形なのに、同じピンクの曲線にピタッ。</li>
-<li><b>Step 3:</b> 進度スライダーを途中で止める → 変換の"途中経過"を観察。μ が0に、σ が1に近づいていく。</li>
-<li><b>Step 4:</b> σ を <b>0.5</b> に → 尖った曲線が平たくなりながら標準正規に合流。</li>
+<li><b>Step 1</b>　「標準化する」を押してみてください。平均2、標準偏差1.5の曲線が N(0, 1) に近づきます。</li>
+<li><b>Step 2</b>　μ を <b>−2</b>、σ を <b>2.5</b> に変えて、もう一度標準化してみましょう。出発点が違っても同じ曲線に重なります。</li>
+<li><b>Step 3</b>　進度を途中で止めてみてください。平均が0に、標準偏差が1に近づいています。</li>
+<li><b>Step 4</b>　σ を <b>0.5</b> にしてみてください。幅が狭い曲線は、横に広がりながら標準正規分布に重なります。</li>
 </ol>
 </div>
 <div class="panel" data-autorun="snAnim">
-<h3 class="cy-head">▶ 正規分布、ぜんぶ"あの一本"に化ける瞬間</h3>
-<p class="sec-desc sec-desc--tight"> 身長、IQ、血圧の測定値、工場の部品誤差 — 世の中にある正規分布っぽいものは平均も広がりもバラバラ。 でも <b>z = (x − μ) / σ</b> をかませるだけで、全部まとめて<b>ピンクのあの曲線</b>にピタッと重なる。<br/> スクロールしたら自動で変身していく（もう一度見たい時は ▶ ボタン）。これが、すべての統計公式が "標準正規分布表" 一枚で済む理由。 </p>
+<h3 class="cy-head">▶ 平均と広がりが違っても、同じ曲線に重なる</h3>
+<p class="sec-desc sec-desc--tight"> 平均が違うと曲線の中心がずれ、標準偏差が違うと広がりが変わります。<b>z = (x − μ) / σ</b> で横軸を測り直すと、中心は0に、標準偏差は1になります。もう一度見たいときは「標準化する」を押してみてください。 </p>
 <div class="controls">
 <div class="ctrl">
 <label>μ = <span class="val" id="snMuVal">2.0</span></label>
@@ -380,7 +380,7 @@
 <a href="topics/stdnorm.html">📖 数式・詳細解説を読む → 個別ページへ</a>
 </div>
 <div class="learn-more-link learn-more-link--col">
-<a class="ln-green" href="columns/standardization.html">📊 コラム：標準化って何？ — 「ふつう」を比べる翻訳機 →</a>
+<a class="ln-green" href="columns/standardization.html">📊 コラム：標準化とは？ — 異なる単位の値を比べる →</a>
 </div>
 
 
@@ -395,18 +395,18 @@
 <a href="topics/normal.html">▸ このトピックのページへ</a>
 </div>
 <div class="sec-tag">P2 / 正規分布と標準化</div>
-<h2 class="sec-title">正規分布と標準化 <span class="sec-sub">— 平均と散らばりを操る</span></h2>
-<div class="story-bridge">標準正規は μ=0, σ=1 に固定されていた。実際のデータは<b>平均も散らばりも自由</b>。<span class="next">μ と σ</span> を動かして正規分布を道具として使いこなそう。<b>標準化</b>で Z に戻せば、どんな正規分布も標準正規と行き来できる。</div>
-<p class="sec-desc"> さっきの標準正規の <b>一般バージョン</b>が正規分布 <code>N(μ, σ²)</code>。 <code>μ</code> が位置（どこが真ん中か）、<code>σ</code> が広がり（どれくらい散らばるか）。 スライダーを動かすと曲線がぬるっと動いて、指定した区間 <code>[a, b]</code> に入る確率（ピンクの面積）が リアルタイムで出る。<br/> <b>このピンクの面積こそ「割合」の正体。</b> たとえば成人男性の身長が <code>N(170, 36)</code>（平均170cm, σ=6cm）に従うとすると、 <b>165〜175cm の人は全体の何%？</b> → 標準化して z を計算すれば <b>約 59.6%</b> と分かる。 偏差値、テストの点、測定誤差——だいたい正規で近似できるものは、<b>ぜんぶこの面積計算</b>で「〜%の人がこの範囲」が求まる。 下のスライダーでは標準化済みのスケール（μ=0, σ=1 付近）で同じ原理を体感できる。 <br/><i class="tip-line">Tip: グラフ上を直接ドラッグすると、近い方の <code>a</code>/<code>b</code> の境界を動かせる。</i> </p>
+<h2 class="sec-title">正規分布と標準化 <span class="sec-sub">— 平均と散らばりを変えてみる</span></h2>
+<div class="story-bridge">どれくらいの人が区間に入るかは、平均が同じでも、散らばりが違えば変わります。<span class="next">μ と σ</span> を一つずつ動かして、曲線の何が変わるか見てみましょう。</div>
+<p class="sec-desc"> <b>正規分布 N(μ, σ²)</b> の μ は中心、σ は広がりを表します。165〜175 cm のように範囲が決まっているときは、区間に重なる曲線の面積が確率です。 </p>
 <a class="math-review" data-ja-only data-review="normal" href="/math/?from=hub-normal#normal"><span>高校数学で復習</span><strong>70点は平均から標準偏差の何個分離れている？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> μ=0, σ=1 のまま a=−1, b=1 → 約68.3%。これが「±1σ に約7割」。</li>
-<li><b>Step 2:</b> σ を <b>0.5</b> に縮める → 同じ [−1, 1] でもピンク面積が激増。散らばりが小さい＝ほぼ全員がこの範囲。</li>
-<li><b>Step 3:</b> μ を <b>2</b> に動かす → 曲線ごとスライド。a, b はそのままなのに面積が激変。</li>
-<li><b>Step 4:</b> グラフ上を直接ドラッグ → 近い方の境界 a/b が指に追従する。</li>
+<li><b>Step 1</b>　μ = 0、σ = 1 のまま、区間を [−1, 1] にしてみてください。平均の左右に標準偏差1個分ずつ広げると、約68.3%が入ります。</li>
+<li><b>Step 2</b>　σ を <b>0.5</b> にしてみましょう。区間は同じでも、曲線の幅が狭くなるので中に約95.4%が入ります。</li>
+<li><b>Step 3</b>　μ を <b>2</b> に動かしてみてください。同じ区間に入る確率が減ります。今度は、曲線の中心が区間の外に移るためです。</li>
+<li><b>Step 4</b>　図の上で境界をドラッグしてみましょう。近いほうの境界 a または b が動き、塗られた面積も変わります。</li>
 </ol>
 </div>
 <div class="panel">
@@ -443,7 +443,7 @@
 <a href="topics/normal.html">📖 数式・詳細解説を読む → 個別ページへ</a>
 </div>
 <div class="learn-more-link learn-more-link--col">
-<a class="ln-yellow" href="columns/deviation.html">📊 コラム：偏差値って何？ — 正規分布で「上位○%」が一瞬でわかる →</a>
+<a class="ln-yellow" href="columns/deviation.html">📊 コラム：偏差値って何？ — 偏差値から上位の割合を読む →</a>
 </div>
 
 
@@ -459,18 +459,18 @@
 </div>
 <div class="sec-tag">P3 / 確率の基本法則</div>
 <h2 class="sec-title">確率の基本法則 <span class="sec-sub">— ベン図で直感をつかむ</span></h2>
-<div class="story-bridge">正規分布の形を掴んだ。ここで<b>基礎に立ち返る</b>——すべてを支える<span class="next">確率の基本法則</span>。加法定理、乗法定理、条件付き確率を<b>面積</b>で直感的に掴む。</div>
-<p class="sec-desc"> 加法定理、乗法定理、条件付き確率 — 公式を暗記する前に、面積で「見て」しまおう。<br/> <span class="symbol-note">記号メモ: ∪ は「または（和集合）」、∩ は「かつ（共通部分）」、P(A|B) は「B が起きた条件でのAの確率」</span><br/> <b>P(A∪B) = P(A) + P(B) − P(A∩B)</b> は「2つの円を重ねた面積から、重なりを引く」だけ。 条件付き確率 P(A|B) は「B の円の中で A が占める割合」。<br/> <b>独立ボタン</b>を押すと P(A∩B) = P(A)·P(B) に自動調整 — 独立ってこういうこと。 </p>
-<div class="example-box"> <b>具体例で考えてみよう</b><br/> 52枚のトランプから1枚引く。A = ハートが出る（13/52 = 0.25）、B = 絵札が出る（12/52 ≈ 0.23）。<br/> A∩B = ハートの絵札（3/52 ≈ 0.06）。→ P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">独立の例：サイコロ2個。A = 1個目が偶数、B = 2個目が3以上。1個目の結果は2個目に影響しないので独立。P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
+<div class="story-bridge">「A または B」と「B だと分かったときの A」。同じ二つの出来事でも、数える範囲が違います。<span class="next">ベン図</span>で、どの部分を数えるのか比べてみましょう。</div>
+<p class="sec-desc"> 重なった円を動かしてみてください。「A または B」では円の重なりを1回だけ数えます。「B のもとで A」では、B の円だけを全体として考えます。 </p>
+<div class="example-box"> <b>具体例で考えてみましょう</b><br/> 52枚のトランプから1枚引く。A = ハートが出る（13/52 = 0.25）、B = 絵札が出る（12/52 ≈ 0.23）。<br/> A∩B = ハートの絵札（3/52 ≈ 0.06）。→ P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">独立の例：サイコロ2個。A = 1個目が偶数、B = 2個目が3以上。1個目の結果は2個目に影響しないので独立。P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
 <a class="math-review" data-ja-only data-review="draw" href="/math/draw.html?from=hub-prob"><span>高校数学で復習</span><strong>1球目を袋に戻すと、2球目の確率はどう変わる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> P(A)=0.4, P(B)=0.3, P(A∩B)=0.12 → グラフ下の <b>P(A∪B)</b> 欄が <b>0.58</b> になるのを確認。0.4+0.3−0.12 = 0.58、これが加法定理。</li>
-<li><b>Step 2:</b> 「独立にする」ボタンを押す → P(A∩B) が自動的に P(A)·P(B) に調整される。これが独立の意味。</li>
-<li><b>Step 3:</b> P(A∩B) を <b>0</b> 付近にする → 2つの円が離れる。これが「排反」（同時に起きない）。</li>
-<li><b>Step 4:</b> P(A∩B) を P(B) に近づける → <b>P(A|B)</b> 欄が1に近づく。B が起きたらほぼ A も起きる、という関係。</li>
+<li><b>Step 1</b>　初期値のまま、<b>P(A∪B)</b> を見てみてください。両方に入る0.12の重複を引くので、0.4 + 0.3 − 0.12 = 0.58 になります。</li>
+<li><b>Step 2</b>　「独立にする」を押してみましょう。重なりの確率が P(A) × P(B) になります。</li>
+<li><b>Step 3</b>　P(A∩B) を <b>0</b> に近づけてみてください。円が離れると、A と B が同時に起きる確率は0になります。</li>
+<li><b>Step 4</b>　P(A∩B) を P(B) に近づけてみましょう。B が起きたときに A も起きる確率 <b>P(A|B)</b> が1に近づきます。</li>
 </ol>
 </div>
 <div class="panel">
@@ -525,25 +525,25 @@
 <a href="topics/bayes.html">▸ このトピックのページへ</a>
 </div>
 <div class="sec-tag">P4 / ベイズの定理</div>
-<h2 class="sec-title">ベイズの定理 <span class="sec-sub">— 事後確率の逆転劇</span></h2>
-<div class="story-bridge">分布の道具箱が揃った。最後に<b>条件付き確率を反転させる</b>——これが<span class="next">ベイズの定理</span>。検査で陽性が出た→病気の確率は？ ここで直感はよく裏切られる。</div>
-<p class="sec-desc"> <b>「感度99%・特異度95%の検査で陽性」＝ 99%病気？</b><br/> …<b>答え：わずか 16.7%</b>。医師でも半分以上が間違える超有名クイズ。<br/> 数字で追ってみよう。<b>1000人の町</b>のうち 10人が病気、990人が健康。全員に検査すると、陽性と判定されるのは合計 <b>60人</b>。内訳は——本当に病気の10人（真陽性）＋ 健康なのに誤って陽性の50人（偽陽性）。もしあなたがこの60人の中にいるなら、本当に病気の確率は <b>10 ÷ 60 ＝ 16.7%</b>。健康な人の母数が圧倒的に多いほど、偽陽性が"本物"を薄めてしまう。 </p>
+<h2 class="sec-title">ベイズの定理 <span class="sec-sub">— 陽性になった人の中で考える</span></h2>
+<div class="story-bridge">感度99%の検査で陽性が出たら、病気の確率も99%でしょうか。検査を受けた全員から、<span class="next">陽性になった人だけ</span>を集めて考えてみましょう。</div>
+<p class="sec-desc"> 有病率1%、感度99%、特異度95%とします。1,000人あたり、真陽性は9.9人、偽陽性は49.5人と見込まれます。陽性は合わせて59.4人です。<b>陽性になった人の中で実際に病気なのは約17%</b>になります。 </p>
 <a class="math-review" data-ja-only data-review="draw" href="/math/draw.html?from=hub-bayes"><span>高校数学で復習</span><strong>条件付き確率では、何を分母にすればいい？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> 有病率を <b>0.001（一般集団）</b> と <b>0.4（高リスク群）</b> で往復してみる → 同じ感度99%・特異度95%なのに、陽性的中率が <b>1.94% から 92.96%</b> へ大きく動く。事前確率の効き方を体感する。</li>
-<li><b>Step 2:</b> 有病率 0.001 で陽性的中率はたった 1.94%。陽性100人のうち、実際に病気なのは2人だけ。直感とのズレを味わう。</li>
-<li><b>Step 3:</b> 有病率を 0.001 のまま、特異度を <b>99.9%</b> にする → 偽陽性が激減し、陽性的中率が劇的に改善。</li>
-<li><b>Step 4:</b> 1000人の町の図を見ながら、TP（真陽性）と FP（偽陽性）の人数比を確認しよう。</li>
+<li><b>Step 1</b>　有病率を 0.001 と 0.4 で切り替えてみてください。感度99%、特異度95%のまま、陽性的中率は 1.94% から 92.96% に変わります。</li>
+<li><b>Step 2</b>　有病率 0.001 の図を見てみましょう。陽性100人のうち、実際に病気なのは平均で約2人です。</li>
+<li><b>Step 3</b>　有病率 0.001 のまま、特異度を <b>99.9%</b> にしてみてください。偽陽性の人数が減ります。</li>
+<li><b>Step 4</b>　1,000人の図で、真陽性と偽陽性の人数を比べてみましょう。</li>
 </ol>
 </div>
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
-<label><span>有病率 — 1000人のうち何人が病気？</span> = <span class="val" id="bPdVal"><span>50人 / 1000</span></span></label>
-<input aria-label="Prevalence" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05"/>
+<label><span>有病率 — 1000人のうち何人が病気？</span> = <span class="val" id="bPdVal"><span>10人 / 1000</span></span></label>
+<input aria-label="Prevalence" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.01"/>
 </div>
 <div class="ctrl">
 <label><span>感度 — 病気の人を「陽性」と当てる割合</span> = <span class="val" id="bSensVal">99%</span></label>
@@ -556,6 +556,7 @@
 </div>
 <button aria-pressed="false" class="btn" id="bPositives" type="button"><span>陽性の人だけを見る</span></button>
 <canvas aria-busy="true" aria-label="Bayes theorem visualization" class="canvas-bayes" id="bayesCanvas"></canvas>
+<p class="sec-desc">図では真陽性と偽陽性を整数に丸めています。初期設定では10人と50人を描くので、図の人数は10人／60人です。陽性的中率は丸める前の値から求めています。</p>
 <div class="info">
 <div>
 <span>図の真陽性人数 / 全陽性人数</span>
@@ -599,16 +600,16 @@
 </div>
 <div class="sec-tag">P5 / 二項・ポアソン・指数分布</div>
 <h2 class="sec-title">二項分布・ポアソン分布・指数分布 <span class="sec-sub">— 数える世界の確率モデル</span></h2>
-<div class="story-bridge">正規分布は連続で対称。でも現実のデータはそうとは限らない。コイン投げは離散、来客数はポアソン、待ち時間は指数分布。<span class="next">残りの分布</span>で道具箱を完成させよう。</div>
-<div class="sec-desc">統計の入り口でよく登場する<b>二項分布</b>・<b>ポアソン分布</b>・<b>指数分布</b>の三つ。成功回数・事象発生回数・待ち時間——離散と連続の橋渡しをスライダーで体感する。</div>
+<div class="story-bridge">合格者の人数、1時間に来た客の数、次の客までの待ち時間。<span class="next">何を数えるか</span>によって、合う分布が変わります。</div>
+<div class="sec-desc">二項分布は決まった回数の試行での成功数、ポアソン分布は一定区間での発生数を表します。ポアソン過程では次の発生までの時間を指数分布で表せます。図を動かしながら、横軸の単位も見比べてみてください。</div>
 <a class="math-review" data-ja-only data-review="binomial" href="/math/?from=hub-morep#binomial"><span>高校数学で復習</span><strong>成功回数を数えると、なぜ中央に集まる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> 二項分布で n=20, p=0.5 → 左右対称のベル型。p を 0.1 に → 右に歪む。</li>
-<li><b>Step 2:</b> 二項の n を <b>50</b>、p を <b>0.06</b> に → np≈3。ポアソン(λ=3) と見比べてみよう。ほぼ同じ形。</li>
-<li><b>Step 3:</b> ポアソンの λ=3 にしてグラフ左上の「E[X] = Var[X] = λ = 3.00」で平均=分散を確認。λ を <b>20</b> まで上げるとベル型に近づく。</li>
+<li><b>Step 1</b>　n = 20 のまま、p を0.5から0.1に変えてみてください。左右対称だった棒の並びが右に裾を引きます。</li>
+<li><b>Step 2</b>　n を <b>50</b>、p を <b>0.06</b> にしてみましょう。平均が3のポアソン分布と形を比べられます。</li>
+<li><b>Step 3</b>　ポアソン分布の λ を3から <b>20</b> に上げてみてください。平均と分散の表示、棒の左右の形がどう変わるでしょうか。</li>
 </ol>
 </div>
 <div class="panel">
@@ -636,10 +637,10 @@
 <div class="guided-steps">
 <b>実験ガイド — ポアソン分布</b>
 <ol>
-<li><b>Step 1:</b> λ=3 → 平均3回の事象。0〜6回あたりに集中している。グラフ左上の「E[X] = Var[X] = λ = 3.00」で平均=分散を確認。</li>
-<li><b>Step 2:</b> λ を <b>1</b> に → ピークが左端に寄り、0回が最頻値。めったに起きない事象。</li>
-<li><b>Step 3:</b> λ を <b>10</b> に → ベル型に近づく。正規分布の面影が見えてくる。</li>
-<li><b>Step 4:</b> λ を <b>20</b> まで上げる → ほぼ正規分布の形。λ が大きくなると正規分布で近似できる（中心極限定理の効果）。</li>
+<li><b>Step 1</b>　λ = 3 の棒を見てみてください。0〜6回あたりに集まり、平均も分散も3です。</li>
+<li><b>Step 2</b>　λ を <b>1</b> に下げてみましょう。0回と1回の棒が同じ高さで、2回以降は低くなります。</li>
+<li><b>Step 3</b>　λ を <b>10</b> にしてみましょう。1のときと比べると、山が左右対称に近づきます。</li>
+<li><b>Step 4</b>　λ を <b>20</b> まで上げてみましょう。λ が大きいと、正規分布で近似しやすくなります。</li>
 </ol>
 </div>
 <div class="panel">
@@ -662,10 +663,10 @@
 <div class="guided-steps">
 <b>実験ガイド — 指数分布</b>
 <ol>
-<li><b>Step 1:</b> λ=1 → 平均待ち時間 = 1。曲線は急激に減衰する。</li>
-<li><b>Step 2:</b> λ を <b>0.2</b> に → なだらかに減衰。めったに起きない事象は長く待つ。</li>
-<li><b>Step 3:</b> λ を <b>3</b> に → 急降下。頻繁に起きる事象は待ち時間が短い（平均 1/3）。</li>
-<li><b>Step 4:</b> どの λ でも曲線の形は同じ「L字」。これが無記憶性 — 過去の待ち時間は将来に影響しない。</li>
+<li><b>Step 1</b>　λ = 1 の曲線を見てみてください。このときの平均待ち時間は1です。</li>
+<li><b>Step 2</b>　λ を <b>0.2</b> にしてみてください。曲線の右側が伸び、長く待つ確率が増えます。</li>
+<li><b>Step 3</b>　λ を <b>3</b> にしてみましょう。曲線は早く下がり、平均待ち時間は1/3になります。</li>
+<li><b>Step 4</b>　到着まで10分待ったとします。指数分布では、その時点からあと5分以内に到着する確率が、待ち始めから5分以内に到着する確率と同じです。</li>
 </ol>
 </div>
 <div class="panel">
@@ -786,7 +787,7 @@
 <a href="topics/clt.html">▸ このトピックのページへ</a>
 </div>
 <div class="sec-tag">I1 / 中心極限定理</div>
-<h2 class="sec-title">中心極限定理 <span class="sec-sub">— なぜ正規分布は最強なのか</span></h2>
+<h2 class="sec-title">中心極限定理 <span class="sec-sub">— 標本平均を何度も取ると</span></h2>
 <div class="story-bridge">右に裾の長い分布から5個とったとき、その平均はどこに来るでしょうか。</div>
 <p class="sec-desc">紫の点が1組に集まり、水色の点がその組の平均として山に加わります。同じ分布から独立に抽出すると、この実験では1組の個数 <code>n</code> を増やすほど、標本平均の標準誤差 σ/√n が小さくなります。</p>
 <a class="math-review" data-ja-only data-review="mean" href="/math/?from=hub-clt#mean"><span>高校数学で復習</span><strong>標本平均のばらつきは、人数でどう変わる？</strong><span aria-hidden="true">→</span></a>
@@ -794,9 +795,9 @@
 <div class="guided-steps">
 <b>実験ガイド</b>
 <ol>
-<li>5個とって平均し、1組の点が1つの棒に加わる様子を追います。</li>
-<li>同じ個数のまま3,000回試し、個々の平均がどこに集まるかを見ます。</li>
-<li>5個と30個を比べます。棒と破線のどちらが、より狭い範囲に集まりましたか？</li>
+<li>5個とって平均してみてください。1組の平均が、棒グラフに1つ加わります。</li>
+<li>同じ個数のまま3,000回試してみましょう。平均が集まる場所を見てみてください。</li>
+<li>1組の個数を5個から30個に増やしてみてください。平均の山の幅はどう変わるでしょうか。</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -804,7 +805,7 @@
 <div class="ctrl">
 <label><span>元の分布</span></label>
 <select aria-label="Base distribution" id="cltDist">
-<option selected="" value="exp">指数分布 λ=1（右に超歪み）</option>
+<option selected="" value="exp">指数分布 λ=1（右に長い裾）</option>
 <option value="uniform">一様分布 [0,1]（平ら）</option>
 <option value="bimodal">二峰分布（山が2つ）</option>
 </select>
@@ -863,16 +864,16 @@
 <div class="sec-tag">I2 / 大数の法則</div>
 <h2 class="sec-title">大数の法則 <span class="sec-sub">— 試行を重ねれば真値に近づく</span></h2>
 <div class="story-bridge">同じコインを何度も投げると、表が出た割合はどう変わるでしょうか。投げる回数を増やすと、表の割合は表が出る確率に近づいていきます。これが<span class="next">大数の法則</span>です。</div>
-<p class="sec-desc"> コイン投げで最初の10回連続で表が出た — これ、別に珍しいことじゃない。 でも <b>1万回</b>投げたら、表の割合はほぼ <b>ぴったり 0.5</b> に収まる。<br/> これが<b>大数の法則</b>。サンプルを増やすほど、観測値は"真の値"に吸い寄せられていく。 <b>統計が"なんとなく"じゃなく"証拠"になる理由</b>がここにある。 </p>
+<p class="sec-desc"> 同じコインを投げても、最初の数回は表の割合が大きく動きます。回数を積み重ねると、表が1回出たときに全体の割合が動く幅は小さくなります。何度かやり直して、序盤と終盤を見比べてみてください。 </p>
 <a class="math-review" data-ja-only data-review="bernoulli" href="/math/?from=hub-lln#bernoulli"><span>高校数学で復習</span><strong>0と1の平均が、なぜ賛成する割合になる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> p=0.5 で ▶ シミュレート → 最初は暴れるが、右に行くほど 0.5 に吸い寄せられる。</li>
-<li><b>Step 2:</b> RESET して、もう一度 ▶ → 序盤の軌道は毎回違うが、終盤は毎回同じ場所に収束する。</li>
-<li><b>Step 3:</b> p を <b>0.8</b> に変えてシミュレート → 赤線が 0.8 に引き寄せられることを確認。</li>
-<li><b>Step 4:</b> p を <b>0.05</b>（レアイベント）に → 最初はゼロ付近で張り付くが、やはり p に収束する。</li>
+<li><b>Step 1</b>　p=0.5 で「シミュレート」を押してみてください。序盤に割合がどれくらい動くかが見どころです。</li>
+<li><b>Step 2</b>　リセットしてもう一度試してみましょう。はじめの動きが違っても、終盤は0.5に近い位置に落ち着きます。</li>
+<li><b>Step 3</b>　p を0.8に変えてみてください。近づく先も0.8に移ります。</li>
+<li><b>Step 4</b>　p を0.05にしてみてください。はじめに表が出ないときでも、試行を重ねると割合は0.05に近づきます。</li>
 </ol>
 </div>
 <div class="panel" data-autorun="llnRun">
@@ -932,15 +933,15 @@
 
 <h2 class="sec-title">信頼区間 <span class="sec-sub">— 95%の本当の意味</span></h2>
 <div class="story-bridge">この実験では、母平均が0の正規分布から値を独立に取ります。大数の法則によると、観測を重ねるにつれて標本平均は0に近づきます。手元に30個の値しかないとき、母平均をどのくらいの幅で推定できるでしょうか。標本平均を中心に<span class="next">信頼区間</span>を作ってみましょう。</div>
-<p class="sec-desc"><b>95% 信頼区間</b>って実は<b>よく誤解される</b>概念。<br/> 「真の値が95%の確率でここに入る」 <b>…ではなくて</b>、 「同じサンプリングを何百回も繰り返すと、そのうち約95%の区間が真の値を掴む」が正しい。<br/> 下のラボではそれをゴリ押しで実演する。ピンクの細い線が"捕まえられなかった不運な区間"。 300本では、全体のピンク比率が <b>5%前後でばらつく</b>のを確認してみよう。</p>
+<p class="sec-desc"><b>95%信頼区間</b>は、同じ手順で何度も標本を取り直すと、作った区間のおよそ95%が真の平均を含むという意味です。<br/>図では、真の平均を含まなかった区間がピンクです。300本ずつ作って、ピンクの割合が5%前後でばらつく様子を見てみてください。</p>
 <a class="math-review" data-ja-only data-review="interval" href="/math/?from=hub-ci#interval"><span>高校数学で復習</span><strong>人数を4倍にすると、なぜ区間の幅は半分になる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド</b>
 <ol>
-<li>縦の破線は母平均です。何本の区間がそこまで届くか見てください。</li>
-<li>「外れた区間をたどる」で1本を選びます。区間の端と母平均の間に、どれだけ隙間がありますか？</li>
-<li>300本つくって捕捉率を確認します。信頼度や標本サイズを変えて繰り返せます。</li>
+<li>縦の破線は母平均です。何本の区間がそこまで届くか見てみてください。</li>
+<li>「外れた区間をたどる」で1本を選んでみてください。区間の端と母平均の間にどれくらい隙間がありますか。</li>
+<li>300本作って、母平均を含む割合を確かめてみましょう。信頼度や標本サイズを変えて試せます。</li>
 </ol>
 </div>
 <div class="panel lesson-panel ci-panel">
@@ -985,16 +986,16 @@
 </div>
 <div class="sec-tag">I4 / 仮説検定</div>
 <h2 class="sec-title">仮説検定 <span class="sec-sub">— 棄却か、棄却できないか</span></h2>
-<div class="story-bridge">信頼区間が「幅として」不確実性を出す道具なら、<span class="next">仮説検定</span>は「YES/NO として」それを使う道具。<b>帰無仮説の世界</b>でこのデータは起こりえるか？ 起こりにくいなら reject——同じ分布、同じ σ／n、<b>質問が違うだけ</b>。</div>
-<p class="sec-desc"> <b>検定 = 裁判</b>だと思うと超わかりやすい。<br/> 「<code>H₀</code>（<span class="term-gloss" title="帰無仮説：「効果なし」「差なし」という控えめな仮説。まずこれを正しいと仮定して検定する">帰無仮説</span>）：この薬は効かない（＝無罪）」をいったん仮置きし、データから計算した <b>検定統計量 z</b> が <b>事前に決めた棄却域</b> に落ちたら有罪宣告 — つまり <b>H₀ を棄却</b> する。<br/> ここでは2画面で攻める：<b>① z値と棄却域の幾何学（両側・右側・左側）</b>・ <b>② 冤罪(α)と見逃し(β)のトレードオフ</b>。 </p>
+<div class="story-bridge">この差は、仮に差がないとしたらどれくらい珍しいでしょうか。<span class="next">仮説検定</span>では、その問いを分布の面積に置き換えます。</div>
+<p class="sec-desc"> <b>仮説を置いて、観測した差を見てみます</b>。<br/> たとえば <code>H₀</code>（<span class="term-gloss" title="帰無仮説：「効果なし」「差なし」という控えめな仮説。まずこれを正しいと仮定して検定する">帰無仮説</span>）を「平均は基準値と同じ」と置き、データから  <b>検定統計量 z</b> を求めます。それが、 <b>あらかじめ決めた棄却域</b>に入れば、 <b>帰無仮説を棄却</b>します。<br/> 図を二つに分けて、<b>① z 値と棄却域の位置</b>と <b>② 第1種・第2種の誤り</b>を順に見てみましょう。 </p>
 <a class="math-review" data-ja-only data-review="tails" href="/math/tails.html?from=hub-test"><span>高校数学で復習</span><strong>片側と両側で、p値はどう変わる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> ① で z=1.96, α=0.05, 両側 → ギリギリ棄却域の境界。p値≈0.05。ここが分水嶺。<br/><span class="inline-dim">α（有意水準）＝「これより極端なら偶然じゃないと判断する」基準線。α が棄却域の広さを決める。</span></li>
-<li><b>Step 2:</b> 「観測 z」スライダーを <b>2.5</b> に → 棄却域に深く入り、p値が小さくなる。「強い証拠」。</li>
-<li><b>Step 3:</b> 検定タイプのドロップダウンを「右側」に切替 → 同じ z=1.96 でも棄却域が片側に集中し、p値が半分に。</li>
+<li><b>Step 1</b>　両側を選び、z を <b>1.96付近</b>、αを0.05にしてみてください。色が変わるあたりで、p値が約0.05になります。</li>
+<li><b>Step 2</b>　「観測 z」を <b>2.5</b> にしてみてください。棄却域に入り、p値は小さくなります。</li>
+<li><b>Step 3</b>　観測 z が正のまま、「右側」に切り替えてみましょう。右側だけを数えるので、p値は両側の半分です。</li>
 </ol>
 </div>
 <div class="panel">
@@ -1044,17 +1045,17 @@
 </div>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> δ=2, α=0.05 → 検出力が高い（紫のほとんどが棄却域に入る）。</li>
-<li><b>Step 2:</b> δ を <b>0.5</b> に → 紫と青がほぼ重なり、検出力がガクッと落ちる。小さな差は見逃しやすい。</li>
-<li><b>Step 3:</b> α を <b>0.01</b> に厳しくする → 棄却域が狭まり、β（見逃し）が増える。トレードオフ。</li>
-<li><b>Step 4:</b> グラフ上を左右にドラッグ → 臨界値を直接動かして α と β の綱引きを体感。</li>
+<li><b>Step 1</b>　δ = 2、α = 0.05 のとき、紫の曲線のどこが棄却域に入っているかを見てみてください。その面積が検出力です。</li>
+<li><b>Step 2</b>　δ を <b>0.5</b> にしてみてください。二つの曲線が近づき、検出力が小さくなります。</li>
+<li><b>Step 3</b>　α を <b>0.01</b> に下げてみましょう。棄却域が狭くなり、差を見逃す確率 β は大きくなります。</li>
+<li><b>Step 4</b>　図の上で臨界値を左右に動かしてみてください。α と β の面積がどう変わるかを見比べられます。</li>
 </ol>
 </div>
 <div class="panel" id="test_err">
 <h3 class="cy-head">▶ ② 2つの誤り：α・β・検出力</h3>
-<p class="sec-desc sec-desc--tight"> ここは α（第1種の誤り）/ β（第2種の誤り）/ 検出力 のトレードオフを<b>触って体感する場</b>。<br/> 気になったら戻ってきてOK。深い概念整理（2×2マトリクス・α と β が「別の世界」の確率である理由など）は <a class="ln-cyan" href="columns/error_types.html">『過誤の2×2』コラム</a>でまとめています。 <br/><i class="tip-line">Tip: グラフ上を左右にドラッグすると、臨界値（α の境界）を直接動かせる。</i></p>
+<p class="sec-desc sec-desc--tight"> この図では、<b>有意水準、見逃し、検出力の関係</b>を見てみます。<br/> 二つの誤りを表で整理したいときは  <a class="ln-cyan" href="columns/error_types.html">『過誤の2×2』コラム</a> も読んでみてください。 <br/><i class="tip-line">Tip: グラフ上を左右にドラッグすると、臨界値（α の境界）を直接動かせる。</i></p>
 <div class="controls">
 <div class="ctrl">
 <label><span>効果量 δ</span> = <span class="val" id="eDVal">2.0</span></label>
@@ -1107,17 +1108,17 @@
 </div>
 <div class="sec-tag">I5 / 母比率の検定と推定</div>
 <h2 class="sec-title">母比率の検定と推定 <span class="sec-sub">— 標本比率から母比率を探る</span></h2>
-<div class="story-bridge">母平均で信頼区間や検定をやったときと、考え方はまったく同じ。ただ「連続的なデータの平均」から「成功 or 失敗のカウント」に変わると、<span class="next">標準誤差の形</span>がちょっと違ってくる。ここを触って慣れておくと、参考書の公式がスッと入ってくるはず。</div>
-<p class="sec-desc"> データが「成功 / 失敗」の二択しかない世界。<b>標本比率 p̂ = x/n</b> がすべての出発点で、n が十分大きければ正規分布で近似できる（中心極限定理のおかげ）。<br/> ここでは <b>① 区間推定</b> → <b>② 1標本検定</b> → <b>③ 2標本検定</b> の順に触っていく。平均のときと何が同じで何が違うのか、比べながら進めると整理しやすい。 </p>
+<div class="story-bridge">同じ「賛成率60%」でも、何人に聞いたかで確かさが違います。母比率を推定するときと検定するときで、<span class="next">ばらつきの見積もり方</span>も変わります。</div>
+<p class="sec-desc"> 成功と失敗に分けられるデータでは、成功数 x を全体の数 n で割った <b>標本比率 p̂ = x/n</b> を使います。平均のときと似ていますが、標準誤差の見積もりには比率が入ります。まず一つの比率の区間を作り、そこから検定へ進んでみましょう。 </p>
 <a class="math-review" data-ja-only data-review="test" href="/math/?from=hub-proptest#test"><span>高校数学で復習</span><strong>賛成者が何人なら、半数を超えたと言える？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> 15人中8人が賛成したとき、標本比率は53.3%。95%信頼区間の両端を見よう。</li>
-<li><b>Step 2:</b> 標本サイズを150人、賛成を80人にする。同じ割合のまま、区間の幅はどう変わる？</li>
-<li><b>Step 3:</b> 150人中135人を賛成にする。標本サイズを保ったまま、割合と区間の幅を比べよう。</li>
-<li><b>Step 4:</b> 10人中9人にすると、賛成しなかった人は1人。正規近似に関する注意が出る。</li>
+<li><b>Step 1</b>　15人中8人が賛成したとき、標本比率は53.3%です。95%信頼区間の両端を見てみてください。</li>
+<li><b>Step 2</b>　150人中80人にしてみてください。同じ割合でも、区間の幅はどう変わるでしょうか。</li>
+<li><b>Step 3</b>　150人中135人が賛成する場合を見てみてください。調査人数を同じにしたまま、賛成の割合だけを変えて幅を比べます。</li>
+<li><b>Step 4</b>　10人中9人にしてみましょう。賛成しなかった人が1人なので、正規近似について注意が出ます。</li>
 </ol>
 </div>
 <div class="panel">
@@ -1169,7 +1170,7 @@
 <div class="sim-layout">
 <div class="guided-steps">
 <b>シミュレーション — 「95%」の意味を確かめる</b>
-<p>「95%信頼区間って、つまり何？」── 言葉だけ追うと迷子になりやすい場面。整理すると「同じ調査を何回もやったら、そのうち約95%の区間が真の母比率を捕まえる」ということ。<br/> 200回試してみると、この「95%」が本当かどうか確かめられる。</p>
+<p>同じ条件で調査を繰り返すとき、95%信頼区間は、長い目で見て約95%が真の母比率を含むように作ります。<br/>「▶ 生成」を押して200本作り、何本に真の母比率が入ったか確かめてみてください。</p>
 </div>
 <div class="panel lesson-panel proportion-sim">
 <h3 class="cy-head">▶ ①-b 信頼区間シミュレーション</h3>
@@ -1217,15 +1218,15 @@
 <div class="guided-steps">
 <b>実験ガイド — 比率の検定を体験</b>
 <ol>
-<li><b>Step 1:</b> n=100, p̂=0.60, p₀=0.50, α=0.05, 両側 → 「60%は50%と有意に違うか？」</li>
-<li><b>Step 2:</b> p₀ を 0.55 に → z が小さくなり棄却できなくなる。差が小さいと見分けがつかない。</li>
-<li><b>Step 3:</b> n を 400 に → 同じ p̂=0.60, p₀=0.55 でも今度は棄却できる。サンプルサイズの威力。</li>
-<li><b>Step 4:</b> 検定タイプを「右側」に → 「50%より大きいか」だけを問う片側検定。p値が半分に。</li>
+<li><b>Step 1</b>　n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05 で両側検定を試してみてください。60%という観測値は、50%のもとでどのくらい珍しいでしょうか。</li>
+<li><b>Step 2</b>　p₀ を0.55に変えてみてください。観測した0.60に近づくので、z の絶対値は小さくなります。</li>
+<li><b>Step 3</b>　n を400に増やしてみましょう。観測値と仮説の差を同じにしたまま、p値を比べられます。</li>
+<li><b>Step 4</b>　p₀ を0.50に戻し、「右側」を選んでみてください。観測値から右側だけを数えるため、p値は両側の場合の半分です。</li>
 </ol>
 </div>
 <div class="panel">
 <h3 class="cy-head">▶ ② 母比率の検定（1標本z検定）</h3>
-<p class="sec-desc sec-desc--tight"> 母平均の検定でやったことと同じ流れ。帰無仮説 H₀: p = p₀ を立てて、標本から計算した z が棄却域に入るかどうかを見るだけ。<br/> 標準誤差の式が √(p₀(1−p₀)/n) に変わるところだけ押さえれば、もう迷わないはず。 </p>
+<p class="sec-desc sec-desc--tight"> 帰無仮説 H₀: p = p₀ を置き、観測した比率が p₀ から標準誤差の何個分離れたかを z で表します。検定では、標準誤差の式 √(p₀(1−p₀)/n) に仮説の p₀ を使います。 </p>
 <div class="controls">
 <div class="ctrl">
 <label><span>標本サイズ n</span> = <span class="val" id="ptTNVal">100</span></label>
@@ -1280,15 +1281,15 @@
 <div class="guided-steps">
 <b>実験ガイド — 2群の比率を比較</b>
 <ol>
-<li><b>Step 1:</b> n₁=n₂=100, p̂₁=0.60, p̂₂=0.45 → 差は有意か？</li>
-<li><b>Step 2:</b> p̂₂ を 0.55 に近づける → z が小さくなり、棄却が難しくなる。</li>
-<li><b>Step 3:</b> n₁=n₂=400 に増やす → 同じ差でも検出力が上がる。</li>
-<li><b>Step 4:</b> n₁=50, n₂=200 と非対称にしてみる → 小さい方のnが精度のボトルネック。</li>
+<li><b>Step 1</b>　n₁ = n₂ = 100、p̂₁ = 0.60、p̂₂ = 0.45 にしてみてください。比率が同じと仮定すると、この差はどのくらい珍しいでしょうか。</li>
+<li><b>Step 2</b>　p̂₂ を0.55に近づけてみましょう。比率の差が縮み、z の絶対値が小さくなります。</li>
+<li><b>Step 3</b>　n₁ と n₂ を400にしてみてください。二つの割合を固定したまま、人数を増やすとp値がどう動くかが分かります。</li>
+<li><b>Step 4</b>　n₁ を50、n₂ を200に変えてみましょう。人数が少ない群のほうが、比率のばらつきに大きく影響します。</li>
 </ol>
 </div>
 <div class="panel">
 <h3 class="cy-head">▶ ③ 2つの母比率の差の検定</h3>
-<p class="sec-desc sec-desc--tight"> 「薬Aと薬B、どっちが効く？」「広告A vs B、クリック率に差はある？」── そういう2群比較のための検定。<br/> H₀: p₁ = p₂ を仮定して<b>プール比率</b>で共通のSEを作るところがポイント。ここだけ押さえれば1標本と同じ。 </p>
+<p class="sec-desc sec-desc--tight"> 広告AとBのクリック率に差があるか調べるときは、二つの標本比率を比べます。帰無仮説では母比率が共通だとみなし、両群を合わせた比率で標準誤差を求めます。 </p>
 <div class="controls">
 <div class="ctrl">
 <label>n₁ = <span class="val" id="ptTwoN1Val">100</span></label>
@@ -1360,17 +1361,17 @@
 <a href="topics/dists.html">▸ このトピックのページへ</a>
 </div>
 <div class="sec-tag"><span>I6 / t · χ² · F 分布</span></div>
-<h2 class="sec-title">三大検定分布 <span class="sec-sub">— t・χ²・F の素顔</span></h2>
-<div class="story-bridge">ここまで平均の検定には σ を知っている前提だった。現実では <b>σ も推定</b>するしかない。その瞬間 Z は<span class="next"> t 分布</span>に化ける。分散を直接検定するなら <b>χ²</b>、2つの分散を比べるなら <b>F</b>。全部 <span class="term-gloss" title="N(0,1)：平均0・標準偏差1の標準正規分布。すべての正規分布の基準">N(0,1)</span> の子孫だけど、<b>何を知らないか</b>で名前が変わる。</div>
-<p class="sec-desc"><b>t・χ²・F</b> は、どれも<b>正規分布から"作って"生まれた派生分布</b>。 "もとは標準正規なんだけど、標本からしか情報を取れない現実"を反映するためにスケーリングしたもの、と思うとスッキリする。<br/> ざっくり使い分けると — <b>t</b>：母分散を知らずに平均を検定する時（＝現実の平均検定はほぼ全部これ）。 <b>χ²</b>：分散そのものの検定、独立性や適合度（カテゴリカル）。 <b>F</b>：分散比の検定（分散分析 ANOVA、回帰の全体 F 検定）。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）：自由に値を決められるデータの個数。だいたい「サンプルサイズ−1」。少ないほど不確実性が大きく、分布の裾が広がる">自由度</span> df を動かすと、t は df→∞ で N(0,1) に一致し、χ²／F は df が大きいほど対称なベル形に近づく。これ自体、裏では中心極限定理が効いている。</span></p>
+<h2 class="sec-title">三大検定分布 <span class="sec-sub">— 自由度で形がどう変わる？</span></h2>
+<div class="story-bridge">平均を検定したいのに母標準偏差 σ が分からないときは、 <b>標本からばらつきを見積もります</b>。その分の不確かさを表すのが<span class="next"> t 分布</span>です。正規母集団の分散を調べるなら <b>χ²</b>、分散の比を考えるなら <b>F</b>を使います。いずれも <span class="term-gloss" title="N(0,1)：平均0・標準偏差1の標準正規分布。すべての正規分布の基準">N(0,1)</span> から組み立てられます。まず t 分布の裾から<b>自由度の違い</b>を見てみましょう。</div>
+<p class="sec-desc"><b>t・χ²・F の3つの分布</b> は、いずれも<b>標準正規分布から組み立てられます</b>。何を推定して分母に置くかによって、統計量の形が変わります。<br/> 使う場面を並べてみましょう。 <b>t</b>は、たとえば母分散が未知のときに平均を検定するために使います。 <b>χ²</b>は、分散の検定や、分類ごとの度数を使う適合度・独立性の検定に使います。 <b>F</b>は、分散の比を扱う検定や分散分析に使います。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）。1標本の平均の t 検定では、標本の個数から1を引きます。χ² や F では、検定に応じた数え方になります。">自由度</span>を動かしてみてください。t 分布では自由度を増やすと標準正規分布に近づきます。χ² と F では、自由度によって右に伸びる裾の形が変わります。</span></p>
 <a class="math-review" data-ja-only data-review="normal" href="/math/?from=hub-dists#normal"><span>高校数学で復習</span><strong>標準化すると、平均と標準偏差はどうなる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> n=<b>3</b> → 自由度2、裾がめちゃくちゃ重い。正規分布（灰色の点線）と比べてみよう。</li>
-<li><b>Step 2:</b> n=<b>10</b> → まだ正規より裾が厚いが、だいぶ近づいてきた。</li>
-<li><b>Step 3:</b> n=<b>31</b> → ほぼ N(0,1) と区別がつかない。信頼区間の2本のバーもほぼ重なる。</li>
+<li><b>Step 1</b>　n を <b>3</b> にしてみてください。自由度2の曲線と灰色の点線の裾を見比べます。</li>
+<li><b>Step 2</b>　n を <b>10</b> にしてみてください。自由度9では、裾がまだ正規分布より重いものの、先ほどより近づきます。</li>
+<li><b>Step 3</b>　n を <b>31</b> にしてみましょう。自由度30では正規分布に近づき、信頼区間を示す二本のバーの差も小さくなります。</li>
 </ol>
 
 
@@ -1429,10 +1430,10 @@
 <div class="guided-steps">
 <b>実験ガイド — χ²分布</b>
 <ol>
-<li><b>Step 1:</b> 「公正なサイコロ」のまま試行ボタンを何度か押す → 均等なはずでも毎回バラつく。棒グラフの偏りとχ²統計量の変化を見る。</li>
-<li><b>Step 2:</b> セレクトを「イカサマ」に切り替えて試行 → 1の目だけ飛び出て、χ²が棄却域に入る。</li>
-<li><b>Step 3:</b> 試行回数スライダーを増やす → サンプルが多いほど小さな偏りでも検出できる（検出力が上がる）。</li>
-<li><b>Step 4:</b> dfスライダーを動かして分布の形状変化も確認。df=30 → ほぼ正規分布に。</li>
+<li><b>Step 1</b>　「公正なサイコロ」で何度か試行してみてください。各目が同じ確率でも、出た回数と χ² 統計量は毎回動きます。</li>
+<li><b>Step 2</b>　「イカサマ」に切り替えてから試行してみましょう。1の目の棒が高くなり、χ² が大きくなる様子を見られます。</li>
+<li><b>Step 3</b>　試行回数を増やしてみてください。同じ偏りでも、回数が多いほど検出しやすくなります。</li>
+<li><b>Step 4</b>　df を30にしてみましょう。自由度が小さいときと比べ、曲線の左右の形が対称に近づきます。</li>
 </ol>
 
 
@@ -1448,7 +1449,7 @@
 <div class="ctrl ctrl--narrow">
 <select aria-label="Die type" class="select-magenta" id="chiDieType">
 <option value="fair">公正なサイコロ</option>
-<option value="loaded">イカサマ（⚅ 重め）</option>
+<option value="loaded">イカサマ（1が出やすい）</option>
 </select>
 </div>
 <button class="btn" id="diceRandom"><span>▶ 振る</span></button>
@@ -1498,10 +1499,10 @@
 <div class="guided-steps">
 <b>実験ガイド — F分布</b>
 <ol>
-<li><b>Step 1:</b> AとBのSDを同じ（例：10と10）にする → F≈1、棄却されない。</li>
-<li><b>Step 2:</b> BのSDだけ大きくする（例：A=5, B=15）→ Fが大きくなり棄却域に入る。</li>
-<li><b>Step 3:</b> nを増やす → 同じSD差でもp値が下がる（検出力が上がる）。</li>
-<li><b>Step 4:</b> AとBのSDを交互に変えて「分散比」の意味を体感しよう。</li>
+<li><b>Step 1</b>　A と B の標準偏差を、どちらも10にしてみてください。分散比 F は1になります。</li>
+<li><b>Step 2</b>　A の標準偏差を5、B を15にしてみましょう。大きい方の分散を小さい方で割るので、分散比 F は大きくなります。</li>
+<li><b>Step 3</b>　n を増やしてみてください。分散比を変えずに、自由度と曲線の形を比べられます。</li>
+<li><b>Step 4</b>　A と B の標準偏差を交互に変えてみましょう。どちらの分散が大きいかと、二つの分散の比を見比べます。</li>
 </ol>
 
 
@@ -1567,22 +1568,22 @@
 <div class="story-next"><span class="lbl">次は —</span>「ズレ」を数値化して検定する <span class="story-arrow">▸</span> <a href="#chitest">I7 カイ二乗検定</a></div>
 </section>
 
-<section class="reveal" data-messages='{"distribution":"分布 (df={df})","region":"棄却域","reject":"H₀ 棄却","retain":"H₀ 採択","roll":"▶ 自動試行","stop":"■ 停止","editBars":"クリック = +1 / Shift+クリック = −1","emptyBars":"バーをクリックで開始","column1":"列1","column2":"列2","total":"計","row1":"行1","row2":"行2","editCells":"クリック = +1 / Shift+クリック = −1","emptyCells":"セルをクリックで開始"}' id="chitest">
+<section class="reveal" data-messages='{"distribution":"分布 (df={df})","region":"棄却域","reject":"H₀ 棄却","retain":"H₀ 棄却できず","roll":"▶ 自動試行","stop":"■ 停止","editBars":"クリック = +1 / Shift+クリック = −1","emptyBars":"バーをクリックで開始","column1":"列1","column2":"列2","total":"計","row1":"行1","row2":"行2","editCells":"クリック = +1 / Shift+クリック = −1","emptyCells":"セルをクリックで開始"}' id="chitest">
 <div class="topic-deep-link">
 <a href="topics/chitest.html">▸ このトピックのページへ</a>
 </div>
 <div class="sec-tag"><span>I7 / カイ二乗検定</span></div>
 <h2 class="sec-title">カイ二乗検定 <span class="sec-sub">— ズレを数値化する</span></h2>
-<div class="story-bridge">ここまでは「平均」の検定だった。でも世の中には<b>カテゴリ</b>しかないデータがある — アンケートの選択肢、サイコロの出目、病気と喫煙の組み合わせ。こういうデータの「ズレ」を測るのが <span class="next">カイ二乗検定</span>。期待からのズレが大きいほど、χ² 統計量が光る。</div>
-<p class="sec-desc"> <b>適合度検定</b>は「観測されたカテゴリ分布は、理論分布と合っているか？」を調べる。サイコロが公正かどうか、が典型例。<br/> <b>独立性検定</b>は「2つのカテゴリ変数は独立か？」を調べる。クロス集計表の各セルで期待度数とのズレを計算し、χ² = Σ (O−E)²/E を合計する。<br/> <span class="text-sub">なぜ E で割る？ → 「期待10人に対して2人のズレ」と「期待1000人に対して2人のズレ」は重みが違う。E で割ることで<b>相対的なズレ</b>に揃えている。<br/>どちらも χ²分布に従う統計量を使い、右裾の面積が p 値になる。自由度は適合度なら k−1、独立性なら (r−1)(c−1)。</span> </p>
+<div class="story-bridge">サイコロの目やアンケートの選択肢のように、分類ごとの件数を比べたいことがあります。<span class="next">カイ二乗検定</span>では、予想した件数と観測した件数を比べます。</div>
+<p class="sec-desc"> サイコロが公正かを調べるのが適合度検定です。二つの分類、たとえば回答と年代に関連があるかを調べるのが独立性検定です。どちらも、仮説のもとでの期待度数 E に対して、観測度数 O がどれだけずれたかを <b>χ² = Σ (O−E)²/E</b> で集計します。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> ① 適合度：「公正なサイコロ」で自動試行 → n を増やしても χ² と p 値は揺れる。公正でも、α=0.05 なら約5%の確率で棄却される。</li>
-<li><b>Step 2:</b> 「イカサマ」に切り替えて自動試行 → χ² が急上昇し、p値が α を下回る。不正が検出される瞬間。</li>
-<li><b>Step 3:</b> ② 独立性：左上のセルだけクリックして偏りを作る → χ² が跳ね上がり、独立性が棄却される。</li>
-<li><b>Step 4:</b> リセットして、各セルを均等にクリック → χ² は小さいまま。偏りがなければ独立と判定。</li>
+<li><b>Step 1</b>　適合度の図で「公正なサイコロ」を自動試行してみてください。公正でも χ² とp値は揺れ、棄却されることがあります。</li>
+<li><b>Step 2</b>　「イカサマ」に切り替え、自動試行してみましょう。出方の偏りが積み重なると、χ² が上がり、p値が下がります。</li>
+<li><b>Step 3</b>　独立性の図で左上のセルだけに観測値を足してみてください。期待度数との差が χ² を大きくします。</li>
+<li><b>Step 4</b>　リセットして各マスに同じ数を加えてみましょう。観測度数が期待度数に近いと、χ² は小さくなります。</li>
 </ol>
 </div>
 <div class="panel">
@@ -1636,12 +1637,12 @@
 
 <div class="sim-layout">
 <div class="guided-steps">
-<b>実験ガイド — 順番に試してみよう</b>
+<b>実験ガイド — 順番に試してみましょう</b>
 <ol>
-<li><b>Step 1:</b> 左上セルと右下セルを多めにクリック → 対角に偏ると χ² が上がり「独立でない」と判定。</li>
-<li><b>Step 2:</b> ↺ リセットし、全セルを均等にクリック → χ² が小さいまま。偏りがなければ独立。</li>
-<li><b>Step 3:</b> α を <b>0.01</b> に → 棄却のハードルが上がる。同じデータでも判定が変わることがある。</li>
-<li><b>Step 4:</b> 極端に1つのセルだけ大量クリック → 期待度数との乖離が大きく、p値が激減する。</li>
+<li><b>Step 1</b>　左上と右下のセルに観測値を多めに加えてみてください。対角に偏るほど χ² が大きくなります。</li>
+<li><b>Step 2</b>　リセットして各マスに同じ数を加えてみましょう。χ² が小さければ、独立という仮説を棄却できません。</li>
+<li><b>Step 3</b>　α を <b>0.01</b> に下げてみてください。データを同じにしたまま、棄却の基準だけを変えられます。</li>
+<li><b>Step 4</b>　特定のセルに観測値を多く加えてみてください。度数表のどのセルで期待度数との差が開くかも見てみましょう。</li>
 </ol>
 </div>
 <div class="panel">
@@ -1697,21 +1698,21 @@
 <div class="story-next"><span class="lbl">次は —</span>3群以上を一度に比較する <span class="story-arrow">▸</span> <a href="#anova">I8 分散分析（ANOVA）</a></div>
 </section>
 
-<section class="reveal" data-messages='{"reject":"H₀ 棄却","retain":"H₀ 採択","strip":"ストリップチャート","group":"群","distribution":"F 分布","grandLabel":"M̄=","groupMean":"群平均","grandMean":"全体平均","between":"群間差","noFalsePositive":"● 偽陽性なし","falsePositive":"■ 偽陽性あり（1回以上「有意」）","rate":"1検定の水準: 5%  |  3組の実測: "}' id="anova">
+<section class="reveal" data-messages='{"reject":"H₀ 棄却","retain":"H₀ 棄却できず","strip":"ストリップチャート","group":"群","distribution":"F 分布","grandLabel":"M̄=","groupMean":"群平均","grandMean":"全体平均","between":"群間差","noFalsePositive":"● 偽陽性なし","falsePositive":"■ 偽陽性あり（1回以上「有意」）","rate":"1検定の水準: 5%  |  3組の実測: "}' id="anova">
 <div class="topic-deep-link">
 <a href="topics/anova.html">▸ このトピックのページへ</a>
 </div>
 <div class="sec-tag">I8 / ANOVA</div>
 <h2 class="sec-title">分散分析（ANOVA） <span class="sec-sub">— F値の直感を掴む</span></h2>
-<div class="story-bridge">カイ二乗検定は「カテゴリのズレ」を測った。では「3グループ以上の<b>平均値</b>に差があるか？」はどう調べる？ t検定を何度も繰り返すと偽陽性が膨らむ — <span class="next">分散分析（ANOVA）</span>なら、全グループを一度に比較できる。</div>
-<p class="sec-desc"> 「グループ間の違い」と「グループ内のばらつき」を比べるのがANOVA。<br/> 違いがばらつきに比べて大きければ「差がある」と判定。スライダーで動かして体感しよう。 </p>
+<div class="story-bridge">3つのグループの平均を比べたいとき、2組ずつ検定したら何が起こるでしょうか。まず繰り返し試してから、<span class="next">分散分析</span>で全体を比べてみましょう。</div>
+<p class="sec-desc"> 分散分析では、グループ間の平均の違いと、グループ内のばらつきを比べます。群間の違いが相対的に大きいと F 値が上がります。群内のばらつきを変えて、同じ平均の差がどれくらい見えやすいか確かめてみてください。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — 多重比較の問題</b>
 <ol>
-<li><b>Step 1:</b> ▶ 100回 をクリック — 差がない3群でt検定を3回繰り返す試行を100回実施。</li>
-<li><b>Step 2:</b> 四角は3組のうち少なくとも1組で偽陽性が出た試行。全試行の何%で起きた？</li>
-<li><b>Step 3:</b> ▶ 1000回 で試行を追加。実測の偽陽性率と、1組だけを検定するときの5%を比べよう。</li>
+<li><b>Step 1</b>　「100回」を押してみてください。平均に差がない三つの群で、3組の t 検定をする実験を繰り返します。</li>
+<li><b>Step 2</b>　色がついた四角を数えてみましょう。3組のうち、少なくとも1組で偽陽性が出た実験です。</li>
+<li><b>Step 3</b>　「1000回」で試行を増やしてみてください。3組のうち少なくとも1組で偽陽性が出た割合を、1組だけなら5%という値と比べましょう。</li>
 </ol>
 </div>
 <div class="panel">
@@ -1749,10 +1750,10 @@
 <p class="sim-warning">上のシミュレーションで見た「偽陽性の膨張」を、一度の検定で回避するのがこのF検定（ANOVA）です。</p>
 <b>実験ガイド — F値を体感する</b>
 <ol>
-<li><b>Step 1:</b> 群間の差をゼロにする → F値が1付近に。全群が「同じ集団」のように見える。</li>
-<li><b>Step 2:</b> 群間の差を大きくする → F値が上がり、p値が下がる。棄却域に入る瞬間を確認。</li>
-<li><b>Step 3:</b> 群内のばらつきを大きくする → 同じ差でもF値が下がる。「差があっても検出できない」体験。</li>
-<li><b>Step 4:</b> サンプルサイズを増やす → F値が上がる。大きなサンプルほど小さな差を検出できる（検出力）。</li>
+<li><b>Step 1</b>　群間の差を0にしてみてください。標本を取り直すたびに、F値がどう動くかを見られます。</li>
+<li><b>Step 2</b>　群間の差を大きくしてみましょう。F値が上がり、p値が下がる様子を見比べられます。</li>
+<li><b>Step 3</b>　群内のばらつきを大きくしてみてください。平均の差が同じでも、F値は下がりやすくなります。</li>
+<li><b>Step 4</b>　標本サイズを増やしてみましょう。群間の差を固定したまま、F値とp値の動きを比べます。</li>
 </ol>
 </div>
 <div class="panel">
@@ -1856,17 +1857,17 @@
 </div>
 <div class="sec-tag">M0 / 相関係数</div>
 <h2 class="sec-title">相関係数 <span class="sec-sub">— 2変数の「つながり」を測る</span></h2>
-<div class="story-bridge">カイ二乗検定は「カテゴリ同士の関連」を数値化した。でも「身長と体重」「勉強時間とテストの点」のように<b>連続な数値どうし</b>の関係はどう測る？ → <span class="next">相関係数 r</span> が「一緒に動く度合い」を <b>−1 〜 +1</b> の1つの数字にまとめてくれる。</div>
-<p class="sec-desc"> 2つの変数が「一緒に動くかどうか」を測るのが<b>相関係数 r</b>。 +1 なら完全な正の直線関係、−1 なら完全な負の直線関係、0 なら直線的な関係がない。 キャンバスを<b>クリック</b>すると点が追加され、r がリアルタイムで変わる。 黄色い破線が平均線で、4つの象限に分かれる——<b>緑の象限</b>に点が多いほど正の相関、<b>赤の象限</b>に多いほど負の相関。 この色分けが、公式 Σ(x−x̄)(y−ȳ) の「符号の綱引き」そのもの。 </p>
+<div class="story-bridge">勉強時間が長いほど点が高いとき、点は散布図の右上がりに並びます。その並び方を一つの数にしたのが <span class="next">相関係数 r</span> です。</div>
+<p class="sec-desc"> 二つの量が直線に沿ってどれくらい一緒に動くかを、相関係数 r で表します。完全な右上がりで +1、完全な右下がりで −1 です。点を一つ足してみてください。平均線から離れた点は、置く象限によって r を大きく変えることがあります。 </p>
 <a class="math-review" data-ja-only data-review="outlier" href="/math/outlier.html?from=hub-corr"><span>高校数学で復習</span><strong>極端な値が一つ混ざると、平均はどれだけ動く？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — 相関係数を体感する</b>
 <ol>
-<li><b>Step 1:</b> r = 0.80 で「生成」→ 右上がりの帯。<b>緑の象限</b>に点が集中している。</li>
-<li><b>Step 2:</b> r = −0.60 に変えて「生成」→ 右下がり。<b>赤の象限</b>に点が多い。</li>
-<li><b>Step 3:</b> r = 0.00 で「生成」→ 四象限にほぼ均等に散らばる。帯ではなく「雲」。</li>
-<li><b>Step 4:</b> CLEAR して、<b>U字型</b>に手で点を配置 → r ≈ 0 なのに明らかに関係がある！ → r は「直線関係」しか捉えられない。</li>
+<li><b>Step 1</b>　r = 0.80 で「生成」を押してみてください。散布図の点が右上がりに並びます。</li>
+<li><b>Step 2</b>　r = −0.60 に変えてから「生成」を押してみましょう。今度は点が右下がりに並びます。</li>
+<li><b>Step 3</b>　r = 0.00 にして「生成」を押してみてください。傾きのある帯だった点が、上下左右に広がります。</li>
+<li><b>Step 4</b>　「↺ リセット」を押して、点を <b>U字型</b> に置いてみましょう。曲がった関係があっても、直線的な関係を表す r は0に近づきます。</li>
 </ol>
 </div>
 <div class="panel" data-autorun="corrGen">
@@ -1908,10 +1909,10 @@
 <div class="guided-steps">
 <b>実験ガイド — 数字の裏をのぞく</b>
 <ol>
-<li><b>Step 1:</b> アニメーションを見る。点が順に現れて、パターンが全然違うのに…</li>
-<li><b>Step 2:</b> 各プロットの r ≈ 0.816 を確認。全部ほぼ同じ！</li>
-<li><b>Step 3:</b> 回帰直線が出現 → 直線もほぼ同じ。でも II は曲線、III は外れ値、IV は1点が支配。</li>
-<li><b>Step 4:</b> 「再生」で何度でも見直せる。数字だけでは見えないものがある。</li>
+<li><b>Step 1</b>　点が一つずつ現れるところを見てみてください。四つの散布図は、形がそれぞれ違います。</li>
+<li><b>Step 2</b>　四つの相関係数を見比べてみましょう。どの図でも r は約0.816です。</li>
+<li><b>Step 3</b>　回帰直線が出たら、その周りを見てみてください。II の曲がり方、III の外れ値、IV の離れた1点が目に入ります。</li>
+<li><b>Step 4</b>　「再生」を押してみましょう。相関係数や直線が似ていても、点の並びは図を見て初めて分かります。</li>
 </ol>
 </div>
 <div class="panel" data-autorun="anscombeReplay">
@@ -1941,8 +1942,8 @@
 </div>
 <div class="sec-tag">M1 / 単回帰分析</div>
 <h2 class="sec-title">単回帰分析 <span class="sec-sub">— 最小二乗法で線を引く</span></h2>
-<div class="story-bridge">相関係数で「つながりの強さ」は測れた。次は「x が 1 増えたら y はどれだけ動く？」——関係を<b>予測</b>に変えるのが<span class="next">単回帰</span>。2 変数に直線を 1 本引くだけ——でも、その傾き β̂ の背後にはさっきまでやった <b>t 検定・信頼区間</b> がしっかり効いている。</div>
-<p class="sec-desc"> 説明変数が1つだけの回帰が<b>単回帰</b>。x が1増えると y は β₁ だけ動く、という線形関係を仮定する。 <b>最小二乗法</b>は、全ての点との縦方向の差（残差）の二乗和を最小化する直線を選ぶ方法。 キャンバスを<b>クリック</b>すると点が追加され、回帰直線が"ぴろん"と動く。 緑のバーが残差。R² は「どれだけ直線で説明できたか」の指標（0〜1）。 </p>
+<div class="story-bridge">よく合う直線を一本引くとしたら、どの点をどれくらい外してもよいでしょうか。<span class="next">単回帰</span>では、縦方向の誤差に注目します。</div>
+<p class="sec-desc"> 各点と回帰直線の縦の差が<b>残差</b>です。残差を二乗して足した値がいちばん小さくなる直線を選ぶのが最小二乗法です。点を足して、残差と直線が一緒に動くところを見てみてください。 </p>
 <a class="math-review" data-ja-only data-review="slope" href="/math/slope.html?from=hub-reg"><span>高校数学で復習</span><strong>最小値を探すとき、傾きが0の点をどう調べる？</strong><span aria-hidden="true">→</span></a>
 <div class="sim-layout">
 <div class="guided-steps">
@@ -2015,7 +2016,7 @@
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 単回帰 vs 重回帰 — β₁が変わる瞬間</h3>
 <div class="drag-hint drag-hint--tight">
-<span>同じデータで「勉強時間だけ」と「勉強＋睡眠」で回帰する。相関スライダーで、説明変数どうしの関係を変えてみよう。</span>
+<span>同じデータで、勉強時間だけの回帰と、睡眠も加えた回帰を並べています。二つの説明変数の相関を変えてみてください。</span>
 </div>
 <div class="controls controls--tight">
 <div class="ctrl">
@@ -2060,10 +2061,10 @@
 <div class="guided-steps">
 <b>実験ガイド — 3Dで回帰平面を体感する</b>
 <ol>
-<li><b>Step 1:</b> 3Dグラフをドラッグして回転。半透明の面が回帰平面——データ点がこの面に沿って並んでいる。</li>
-<li><b>Step 2:</b> 勉強時間のスライダーを動かす → 予測点が平面の「x₁方向」に移動。傾き = β₁。</li>
-<li><b>Step 3:</b> 睡眠時間も動かす → 「x₂方向」に移動。傾き = β₂。2つの変数それぞれの貢献が見える。</li>
-<li><b>Step 4:</b> 再サンプリングを数回押す → β₁, β₂, R²が毎回少し変わる。推定値にも「ばらつき」がある。</li>
+<li><b>Step 1</b>　3Dの図をドラッグして回してみてください。半透明の面は、勉強時間と睡眠時間から予測した得点を示します。</li>
+<li><b>Step 2</b>　勉強時間を動かしてみましょう。睡眠時間を固定したときの面の傾きが β₁ です。</li>
+<li><b>Step 3</b>　今度は睡眠時間を動かしてみてください。勉強時間を固定したときの傾き β₂ を見られます。</li>
+<li><b>Step 4</b>　「再サンプリング」を何度か押してみましょう。点の集まりが変わると、β₁、β₂、R² も少しずつ動きます。</li>
 </ol>
 </div>
 <div class="panel">

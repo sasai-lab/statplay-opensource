@@ -113,28 +113,28 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">貝氏定理 — 檢測陽性意味著什麼？</a></h1>
-<p class="topic-lead">答案：僅16.7%。這一選擇題甚至讓一半的醫生無法回答，其關鍵不在於敏感度或特異度，而在於**盛行率**。如果追蹤「1000人的城市」這一數字，就能明白其中的原因。</p>
+<p class="topic-lead">即使敏感度為99%，陽性人群中實際患病的比例仍由其他條件決定。用1,000人的例子算一遍。</p>
 <section class="reveal in" data-messages='{"population":"{n}人 / 1000","everyone":"查看所有人","showPositive":"只看陽性者","positive":"檢測呈陽性的人","truePositive":"真陽性","falsePositive":"偽陽性","town":"1000 人的小鎮 ▸ 全員檢測","sickShort":"罹病 · {count}","sick":"罹病 · {count}人","healthyShort":"健康 · {count}","healthy":"健康 · {count}人","positiveSymbol":"陽","negativeSymbol":"陰","people":"{count}人","hint":"列寬 ≈ 人數　行高 ≈ 判斷正確率","explanation":"列寬表示人數（罹病的人很少），行高表示檢測結果正確的比例。"}' id="bayes">
 
 <div class="sec-tag">P.04 / BAYES THEOREM</div>
-<h2 class="sec-title">貝氏定理 <span class="sec-sub">— 檢測陽性，真有病的機率多大？</span></h2>
-<div class="story-bridge">已知罹病的人有多大機率測出陽性，現在想<b>把條件反過來</b>。這就用到了<span class="next">貝氏定理</span>。檢測呈陽性，罹病的機率有多大？這個問題很容易猜錯。</div>
-<p class="sec-desc"> <b>檢測的敏感度為 99%，特異度為 95%。測出陽性，罹病的機率就是 99% 嗎？</b><br/> …<b>在下面這個例子裡，只有約 16.7%</b>「啊，不是99%嗎？」這是最初讓人困惑的地方。這可是個非常著名的測驗題，連醫生也有一半以上的人答錯，所以這種基於直覺的設定也是理所當然的。<br/> 來數一數。<b>一個有 1,000 人的小鎮</b>裡，10 人罹病，990 人健康。給所有人做檢測，預計呈陽性的約有 <b>60 人</b>。其中約 10 人確實罹病（真陽性），約 50 人其實健康（偽陽性）。在這 60 人裡，真正罹病的比例約為 <b>10 ÷ 60 ＝ 16.7%</b>。健康的人數量很大，即使只有一小部分被誤判，也會產生很多偽陽性。 </p>
+<h2 class="sec-title">貝氏定理 <span class="sec-sub">— 檢測結果為陽性，意味著什麼？</span></h2>
+<div class="story-bridge">檢測能找出 99% 的患者。結果呈陽性的人中，患病的也佔 99% 嗎？試著只看結果為陽性的人。</div>
+<p class="sec-desc"> 假設盛行率為1%、敏感度為99%、特異度為95%。每1000人中，預計有9.9人真陽性、49.5人偽陽性，合計59.4人呈陽性。<b>陽性者中約17%確實罹病。</b> </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
 <ol>
-<li><b>步驟 1：</b> 讓盛行率在 <b>0.001（一般人群）</b> 和 <b>0.4（高風險人群）</b> 之間來回切換。敏感度始終是 99%，特異度始終是 95%，可陽性預測值卻 <b>從 1.94% 變為 92.96%</b> 。這就是先驗機率的影響。</li>
-<li><b>步驟 2：</b> 盛行率為 0.001 時，陽性預測值只有 1.94%。每 100 個檢測呈陽性的人裡，約有 2 個真的罹病。和你猜的一樣嗎？</li>
-<li><b>步驟 3：</b> 保持盛行率為 0.001，把特異度調到 <b>99.9%</b> 。偽陽性大幅減少，陽性預測值也隨之提高。</li>
-<li><b>步驟 4：</b> 看著1000人的城市圖，確認TP（真陽性）和FP（偽陽性）的比例。</li>
+<li><b>步驟 1</b>　把盛行率從 <b>0.001</b> 調到 <b>0.4</b>。敏感度保持 99%、特異度保持 95%，陽性預測值就從 <b>1.94%</b> 變為 <b>92.96%</b>。</li>
+<li><b>步驟 2</b>　把盛行率調回 0.001。平均每 100 名陽性者中約有 2 人患病。</li>
+<li><b>步驟 3</b>　保持盛行率為 0.001，把特異度提高到 99.9%。看看偽陽性人數有什麼變化。</li>
+<li><b>步驟 4</b>　在 1,000 人的圖中，比較真陽性和偽陽性的人數。</li>
 </ol>
 </div>
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
-<label><span>盛行率——1000人中有多少人罹病？</span> = <span class="val" id="bPdVal"><span>50人 / 1000</span></span></label>
-<input aria-label="盛行率" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.05"/>
+<label><span>盛行率——1000人中有多少人罹病？</span> = <span class="val" id="bPdVal"><span>10人 / 1000</span></span></label>
+<input aria-label="盛行率" id="bPd" max="0.5" min="0.001" step="0.001" type="range" value="0.01"/>
 </div>
 <div class="ctrl">
 <label><span>敏感度——將罹病者標記為「陽性」的比例</span> = <span class="val" id="bSensVal">99%</span></label>
@@ -147,6 +147,7 @@
 </div>
 <button aria-pressed="false" class="btn" id="bPositives" type="button"><span>只看陽性者</span></button>
 <canvas aria-busy="true" aria-label="貝氏定理示意圖" class="canvas-bayes" id="bayesCanvas"></canvas>
+<p class="sec-desc">圖中將真陽性與偽陽性人數各自四捨五入。初始值分別為10人與50人，所以圖中顯示60人中有10人。陽性預測值以四捨五入前的資料計算。</p>
 <div class="info">
 <div>
 <span>圖中的陽性人數 / 所有陽性人數</span>
@@ -178,7 +179,7 @@
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}</annotation></semantics></math></div>
-<p><span class="symbol-note">這裡將A理解為「真的生病了」，B理解為「檢查結果為陽性」。</span><br/> P(A|B)＝陽性→罹病的機率（陽性預測值），P(B|A)＝敏感度，P(A)＝盛行率，P(B)＝出現陽性的總機率。<br/> 盛行率較低時，分子會縮小，包含偽陽性的分母則相對較大——上面提到的「60人中的10人」正是這種情況。</p>
+<p><span class="symbol-note">A 表示罹病，B 表示檢測呈陽性。</span><br/> 用敏感度 P(B|A) 乘以盛行率 P(A)，得到真陽性的機率，再除以包括偽陽性在內的陽性機率 P(B)。在上面的例子中，9.9 ÷ 59.4 ≈ 16.67%。</p>
 </div>
 <div class="misconception-box">
 <h3>// 常見的誤解</h3>
@@ -188,31 +189,31 @@
 </div>
 <div class="misc-item">
 <b>❌「如果敏感度和異質性都高，就安心了」</b>
-<p>在盛行率過低的群體中使用時，無論敏感度和特異度達到99%，陽性預測值仍約為50%。「對誰進行檢測」（事先選擇的機率因素）會極大影響結果。</p>
+<p>盛行率為 1%、敏感度和特異度都為 99% 時，陽性結果里約有一半是真陽性。試著改變盛行率再比一比。</p>
 </div>
 <div class="misc-item">
 <b>❌「貝氏定理只用一次就結束了」</b>
-<p>第一次的後驗機率可以作為第二次先驗機率來更新。如果連續兩次結果為陽性，後驗機率會大幅上升。這就是「貝氏更新」的原理。</p>
+<p>上一次的後驗機率可以作為下一次更新的先驗機率。再次使用相同的檢測概似前，先確認給定是否罹病的條件後，兩次檢測結果是否獨立。</p>
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常見題型</h3>
-<p>貝氏定理以不同的形式多次出現在同一位置。</p>
+<h3>// 分母裡有哪些人？</h3>
+<p>先把所有檢測結果為陽性的人找出來。</p>
 <ul>
-<li><b>典型的劇情模式</b>「盛行率為 p%，敏感性為 a%，特異度為 b%。檢測結果為陽性時，罹病的機率是多少？」——雖然數值會變化，但結構始終保持這種形式。</li>
-<li><b>分母中所有的機率</b>：<span class="math" data-tex="P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})</annotation></semantics></math></span> 作為貝氏中的分母出現。即將上述「真陽性 + 偽陽性」相加這一表達式。</li>
-<li><b>自然頻率圖</b>如果按1000人一組來統計，就會發現同樣的問題在「無乘法」的計數形式下呈現出不同的形態。</li>
+<li><b>陽性者中有多少人患病？</b>真陽性人數佔全部陽性人數的比例，就是陽性預測值。</li>
+<li><b>所有陽性結果</b>。<span class="math" data-tex="P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B) = P(B|A)\,P(A) + P(B|\bar{A})\,P(\bar{A})</annotation></semantics></math></span> 把真陽性和偽陽性的機率相加，就得到檢測結果呈陽性的機率。</li>
+<li><b>換成人數。</b>假設有 1,000 人接受檢測，各組分別有多少人？分母需要把哪幾組加起來？</li>
 </ul>
 <p class="pattern-companion">構建貝氏中的分母P(B)的全機率公式 <a class="pattern-companion-link" href="/zh-hant/topics/prob.html">機率的基本法則</a>。</p></div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
 <li><a href="/zh-hant/bayesplay/">用圖表探索貝氏更新與預測</a> — 如果加入觀測資料，分配以及後續結果的預測會如何變化呢？可以對比7個實驗室的情況。</li>
-<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 用條件機率和全機率公式算出貝氏定理的分母，再求後驗機率。</li>
-<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 諸如「偽陽性，但並非疾病」這樣的偽陽性，與第一類錯誤α相同的機率空間中排列。</li>
-<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 當將敏感度、異質性、發病率代入機率模型時，二項分配和卜瓦松分配就會同時顯現出來。</li>
-<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 敏感度、異質性、盛行率這些指標需要通過樣本來估算，因此需要用 CI 來界定區間，不確定性則通過區間來處理。</li>
-<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 將偽陽性的2×2與PPV的關係排列在一張圖表上，從而解讀出偽陽性與第一類錯誤處於同一機率空間中的情況。</li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 用條件機率的韋恩圖看為什麼分母只有檢測陽性的人。</li>
+<li><a href="/zh-hant/topics/test.html">假設檢定</a> — 把原假設成立時錯誤拒絕的機率和檢測的偽陽性率放在一起比較。</li>
+<li><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a> — 把個人結果放在一起，就能研究陽性人數之類的計數。</li>
+<li><a href="/zh-hant/topics/ci.html">信賴區間</a> — 用樣本估計敏感度和患病率時，也要考慮估計的範圍。</li>
+<li><a href="/zh-hant/columns/error_types.html">《錯誤的2×2》專欄</a> — 分別數清實際是否患病和檢測如何判定。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 繼續閱讀</h3>

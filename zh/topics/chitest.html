@@ -114,20 +114,20 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">卡方检验 — 拟合优度与独立性</a></h1>
-<p class="topic-lead">骰子公正性，以及出身地与血型之间的独立性，都能由同一个公式来解释。它是将观测值与期望值之间的偏差压缩为单个数字的工具。</p>
+<p class="topic-lead">把骰子点数或调查答案和预期频数对照。先从图上找出偏差最大的一类。</p>
 <section class="reveal in" data-messages='{"distribution":"分布（df={df})","region":"拒绝域","reject":"拒绝 H₀","retain":"不拒绝 H₀","roll":"▶ 自动试验","stop":"■ 停止","editBars":"点击 +1 / Shift + 点击 −1","emptyBars":"点击柱子开始","column1":"第 1 列","column2":"第 2 列","total":"合计","row1":"第 1 行","row2":"第 2 行","editCells":"点击 +1 / Shift + 点击 −1","emptyCells":"点击单元格开始"}' id="chitest">
 
 <div class="sec-tag">I.06 / CHI-SQUARED TEST</div>
 <h2 class="sec-title">卡方检验 <span class="sec-sub">— 将偏差量化为数值</span></h2>
-<div class="story-bridge">前面检验的是均值。可问卷选项、骰子点数，以及是否吸烟和是否患病的组合，都可以按<b>类别</b>统计次数。要衡量实际次数和预期次数相差有多远，可以用 <span class="next">卡方检验</span>。相对于期望频数，偏差越大，χ² 统计量也越大。</div>
-<p class="sec-desc"> <b>拟合优度检验</b>问的是“观测到的分类频数和理论分布相符吗？”比如，骰子是否公平？<br/> <b>独立性检验</b>问的是“两个分类变量是否独立？”计算列联表中各格观测频数与期望频数的差，按 χ² = Σ (O−E)²/E 相加。<br/> <span class="text-sub">为什么用E除以？ → “对10人的预期与2人的偏差”和“对1000人的预期与2人的偏差”具有不同的权重。用E除以就能体现这一点。<b>相对性的偏差</b>已经整理好了。<br/>两者都使用遵循χ²分布的统计量，右尾面积即为p值。对于拟合优度，自由度为k−1；对于独立性，则为(r−1)(c−1)。</span> </p>
+<div class="story-bridge">骰子各点数出现的次数，或问卷各选项的人数，与预期相差多少？先挑几类比一比。</div>
+<p class="sec-desc"> 拟合优度检验可以看骰子各面出现的概率是否相同。独立性检验可以看年龄组和问卷答案是否有关。两者都用 <b>χ² = Σ (O−E)²/E</b> 比较实际频数 O 和期望频数 E。 </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — 拟合优度检验</b>
 <ol>
-<li><b>步骤 1：</b> “公平的骰子”中，▶ 自动试验 → 即使 n 增加，χ² 和 p 值仍会波动。即使是公平的骰子，也偶尔会出现拒绝的情况。</li>
-<li><b>步骤 2：</b> 切换到“操纵行为”进行自动测试 → χ²值急剧上升，p值低于α值。这就是异常检测的时刻。</li>
-<li><b>步骤 3：</b> 将α值降至0.01后，判断标准就会更严格。哪怕有微小的偏差，也不会被拒绝。</li>
+<li><b>步骤 1</b>　选择「公平骰子」，点击「▶ 自动试验」。即使骰子公平，χ² 和 p 值也会波动，有时仍会拒绝原假设。</li>
+<li><b>步骤 2</b>　换成更容易掷出 6 的骰子。随着点数 6 出现得越来越多，χ² 和 p 值怎么变？</li>
+<li><b>步骤 3</b>　把 α 降到 0.01。这时 p 值要多小，才会拒绝原假设？</li>
 
 </ol>
 </div>
@@ -189,9 +189,9 @@
 <div class="guided-steps">
 <b>实验指南 — 独立性检验</b>
 <ol>
-<li><b>步骤 1：</b> 只需点击左上角的单元格来产生偏差 → χ²值会大幅上升，从而证明独立性被拒绝。</li>
-<li><b>步骤 2：</b> ↺ 重置后均匀点击每个单元格 → χ²值很小。无偏倚 = 独立。</li>
-<li><b>步骤 3：</b> 改变α值，确认“何种程度的偏差会被判定为独立”。</li>
+<li><b>步骤 1</b>　在左上角的单元格里增加几次观测。对照实际频数和期望频数，看看 χ² 的变化。</li>
+<li><b>步骤 2</b>　重置后给每格加上相同的次数。现在有足够证据拒绝相互独立的假设吗？</li>
+<li><b>步骤 3</b>　试着调整 α。p 值不变时，判断也可能改变吗？</li>
 
 </ol>
 </div>
@@ -281,24 +281,24 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// 常见题型</h3>
-<p>在χ²检验相关的场景中，反复出现相同的部件。</p>
+<h3>// 比较实际频数和期望频数</h3>
+<p>从一张列联表出发，看看 χ² 的每一项从哪里来。</p>
 <ul>
-<li><b>自由度形态</b>：在独立检验中，必然会出现 (r−1)(c−1) 的形式。对于2×3表格来说，就会呈现为 (2−1)(3−1) = 2 的形式。</li>
-<li><b>期待度数的形式</b>“行总和 × 列总和 ÷ 总数”中，分母为总数，这种形式在假设独立性的世界中表现为期望值。</li>
-<li><b>χ²的组合方式</b>以各类别的(O−E)²/E之和为基础。即“将偏差的平方除以期望值后求和”这一相同步骤，在拟合优度与独立性分析中也会反复出现。</li>
-<li><b>期待度数为5以下的情况</b>可能会出现两种选择：要么转换为小频率下的精确检验，要么采用分类整合的形式。</li>
+<li><b>自由度。</b>r 行 c 列的独立性检验有 (r−1)(c−1) 个自由度。2 × 3 表的自由度是 2。</li>
+<li><b>期望频数。</b>假设相互独立，每格的期望频数等于行合计乘以列合计，再除以总数。</li>
+<li><b>统计量。</b>两种检验都把各类或各格的 (O−E)²/E 加起来。</li>
+<li><b>期望频数较小。</b>χ² 近似可能不够准确。可根据表格和假设，考虑使用精确检验。</li>
 </ul>
 <p class="pattern-companion pattern-companion--mt">χ²临界值<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=chi2">交互式概率分布表</a>通过改变自由度来确认</p>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
 <ul>
-<li><a href="/zh/topics/dists.html#dists-chi">三种常用的检验分布</a> — 将标准正态平方项相加以构建χ²分布，以及读取临界值的操作顺序。</li>
-<li><a href="/zh/topics/test.html">假设检验</a> — 假设检验的5个步骤、拒绝域以及α的框架，在卡方检验中同样遵循相同的操作流程。</li>
-<li><a href="/zh/topics/prob.html">概率的基本法则</a> — 在构建期望度并检验独立性时，概率的基本法则便作为基础发挥作用。</li>
-<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 2×2 独立性检验与2个样本的比例检验得出相同的结果，可见χ²与z²之间的过渡现象。</li>
-<li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> — “被观测到的碰撞真的是偶然吗？”这一问题，与通过χ²值来衡量检验值与预期值差异的拟合优度检验这一思路相关。</li>
+<li><a href="/zh/topics/dists.html#dists-chi">三种常用的检验分布</a> — 看看标准正态变量的平方相加后如何得到 χ² 分布。</li>
+<li><a href="/zh/topics/test.html">假设检验</a> — 整理如何将观察值与假设成立时的分布比较。</li>
+<li><a href="/zh/topics/prob.html">概率的基本法则</a> — 独立事件同时发生的概率可以用乘法求。这也是计算期望频数的起点。</li>
+<li><a href="/zh/topics/proptest.html">总体比例的检验与估计</a> — 比较两组比例时，如果不做连续性校正，z² 与 χ² 相对应。</li>
+<li><a href="/zh/columns/birthday.html">《生日悖论》专栏</a> — 这是通过概率计算来估计偶然重复次数的另一例子。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>
@@ -306,7 +306,7 @@
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
 <span class="fr-title">生日悖论 — 23人中超过50%</span>
-<span class="fr-desc">以事物现象的图表，一次性解读出“直觉被违背的概率”的经典专栏</span>
+<span class="fr-desc">从每个人生日都不相同的情况出发，计算至少两人生日相同的概率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

@@ -325,8 +325,8 @@ body.theme-light .dt-how-list li b{color:#1a1a2e}
 </div>
 <div class="dt-section-title" style="margin-top:12px">逆迴歸（機率 → z值）</div>
 <div class="dt-inverse">
-<div class="dt-slider-label"><span>機率 P</span><span class="dt-slider-val" id="inversePVal">0.975</span></div>
-<input aria-label="逆向機率" class="dt-slider" id="inverseP" max="0.999" min="0.001" step="0.001" type="range" value="0.975"/>
+<div class="dt-slider-label"><span id="inverseProbabilityLabel">P(Z ≥ z)</span><span class="dt-slider-val" id="inversePVal">0.025</span></div>
+<input aria-label="逆向機率" class="dt-slider" id="inverseP" max="0.999" min="0.001" step="0.001" type="range" value="0.025"/>
 <span class="dt-inverse-result" id="inverseResult"></span>
 </div>
 </div>
@@ -461,8 +461,8 @@ body.theme-light .dt-how-list li b{color:#1a1a2e}
 </tr>
 <tr>
 <td>t 分配</td>
-<td>機率密度函數的數值積分 + 二分法<br/><span class="dt-ref">對 tPDF 使用辛普森法（區間數為500），在 -30 到 x 之間進行積分得到 CDF。臨界值則通過針對 CDF的二分法（60次反覆運算，精度約為10⁻¹⁸）進行反算得到。</span></td>
-<td>表示3位數是可靠的<br/><span class="dt-ref">當自由度僅為 1–2 等極小的數值時，由於積分步長（~0.07）的影響，結果可能最後一位出現 ±1 的偏差。</span></td>
+<td>正規化不完全貝塔函數 + 二分法<br/><span class="dt-ref">用正則化不完全貝塔函數計算右尾機率。按需要擴展搜索範圍，再用二分法求指定機率對應的臨界值。自由度無窮大時使用標準常態分配。</span></td>
+<td>顯示到小數點後三位<br/><span class="dt-ref">例如，自由度為 1、右尾機率為 0.005 時，臨界值為 63.657。</span></td>
 </tr>
 <tr>
 <td>χ² 分配</td>
@@ -471,7 +471,7 @@ body.theme-light .dt-how-list li b{color:#1a1a2e}
 </tr>
 <tr>
 <td>F 分配</td>
-<td>正規化不完全貝塔函數 + 二分法<br/><span class="dt-ref">將F分配的CDF轉換為不完全貝塔函數I_x(a,b)。通過連分數展開（Lentz方法，最多展開200項）進行計算。臨界值則通過二分法（60次反覆運算）反推得出。</span></td>
+<td>正規化不完全貝塔函數 + 二分法<br/><span class="dt-ref">用正則化不完全貝塔函數計算 F 分佈的右尾機率。按需要擴展搜索範圍，再用二分法求臨界值。</span></td>
 <td>收斂閾值 10⁻¹⁰<br/><span class="dt-ref">表示在2-3位數的範圍內與市售統計表一致</span></td>
 </tr>
 </tbody>

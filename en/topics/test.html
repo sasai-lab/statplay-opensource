@@ -121,20 +121,20 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Hypothesis Testing — Reject Regions &amp; p-values</a></h1>
-  <p class="topic-lead">Hypothesis testing has the structure of a courtroom. H₀ is presumed innocent; the rejection region is where conviction begins — z just shows which side it falls on.</p>
+  <p class="topic-lead">How unusual is the observed result under the null hypothesis? Follow the shaded area to see how the p-value is calculated.</p>
   <section class="reveal in" data-messages='{"region":"Reject H₀","reject":"Reject H₀","retain":"Fail to reject H₀","nullWorld":"H₀: TRUE WORLD","alternativeWorld":"H₁: TRUE WORLD (δ="}' id="test">
 
 <div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
 <h2 class="sec-title">Hypothesis Testing <span class="sec-sub">— Reject or Fail to Reject</span></h2>
-<div class="story-bridge">If a CI expresses uncertainty as a <i>width</i>, <span class="next">hypothesis testing</span> turns it into a <b>yes/no</b> decision. Under the <b>null world</b>, could this data have happened? If it's too unlikely, reject. Same distribution, same σ/n — just a different question.</div>
-<p class="sec-desc"> Think of  <b>testing as a trial</b>.<br/> You start by assuming <code>H₀</code> ("the drug has no effect" = "innocent"). Then if your computed <b>test statistic z</b> lands in the <b>pre-chosen rejection region</b>, you convict — that is, <b>reject H₀</b>.<br/> Two panels below: <b>① geometry of z and rejection regions (two-sided, right, left)</b>, and <b>② false alarms (α) vs. misses (β)</b>. </p>
+<div class="story-bridge">If there were no real difference, how unusual would a result like this be? A <span class="next">hypothesis test</span> turns that question into an area under a curve.</div>
+<p class="sec-desc"> Ask  <b>which outcomes</b> would give you reason to reject the null hypothesis.<br/> Under <code>H₀</code> (the null hypothesis), the  <b>test statistic z</b> has a standard normal distribution in this example. If z falls in the <b>rejection region</b> chosen in advance, we <b>reject H₀</b>.<br/> Try comparing <b>① the position of z</b> with the rejection region, then explore <b>② the two kinds of errors</b>. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — try these in order</b>
 <ol>
-<li><b>Step 1:</b> Panel ①: z=1.96, α=0.05, two-sided → right on the boundary. p≈0.05. The watershed.<br/><span class="inline-dim">α (significance level) = the threshold for "too extreme to be coincidence." It sets the width of the rejection zone.</span></li>
-<li><b>Step 2:</b> Push z to <b>2.5</b> → deep in the rejection zone, p-value shrinks. "Strong evidence."</li>
-<li><b>Step 3:</b> Switch to "Right" test → same z=1.96 but rejection area is one-sided; p-value halves.</li>
+<li><b>Step 1</b> Choose “Two-sided” and set α = 0.05. Move z near 1.96. Where the color changes, the p-value is about 0.05.</li>
+<li><b>Step 2</b> Move z to 2.5. It enters the rejection region. What happens to the p-value?</li>
+<li><b>Step 3</b> Keep z positive and switch to “Right”. Counting just the right tail halves the two-sided p-value.</li>
 </ol>
 </div>
 <div class="panel">
@@ -186,15 +186,15 @@
 <div class="guided-steps">
 <b>Experiment Guide — α, β &amp; Power</b>
 <ol>
-<li><b>Step 1:</b> Set effect size δ to <b>0</b> → H₁ overlaps H₀ completely. Power equals α, not zero: even with no difference, rejection still occurs at the false-positive rate.</li>
-<li><b>Step 2:</b> Slide δ from <b>2 to 3</b> → the purple (H₁) curve separates, power climbs.</li>
-<li><b>Step 3:</b> Lower α to <b>0.01</b> → fewer false alarms, but more misses (β rises). Feel the trade-off.</li>
+<li><b>Step 1</b> Set δ = 0. The H₁ curve overlaps H₀, and the area in the rejection region equals α.</li>
+<li><b>Step 2</b> Raise δ from <b>2 to 3</b>. The purple H₁ curve shifts right. More of its area falls in the rejection region. That area is the power of the test.</li>
+<li><b>Step 3</b> Lower α to 0.01. The rejection region shrinks. Notice how the probability β of missing the effect increases.</li>
 
 </ol>
 </div>
 <div class="panel" id="test_err">
 <h3 class="cy-head">▶ ② Two kinds of errors: α, β, power</h3>
-<p class="sec-desc sec-desc--tight"> This panel is a <b>hands-on playground</b> for the α (Type I) / β (Type II) / power trade-off.<br/> Come back whenever you want to feel the trade-off. For the deeper conceptual write-up (the 2×2 matrix, why α and β live in different worlds), see the <a class="ln-cyan" href="../columns/error_types.html">"Type I &amp; II in a 2×2 table" column</a>. <br/><i class="tip-line">Tip: drag horizontally on the chart to slide the critical boundary (α).</i></p>
+<p class="sec-desc sec-desc--tight"> Move the cutoff and compare <b>α, β and power</b> for the same effect size.<br/> For the four possible outcomes, see <a class="ln-cyan" href="../columns/error_types.html">"Type I &amp; II in a 2×2 table" column</a>. <br/><i class="tip-line">Tip: drag horizontally on the chart to slide the critical boundary (α).</i></p>
 <div class="controls">
 <div class="ctrl">
 <label><span>Effect size δ</span> = <span class="val" id="eDVal">2.0</span></label>
@@ -270,28 +270,28 @@
 <p class="mt-10">Misconceptions about errors and power ("not significant = no difference," "smaller α is always better," etc.) are collected in the FAQ of the <a class="ln-cyan" href="../columns/error_types.html">"Type I &amp; II in a 2×2 table" column</a>.</p>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Across hypothesis tests, the same cast keeps returning: comparing p with α, choosing one-sided vs. two-sided, and the 2×2 of error types.</p>
+<h3>// Reading the result of a test</h3>
+<p>Start with the question and the significance level you chose before looking at the data.</p>
 <ul>
-<li><b>The p-value-vs-α comparison</b>: with p = 0.03, α = 0.01, the relation 0.03 &gt; 0.01 lands on "fail to reject." "Is the observed p inside α or not?" is the recurring decision shape</li>
-<li><b>One-sided vs. two-sided sorting</b>: "does the drug raise the mean?" calls for one-sided; "does it change in either direction?" calls for two-sided. The question's orientation forks into this shape</li>
-<li><b>The 2×2 of errors</b>: rejecting a true H₀ is Type I, failing to reject a false H₀ is Type II. Wherever a test lives, this 2×2 table tags along</li>
-<li><b>Where power sits</b>: 1 − β = "the probability of detecting a real difference when one exists." It appears in this same shape, as the flip side of Type II error</li>
+<li><b>Compare p with α.</b> If p = 0.03 and α = 0.01, the p-value exceeds α, so the evidence is insufficient to reject H₀.</li>
+<li><b>One tail or two?</b> Use the right tail for an increase and both tails for a change in either direction. Choose before seeing the outcome.</li>
+<li><b>Two errors.</b> Rejecting a true null is a Type I error. Failing to reject a false null is a Type II error.</li>
+<li><b>Power.</b> At a specified effect size, the probability of detecting the effect is 1 − β. Try another effect size and compare.</li>
 </ul>
 <p class="pattern-companion pattern-companion--mt">Look up critical values in the <a class="pattern-companion-link ln-cyan" href="../tables/index.html?dist=norm">Interactive Distribution Tables</a> — z and t values with live graph sync</p>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./ci.html">Confidence Interval</a> — tests and CIs project the same verdict through different pictures — the conclusions always move together</li>
-<li><a href="./dists.html">Three Test Distributions</a> — reads t / χ² / F critical values out of the test statistic's world to draw the decision boundary</li>
-<li><a href="./proptest.html">Proportion Test</a> — the proportion test quietly swaps p̂ for p₀ in the SE — and a testing-specific structure rises</li>
-<li><a href="./anova.html">ANOVA</a> — folds repeated t-tests for 3+ groups into a single F-test — testing extending itself naturally</li>
-<li><a href="./chitest.html">Chi-Squared Test</a> — categorical data shifts the test statistic to chi-squared — branching off into another arm of the family</li>
-<li><a href="./stdnorm.html">Standard Normal</a> — every z-test critical value and rejection region lines up on the standard normal — testing's home address</li>
-<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — lays the error 2×2, power, and the α-β trade-off onto one page to read together</li>
-<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — treats the standard normal that produces z-test critical values as a universal translator — where the test multipliers come from</li>
-<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — shows on screen that the denominator of (x̄−μ₀)/SE shares the same SE component used by CIs — rebuilds the test from its building blocks</li>
+<li><a href="./ci.html">Confidence Interval</a> — Compare a two-sided test with the corresponding interval.</li>
+<li><a href="./dists.html">Three Test Distributions</a> — Choose a reference distribution for a mean, a count discrepancy or a variance ratio.</li>
+<li><a href="./proptest.html">Proportion Test</a> — Try a test where each observation is a yes or a no.</li>
+<li><a href="./anova.html">ANOVA</a> — Test for differences among several group means.</li>
+<li><a href="./chitest.html">Chi-Squared Test</a> — Compare observed counts with counts expected under the null.</li>
+<li><a href="./stdnorm.html">Standard Normal</a> — Find the cutoff for a chosen tail area.</li>
+<li><a href="../../en/columns/error_types.html">"Type I vs Type II" column</a> — Locate α and β in a two-by-two table.</li>
+<li><a href="../../en/columns/standardization.html">"What Is Standardization?" column</a> — Convert a difference into a standardized distance.</li>
+<li><a href="../../en/columns/se_vs_sd.html">"SD vs SE" column</a> — See why the denominator changes with sample size.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -300,7 +300,7 @@
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">Type I vs Type II Errors — One 2×2 Table Sorts It Out</span>
-<span class="fr-desc">α, β, power, and effect size all live on a single 2×2 picture — confusion disappears</span>
+<span class="fr-desc">Where do α, β and power belong? Compare the decision with whether the null hypothesis is true.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

@@ -122,20 +122,20 @@
 
 <main id="main-content">
   <h1 class="topic-h1"><a href="/en/" style="color:inherit;text-decoration:none">Simple Linear Regression — OLS Visualized</a></h1>
-  <p class="topic-lead">Drop one extra point and the line jumps. Once least-squares becomes geometry, β₁ and R² stop reading like cryptography.</p>
+  <p class="topic-lead">Add a point. Which way does the line tilt? Look at the vertical gaps between the points and the fitted line.</p>
   <section class="reveal in" data-messages='{"slope":"Slope ","residual":"　New point’s residual ","points":"Points: ","remove":"Remove that point","add":"Add an outlying point","newSlope":"Slope after removal: ","empty":"Click the plot to add a point","previous":"Dashed: previous fit"}' id="reg">
 
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">Simple Regression <span class="sec-sub">— Drawing the OLS Line</span></h2>
-<div class="story-bridge">Up to here, <b>one variable</b> at a time. Real questions involve <b>relationships</b> — height vs. weight, ad spend vs. sales. <span class="next">Simple regression</span> draws one line through two variables — and the <b>t-tests and CIs</b> you just learned power the inference on its slope β̂.</div>
-<p class="sec-desc"> Regression with just one explanatory variable is <b>simple regression</b>. It assumes a linear relationship: when x increases by 1, y moves by β₁. <b>Ordinary least squares (OLS)</b> picks the line that minimizes the sum of squared vertical residuals. <b>Click</b> the canvas to add points and watch the line snap into place. Green bars are residuals. R² (in 0–1) measures how much of y the line explains. </p>
+<div class="story-bridge">If one line has to fit all the points, how far can it miss each one? Start with the vertical gaps.</div>
+<p class="sec-desc"> The vertical difference between an observation and the fitted line is its <b>residual</b>. Least squares chooses the line with the smallest sum of squared residuals. Try adding a point and follow the line and the residuals together. </p>
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment guide</b>
 <ol>
-<li>Add one outlying point and compare the slopes of the dashed and solid lines.</li>
-<li>The vertical gap at the new point is its residual. Click elsewhere and compare.</li>
-<li>Try 20 random points, or reset to start your own scatterplot.</li>
+<li>Add a point far from the others. Compare the slopes of the dashed and solid lines.</li>
+<li>Look at the vertical segment from your point to the line. Try another position and compare the residuals.</li>
+<li>Try 20 random points. After a reset, add a few points of your own.</li>
 </ol>
 </div>
 <div class="panel lesson-panel">
@@ -190,24 +190,24 @@
 </div>
 </div>
 <div class="pattern-note">
-<h3>// Shapes you'll meet again</h3>
-<p>Around simple regression, the slope's construction and R²'s interpretation always travel together.</p>
+<h3>// How to read a fitted line</h3>
+<p>Look at both the slope and the points around the line.</p>
 <ul>
-<li><b>How β₁ is assembled</b>: β₁ = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² = co-variation / x-variation. "More spread in x makes the denominator larger and the slope estimate steadier" is woven into the shape</li>
-<li><b>How R² is read</b>: with R² = 0.64, the reading "64% of y's variance is explained by x" appears in this shape</li>
-<li><b>r and R² correspondence</b>: R² = 0.64 ⇒ r = ±0.8. The sign matches β₁'s direction — that's the consistent shape between them</li>
-<li><b>The three residual conditions</b>: homoscedasticity, normality, independence. These three need to be in place for the least-squares picture above to back up the intervals and tests built on it</li>
+<li><b>Slope.</b> The estimate is Σ(x−x̄)(y−ȳ) / Σ(x−x̄)². It measures how much the fitted value changes per unit of x.</li>
+<li><b>R².</b> At R² = 0.64, the line accounts for 64% of the variation in y in the observed data.</li>
+<li><b>Correlation.</b> In simple regression with an intercept, R² = 0.64 gives r = +0.8 or −0.8, with the same sign as the slope.</li>
+<li><b>Testing coefficients.</b> Standard small-sample tests assume a linear mean, independent normal errors and constant variance.</li>
 </ul>
 </div>
 <div class="related-topics">
 <h3>// Related topics</h3>
 <ul>
-<li><a href="./corr.html">Correlation</a> — links r and β₁ via r = β₁(s_x/s_y) and R² = r² — aligning the slope's sign with the correlation's sign</li>
-<li><a href="./mreg.html">Multiple Regression</a> — adding predictors shifts β₁ — the extension that statistically separates direct from indirect effects</li>
-<li><a href="./dists.html#dists-t">Three Test Distributions</a> — tests on regression coefficients ride the t-distribution to build t-values, p-values, and intervals</li>
-<li><a href="./test.html">Hypothesis Testing</a> — puts "is β₁ = 0?" as H₀ and judges via the rejection region — the testing framework that decides coefficient significance</li>
-<li><a href="../../en/columns/income_prediction.html">"Predicting Income" column</a> — runs "can age alone predict income?" against real data — the limits of simple regression surface the case for multiple regression</li>
-<li><a href="../../en/columns/multivariate_analysis.html">"Uses of Multivariate Analysis" column</a> — See how the same survey can support prediction, dimensionality reduction, and other analyses.</li>
+<li><a href="./corr.html">Correlation</a> — Check the sign of the slope against the sign of r.</li>
+<li><a href="./mreg.html">Multiple Regression</a> — Compare the t and F distributions used in regression.</li>
+<li><a href="./dists.html#dists-t">Three Test Distributions</a> — Watch a fitted line become a plane when you add a predictor.</li>
+<li><a href="./test.html">Hypothesis Testing</a> — Test whether the population slope is zero.</li>
+<li><a href="../../en/columns/income_prediction.html">"Predicting Income" column</a> — Compare a prediction for one person with an estimate of the mean.</li>
+<li><a href="../../en/columns/multivariate_analysis.html">"Uses of Multivariate Analysis" column</a> — Try a prediction using several survey variables.</li>
 </ul>
 </div>
 <div class="further-reading">
@@ -216,7 +216,7 @@
 <span aria-hidden="true" class="fr-icon">💰</span>
 <span class="fr-body">
 <span class="fr-title">How Far Can Statistics Predict Your Income?</span>
-<span class="fr-desc">Reading income ranges from age, gender, and prefecture — multiple regression as a story</span>
+<span class="fr-desc">Compare the range for a group’s mean income with the range for one individual. Why is one band wider?</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

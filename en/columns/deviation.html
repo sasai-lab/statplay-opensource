@@ -467,7 +467,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
           "name": "What percentile is a hensachi of 60?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A hensachi of 60 is roughly the top 15.87% (about 1 in 6). At 65 it's top 6.68%, at 70 it's top 2.28%. Each 10-point step makes the score markedly rarer."
+            "text": "For normally distributed scores, a hensachi of 60 is roughly the top 15.87% (about 1 in 6). At 65 it's top 6.68%, at 70 it's top 2.28%. Each 10-point step makes the score markedly rarer."
           }
         },
         {
@@ -541,11 +541,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">7x</div>
-<h1 id="heroTitle">Hensachi 60 vs. 70 —<br/>just 10 points apart.<br/>But the upper-tail shares <em>differ by about 7×</em>.</h1>
-<p class="hook-sub" id="heroSub">
-      Japan's school-ranking score isn't a "smartness number."<br/>
-      It's <strong>a position on a normal curve</strong> — a z-score in different clothes.
-    </p>
+<h1 id="heroTitle">Hensachi 60 and 70<br/>How much does the <em>top percentage</em> change?</h1>
+<p class="hook-sub" id="heroSub">For normally distributed scores, about seven times as many people reach 60 as reach 70. What happens when the scores are skewed?</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3 min read</span>
 <span>Interactive explainer</span>
@@ -561,11 +558,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <main>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
-<p>
-<b style="color:var(--cyan)">Hensachi</b> is the score Japanese schools and cram schools use to rank students — a "hensachi 65 university," a kid with "hensachi 70 in math." Outside Japan it's an unfamiliar number, and even inside Japan few people can say exactly what it measures.<br/>
-    Here's the short version: hensachi is just a <b>z-score, rescaled</b> so the numbers land around 50 instead of 0. That makes it a clean way to see what standardization actually does to a score.<br/>
-    Start by dragging this graph.
-  </p>
+<p>A score of 70 can mean different things on different exams. In Japan, a standard score called <b>hensachi</b> shows how far a mark sits from the group mean. Keep the mark fixed and try changing the mean and standard deviation one at a time.</p>
 </div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ SIMULATOR (first — graphical hook) ═══ -->
@@ -677,10 +670,10 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ PITFALL ═══ -->
 <div class="col-section" id="pitfall">
-<h2>// The Pitfall: When Hensachi Misleads</h2>
+<h2>// Same hensachi, different percentile?</h2>
 <p>
-    Hensachi is computed as if scores follow a normal distribution.<br/>
-    Real exam results rarely form a clean bell curve, though.<br/>
+    You can calculate hensachi for skewed scores, too.<br/>
+    To read a percentile from a normal table, though, the shape of the distribution matters.<br/>
 <b style="color:var(--yellow)">Drag the skewness slider to the right</b> to compare the upper tails. Both distributions have the same mean and standard deviation.
   </p>
 <div class="skew-controls">
@@ -753,19 +746,19 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">What percentile is a hensachi of 60?</button>
 <div class="faq-a">
-<p>A hensachi of 60 is roughly the <b style="color:var(--cyan)">top 15.87%</b> (about 1 in 6). At 65 it's top 6.68%, at 70 it's top 2.28%. Each 10-point step makes the score markedly rarer.</p>
+<p>For normally distributed scores, a hensachi of 60 is roughly the <b style="color:var(--cyan)">top 15.87%</b> (about 1 in 6). At 65 it's top 6.68%, at 70 it's top 2.28%. Each 10-point step makes the score markedly rarer.</p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">Is hensachi the same as rank?</button>
 <div class="faq-a">
-<p>No. Hensachi measures distance from the mean in standard deviations. Rank comes from ordering the actual scores. The same hensachi can correspond to different percentiles in distributions with different shapes. The "Pitfall" section above shows this in action.</p>
+<p>No. Hensachi measures distance from the mean in standard deviations. Rank comes from ordering the actual scores. The same hensachi can correspond to different percentiles in distributions with different shapes. Try changing the skewness in <a href="#pitfall">Same hensachi, different percentile?</a></p>
 </div>
 </div>
 <div class="faq-item">
 <button class="faq-q" type="button">Can a hensachi exceed 100 or go below 0?</button>
 <div class="faq-a">
-<p>Mathematically, yes. A hensachi of 100 means "5 standard deviations above the mean" — extremely rare, but it can happen with small samples or outliers.</p>
+<p>Yes. Scores above 100 or below 0 are more than five standard deviations from the mean. The formula has no fixed cutoffs at 0 and 100.</p>
 </div>
 </div>
 <div class="faq-item">
@@ -784,11 +777,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
-<p class="cta-headline">Underneath every hensachi is a normal curve.</p>
-<p class="cta-sub">
-    Want to go deeper on the bell curve and the z-score it's built on?<br/>
-    StatPlay's interactive materials let you work through statistics by dragging.
-  </p>
+<p class="cta-headline">How much of a normal curve lies above your score?</p>
+<p class="cta-sub">Move the boundary on the standard normal curve and compare the areas above z = 1 and z = 2.</p>
 </div>
 
 <aside id="col-relations">
@@ -797,8 +787,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <a href="../topics/stdnorm.html" class="col-card-topic-cta">
   <span class="col-card-topic-cta__icon" aria-hidden="true">▶</span>
   <span class="col-card-topic-cta__body">
-    <span class="col-card-topic-cta__title">Drive the hensachi rescaling on top of N(0,1)</span>
-    <span class="col-card-topic-cta__desc">Drag N(0,1) — the curve hensachi is built on — and watch z become 50 + 10·z right on screen</span>
+    <span class="col-card-topic-cta__title">Read the upper tail</span>
+    <span class="col-card-topic-cta__desc">A hensachi of 60 corresponds to z = 1 and 70 to z = 2. Compare the areas to the right of those two values.</span>
   </span>
   <span class="col-card-topic-cta__arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -806,11 +796,11 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 
 <div class="related-topics">
 <h3>// Related topics</h3>
-<p style="margin:0 0 10px;color:var(--dim)">Apply what you just read by dragging through the matching interactive topics.</p>
+<p style="margin:0 0 10px;color:var(--dim)">Try the same idea in these interactive examples.</p>
 <ul>
-<li><a href="../topics/stdnorm.html">Standard Normal</a> &mdash; drag the N(0,1) that hensachi = 50 + 10·z is built on — watch the rescaling line up in real time</li>
-<li><a href="../topics/normal.html">Normal Distribution</a> &mdash; the descent from N(μ, σ²) down to the z-scale — the step that comes before hensachi</li>
-<li><a href="../topics/clt.html">Central Limit Theorem</a> &mdash; CLT's guarantee that averages go normal is the base that keeps the hensachi scale meaningful</li>
+<li><a href="../topics/stdnorm.html">Standard Normal</a> &mdash; Compare the areas beyond z = 1 and z = 2.</li>
+<li><a href="../topics/normal.html">Normal Distribution</a> &mdash; Change the mean and spread while keeping the raw score fixed.</li>
+<li><a href="../topics/clt.html">Central Limit Theorem</a> &mdash; Compare individual scores with the means of repeated samples.</li>
 </ul>
 </div>
 
@@ -820,7 +810,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
   <span class="fr-icon" aria-hidden="true">🌍</span>
   <span class="fr-body">
     <span class="fr-title">What Is Standardization? — Compare Values with Z-Scores</span>
-    <span class="fr-desc">puts the same z-score to work as a translator across units — the sister column to hensachi, one level more general</span>
+    <span class="fr-desc">Convert a value to a z-score before rescaling it.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>
 </a>
