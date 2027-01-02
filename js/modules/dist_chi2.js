@@ -8,6 +8,10 @@ export function __distChi2Loaded(){}
 
 export function chi(){
   if(!document.getElementById('chiCanvas')) return;
+  // The slider explores the curve. A six-sided die always uses five degrees of freedom.
+  const diceDf = 5;
+  const diceCrit = $('chiDiceCrit');
+  if(diceCrit) diceCrit.textContent = chi2CritVal(0.05, diceDf).toFixed(3);
   const dfS = $('chiDf');
   const rollsS = $('chiRolls');
   const dieSelect = $('chiDieType');
@@ -143,7 +147,7 @@ export function chi(){
       if (total > 0) {
         const expected = total / 6;
         const chi2Stat = diceObs.reduce((s, o) => s + (o - expected) ** 2 / expected, 0);
-        const pVal = chi2Pval(chi2Stat, 5);
+        const pVal = chi2Pval(chi2Stat, diceDf);
         const critX = chi2CritVal(0.05, df);
         if (critX < xmax) {
           const rejPts = [];
@@ -163,20 +167,21 @@ export function chi(){
           ctx.fillStyle = withAlpha(tc.magenta, 0.8); ctx.font = '9px "Courier New"';
           ctx.fillText('α=0.05', Math.min(xToPx(critX) + 2, w - 50), h - 26);
         }
-        if (df === 5 && chi2Stat <= xmax) {
+        if (df === diceDf && chi2Stat <= xmax) {
           const sx = xToPx(chi2Stat);
           ctx.strokeStyle = tc.yellow; ctx.lineWidth = 2.5; ctx.setLineDash([]);
           ctx.beginPath(); ctx.moveTo(sx, 40); ctx.lineTo(sx, h - 22); ctx.stroke();
           ctx.fillStyle = tc.yellow; ctx.font = '10px "Courier New"';
           ctx.fillText('χ²=' + chi2Stat.toFixed(2), sx + 4, 52);
         }
-        if (df !== 5) return;
+        if (df !== diceDf) return;
         const verdict = pVal < 0.05
           ? (lessonText('dists', 'biased'))
           : (lessonText('dists', 'fair'));
         ctx.fillStyle = pVal < 0.05 ? tc.magenta : (tc.green || tc.cyan);
         ctx.font = 'bold 11px "Courier New"';
-        ctx.fillText('χ²=' + chi2Stat.toFixed(2) + '  p=' + (pVal < 0.001 ? '<0.001' : pVal.toFixed(3)) + '  ' + verdict, 8, h - 32);
+        ctx.fillText('χ²=' + chi2Stat.toFixed(2) + (pVal < 0.001 ? '  p<0.001' : '  p=' + pVal.toFixed(3)), 8, h - 48);
+        ctx.fillText(verdict, 8, h - 34, w - 16);
       }
     }
   }
@@ -190,7 +195,7 @@ export function chi(){
     if(total > 0){
       const expected = total / 6;
       const chi2Stat = diceObs.reduce((s,o) => s + (o - expected)**2 / expected, 0);
-      const pVal = chi2Pval(chi2Stat, 5);
+      const pVal = chi2Pval(chi2Stat, diceDf);
       const eStat = $('chiInfoStat');
       if(eStat){
         eStat.textContent = chi2Stat.toFixed(3);

@@ -21,11 +21,21 @@
       <p class="sec-desc sec-desc--tight-sm"> {{description2Html}} </p>
       <div class="controls">
         <div class="ctrl">
-          <label><span>{{snKLabel}}</span> = <span class="val" id="snKVal">1.0</span></label>
+          <label for="snK"><span>{{snKLabel}}</span> = <span class="val" id="snKVal">1.0</span></label>
           <input id="snK" max="3.5" min="0.1" step="0.1" type="range" value="1.0" aria-label="{{snKLabel2}}"/>
+        </div>
+        <div class="ctrl">
+          <label for="snSlices">{{sliceLabel}}</label>
+          <select id="snSlices">
+            <option value="0">{{sliceOff}}</option>
+            <option value="4">4</option>
+            <option value="8">8</option>
+            <option value="32">32</option>
+          </select>
         </div>
       </div>
       <canvas aria-busy="true" height="240" id="snCanvas" aria-label="{{snCanvasLabel}}"></canvas>
+      <p class="sec-desc sec-desc--tight-sm" id="snApprox" aria-live="polite" hidden></p>
       <div class="info">
         <div>{{snPanelInfo}}<strong id="snInside">—</strong></div>
         <div>P( Z ≤ k )<strong id="snLeft">—</strong></div>

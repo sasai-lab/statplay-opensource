@@ -1,4 +1,4 @@
-import { localize } from './localize.js';
+import { msg } from '../../js/modules/strings-workbook.js';
 /* StatPlay Math Lab 01 — partial derivatives as one scroll-driven story.
  *
  * One sticky Canvas 2D stage changes shape as the reader scrolls:
@@ -30,70 +30,36 @@ export {
 // Strings for dynamic UI text
 // ---------------------------------------------------------------------------
 export const STR = {
-  ja: {
     caption: [
-      localize('x と y の2つの入力で高さが決まる曲面', "由 x、y 两个输入决定高度的曲面", "由 x、y 兩個輸入決定高度的曲面"),
-      s => `y = ${s.py}${localize(" で切った断面を真横から見ている", " 处的截面，从侧面观察", " 處的截面，從側面觀察")}`,
-      localize('点 P から、選んだ向きへ一歩進む', "从 P 点沿选定方向走一步", "從 P 點沿選定方向走一步"),
-      s => `y = ${s.py}${localize(" に固定した切り口（シアンの面）", " 处的截面（青色平面）", " 處的截面（青色平面）")}`,
-      s => `y = ${s.py}${localize(" の切り口を横から：傾き = ∂f/∂x", " 处截面的侧视图，斜率 = ∂f/∂x", " 處截面的側查看，斜率 = ∂f/∂x")}`,
-      s => `x = ${s.px}${localize(" の切り口を横から：傾き = ∂f/∂y", " 处截面的侧视图，斜率 = ∂f/∂y", " 處截面的側查看，斜率 = ∂f/∂y")}`,
-      localize('2本の接線を含む平面（接平面）と、x・y 方向の上り下り', "包含两条切线的平面（切平面）及沿 x、y 方向的起伏", "包含兩條切線的平面（切平面）及沿 x、y 方向的起伏"),
-      localize('真上から見た等高線と勾配', "俯视等高线和梯度", "俯視等高線和梯度"),
-      localize('2つの偏微分が両方0になる場所', "两个偏导数同时为 0 的位置", "兩個偏導數同時為 0 的位置"),
-      localize('5つの点と直線、そのずれの大きさ S(a, b)', "5 个点、一条直线与残差平方和 S(a, b)", "5 個點、一條直線與殘差平方和 S(a, b)"),
-      s => `b = ${s.b}${localize(" に固定して a だけ動かす", " 固定，只改变 a", " 固定，只改變 a")}`,
-      s => `a = ${s.a}${localize(" に固定して b だけ動かす", " 固定，只改变 b", " 固定，只改變 b")}`,
-      localize('∂S/∂a = 0 と ∂S/∂b = 0 の交点', "∂S/∂a = 0 与 ∂S/∂b = 0 的交点", "∂S/∂a = 0 與 ∂S/∂b = 0 的交點"),
+      msg('e0698'),
+      s => `y = ${s.py}${msg('e0699')}`,
+      msg('e0700'),
+      s => `y = ${s.py}${msg('e0701')}`,
+      s => `y = ${s.py}${msg('e0702')}`,
+      s => `x = ${s.px}${msg('e0703')}`,
+      msg('e0704'),
+      msg('e0705'),
+      msg('e0706'),
+      msg('e0707'),
+      s => `b = ${s.b}${msg('e0708')}`,
+      s => `a = ${s.a}${msg('e0709')}`,
+      msg('e0710'),
     ],
     hud: {
-      p: 'P', f: 'f(x, y)', secant: 'Δf/Δx', fprime: localize('接線の傾き', "切线斜率", "切線斜率"), theta: localize('向き θ', "方向 θ", "方向 θ"), du: localize('この向きの坂', "该方向的坡度", "該方向的坡度"),
-      fx: '∂f/∂x', fy: '∂f/∂y', fixedY: localize('止めた y', "固定的 y", "固定的 y"), pred: localize('接平面での変化', "切平面上的变化", "切平面上的變化"), actual: localize('実際の Δf', "实际 Δf", "實際 Δf"), err: localize('ずれ', "偏差", "偏差"),
-      grad: '|∇f|', a: localize('a（切片）', "a（截距）", "a（截距）"), b: localize('b（傾き）', "b（斜率）", "b（斜率）"), S: 'S(a, b)', dSa: '∂S/∂a', dSb: '∂S/∂b',
+      p: 'P', f: 'f(x, y)', secant: 'Δf/Δx', fprime: msg('e0711'), theta: msg('e0216'), du: msg('e0712'),
+      fx: '∂f/∂x', fy: '∂f/∂y', fixedY: msg('e0713'), pred: msg('e0262'), actual: msg('e0714'), err: msg('e0264'),
+      grad: '|∇f|', a: msg('e0298'), b: msg('e0299'), S: 'S(a, b)', dSa: '∂S/∂a', dSb: '∂S/∂b',
     },
-    tanX1D: 'f′', slopeWord: localize('傾き', "斜率", "斜率"), dir: localize('坂', "坡度", "坡度"), grad: '∇f', mean: localize('平均の点', "均值点", "平均數點"),
-    gesture3d: localize('P をドラッグで移動 · 背景ドラッグで回転', "拖动 P 移动点 · 拖动背景旋转", "拖曳 P 移動點 · 拖曳背景旋轉"),
-    gestureSide: localize('P を曲線に沿ってドラッグ', "沿曲线拖动 P", "沿曲線拖曳 P"),
-    gestureTop: localize('ドラッグで P を移動', "拖动 P 改变位置", "拖曳 P 改變位置"),
-    gestureReg: localize('谷の上の点をドラッグ · スライダーでも操作', "拖动谷面上的点，或使用滑块", "拖曳谷面上的點，或使用滑桿"),
-    up: localize('上り', "上坡", "上坡"), down: localize('下り', "下坡", "下坡"), flat: localize('ほぼ平ら', "接近平坦", "接近平坦"),
-    summaryMath: s => `${localize("点 P (", "点 P (", "點 P (")}${s.px}, ${s.py}${localize(") の高さは ", ") 的高度为 ", ") 的高度為 ")}${s.f}${localize("。x方向の傾き ∂f/∂x は ", "。沿 x 方向的斜率 ∂f/∂x 为 ", "。沿 x 方向的斜率 ∂f/∂x 為 ")}${s.fx}${localize("、y方向の傾き ∂f/∂y は ", "，沿 y 方向的斜率 ∂f/∂y 为 ", "，沿 y 方向的斜率 ∂f/∂y 為 ")}${s.fy}。`,
-    summaryDir: s => `${localize("向き ", "沿方向 ", "沿方向 ")}${s.theta}${localize(" に進むと、坂は ", " 前进，坡度为 ", " 前進，坡度為 ")}${s.du}${localize("。最も急な上り坂の大きさ |∇f| は ", "。最陡的上坡方向上，坡度为 ‖∇f‖ = ", "。最陡的上坡方向上，坡度為 ‖∇f‖ = ")}${s.grad}。`,
-    summaryReg: s => `${localize("直線 y = ", "直线 y = ", "直線 y = ")}${s.a} + ${s.b}${localize("x のずれの2乗和 S は ", "x 的残差平方和 S 为 ", "x 的殘差平方和 S 為 ")}${s.S}${localize("。∂S/∂a は ", "。∂S/∂a 为 ", "。∂S/∂a 為 ")}${s.dSa}${localize("、∂S/∂b は ", "，∂S/∂b 为 ", "，∂S/∂b 為 ")}${s.dSb}。`,
+    tanX1D: 'f′', slopeWord: msg('e0715'), dir: msg('e0716'), grad: '∇f', mean: msg('e0717'),
+    gesture3d: msg('e0718'),
+    gestureSide: msg('e0719'),
+    gestureTop: msg('e0720'),
+    gestureReg: msg('e0721'),
+    up: msg('e0722'), down: msg('e0723'), flat: msg('e0724'),
+    summaryMath: s => `${msg('e0725')}${s.px}, ${s.py}${msg('e0726')}${s.f}${msg('e0727')}${s.fx}${msg('e0728')}${s.fy}${msg('e0152')}`,
+    summaryDir: s => `${msg('e0729')}${s.theta}${msg('e0730')}${s.du}${msg('e0731')}${s.grad}${msg('e0152')}`,
+    summaryReg: s => `${msg('e0732')}${s.a} + ${s.b}${msg('e0733')}${s.S}${msg('e0734')}${s.dSa}${msg('e0735')}${s.dSb}${msg('e0152')}`,
     stepOf: (i, n) => `${i} / ${n}`,
-  },
-  en: {
-    caption: [
-      'A surface whose height depends on two inputs, x and y',
-      s => `The slice at y = ${s.py}, seen from the side`,
-      'One step from P in the chosen direction',
-      s => `The cut with y held at ${s.py} (cyan plane)`,
-      s => `The y = ${s.py} slice from the side: slope = ∂f/∂x`,
-      s => `The x = ${s.px} slice from the side: slope = ∂f/∂y`,
-      'The plane containing both tangents (tangent plane)',
-      'Contours and the gradient, seen from above',
-      'Where both partial derivatives are zero',
-      'Five points, a line, and the size of the misfit S(a, b)',
-      s => `Hold b = ${s.b}; move only a`,
-      s => `Hold a = ${s.a}; move only b`,
-      'Where ∂S/∂a = 0 meets ∂S/∂b = 0',
-    ],
-    hud: {
-      p: 'P', f: 'f(x, y)', secant: 'Δf/Δx', fprime: 'tangent slope', theta: 'direction θ', du: 'slope this way',
-      fx: '∂f/∂x', fy: '∂f/∂y', fixedY: 'fixed y', pred: 'plane Δf', actual: 'actual Δf', err: 'gap',
-      grad: '|∇f|', a: 'a (intercept)', b: 'b (slope)', S: 'S(a, b)', dSa: '∂S/∂a', dSb: '∂S/∂b',
-    },
-    tanX1D: 'f′', slopeWord: 'slope', dir: 'slope', grad: '∇f', mean: 'mean point',
-    gesture3d: 'Drag P to move · drag background to rotate',
-    gestureSide: 'Drag P along the curve',
-    gestureTop: 'Drag to move P',
-    gestureReg: 'Drag the point on the valley · or use the sliders',
-    up: 'uphill', down: 'downhill', flat: 'about flat',
-    summaryMath: s => `At P (${s.px}, ${s.py}) the height is ${s.f}. The x-slope ∂f/∂x is ${s.fx}; the y-slope ∂f/∂y is ${s.fy}.`,
-    summaryDir: s => `Heading ${s.theta}, the slope is ${s.du}. The steepest uphill slope |∇f| is ${s.grad}.`,
-    summaryReg: s => `For the line y = ${s.a} + ${s.b}x, the sum of squared residuals S is ${s.S}. ∂S/∂a is ${s.dSa}; ∂S/∂b is ${s.dSb}.`,
-    stepOf: (i, n) => `${i} / ${n}`,
-  },
 };
 
 // ---------------------------------------------------------------------------
@@ -125,8 +91,10 @@ const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 // ---------------------------------------------------------------------------
 const MATH_ZS = 0.25;
 const REG_ZS = 0.05;
-const regToX = a => (a - 1) * (4 / 3);
-const regToY = b => (b - 0.95) * (8 / 3);
+const REG_DX = 4 / (REG_A_RANGE[1] - REG_A_RANGE[0]);
+const REG_DY = 4 / (REG_B_RANGE[1] - REG_B_RANGE[0]);
+const regToX = a => (a - REG_A_RANGE[0]) * REG_DX - 2;
+const regToY = b => (b - REG_B_RANGE[0]) * REG_DY - 2;
 const FIELDS = {
   math: {
     f: surface, fx: partialX, fy: partialY,
@@ -140,7 +108,7 @@ const FIELDS = {
     f: sse, fx: dSSEda, fy: dSSEdb,
     xr: [...REG_A_RANGE], yr: [...REG_B_RANGE],
     toR: (a, b, s) => [regToX(a), regToY(b), s * REG_ZS],
-    dX: 4 / 3, dY: 8 / 3, zs: REG_ZS, zTop: 62,
+    dX: REG_DX, dY: REG_DY, zs: REG_ZS, zTop: 62,
     levels: [0.5, 1.5, 3, 5, 8, 12, 18, 26, 36, 48],
     tickZ: [0, 20, 40, 60],
   },
@@ -256,8 +224,8 @@ export const STEPS = [
   { id: 'zero', cam: { yaw: 0.8, pitch: 0.95, zs: 0.36 }, layers: { surf: 1, wire: .8, contour: .55, box: 1, zero: 1, trail: 1, plane: .75, point: 1 }, hud: ['p', 'fx', 'fy'] },
   { id: 'least-squares', cam: CAM_REG, layers: { reg: 1, resid: 1, rTrail: 1 }, hud: ['a', 'b', 'S'], scene: 'reg' },
   // 10 / 11 mirror 04 / 05: the cut axis runs across the screen, so the tangent's rise matches its sign.
-  { id: 'ls-a', cam: { yaw: 0, pitch: 0.35 }, layers: { reg: 1, resid: 1, rCutA: 1, rTanA: 1, mean: 1, rTrail: 1 }, hud: ['a', 'b', 'dSa'], scene: 'reg' },
-  { id: 'ls-b', cam: { yaw: -Math.PI / 2, pitch: 0.35 }, layers: { reg: 1, resid: 1, rCutB: 1, rTanB: 1, rTrail: 1 }, hud: ['a', 'b', 'dSb'], scene: 'reg' },
+  { id: 'ls-a', cam: { yaw: 0, pitch: 0.35 }, layers: { reg: 1, resid: 1, rCutA: 1, rTanA: 1, mean: 1, rTrail: 1 }, hud: ['a', 'b', 'dSa'], scene: 'reg', lock: 'x' },
+  { id: 'ls-b', cam: { yaw: -Math.PI / 2, pitch: 0.35 }, layers: { reg: 1, resid: 1, rCutB: 1, rTanB: 1, rTrail: 1 }, hud: ['a', 'b', 'dSb'], scene: 'reg', lock: 'y' },
   { id: 'ls-solve', cam: { yaw: -0.5, pitch: 0.98 }, layers: { reg: 1, resid: 1, rZero: 1, mean: .6, rTanA: .7, rTanB: .7, rTrail: 1 }, hud: ['a', 'b', 'dSa', 'dSb'], scene: 'reg' },
 ];
 function layersFor(step) {
@@ -274,8 +242,7 @@ export function initPartialDerivative() {
   const stepEls = Array.from(document.querySelectorAll('.pd-step[data-step]'));
   if (!stage || !stepEls.length) return null;
 
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'ja';
-  const T = STR[lang];
+  const T = STR;
   const reduced = () => Boolean(window.__REDUCED_MOTION) || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const els = {
@@ -405,7 +372,6 @@ export function initPartialDerivative() {
     });
     document.querySelectorAll('[data-bind]').forEach(input => {
       const key = input.getAttribute('data-bind');
-      if (document.activeElement === input && input.__dragging) return;
       const raw = key === 'theta' ? Math.round(((state.theta * 180 / Math.PI) % 360 + 360) % 360) : state[key];
       if (Number(input.value) !== raw) input.value = String(raw);
       const out = input.parentElement?.querySelector(`output[data-out="${key}"]`) || document.querySelector(`output[data-out="${key}"]`);
@@ -534,8 +500,6 @@ export function initPartialDerivative() {
       if (idx >= 0 && idx !== state.step) setStep(idx);
       updateDom();
     });
-    input.addEventListener('pointerdown', () => { input.__dragging = true; });
-    input.addEventListener('pointerup', () => { input.__dragging = false; });
   });
 
   function animateTo(targets, dur = 700, key = 'move') {
@@ -1414,7 +1378,7 @@ export function initPartialDerivative() {
   function moveByPointer(pt, mode) {
     const step = STEPS[state.step];
     if (mode === 'reg-point') {
-      const best = searchNearest('reg', pt, null);
+      const best = searchNearest('reg', pt, step.lock);
       if (best) { state.a = best.x; state.b = best.y; state.rTrail = []; updateDom(); }
       return;
     }
@@ -1459,8 +1423,8 @@ export function initPartialDerivative() {
     const dh = (k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0);
     const dv = (k === 'ArrowUp' ? 1 : k === 'ArrowDown' ? -1 : 0);
     if (step.scene === 'reg') {
-      setValue('a', state.a + dh * 0.02 * big);
-      setValue('b', state.b + dv * 0.01 * big);
+      if (step.lock !== 'y') setValue('a', state.a + (step.lock === 'x' ? dh || dv : dh) * 0.02 * big);
+      if (step.lock !== 'x') setValue('b', state.b + (step.lock === 'y' ? dh || dv : dv) * 0.01 * big);
     } else {
       if (step.lock !== 'y') setValue('px', state.px + (step.lock === 'x' ? dh || dv : dh) * 0.05 * big);
       if (step.lock !== 'x') setValue('py', state.py + (step.lock === 'y' ? dh || dv : dv) * 0.05 * big);

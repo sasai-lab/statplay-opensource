@@ -1,6 +1,6 @@
-import { localize } from './localize.js';
+import { msg } from './strings-general.js';
 // StatPlay — module: DESCRIPTIVE STATISTICS
-import { $, TAU, rng_normal, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, debouncedResize, isEn } from '../utils.js';
+import { $, TAU, rng_normal, resizeCanvas, drawGrid, themeColors, withAlpha, throttledDraw, debouncedResize } from '../utils.js';
 
 export function initDescriptive(){
   if(!document.getElementById('descCanvas')) return;
@@ -125,9 +125,7 @@ export function initDescriptive(){
     if(data.length === 0){
       ctx.fillStyle = tc.dim;
       ctx.font = '14px "Courier New", monospace';
-      const hint = isEn()
-        ? 'Press Generate to create a sample'
-        : localize('「生成」ボタンでサンプルを作成', "点击“生成”创建样本", "點選“產生”建立樣本");
+      const hint = msg('descriptive.press-generate-to-create-a');
       ctx.fillText(hint, 20, h / 2);
       return;
     }
@@ -178,7 +176,7 @@ export function initDescriptive(){
     ctx.setLineDash([]);
     ctx.fillStyle = tc.yellow;
     ctx.font = '11px "Courier New", monospace';
-    const meanLabel = isEn() ? 'Mean' : localize('平均', "均值", "平均數");
+    const meanLabel = msg('descriptive.mean');
     ctx.fillText(meanLabel, xMean + 4, pad + 12);
 
     // Median line (magenta dashed)
@@ -192,7 +190,7 @@ export function initDescriptive(){
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = tc.magenta;
-    const medLabel = isEn() ? 'Median' : localize('中央値', "中位数", "中位數");
+    const medLabel = msg('descriptive.median');
     ctx.fillText(medLabel, xMed + 4, pad + 26);
 
     // ----- Box plot -----
@@ -280,9 +278,7 @@ export function initDescriptive(){
     // Drag hint
     ctx.fillStyle = tc.dim;
     ctx.font = '10px "Courier New", monospace';
-    const hintText = isEn()
-      ? 'Drag: N / Shift+Drag: Skew'
-      : localize('ドラッグ: N / Shift+ドラッグ: 歪度', "拖动调整 N / Shift + 拖动调整偏度", "拖曳調整 N / Shift + 拖曳調整偏態");
+    const hintText = msg('descriptive.drag-n-shift-drag-skew');
     ctx.fillText(hintText, pad + 4, h - 6);
   }
 

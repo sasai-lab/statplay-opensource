@@ -1,0 +1,524 @@
+{
+  "firstLook": {
+    "ja": "説明変数どうしの相関を動かしてみましょう。同じデータを使った二つの β₁ はどこで離れますか。",
+    "en": "Vary the correlation between predictors. When do the two estimates of β₁ pull apart?",
+    "zh-Hans": "改变自变量之间的相关性，看看两个 β₁ 估计值何时开始分开。",
+    "zh-Hant": "改變解釋變數之間的相關性，看看兩個 β₁ 估計值何時開始分開。"
+  },
+  "pageLabel": {
+    "ja": "重回帰分析",
+    "en": "Multiple Regression",
+    "zh-Hans": "多元线性回归",
+    "zh-Hant": "多元線性迴歸"
+  },
+  "openLink": {
+    "ja": "▸ このトピックのページへ",
+    "en": "▸ Dedicated page for this topic",
+    "zh-Hans": "▸ 进入本节",
+    "zh-Hant": "▸ 進入本節"
+  },
+  "tag": {
+    "ja": "M2 / 重回帰分析",
+    "en": "M2 / Multiple Regression",
+    "zh-Hans": "M2 / 多元线性回归",
+    "zh-Hant": "M2 / 多元線性迴歸"
+  },
+  "title": {
+    "ja": "重回帰分析",
+    "en": "Multiple Regression",
+    "zh-Hans": "多元线性回归",
+    "zh-Hant": "多元線性迴歸"
+  },
+  "subtitleHub": {
+    "ja": "— 複数の変数で予測する",
+    "en": "— Predict with Multiple Variables",
+    "zh-Hans": "— 通过多个变量进行预测",
+    "zh-Hant": "— 透過多個變數進行預測"
+  },
+  "subtitle": {
+    "ja": "— 複数の変数で予測する",
+    "en": "— Predict with multiple variables",
+    "zh-Hans": "— 通过多个变量进行预测",
+    "zh-Hant": "— 透過多個變數進行預測"
+  },
+  "introHtml": {
+    "ja": "勉強時間だけで成績を予測したときと、睡眠時間も加えたとき。<b>同じデータでも、勉強時間の係数が変わる</b>ことがあります。<span class=\"next\">重回帰</span>で、複数の説明変数を一緒に扱ってみます。",
+    "en": "Predict scores with study hours alone, then add sleep hours. <b>The study coefficient can change even though the data stays the same.</b> <span class=\"next\">Multiple regression</span> lets us work with several predictors together.",
+    "zh-Hans": "先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class=\"next\">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。",
+    "zh-Hant": "先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class=\"next\">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。"
+  },
+  "description": {
+    "ja": "説明変数が一つなら直線、二つなら3D空間の平面になります。まずは比較パネルで係数の変化を見てみましょう。ここでは架空のデータを使います。係数を因果効果と読めるかどうかは、別の検討が必要です。",
+    "en": "One predictor gives a line; two give a plane in 3D. Start by comparing the coefficients in the panel below. This example uses synthetic data; whether a coefficient represents a causal effect is a separate question.",
+    "zh-Hans": "一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。",
+    "zh-Hant": "一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。"
+  },
+  "mvGuideHeading": {
+    "ja": "実験ガイド — 係数の変化を見る",
+    "en": "Experiment guide — Watch the coefficients change",
+    "zh-Hans": "动手试试 — 观察系数的变化",
+    "zh-Hant": "動手試試 — 觀察係數的變化"
+  },
+  "mvGuideStep": {
+    "ja": "相関が−0.5の設定で、二つのβ₁を見比べます。",
+    "en": "Compare the two β₁ estimates at a correlation setting of −0.5.",
+    "zh-Hans": "在相关性为-0.5的设定下，比较两个β₁的值。",
+    "zh-Hant": "在相關性為-0.5的設定下，比較兩個β₁的值。"
+  },
+  "mvGuideStep2": {
+    "ja": "相関の設定を0にしてみます。差は小さくなりやすいですが、標本によるばらつきは残ります。",
+    "en": "Try zero correlation. The gap tends to shrink, but sampling variation remains.",
+    "zh-Hans": "把相关系数调到 0。两个估计值的差距往往会缩小，但仍会因抽样而波动。",
+    "zh-Hant": "試著把相關係數設為 0。兩個估計值的差距通常會縮小，但仍會因抽樣而有些波動。"
+  },
+  "mvGuideStep3": {
+    "ja": "相関を＋0.5にすると、差の向きはどう変わるでしょうか。再生成して確かめてみます。",
+    "en": "Try +0.5. Does the direction of the gap change? Regenerate the data and compare.",
+    "zh-Hans": "再调到 +0.5。现在，哪个估计值更大？点击“↻ 重新生成”，再比较几次。",
+    "zh-Hant": "把相關係數設為 +0.5，兩個估計值的大小關係會怎麼變？點選「重新產生」試試看。"
+  },
+  "mvGuideStep4": {
+    "ja": "R²も比較します。同じデータへの当てはまりは、変数を加えても悪くなりません。未知のデータでの予測がよくなるとは限りません。",
+    "en": "Compare R² too. Adding a predictor cannot worsen the fit to the same data, but it need not improve predictions on unseen data.",
+    "zh-Hans": "再看看 R²。用同一组数据做最小二乘回归，增加解释变量不会让 R² 降低，但预测新数据时未必更准。",
+    "zh-Hant": "再比較 R²。用同一批資料配適模型時，加入解釋變數後，R² 不會降低，但對新資料的預測不一定會更準。"
+  },
+  "cyHead": {
+    "ja": "▶ 単回帰 vs 重回帰 — β₁が変わる瞬間",
+    "en": "▶ Simple vs. Multiple Regression — Watch β₁ Shift",
+    "zh-Hans": "▶ 一元线性回归 vs 多元线性回归 — β₁发生变化的时刻",
+    "zh-Hant": "▶ 簡單線性迴歸 vs 多元線性迴歸 — β₁發生變化的時刻"
+  },
+  "dragHint": {
+    "ja": "同じデータで、勉強時間だけの回帰と、睡眠も加えた回帰を並べています。二つの説明変数の相関を変えてみてください。",
+    "en": "Same data, two models: \"study hours only\" vs. \"study + sleep.\" Adjust the correlation between the predictors.",
+    "zh-Hans": "使用相同的数据，分别进行“仅学习时间”和“学习+睡眠”的回归分析。通过相关性滑块，尝试改变各解释变量之间的关系。",
+    "zh-Hant": "使用相同的資料，分別進行「僅學習時間」和「學習+睡眠」的迴歸分析。透過相關性滑桿，嘗試改變各解釋變數之間的關係。"
+  },
+  "mvCorrLabel": {
+    "ja": "勉強↔睡眠の相関",
+    "en": "Study↔Sleep correlation",
+    "zh-Hans": "学习时间与睡眠时间的相关系数",
+    "zh-Hant": "學習時間與睡眠時間的相關係數"
+  },
+  "mvCorrLabel2": {
+    "ja": "Study-Sleep correlation",
+    "en": "Study-Sleep correlation",
+    "zh-Hans": "学习时间与睡眠时间的相关系数",
+    "zh-Hant": "學習時間與睡眠時間的相關係數"
+  },
+  "mvNLabel": {
+    "ja": "サンプルサイズ n",
+    "en": "Sample size n",
+    "zh-Hans": "样本量 n",
+    "zh-Hant": "樣本數 n"
+  },
+  "mvNLabel2": {
+    "ja": "Sample size n",
+    "en": "Sample size n",
+    "zh-Hans": "样本量 n",
+    "zh-Hant": "樣本數 n"
+  },
+  "mvGen": {
+    "ja": "↻ 再生成",
+    "en": "↻ Regenerate",
+    "zh-Hans": "↻ 重新生成",
+    "zh-Hant": "↻ 重新產生"
+  },
+  "mvCanvasLabel": {
+    "ja": "単回帰と重回帰のβ₁比較",
+    "en": "Simple vs. multiple regression β₁ comparison",
+    "zh-Hans": "一元回归与多元回归中的 β₁",
+    "zh-Hant": "簡單迴歸與多元迴歸中的 β₁"
+  },
+  "mvPanelInfo": {
+    "ja": "単回帰 β₁",
+    "en": "Simple β₁",
+    "zh-Hans": "一元线性回归 β₁",
+    "zh-Hant": "簡單線性迴歸 β₁"
+  },
+  "mvPanelInfo2": {
+    "ja": "重回帰 β₁",
+    "en": "Multiple β₁",
+    "zh-Hans": "多元线性回归 β₁",
+    "zh-Hant": "多元線性迴歸 β₁"
+  },
+  "mvPanelInfo3": {
+    "ja": "係数の差",
+    "en": "Coefficient gap",
+    "zh-Hans": "系数差异",
+    "zh-Hant": "係數差異"
+  },
+  "mvPanelInfo4": {
+    "ja": "単回帰 R²",
+    "en": "Simple R²",
+    "zh-Hans": "一元线性回归 R²",
+    "zh-Hant": "簡單線性迴歸 R²"
+  },
+  "mvPanelInfo5": {
+    "ja": "重回帰 R²",
+    "en": "Multiple R²",
+    "zh-Hans": "多元线性回归 R²",
+    "zh-Hant": "多元線性迴歸 R²"
+  },
+  "mvCanvasShareTitle": {
+    "ja": "単回帰 vs 重回帰",
+    "en": "Simple vs. Multiple Regression",
+    "zh-Hans": "一元回归与多元回归",
+    "zh-Hant": "簡單迴歸與多元迴歸"
+  },
+  "mvCanvasShare": {
+    "ja": "💾 画像保存",
+    "en": "💾 Save image",
+    "zh-Hans": "💾 保存图片",
+    "zh-Hant": "💾 儲存圖片"
+  },
+  "mregGuideHeading": {
+    "ja": "実験ガイド — 3Dで回帰平面を体感する",
+    "en": "Explore the regression plane in 3D",
+    "zh-Hans": "试着转动三维回归平面",
+    "zh-Hant": "試著轉動三維迴歸平面"
+  },
+  "mregGuideStepHtml": {
+    "ja": "<b>Step 1</b>　3Dの図をドラッグして回してみてください。半透明の面は、勉強時間と睡眠時間から予測した得点を示します。",
+    "en": "<b>Step 1</b> Drag to rotate the plot. The translucent plane shows predicted scores for different combinations of study and sleep hours.",
+    "zh-Hans": "<b>步骤 1</b>　拖动图形，让它转一转。半透明平面表示不同学习时间和睡眠时间下的预测分数。",
+    "zh-Hant": "<b>步驟 1</b>　拖曳圖形，讓它轉一轉。半透明平面表示不同學習時間和睡眠時間下的預測分數。"
+  },
+  "mregGuideStep2Html": {
+    "ja": "<b>Step 2</b>　勉強時間を動かしてみましょう。睡眠時間を固定したときの面の傾きが β₁ です。",
+    "en": "<b>Step 2</b> Change study hours while holding sleep fixed. The slope in this direction is β₁.",
+    "zh-Hans": "<b>步骤 2</b>　保持睡眠时间不变，调整学习时间。这个方向的斜率就是 β₁。",
+    "zh-Hant": "<b>步驟 2</b>　保持睡眠時間不變，調整學習時間。這個方向的斜率就是 β₁。"
+  },
+  "mregGuideStep3Html": {
+    "ja": "<b>Step 3</b>　今度は睡眠時間を動かしてみてください。勉強時間を固定したときの傾き β₂ を見られます。",
+    "en": "<b>Step 3</b> Now hold study hours fixed and change sleep hours. Look for the slope β₂.",
+    "zh-Hans": "<b>步骤 3</b>　这次固定学习时间，调整睡眠时间。看看斜率 β₂ 在哪里。",
+    "zh-Hant": "<b>步驟 3</b>　這次固定學習時間，調整睡眠時間。看看斜率 β₂ 在哪裡。"
+  },
+  "mregGuideStep4Html": {
+    "ja": "<b>Step 4</b>　「再サンプリング」を何度か押してみましょう。点の集まりが変わると、β₁、β₂、R² も少しずつ動きます。",
+    "en": "<b>Step 4</b> Try “↺ Resample” a few times. Watch β₁, β₂ and R² change as the points move.",
+    "zh-Hans": "<b>步骤 4</b>　多点几次「↺ 再次采样」。点的位置改变时，β₁、β₂ 和 R² 有什么变化？",
+    "zh-Hant": "<b>步驟 4</b>　多點幾次「↺ 再次取樣」。點的位置改變時，β₁、β₂ 和 R² 有什麼變化？"
+  },
+  "mStudyLabel": {
+    "ja": "勉強時間 x₁",
+    "en": "Study hours x₁",
+    "zh-Hans": "学习时间 x₁",
+    "zh-Hant": "學習時間 x₁"
+  },
+  "mStudyLabel2": {
+    "ja": "時間",
+    "en": "h",
+    "zh-Hans": "小时",
+    "zh-Hant": "小時"
+  },
+  "mStudyLabel3": {
+    "ja": "Study hours x1",
+    "en": "Study hours x1",
+    "zh-Hans": "学习时间 x₁",
+    "zh-Hant": "學習時間 x₁"
+  },
+  "mSleepLabel": {
+    "ja": "睡眠時間 x₂",
+    "en": "Sleep hours x₂",
+    "zh-Hans": "睡眠时间 x₂",
+    "zh-Hant": "睡眠時間 x₂"
+  },
+  "mSleepLabel2": {
+    "ja": "Sleep hours x2",
+    "en": "Sleep hours x2",
+    "zh-Hans": "睡眠时间 x₂",
+    "zh-Hant": "睡眠時間 x₂"
+  },
+  "mGen": {
+    "ja": "↺ 再サンプリング",
+    "en": "↺ Resample",
+    "zh-Hans": "↺ 再次采样",
+    "zh-Hant": "↺ 再次取樣"
+  },
+  "mregCanvasLabel": {
+    "ja": "3D回帰平面の散布図",
+    "en": "3D scatter plot with regression plane",
+    "zh-Hans": "三维散点图与回归平面",
+    "zh-Hant": "三維散佈圖與迴歸平面"
+  },
+  "mregPanelInfo": {
+    "ja": "β̂₁（勉強1hあたり）",
+    "en": "β̂₁ (per study hour)",
+    "zh-Hans": "β̂₁（学习时间，分/小时）",
+    "zh-Hant": "β̂₁（讀書時間，分/小時）"
+  },
+  "mregPanelInfo2": {
+    "ja": "β̂₂（睡眠1hあたり）",
+    "en": "β̂₂ (per sleep hour)",
+    "zh-Hans": "β̂₂（睡眠时间，分/小时）",
+    "zh-Hant": "β̂₂（睡眠時間，分/小時）"
+  },
+  "readLink": {
+    "ja": "📖 数式・詳細解説を読む → 個別ページへ",
+    "en": "📖 Formulas & detailed explanation → dedicated page",
+    "zh-Hans": "📖 查看公式与详细讲解 →",
+    "zh-Hant": "📖 查看公式與詳細講解 →"
+  },
+  "lnYellow": {
+    "ja": "📊 コラム：年収予測で重回帰を体感する →",
+    "en": "📊 Column: Feel multiple regression through income prediction →",
+    "zh-Hans": "📊 专栏：通过多元线性回归体验收入预测 →",
+    "zh-Hant": "📊 專欄：透過多元線性迴歸體驗收入預測 →"
+  },
+  "detailSectionHeading": {
+    "ja": "// 変数を加えると、なぜ係数が変わる？",
+    "en": "// Why does adding a variable change the coefficient?",
+    "zh-Hans": "// 添加变量后，为什么系数会发生变化？",
+    "zh-Hant": "// 新增變數後，為什麼係數會發生變化？"
+  },
+  "detailSectionText": {
+    "ja": "上のパネルは、勉強時間と睡眠時間に相関を持たせた架空のデータです。成績は「40 ＋ 3 × 勉強時間 ＋ 2 × 睡眠時間 ＋ ノイズ」で作っています。",
+    "en": "The panel uses synthetic data with correlated study and sleep hours. Scores are generated as 40 + 3 × study hours + 2 × sleep hours + noise.",
+    "zh-Hans": "上面的面板是一些虚构的数据，这些数据反映了学习时间与睡眠时间之间的关系。成绩则由“40 + 3 × 学习时间 + 2 × 睡眠时间 + 随机误差”计算得出。",
+    "zh-Hant": "上面的面板是一些虛構的資料，這些資料反映了學習時間與睡眠時間之間的關係。成績則由「40 + 3 × 學習時間 + 2 × 睡眠時間 + 隨機誤差」計算得出。"
+  },
+  "detailSectionText2": {
+    "ja": "勉強時間だけで予測すると、勉強時間と一緒に変わる睡眠時間の分も、一本の傾きに含まれます。負の相関がある設定では、単回帰の係数は、生成に使った3より小さくなる傾向があります。",
+    "en": "With study hours alone, the slope also reflects the sleep hours that vary alongside them. With negative correlation, the simple-regression coefficient tends to be smaller than the value of 3 used to generate the data.",
+    "zh-Hans": "仅从学习时间的角度进行预测来看，与学习时间相关的睡眠时长变化也包含在其中。在存在负相关关系的设定下，一元线性回归的系数往往会小于用于建模的3。",
+    "zh-Hant": "僅從學習時間的角度進行預測來看，與學習時間相關的睡眠時長變化也包含在其中。在存在負相關關係的設定下，簡單線性迴歸的係數往往會小於用於建模的3。"
+  },
+  "detailSectionTextHtml": {
+    "ja": "重回帰の<b>偏回帰係数</b>は、ほかの説明変数を同じ値にそろえたときの、予測値の差を表します。睡眠時間を加えると、勉強時間の係数が生成に使った3に近づく様子を見られます。ただし、標本やノイズによって値は変わります。",
+    "en": "A <b>partial regression coefficient</b> describes the change in the prediction when one predictor changes and the others stay fixed. Adding sleep hours tends to bring the study coefficient closer to 3, though sampling and noise still affect the estimate.",
+    "zh-Hans": "多元线性回归中的<b>偏回归系数</b>表示，其他解释变量保持不变时，该变量每增加 1 个单位，预测值会改变多少。在这个模拟中，把睡眠时间加入模型后，学习时间的系数往往更接近生成数据时设定的 3。抽样和随机误差也会影响结果。",
+    "zh-Hant": "多元線性迴歸中的<b>偏迴歸係數</b>表示，其他解釋變數保持不變時，該變數每增加 1 個單位，預測值會改變多少。在這個模擬中，把睡眠時間加入模型後，學習時間的係數往往更接近產生資料時設定的 3。抽樣和隨機誤差也會影響結果。"
+  },
+  "detailSectionText3": {
+    "ja": "変数を加えれば因果関係が分かる、ということではありません。現実のデータで因果効果と読むには、交絡要因の選び方や測定、モデルの仮定を別に検討する必要があります。",
+    "en": "Adding predictors does not, by itself, establish causation. Interpreting a coefficient as a causal effect requires separate assumptions about confounders, measurement, and the model.",
+    "zh-Hans": "并非只要加入变量就能理解因果关系。要从实际数据中得出因果效应，还需要分别研究混杂因素的选择、测量方法以及模型的假设。",
+    "zh-Hant": "並非只要加入變數就能理解因果關係。要從實際資料中得出因果效應，還需要分別研究混雜因素的選擇、測量方法以及模型的假設。"
+  },
+  "detailSectionText4": {
+    "ja": "相関の設定を0にすると、二つの係数は近づきやすくなります。有限の標本なので、完全に一致するとは限りません。",
+    "en": "With the correlation setting at zero, the two coefficients tend to be closer. In a finite sample, they need not be identical.",
+    "zh-Hans": "将相关性设置为0时，两个系数会更容易接近。由于是有限样本，不一定完全一致。",
+    "zh-Hant": "將相關性設定為0時，兩個係數會更容易接近。由於是有限樣本，不一定完全一致。"
+  },
+  "detailSectionHeading2": {
+    "ja": "// ここで使われる公式",
+    "en": "// Formula used here",
+    "zh-Hans": "// 此处使用的公式",
+    "zh-Hant": "// 此處使用的公式"
+  },
+  "detailSectionText2Html": {
+    "ja": "<b>各パーツの役割</b><br/> ・β₀（切片）：すべての変数が0のときの予測値。ベースライン<br/> ・β₁x₁：「x₂ を固定したまま x₁ が1増えたら y がいくつ変わるか」× x₁ の値<br/> ・β₂x₂：同様に「x₁ を固定したまま x₂ が1増えたら」の貢献分",
+    "en": "<b>Each part</b><br/> • β₀ (intercept): baseline prediction when all variables = 0<br/> • β₁x₁: \"holding x₂ fixed, how much does y change per unit of x₁\" × the value of x₁<br/> • β₂x₂: same idea — the isolated contribution of x₂",
+    "zh-Hans": "<b>如何理解各个系数？</b><br/> ・β₀（截距）：x₁ 和 x₂ 都为 0 时的预测值。<br/> ・β₁：固定 x₂，x₁ 增加 1 个单位时，预测值的变化量。<br/> ・β₂：固定 x₁，x₂ 增加 1 个单位时，预测值的变化量。",
+    "zh-Hant": "<b>如何理解各個係數？</b><br/> ・β₀（截距）：x₁ 和 x₂ 都是 0 時的預測值。<br/> ・β₁：固定 x₂，x₁ 增加 1 個單位時，預測值的變化量。<br/> ・β₂：固定 x₁，x₂ 增加 1 個單位時，預測值的變化量。"
+  },
+  "detailSectionText3Html": {
+    "ja": "<b>単回帰との違い</b><br/> ・単回帰のβ₁：x₁だけから予測するときの傾き<br/> ・重回帰のβ₁：モデル上でx₂を同じ値にそろえたときの、x₁に対する傾き<br/> ・生成時の相関を0にすると二つの係数は近づきやすいが、標本による差は残る",
+    "en": "<b>How it differs from simple regression</b><br/> • Simple regression β₁: the slope when predicting with x₁ alone<br/> • Multiple regression β₁: the slope for x₁ with x₂ held fixed in the model<br/> • At a correlation setting of zero, the estimates tend to be closer, but sampling differences remain",
+    "zh-Hans": "<b>与一元线性回归的区别</b><br/> ・一元线性回归的β₁：仅基于x₁进行预测时的斜率<br/> ・多元线性回归的β₁：在模型中将x₂设置为相同值后，与x₁的回归系数<br/> ・将生成时的相关性设为0后，两个系数会更接近，但样本间的差异仍然存在",
+    "zh-Hant": "<b>與簡單線性迴歸的區別</b><br/> ・簡單線性迴歸的β₁：僅基於x₁進行預測時的斜率<br/> ・多元線性迴歸的β₁：在模型中將x₂設定為相同值後，與x₁的迴歸係數<br/> ・將產生時的相關性設為0後，兩個係數會更接近，但樣本間的差異仍然存在"
+  },
+  "detailSectionText4Html": {
+    "ja": "<b>幾何的イメージ</b><br/> ・2変数なら予測面は平面（3Dグラフの半透明の面）。データ点と平面の成績方向の差（残差）の二乗和が最小になる傾きを選ぶ",
+    "en": "<b>Geometric picture</b><br/> • With 2 predictors, the fit is a plane in 3D. Least squares picks the tilt that minimizes the sum of squared vertical residuals from points to the plane",
+    "zh-Hans": "<b>几何的形象</b><br/> ・如果是两个变量，预测面则是一个平面（3D图中的半透明面）。选择使数据点与该平面之间的偏差（残差）的平方和最小的斜率。",
+    "zh-Hant": "<b>幾何的形象</b><br/> ・如果是兩個變數，預測面則是一個平面（3D圖中的半透明面）。選擇使資料點與該平面之間的偏差（殘差）的平方和最小的斜率。"
+  },
+  "detailSectionHeading3": {
+    "ja": "// 手を動かしてみましょう — 具体例",
+    "en": "// Worked example — try it by hand",
+    "zh-Hans": "// 试着动手操作一下 — 具体示例",
+    "zh-Hant": "// 試著動手操作一下 — 具體示例"
+  },
+  "detailSectionText5": {
+    "ja": "架空の30人の成績を予測する計算例です。以下の値は説明用で、上のパネルとは連動しません。",
+    "en": "A worked example with 30 fictional students. These illustrative values do not track the panel above.",
+    "zh-Hans": "用 30 名学生的学习时间和睡眠时间预测成绩。以下为演示数据，与上方图表相互独立。",
+    "zh-Hant": "用 30 名學生的讀書時間和睡眠時間預測成績。以下是示範資料，與上方圖表互相獨立。"
+  },
+  "detailSectionText5Html": {
+    "ja": "① まず平均を確認<br/>　勉強時間の平均 = 5.0h、睡眠時間の平均 = 7.0h、点数の平均 = 65点<br/>　勉強と睡眠の相関 r = −0.45（たくさん勉強するほど睡眠が短い）",
+    "en": "① Check the averages<br/>　Mean study = 5.0h, mean sleep = 7.0h, mean score = 65 pts<br/>　Correlation between study and sleep: r = −0.45 (heavy studiers sleep less)",
+    "zh-Hans": "① 首先确认平均值。<br/>　平均学习时间 = 5.0 小时，平均睡眠时间 = 7.0 小时，平均成绩 = 65 分<br/>　学习与睡眠的关联 r = −0.45（学习越多，睡眠时间就越短）",
+    "zh-Hant": "① 首先確認平均數。<br/>　平均學習時間 = 5.0 小時，平均睡眠時間 = 7.0 小時，平均成績 = 65 分<br/>　學習與睡眠的關聯 r = −0.45（學習越多，睡眠時間就越短）"
+  },
+  "detailSectionText6Html": {
+    "ja": "② 単回帰 y ~ x₁（勉強時間だけ）<br/>　β₁ = +2.4 点/h、R² = 0.32<br/>　→ 勉強時間が1時間長いと、予測値は2.4点高い",
+    "en": "② Simple regression y ~ x₁ (study hours only)<br/>　β₁ = +2.4 pts/h, R² = 0.32<br/>　→ One more study hour corresponds to a prediction 2.4 points higher",
+    "zh-Hans": "② 一元线性回归 y ~ x₁（仅学习时间）<br/>　β₁ = +2.4 分/小时，R² = 0.32<br/>　→ 如果学习时间增加1小时，预测值会高2.4分。",
+    "zh-Hant": "② 簡單線性迴歸 y ~ x₁（僅學習時間）<br/>　β₁ = +2.4 分/小時，R² = 0.32<br/>　→ 如果學習時間增加1小時，預測值會高2.4分。"
+  },
+  "detailSectionText7Html": {
+    "ja": "③ 重回帰 y ~ x₁ + x₂（睡眠時間を追加）<br/>　β₁ = +3.1 点/h、β₂ = +2.0 点/h、R² ≈ 0.43<br/>　→ 同じ睡眠時間で比べるモデルでは、勉強時間の係数は<b>3.1</b>",
+    "en": "③ Multiple regression y ~ x₁ + x₂ (add sleep hours)<br/>　β₁ = +3.1 pts/h, β₂ = +2.0 pts/h, R² ≈ 0.43<br/>　→ With sleep held fixed in the model, the study coefficient is <b>+3.1 pts/h</b>",
+    "zh-Hans": "③ 多元线性回归 y ~ x₁ + x₂（增加睡眠时间）<br/>　β₁ = +3.1 分/小时，β₂ = +2.0 分/小时，R² ≈ 0.43<br/>　在比较相同睡眠时间的模型中，学习时间的系数为<b>3.1</b>",
+    "zh-Hant": "③ 多元線性迴歸 y ~ x₁ + x₂（增加睡眠時間）<br/>　β₁ = +3.1 分/小時，β₂ = +2.0 分/小時，R² ≈ 0.43<br/>　在比較相同睡眠時間的模型中，學習時間的係數為<b>3.1</b>"
+  },
+  "detailSectionText8Html": {
+    "ja": "④ なぜ変わった？<br/>　この例では、勉強時間と睡眠時間に負の相関がある。<br/>　睡眠時間も含めて予測することで、勉強時間の係数が変わった。<br/>　この違いだけから、勉強や睡眠の因果効果を決めることはできない。",
+    "en": "④ Why the change?<br/>　Study and sleep hours are negatively correlated in this example.<br/>　Including sleep changes the study coefficient.<br/>　That difference alone does not establish a causal effect of study or sleep.",
+    "zh-Hans": "④ 为什么系数变了？<br/>　这里学习时间与睡眠时间负相关。把睡眠时间也纳入模型后，比较的是睡眠时间相同的人，学习时间的系数也随之改变。仅凭这个结果，无法断定学习和睡眠对成绩的因果效应。",
+    "zh-Hant": "④ 為什麼係數變了？<br/>　這裡學習時間與睡眠時間負相關。把睡眠時間也納入模型後，比較的是睡眠時間相同的人，學習時間的係數也隨之改變。單憑這個結果，無法斷定學習和睡眠對成績的因果效應。"
+  },
+  "detailSectionText9Html": {
+    "ja": "⑤ 予測してみる<br/>　β₀ は ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1×5 − 2.0×7 = 35.5 と決まる（OLS回帰は必ず平均点を通る）。<br/>　勉強6h・睡眠7hの学生 → ŷ = 35.5 + 3.1×6 + 2.0×7 = 35.5 + 18.6 + 14.0 = <b>68.1点</b><br/>　β₀ は「勉強0h・睡眠0hの仮想スコア」で、ここでは直感的な意味を持たない（外挿に注意）。",
+    "en": "⑤ Make a prediction<br/>　β₀ = ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1×5 − 2.0×7 = 35.5 (OLS always passes through the means).<br/>　Student with 6h study, 7h sleep → ŷ = 35.5 + 3.1×6 + 2.0×7 = 35.5 + 18.6 + 14.0 = <b>68.1 pts</b><br/>　β₀ is the \"score at 0h study, 0h sleep\" — a hypothetical baseline with no intuitive meaning (don't extrapolate).",
+    "zh-Hans": "⑤ 试着预测成绩<br/> 含截距的最小二乘回归平面经过均值点，所以 β₀ = ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1 × 5 − 2.0 × 7 = 35.5。<br/> 学习 6 小时、睡眠 7 小时，预测成绩 ŷ = 35.5 + 3.1 × 6 + 2.0 × 7 = <b>68.1 分</b>。<br/> 截距对应学习和睡眠时间都为 0 的情形。这个组合超出了数据范围，要注意外推的风险。",
+    "zh-Hant": "⑤ 試著預測成績<br/> 含截距的最小平方法迴歸平面通過平均數點，所以 β₀ = ȳ − β₁x̄₁ − β₂x̄₂ = 65 − 3.1 × 5 − 2.0 × 7 = 35.5。<br/> 讀書 6 小時、睡眠 7 小時，預測成績 ŷ = 35.5 + 3.1 × 6 + 2.0 × 7 = <b>68.1 分</b>。<br/> 截距對應讀書和睡眠時間都是 0 的情形。這個組合超出資料範圍，要留意外推的風險。"
+  },
+  "misconceptionBoxHeading": {
+    "ja": "// よくある誤解",
+    "en": "// Common misconceptions",
+    "zh-Hans": "// 常见的误解",
+    "zh-Hant": "// 常見的誤解"
+  },
+  "miscItemHeading": {
+    "ja": "❌「偏回帰係数が大きい変数ほど重要」",
+    "en": "❌ \"The largest partial coefficient is the most important variable\"",
+    "zh-Hans": "❌“偏回归系数较大的变量更为重要”",
+    "zh-Hant": "❌「偏迴歸係數較大的變數更為重要」"
+  },
+  "miscItemText": {
+    "ja": "「勉強時間（0〜10時間）」と「睡眠時間（4〜10時間）」ではスケールが違う。係数の大きさを比べるには標準化偏回帰係数（どちらも標準偏差1に揃えた係数）を使う必要がある。",
+    "en": "\"Study hours (0–10)\" and \"sleep hours (4–10)\" are on different scales. Comparing raw coefficients is meaningless. Use standardized coefficients (both variables rescaled to SD = 1) to compare importance.",
+    "zh-Hans": "学习时间和睡眠时间虽然都以小时为单位，但两者的波动范围不同。若想比较各变量增加一个标准差时对应的变化，可以先将各变量都标准化为均值 0、标准差 1，再拟合模型。得到的就是标准化回归系数。系数大小本身不能说明因果关系。",
+    "zh-Hant": "學習時間和睡眠時間雖然都以小時為單位，但兩者的變動範圍不同。若想比較各變數增加一個標準差時對應的變化，可以先將各變數都標準化為平均數 0、標準差 1，再配適模型。得到的就是標準化迴歸係數。係數大小本身不能說明因果關係。"
+  },
+  "miscItemHeading2": {
+    "ja": "❌「説明変数は多ければ多いほど良い」",
+    "en": "❌ \"More predictors are always better\"",
+    "zh-Hans": "❌“解释变量越多越好”",
+    "zh-Hant": "❌「解釋變數越多越好」"
+  },
+  "miscItemText2": {
+    "ja": "同じデータに切片を含む最小二乗法を使うと、説明変数を追加しても R² は下がりません。値が変わらないこともあります。変数の数を考慮する自由度調整済み R² は、追加によって下がることがあります。",
+    "en": "In least squares regression with an intercept, adding predictors to a model fitted to the same observations never decreases R². It can stay the same. Adjusted R² accounts for the number of predictors and can go down.",
+    "zh-Hans": "对同一组数据做含截距的最小二乘回归时，增加解释变量后，R² 不会下降，也可能保持不变。调整后的 R² 考虑了解释变量的个数，有时会下降。",
+    "zh-Hant": "對同一組資料做含截距的最小平方法迴歸時，增加解釋變數後，R² 不會下降，也可能維持原值。調整後的 R² 會考慮解釋變數的個數，有時會下降。"
+  },
+  "miscItemHeading3": {
+    "ja": "❌「多重共線性は気にしなくていい」",
+    "en": "❌ \"Multicollinearity doesn't matter\"",
+    "zh-Hans": "❌“不必在意多重共线性”",
+    "zh-Hant": "❌「不必在意多重共線性」"
+  },
+  "miscItemText3": {
+    "ja": "「勉強時間」と「図書館にいた時間」のように強く相関する2変数を同時に入れると、個々の係数がガタつく（片方の符号が逆転することも）。VIF > 10 が危険信号。",
+    "en": "When two predictors are highly correlated — like \"study hours\" and \"library hours\" — individual coefficients become erratic (signs can even flip). Watch for VIF > 10 as a warning sign.",
+    "zh-Hans": "当同时纳入“学习时间”与“在图书馆的时间”这样高度相关的两个变量时，各个系数就会变得不稳定（甚至其中一个变量的符号也会反转）。VIF大于10则属于危险信号。",
+    "zh-Hant": "當同時納入「學習時間」與「在圖書館的時間」這樣高度相關的兩個變數時，各個係數就會變得不穩定（甚至其中一個變數的符號也會反轉）。VIF大於10則屬於危險訊號。"
+  },
+  "patternNoteHeading": {
+    "ja": "// 説明変数を足したときに見ること",
+    "en": "// What changes when we add a predictor?",
+    "zh-Hans": "// 多加一个自变量，什么会变？",
+    "zh-Hant": "// 多加一個解釋變數，什麼會變？"
+  },
+  "patternNoteText": {
+    "ja": "係数が動いたときは、何を同じ値にそろえて比べているのかを確認してみましょう。",
+    "en": "Compare both models on the same observations.",
+    "zh-Hans": "用同一批观测值比较两个模型。",
+    "zh-Hant": "用同一批觀測值比較兩個模型。"
+  },
+  "patternNoteItemHtml": {
+    "ja": "<b>偏回帰係数</b>。β₁=3 なら、ほかの説明変数を固定して x₁ を1増やすと、予測値が3増えます。",
+    "en": "<b>Coefficients.</b> If β₁ = 3, increasing x₁ by one raises the prediction by 3 when the other predictors stay fixed.",
+    "zh-Hans": "<b>偏回归系数。</b>若 β₁ = 3，其他自变量固定时，x₁ 每增加 1，预测值就增加 3。",
+    "zh-Hant": "<b>偏迴歸係數。</b>若 β₁ = 3，其他解釋變數固定時，x₁ 每增加 1，預測值就增加 3。"
+  },
+  "patternNoteItem2Html": {
+    "ja": "<b>単回帰と重回帰の違い</b>。説明変数が相関していると、変数を追加する前後で傾きが変わることがあります。",
+    "en": "<b>Slopes.</b> When predictors are correlated, adding one can change the estimated slope of another.",
+    "zh-Hans": "<b>斜率。</b>自变量之间有关联时，加进一个自变量，另一个的估计斜率可能会变。",
+    "zh-Hant": "<b>斜率。</b>解釋變數之間有關聯時，加進一個解釋變數，另一個的估計斜率可能會變。"
+  },
+  "patternNoteItem3Html": {
+    "ja": "<b>R² と調整済み R²</b>。同じデータに変数を加えると R² は下がりません。調整済み R² は、変数の追加に見合う改善がなければ下がることがあります。",
+    "en": "<b>Adjusted R².</b> Adding a predictor to the same data cannot lower ordinary R² in least squares. Adjusted R² can fall if the improvement is small.",
+    "zh-Hans": "<b>调整后的 R²。</b>对同一批数据做最小二乘回归，增加自变量不会使 R² 下降。改善较小时，调整后的 R² 却可能下降。",
+    "zh-Hant": "<b>調整後的 R²。</b>對同一批資料做最小平方迴歸，增加解釋變數不會使 R² 下降。改善較小時，調整後的 R² 卻可能下降。"
+  },
+  "patternNoteItem4Html": {
+    "ja": "<b>全体と個別の検定</b>。F 検定では傾きがすべて0か、各 t 検定では一つの係数が0かを調べます。",
+    "en": "<b>Overall and individual tests.</b> The F test asks whether all slopes are zero together. Each t test checks one coefficient.",
+    "zh-Hans": "<b>整体与单个系数。</b>F 检验看所有斜率是否同时为 0，各个 t 检验则分别看某个系数是否为 0。",
+    "zh-Hant": "<b>整體與單個係數。</b>F 檢定看所有斜率是否同時為 0，各個 t 檢定則分別看某個係數是否為 0。"
+  },
+  "patternNoteItem5Html": {
+    "ja": "<b>強く重なる説明変数</b>。VIF が大きいと、ほかの説明変数と似た動きをしているという手がかりになります。係数の標準誤差も合わせて見てみてください。",
+    "en": "<b>Overlapping predictors.</b> A large VIF suggests a predictor is closely related to the others. Check its coefficient’s standard error too.",
+    "zh-Hans": "<b>自变量之间的关联。</b>VIF 较大时，这个自变量可能与其他自变量有较强的线性关系。也看看系数的标准误。",
+    "zh-Hant": "<b>解釋變數之間的關聯。</b>VIF 較大時，這個解釋變數可能與其他解釋變數有較強的線性關係。也看看係數的標準誤。"
+  },
+  "messages.simple": {
+    "ja": "単回帰  y ~ x₁",
+    "en": "Simple  y ~ x₁",
+    "zh-Hans": "一元回归  y ~ x₁",
+    "zh-Hant": "簡單迴歸  y ~ x₁"
+  },
+  "messages.study": {
+    "ja": "勉強時間 (h)",
+    "en": "Study hours (h)",
+    "zh-Hans": "学习时间 (h)",
+    "zh-Hant": "學習時間 (h)"
+  },
+  "messages.multiple": {
+    "ja": "重回帰  y ~ x₁ + x₂",
+    "en": "Multiple  y ~ x₁ + x₂",
+    "zh-Hans": "多元回归  y ~ x₁ + x₂",
+    "zh-Hant": "多元迴歸  y ~ x₁ + x₂"
+  },
+  "messages.adjusted": {
+    "ja": "勉強時間 (h)・睡眠を調整済み",
+    "en": "Study hours (h) · sleep adjusted",
+    "zh-Hans": "学习时间 (h) · 已控制睡眠时间",
+    "zh-Hant": "學習時間 (h) · 已控制睡眠時間"
+  },
+  "messages.perHour": {
+    "ja": " 点/h",
+    "en": " pts/h",
+    "zh-Hans": " 分/h",
+    "zh-Hant": " 分/h"
+  },
+  "messages.studyAxis": {
+    "ja": "勉強(h)",
+    "en": "Study(h)",
+    "zh-Hans": "学习 (h)",
+    "zh-Hant": "學習 (h)"
+  },
+  "messages.sleepAxis": {
+    "ja": "睡眠(h)",
+    "en": "Sleep(h)",
+    "zh-Hans": "睡眠 (h)",
+    "zh-Hant": "睡眠 (h)"
+  },
+  "messages.score": {
+    "ja": "点数",
+    "en": "Score",
+    "zh-Hans": "分数",
+    "zh-Hant": "分數"
+  },
+  "messages.rotate": {
+    "ja": "↻ ドラッグで回転",
+    "en": "↻ drag to rotate",
+    "zh-Hans": "↻ 拖动旋转",
+    "zh-Hant": "↻ 拖曳旋轉"
+  },
+  "messages.prediction": {
+    "ja": "勉強{study}h＋睡眠{sleep}h → ",
+    "en": "Study {study}h + Sleep {sleep}h → ",
+    "zh-Hans": "学习 {study} h＋睡眠 {sleep}h → ",
+    "zh-Hant": "學習 {study} h＋睡眠 {sleep}h → "
+  },
+  "messages.points": {
+    "ja": "点",
+    "en": " pts",
+    "zh-Hans": " 分",
+    "zh-Hant": " 分"
+  }
+}

@@ -5,7 +5,9 @@ export function initStdnorm(){
   if(!document.getElementById('snCanvas')) return;
   // ---- panel A: 68-95-99.7
   const kS=$('snK'),cvA=$('snCanvas');
+  const slices=$('snSlices'),approx=$('snApprox');
   const schedA=throttledDraw(drawA);
+  slices.onchange=schedA;
   kS.oninput=()=>{$('snKVal').textContent=parseFloat(kS.value).toFixed(1);schedA();};
   function drawA(){
     const {ctx,w,h} = resizeCanvas(cvA);
@@ -14,7 +16,7 @@ export function initStdnorm(){
     const k=parseFloat(kS.value);
     const lo = -4, hi = 4;
     const peak = normPDF(0);
-    const { xToPx, yToPx } = makeAxisMap({ w, h, lo, hi, peak, marginTop: 38, marginBottom: 22 });
+    const { xToPx, yToPx } = makeAxisMap({ w, h, lo, hi, peak, marginTop: 50, marginBottom: 22 });
     // fill inside ±k — snap boundary pixels to eliminate seams
     const axisY=h-22;
     const kPxL=Math.round(xToPx(-k)),kPxR=Math.round(xToPx(k));
@@ -33,6 +35,29 @@ export function initStdnorm(){
       psR.push([w,yToPx(normPDF(4))],[w,axisY]);
       neonFill(ctx,psR,tc.magenta,.35);
     }
+    // The rectangles use midpoint heights. Keep the curve's probability independent.
+    const count=Number(slices.value);
+    approx.hidden=!count;
+    if(count){
+      const width=2*k/count;
+      const showSides=xToPx(width)-xToPx(0)>=2;
+      let area=0;
+      ctx.save();
+      ctx.strokeStyle=tc.yellow;
+      ctx.lineWidth=1;
+      for(let i=0;i<count;i++){
+        const x=-k+i*width;
+        const height=normPDF(x+width/2);
+        area+=height*width;
+        const y=yToPx(height);
+        // Avoid an opaque block of lines when a bar is only a pixel wide.
+        if(showSides)ctx.strokeRect(xToPx(x),y,xToPx(x+width)-xToPx(x),axisY-y);
+      }
+      ctx.restore();
+      approx.textContent=lessonText('stdnorm','rectangleArea',{
+        count,width:String(Number(width.toFixed(6))),area:(area*100).toFixed(2)
+      })+(showSides?'':lessonText('stdnorm','narrowSlices'));
+    }else approx.textContent='';
     // curve
     const curve=[];for(let px=0;px<=w;px++){curve.push([px,yToPx(normPDF(lo+px/w*(hi-lo)))]);}
     neonLine(ctx,curve,tc.cyan,14,2.5);
@@ -42,11 +67,15 @@ export function initStdnorm(){
     for(let x=-3;x<=3;x++)ctx.fillText(x.toString(),xToPx(x)-4,h-6);
     // ±k markers
     ctx.strokeStyle=withAlpha(tc.yellow,.8);ctx.setLineDash([4,4]);ctx.lineWidth=1.5;
-    [-k,k].forEach(xv=>{ctx.beginPath();ctx.moveTo(xToPx(xv),12);ctx.lineTo(xToPx(xv),h-22);ctx.stroke();});
+    [-k,k].forEach(xv=>{ctx.beginPath();ctx.moveTo(xToPx(xv),42);ctx.lineTo(xToPx(xv),h-22);ctx.stroke();});
     ctx.setLineDash([]);
     ctx.fillStyle=tc.yellow;ctx.font='bold 12px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-    ctx.fillText(`+${k.toFixed(1)}σ`,xToPx(k)+4,26);
-    ctx.fillText(`−${k.toFixed(1)}σ`,xToPx(-k)-40,26);
+    const sigma=k.toFixed(1)+'σ';
+    ctx.textAlign='center';
+    const inset=ctx.measureText('−'+sigma).width/2+5;
+    ctx.fillText('+'+sigma,Math.min(w-inset,xToPx(k)+inset),36);
+    ctx.fillText('−'+sigma,Math.max(inset,xToPx(-k)-inset),36);
+    ctx.textAlign='left';
     // title
     ctx.fillStyle=tc.cyan;ctx.font='bold 13px "Courier New"';
     ctx.fillText(lessonText('stdnorm', 'standardNormal'),10,18);
@@ -54,14 +83,19 @@ export function initStdnorm(){
     const inside=normCDF(k)-normCDF(-k);
     // annotation: probability percentage on shaded region
     const pctText=(inside*100).toFixed(1)+'%';
-    ctx.fillStyle=tc.cyan;ctx.font='bold 16px "Courier New"';ctx.globalAlpha=.9;
-    ctx.fillText(pctText,xToPx(0)-ctx.measureText(pctText).width/2,yToPx(normPDF(0))+30);
+    ctx.font='bold 16px "Courier New"';
+    const pctWidth=ctx.measureText(pctText).width;
+    const pctX=xToPx(0)-pctWidth/2,pctY=yToPx(peak)+51;
+    ctx.fillStyle=tc.bg;
+    ctx.fillRect(pctX-5,pctY-16,pctWidth+10,22);
+    ctx.fillStyle=tc.cyan;
+    ctx.fillText(pctText,pctX,pctY);
     // tail annotation
     const tailPct=((1-inside)/2*100).toFixed(1)+'%';
-    if(k<3.2){
+    if(k<3.2 && Math.min(kPxL,w-kPxR)>44){
       ctx.fillStyle=tc.magenta;ctx.font='bold 11px "Courier New"';
-      ctx.fillText(tailPct,xToPx(-3.5),yToPx(normPDF(-3.5))-4);
-      ctx.fillText(tailPct,xToPx(2.8),yToPx(normPDF(2.8))-4);
+      ctx.fillText(tailPct,6,axisY-6);
+      ctx.fillText(tailPct,w-6-ctx.measureText(tailPct).width,axisY-6);
     }
     ctx.globalAlpha=1;
     const left=normCDF(k);

@@ -1,8 +1,8 @@
-import { localize } from './localize.js';
+import { msg } from './strings-general.js';
 // StatPlay — module: Interactive Distribution Tables
 import { $, normCDF, normPDF, tPDF, chi2PDF, fPDF,
          resizeCanvas, drawGrid, neonLine, neonFill, themeColors,
-         withAlpha, throttledDraw, tCrit, chi2CritVal, fCritVal, isEn } from '../utils.js';
+         withAlpha, throttledDraw, tCrit, chi2CritVal, fCritVal } from '../utils.js';
 
 /* ─── CDF / critical-value helpers ─── */
 
@@ -205,7 +205,7 @@ function initNormTab() {
   }));
   $('normCopy')?.addEventListener('click', async () => {
     const ok = await clip('z = ' + S.norm.z.toFixed(2) + ', P = ' + getP(S.norm.z).toFixed(4));
-    toast(ok ? (isEn() ? 'Copied!' : localize('コピーしました', "已复制", "已複製")) : (isEn() ? 'Copy failed' : localize('コピー失敗', "复制失败", "複製失敗")));
+    toast(ok ? (msg('tables.copied')) : (msg('tables.copy-failed')));
   });
 
   document.querySelectorAll('.dt-quick-btn').forEach(btn => {
@@ -230,7 +230,7 @@ function initNormTab() {
       let lo = -4, hi = 4;
       for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (normCDF(m) < target) lo = m; else hi = m; }
       const z = Math.round((lo + hi) / 2 * 100) / 100;
-      if (invRes) invRes.textContent = 'z = ' + z.toFixed(2) + (isEn() ? '  (click to apply)' : localize('  (クリックで適用)', " （点击应用）", " （點選應用）"));
+      if (invRes) invRes.textContent = 'z = ' + z.toFixed(2) + (msg('tables.click-to-apply'));
     };
     invIn.addEventListener('input', calcInverse);
     document.querySelectorAll('input[name="normMode"]').forEach(r => r.addEventListener('change', () => {
@@ -265,7 +265,7 @@ function initTTab() {
   const cdf = df => df === Infinity ? 1e6 : df;
 
   const thead = tbl.createTHead(), hr = thead.insertRow();
-  hr.insertCell().outerHTML = '<th>df \\ α</th>';
+  hr.insertCell().outerHTML = '<th>df \\ P(T ≥ t)</th>';
   ALPHAS.forEach(a => { const th = document.createElement('th'); th.textContent = a.toString(); th.style.cursor = 'pointer'; th.addEventListener('click', () => selA(a)); hr.appendChild(th); });
   const tbody = tbl.createTBody();
   T_DFS.forEach(df => {
@@ -292,12 +292,21 @@ function initTTab() {
     const td = tbl.querySelector('td[data-df="' + k + '"][data-alpha="' + S.t.alpha + '"]');
     if (td) { td.classList.add('selected'); if (!_initializing) td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   }
+  // Each table column and the URL store a single tail, even in two-sided mode.
+  function readout(df, tail) {
+    const two = S.t.side === 'two';
+    return {
+      degrees: df === Infinity ? '∞' : df,
+      boundary: (two ? '±' : '') + tCritOne(tail, cdf(df)).toFixed(3),
+      alpha: two ? 2 * tail : tail,
+      side: two ? msg('tables.two-sided') : msg('tables.one-sided')
+    };
+  }
   function info() {
-    const df = hDf ?? S.t.df, a = hA ?? S.t.alpha, side = S.t.side, t = tCritOne(a, cdf(df)), dl = df === Infinity ? '∞' : df;
     const el = $('tSelInfo');
     if (!el) return;
-    if (side === 'two') el.innerHTML = '<span>df = <b>' + dl + '</b></span><span>t = <b>±' + t.toFixed(3) + '</b></span><span>α = <b>' + (a * 2) + '</b> ' + (isEn() ? '(two-sided)' : localize('(両側)', "（双侧）", "（雙尾）")) + '</span>';
-    else el.innerHTML = '<span>df = <b>' + dl + '</b></span><span>t = <b>' + t.toFixed(3) + '</b></span><span>α = <b>' + a + '</b> ' + (isEn() ? '(one-sided)' : localize('(片側)', "（单侧）", "（單尾）")) + '</span>';
+    const {degrees, boundary, alpha, side} = readout(hDf ?? S.t.df, hA ?? S.t.alpha);
+    el.innerHTML = '<span>df = <b>' + degrees + '</b></span><span>t = <b>' + boundary + '</b></span><span>α = <b>' + alpha + '</b> ' + side + '</span>';
   }
 
   function draw() {
@@ -340,7 +349,7 @@ function initTTab() {
     ctx.fillStyle = tc.text; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'right';
     ctx.fillText('df = ' + dl, w - 10, 14);
     ctx.fillText('t = ' + (side === 'two' ? '±' : '') + tc2.toFixed(3), w - 10, 28);
-    ctx.fillText('α = ' + (side === 'two' ? (a * 2) : a) + (side === 'two' ? (isEn() ? ' two' : localize(' 両側', " 双侧", " 雙尾")) : (isEn() ? ' one' : localize(' 片側', " 单侧", " 單尾"))), w - 10, 42);
+    ctx.fillText('α = ' + (side === 'two' ? (a * 2) : a) + (side === 'two' ? (msg('tables.two')) : (msg('tables.one'))), w - 10, 42);
     ctx.textAlign = 'start';
   }
 
@@ -348,12 +357,12 @@ function initTTab() {
     const v = parseInt(dfIn.value);
     if (!isNaN(v) && v >= 1 && v <= 200) { S.t.df = v; if (dfVal) dfVal.textContent = v; hl(); sched(); info(); writeURL(); }
   });
-  document.querySelectorAll('input[name="tSide"]').forEach(r => r.addEventListener('change', () => { S.t.side = r.value; sched(); info(); }));
+  document.querySelectorAll('input[name="tSide"]').forEach(r => r.addEventListener('change', () => { S.t.side = r.value; sched(); info(); writeURL(); }));
   alphaWrap?.querySelectorAll('.dt-alpha').forEach(btn => btn.addEventListener('click', () => selA(parseFloat(btn.dataset.alpha))));
   $('tCopy')?.addEventListener('click', async () => {
-    const t = tCritOne(S.t.alpha, cdf(S.t.df)), dl = S.t.df === Infinity ? '∞' : S.t.df;
-    const ok = await clip('df=' + dl + ', t=' + t.toFixed(3) + ', α=' + S.t.alpha);
-    toast(ok ? (isEn() ? 'Copied!' : localize('コピーしました', "已复制", "已複製")) : (isEn() ? 'Copy failed' : localize('コピー失敗', "复制失败", "複製失敗")));
+    const {degrees, boundary, alpha, side} = readout(S.t.df, S.t.alpha);
+    const ok = await clip('df=' + degrees + ', t=' + boundary + ', α=' + alpha + ' ' + side);
+    toast(ok ? (msg('tables.copied')) : (msg('tables.copy-failed')));
   });
   window.addEventListener('resize', sched);
   draw(); hl(); info();
@@ -452,7 +461,7 @@ function initChi2Tab() {
   alphaWrap?.querySelectorAll('.dt-alpha').forEach(btn => btn.addEventListener('click', () => selA(parseFloat(btn.dataset.alpha))));
   $('chi2Copy')?.addEventListener('click', async () => {
     const ok = await clip('df=' + S.chi2.df + ', χ²=' + chi2Crit(S.chi2.alpha, S.chi2.df).toFixed(3) + ', α=' + S.chi2.alpha);
-    toast(ok ? (isEn() ? 'Copied!' : localize('コピーしました', "已复制", "已複製")) : (isEn() ? 'Copy failed' : localize('コピー失敗', "复制失败", "複製失敗")));
+    toast(ok ? (msg('tables.copied')) : (msg('tables.copy-failed')));
   });
   window.addEventListener('resize', sched);
   draw(); hl(); info();
@@ -574,7 +583,7 @@ function initFTab() {
   $('fCopy')?.addEventListener('click', async () => {
     const cr = fCrit(S.f.alpha, S.f.df1, S.f.df2);
     const ok = await clip('df₁=' + S.f.df1 + ', df₂=' + S.f.df2 + ', F=' + cr.toFixed(3) + ', α=' + S.f.alpha);
-    toast(ok ? (isEn() ? 'Copied!' : localize('コピーしました', "已复制", "已複製")) : (isEn() ? 'Copy failed' : localize('コピー失敗', "复制失败", "複製失敗")));
+    toast(ok ? (msg('tables.copied')) : (msg('tables.copy-failed')));
   });
   window.addEventListener('resize', sched);
   draw(); hl(); info();

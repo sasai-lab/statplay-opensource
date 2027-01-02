@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="用於驗證骰子公平性的擬合檢定，以及通過十字統計表探究兩個變數之間獨立性的獨立性檢定。將觀測值與期望值的差異以χ²統計量形式呈現出來，並以互動式方式展示其與拒絕域的關係。" name="description"/>
+<meta content="用適合度檢定判斷骰子是否公平，用獨立性檢定分析列聯表中兩個變數是否有關。比較觀察次數與期望次數，看看 χ² 怎樣變化。" name="description"/>
 <meta content="卡方檢定、適合度檢定、獨立性檢定、交叉統計表、χ²統計量、期望次數" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
@@ -16,13 +16,13 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="卡方檢定 — 適合度與獨立性" property="og:title"/>
-<meta content="用於驗證骰子公平性的擬合檢定，以及通過十字統計表探究兩個變數之間獨立性的獨立性檢定。將觀測值與期望值的差異以χ²統計量形式呈現出來，並以互動式方式展示其與拒絕域的關係。" property="og:description"/>
+<meta content="用適合度檢定判斷骰子是否公平，用獨立性檢定分析列聯表中兩個變數是否有關。比較觀察次數與期望次數，看看 χ² 怎樣變化。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/topics/chitest.html" property="og:url"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="卡方檢定 — 適合度與獨立性" name="twitter:title"/>
-<meta content="用於驗證骰子公平性的擬合檢定，以及通過十字統計表探究兩個變數之間獨立性的獨立性檢定。將觀測值與期望值的差異以χ²統計量形式呈現出來，並以互動式方式展示其與拒絕域的關係。" name="twitter:description"/>
+<meta content="用適合度檢定判斷骰子是否公平，用獨立性檢定分析列聯表中兩個變數是否有關。比較觀察次數與期望次數，看看 χ² 怎樣變化。" name="twitter:description"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -40,7 +40,7 @@
     {
       "@type": "LearningResource",
       "name": "卡方檢定 — 適合度與獨立性",
-      "description": "用於驗證骰子公平性的擬合檢定，以及通過十字統計表探究兩個變數之間獨立性的獨立性檢定。將觀測值與期望值的差異以χ²統計量形式呈現出來，並以互動式方式展示其與拒絕域的關係。",
+      "description": "用適合度檢定判斷骰子是否公平，用獨立性檢定分析列聯表中兩個變數是否有關。比較觀察次數與期望次數，看看 χ² 怎樣變化。",
       "inLanguage": "zh-Hant",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
@@ -108,7 +108,7 @@
 <nav aria-label="StatPlay 導覽" class="site-nav" id="mainNav">
 <a aria-label="StatPlay 首頁" class="logo" href="/zh-hant/">StatPlay</a>
 <button aria-controls="navLinks" aria-expanded="false" aria-label="選單" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
-<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a aria-current="page" href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">貝氏統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh-hant/bayesplay/">體驗貝氏統計</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a></div></div><a href="/zh-hant/about.html">關於本站</a></div>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">專欄 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh-hant/#columns">查看全部</a><a href="/zh-hant/columns/deviation.html">偏差值是什麼？</a><a href="/zh-hant/columns/birthday.html">生日悖論</a><a href="/zh-hant/columns/standardization.html">什麼是標準化？</a><a href="/zh-hant/columns/income_prediction.html">年收入與統計學</a><a href="/zh-hant/columns/error_types.html">用 2×2 表看兩類錯誤</a><a href="/zh-hant/columns/se_vs_sd.html">標準差與標準誤</a><a href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh-hant/#dist-tables">查看全部</a><a href="/zh-hant/tables/index.html">互動式機率分配表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">機率分配 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh-hant/#cat-probability">查看全部</a><a href="/zh-hant/topics/stdnorm.html">標準常態分配</a><a href="/zh-hant/topics/normal.html">常態分配與標準化</a><a href="/zh-hant/topics/prob.html">機率的基本法則</a><a href="/zh-hant/topics/morep.html">二項分配、卜瓦松分配與指數分配</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推論統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh-hant/#cat-inference">查看全部</a><a href="/zh-hant/topics/clt.html">中央極限定理</a><a href="/zh-hant/topics/lln.html">大數法則</a><a href="/zh-hant/topics/ci.html">信賴區間</a><a href="/zh-hant/topics/test.html">假設檢定</a><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a><a href="/zh-hant/topics/dists.html">三種常用的檢定分配</a><a aria-current="page" href="/zh-hant/topics/chitest.html">卡方檢定</a><a href="/zh-hant/topics/anova.html">變異數分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh-hant/#cat-modeling">查看全部</a><a href="/zh-hant/topics/corr.html">相關係數</a><a href="/zh-hant/topics/reg.html">簡單線性迴歸</a><a href="/zh-hant/topics/mreg.html">多元線性迴歸</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">貝氏統計 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh-hant/bayesplay/">體驗貝氏統計</a><a href="/zh-hant/topics/bayes.html">貝氏定理</a></div></div><a class="site-experience" href="/zh-hant/math/">高中數學</a><a href="/zh-hant/about.html">關於本站</a></div>
 <div class="site-utilities">
 <button aria-label="切換到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
 <details class="language-picker"><summary aria-label="選擇語言 · 繁體中文" class="lang-toggle">繁體中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/chitest.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/chitest.html" hreflang="en" id="langToggle" lang="en">English</a><a data-site-lang="zh" href="/zh/topics/chitest.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="true" lang="zh-Hant">繁體中文</span></div></details>
@@ -116,8 +116,8 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh-hant/" style="color:inherit;text-decoration:none">卡方檢定 — 適合度與獨立性</a></h1>
-<p class="topic-lead">把骰子點數或調查答案和預期頻數對照。先從圖上找出偏差最大的一類。</p>
-<section class="reveal in" data-messages='{"distribution":"分配（df={df})","region":"拒絕域","reject":"拒絕 H₀","retain":"不拒絕 H₀","roll":"▶ 自動試驗","stop":"■ 停止","editBars":"點選 +1 / Shift + 點選 −1","emptyBars":"點選柱子開始","column1":"第 1 列","column2":"第 2 列","total":"合計","row1":"第 1 行","row2":"第 2 行","editCells":"點選 +1 / Shift + 點選 −1","emptyCells":"點選單元格開始"}' id="chitest">
+<p class="topic-lead">把骰子點數或調查答案的觀察次數與期望次數對照。先從圖上找出偏差最大的一類。</p>
+<section class="reveal in" data-messages='{"distribution":"分配（df={df})","region":"拒絕域","reject":"拒絕 H₀","retain":"不拒絕 H₀","roll":"▶ 自動試驗","stop":"■ 停止","editBars":"點選 +1 / Shift + 點選 −1","emptyBars":"點選柱子開始","column1":"欄 1","column2":"欄 2","total":"合計","row1":"列 1","row2":"列 2","editCells":"點選 +1 / Shift + 點選 −1","emptyCells":"點選儲存格開始"}' id="chitest">
 
 <div class="sec-tag">I.06 / CHI-SQUARED TEST</div>
 <h2 class="sec-title">卡方檢定 <span class="sec-sub">— 將偏差量化為數值</span></h2>
@@ -126,15 +126,15 @@
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ① 適合度檢定 — 骰子公平嗎？</h3>
 <div class="drag-hint drag-hint--tight">
-<span>🎲 點選左側的條狀條，依次新增一個數值（使用Shift+點選則減1）</span>
+<span>🎲 點選左側的長條，次數加 1。按住 Shift 點選可減 1。</span>
 </div>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>顯著水準 α</span> = <span class="val" id="gofAVal">0.05</span></label>
-<input aria-label="顯著水準 α" id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
+<input aria-label="檢定的顯著水準 α" id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
 </div>
 <div class="ctrl ctrl--narrow">
-<select aria-label="骰子型別" class="select-cyan" id="gofDie">
+<select aria-label="骰子類型" class="select-cyan" id="gofDie">
 <option value="fair">公平骰子</option>
 <option value="loaded">不公正的骰子（⚅ 更常出現）</option>
 </select>
@@ -184,15 +184,15 @@
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><msub><mi>E</mi><mi>i</mi></msub></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>d</mi><mi>f</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1</annotation></semantics></math></div>
-<p><b>以具體例子來說明（擲了120次骰子）</b><br/> ・如果是公平的骰子，每個面出現 E=20 次是理所當然的<br/> ・實際結果：[25, 17, 15, 23, 22, 18]<br/> ・第1項：(25−20)²/20 = 1.25<br/> ・第2項：(17−20)²/20 = 0.45 … 將其全部相加 → χ² = 3.80<br/> ・當df=6−1=5且α=0.05時，臨界值為11.07。3.80 &lt; 11.07 → 無法拒絕該假設。這與公正原則不矛盾。</p>
-<p><b>各部件的作用</b><br/> ・O：觀測次數（實際統計的數值）<br/> ・E：預期度數（如果理論正確，則「應該會如此」的數值）<br/> ・(O−E)²/E：如果直接計算(O−E)²，那麼類別越大，偏差就越大，這不公平。通過E進行除法運算後，就得到了「與預期相對的偏差」這一指標。<br/> ・將所有類別相加 → 用一個數字就能瞭解「整體契合度」如何。</p>
+<p><b>擲骰子 120 次</b><br/> · 假設骰子公平，每一面的期望次數 E = 120/6 = 20。<br/> · 觀察次數為 [25, 17, 15, 23, 22, 18]。<br/> · 前兩項分別為 (25−20)²/20 = 1.25 和 (17−20)²/20 = 0.45。六項相加，得到 χ² = 3.80。<br/> · df = 5，α = 0.05，臨界值約為 11.07。3.80 &lt; 11.07，沒有足夠證據拒絕骰子公平的假設。</p>
+<p><b>公式各部分的含義</b><br/> · O 是觀察次數，E 是虛無假設成立時的期望次數。<br/> · 同樣相差 5 次，E = 10 和 E = 100 時，意義相同嗎？把偏差的平方 (O−E)² 除以 E 之後，前者是 2.5，後者只有 0.25。<br/> · 將各項相加，就得到 χ²。</p>
 </div>
 
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — 獨立性檢定</b>
 <ol>
-<li><b>步驟 1</b>　在左上角的儲存格里增加幾次觀測。對照實際次數和期望次數，看看 χ² 的變化。</li>
+<li><b>步驟 1</b>　在左上角的儲存格裡增加幾次觀測。對照實際次數和期望次數，看看 χ² 的變化。</li>
 <li><b>步驟 2</b>　重設後給每格加上相同的次數。現在有足夠證據拒絕相互獨立的假設嗎？</li>
 <li><b>步驟 3</b>　試著調整 α。p 值不變時，判斷也可能改變嗎？</li>
 
@@ -201,12 +201,12 @@
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ② 獨立性檢定 — 兩個變數是否獨立？</h3>
 <div class="drag-hint drag-hint--tight">
-<span>點選左側的儲存格，觀察值加1（使用Shift+點選則減1）。</span>
+<span>點選表格中的儲存格可增加一次觀察，按住 Shift 點選可減少一次。</span>
 </div>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>顯著水準 α</span> = <span class="val" id="indAVal">0.05</span></label>
-<input aria-label="顯著水準 α" id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
+<input aria-label="檢定的顯著水準 α" id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
 </div>
 <button class="btn magenta" id="indReset"><span>↺ 重設</span></button>
 </div>
@@ -244,24 +244,24 @@
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>d</mi><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)</annotation></semantics></math></div>
-<p><b>以具體案例為例（性別×吸菸的2×2表）</b><br/> ・200名男性中有60人吸菸，300名女性中有60人吸菸，總計500人。<br/> ・如果「性別與吸菸無關（獨立）」的話，男性吸菸者的預期值是多少？<br/> ・E = 200×120/500 = 48人 ← 行合計×列合計÷總數<br/> ・「如果真的是獨立組織的話，應該只有48人，但實際上有60人」→這個差距越大，就越說明「並非獨立組織」。</p>
-<p><b>自由度 = (r−1)(c−1) 的直覺</b><br/> ・2×2 表：一旦確定行總和與列總和，一個儲存格的值確定後，其餘三個儲存格也會自動確定 → df=1<br/> ・3×4 表格：df = 2×3 = 6</p>
-<p><b>注意：如果有很多儲存格的期待度數為5以下，</b><br/> ・χ²近似的精度會下降。作為參考標準，如果「E值低於5的儲存格佔整體樣本的20%以上」，則應使用小頻率型別的精確檢定（exact test），或者對類別進行整合處理。</p>
+<p><b>性別與吸菸是否獨立？</b><br/> 200 名男性中有 60 人吸菸，300 名女性中也有 60 人吸菸。<br/> 假設性別與吸菸相互獨立，男性吸菸者的期望人數是 200 × 120 / 500 = 48。<br/> 實際觀察到 60 人，比期望多 12 人。把四格的差異一起考慮，再用卡方檢定判斷是否有足夠的證據拒絕獨立性假設。</p>
+<p><b>自由度 = (r−1)(c−1) 的直覺</b><br/> ・2×2 表：一旦確定列總和與欄總和，只要知道其中一格的值，就能算出其餘三格的值 → df=1<br/> ・3×4 表格：df = 2×3 = 6</p>
+<p><b>如果許多儲存格的期望次數小於 5，χ² 近似可能不夠準確。</b><br/> 例如，分析 2×2 列聯表時，可以考慮 確切檢定。</p>
 </div>
 <div class="detail-section">
 <h3>// 適合度檢定和獨立性檢定有什麼區別？</h3>
 <p>兩者都使用 χ² = Σ(O−E)²/E 這個公式，但問題不同：</p>
 <ul>
-<li><b>適合度檢定</b>：「這個骰子是常態分配嗎？」「這些資料遵循常態分配嗎？」 <b>一個變數</b>與理論分配進行比較</li>
-<li><b>獨立性檢定</b>「性別與吸菸有關聯嗎？」→ <b>兩個變數</b>調查其關聯。</li>
+<li><b>適合度檢定</b>：這顆骰子公平嗎？六個面出現的機率是否相同？將<b>一個變數</b>的觀察次數與假設分配下的期望次數作比較。</li>
+<li><b>獨立性檢定</b>：性別和吸菸有關嗎？探討<b>兩個變數</b>之間的關係。</li>
 </ul>
-<p>期待度E的計算方法也不同：</p>
+<p>兩種檢定計算期望次數 E 的方式也不同。</p>
 <ul>
-<li>適配度：直接根據理論計算（如果是骰子，則為n/6）</li>
-<li>獨立性：資料行總和×列總和÷總數（基於獨立性的假設進行反推）</li>
+<li>適合度：根據假設的分配計算。例如，公平骰子每一面的期望次數為 n/6。</li>
+<li>獨立性：每個儲存格的期望次數等於該列總數乘以該欄總數，再除以總人數。</li>
 </ul>
 <h3>// 為什麼只看右尾？</h3>
-<p>χ²值屬於「偏差的平方之和」，因此必定大於0。偏差越大，數值就越高。</p>
+<p>只要各格的期望次數都大於 0，χ² 就不會小於 0。各格的觀察次數都等於期望次數時，χ² = 0。</p>
 <ul>
 <li>χ²值較大 → 與理論不符 → 拒絕</li>
 <li>χ²值較小 → 與理論相符 → 不會被拒絕</li>
@@ -280,7 +280,7 @@
 </div>
 <div class="misc-item">
 <b>❌「卡方值越小越好」</b>
-<p>χ²值較小僅僅意味著「資料與理論非常吻合」，並非「好與壞」的問題。檢定的目的就是判斷「是否值得懷疑是否吻合」。</p>
+<p>χ² 小，表示觀察次數與期望次數接近。檢定用來判斷資料與理論假設是否相符。即使未拒絕虛無假設，也不能據此證明它一定正確。</p>
 </div>
 </div>
 <div class="pattern-note">
@@ -292,14 +292,14 @@
 <li><b>統計量。</b>兩種檢定都把各類或各格的 (O−E)²/E 加起來。</li>
 <li><b>期望次數較小。</b>χ² 近似可能不夠準確。可根據表格和假設，考慮使用精確檢定。</li>
 </ul>
-<p class="pattern-companion pattern-companion--mt">χ²臨界值<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=chi2">互動式機率分配表</a>通過改變自由度來確認</p>
+<p class="pattern-companion pattern-companion--mt">可在<a class="pattern-companion-link ln-cyan" href="/zh-hant/tables/index.html?dist=chi2">互動式機率分配表</a>中調整自由度，查看 χ² 臨界值。</p>
 </div>
 <div class="related-topics">
 <h3>// 相關主題</h3>
 <ul>
 <li><a href="/zh-hant/topics/dists.html#dists-chi">三種常用的檢定分配</a> — 看看標準常態變數的平方相加後如何得到 χ² 分配。</li>
 <li><a href="/zh-hant/topics/test.html">假設檢定</a> — 整理如何將觀察值與假設成立時的分配比較。</li>
-<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 獨立事件同時發生的機率可以用乘法求。這也是計算期望頻數的起點。</li>
+<li><a href="/zh-hant/topics/prob.html">機率的基本法則</a> — 獨立事件同時發生的機率可以用乘法求。這也是計算期望次數的起點。</li>
 <li><a href="/zh-hant/topics/proptest.html">母體比例的檢定與估計</a> — 比較兩組比例時，如果不做連續性校正，z² 與 χ² 相對應。</li>
 <li><a href="/zh-hant/columns/birthday.html">《生日悖論》專欄</a> — 這是透過機率計算來估計偶然重複次數的另一例子。</li>
 </ul>
@@ -313,7 +313,7 @@
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/zh-hant/#columns">「所有專欄列表」</a></p>
+<p class="fr-more"><a href="/zh-hant/#columns">« 查看所有專欄</a></p>
 </div>
 <div class="story-next"><span class="lbl">下一節 —</span>一次性比較3個以上群體 <span class="story-arrow">▸</span> <a href="/zh-hant/topics/anova.html">I8 變異數分析（ANOVA）</a></div>
 </section>

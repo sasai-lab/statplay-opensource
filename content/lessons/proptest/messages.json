@@ -1,0 +1,788 @@
+{
+  "firstLook": {
+    "ja": "15人中8人が賛成。賛成がもう1人増えたら、区間の両端はどこへ動きますか。",
+    "en": "Eight of 15 people agree. How do the interval endpoints change if one more agrees?",
+    "zh-Hans": "15 人中有 8 人赞成。再多 1 人赞成，区间的两端会怎样移动？",
+    "zh-Hant": "15 人中有 8 人贊成。再多 1 人贊成，區間的兩端會怎麼移動？"
+  },
+  "pageLabel": {
+    "ja": "母比率の検定と推定",
+    "en": "Proportion Testing & Estimation",
+    "zh-Hans": "总体比例的检验与估计",
+    "zh-Hant": "母體比例的檢定與估計"
+  },
+  "openLink": {
+    "ja": "▸ このトピックのページへ",
+    "en": "▸ Dedicated page for this topic",
+    "zh-Hans": "▸ 进入本节",
+    "zh-Hant": "▸ 進入本節"
+  },
+  "tagHub": {
+    "ja": "I5 / 母比率の検定と推定",
+    "en": "I5 / Proportion Test & Estimation",
+    "zh-Hans": "I5 / 总体比例的检验与估计",
+    "zh-Hant": "I5 / 母體比例的檢定與估計"
+  },
+  "tag": {
+    "ja": "PROPORTION TEST & ESTIMATION",
+    "en": "PROPORTION TEST & ESTIMATION",
+    "zh-Hans": "总体比例的检验与估计",
+    "zh-Hant": "母體比例的檢定與估計"
+  },
+  "title": {
+    "ja": "母比率の検定と推定",
+    "en": "Proportion Test & Estimation",
+    "zh-Hans": "总体比例的检验与估计",
+    "zh-Hant": "母體比例的檢定與估計"
+  },
+  "subtitleHub": {
+    "ja": "— 標本比率から母比率を探る",
+    "en": "— How precise is the sample proportion?",
+    "zh-Hans": "— 样本比例有多精确？",
+    "zh-Hant": "— 樣本比例有多精確？"
+  },
+  "subtitle": {
+    "ja": "— 標本比率から母比率を探る",
+    "en": "— How precise is the sample proportion?",
+    "zh-Hans": "— 样本比例有多精确？",
+    "zh-Hant": "— 樣本比例有多精確？"
+  },
+  "introHubHtml": {
+    "ja": "同じ「賛成率60%」でも、何人に聞いたかで確かさが違います。母比率を推定するときと検定するときで、<span class=\"next\">ばらつきの見積もり方</span>も変わります。",
+    "en": "If 60% of respondents agree, how many people answered? Sample size affects precision. The standard error also depends on whether you’re estimating a proportion or testing a claim about it.",
+    "zh-Hans": "同样是 60% 的人赞成，问了多少人会影响估计的精度。估计比例和检验比例时，标准误的算法也有区别。",
+    "zh-Hant": "同樣是 60% 的人贊成，問了多少人會影響估計的精度。估計比例和檢定比例時，標準誤的算法也有區別。"
+  },
+  "introHtml": {
+    "ja": "同じ「賛成率60%」でも、何人に聞いたかで確かさが違います。母比率を推定するときと検定するときで、<span class=\"next\">ばらつきの見積もり方</span>も変わります。",
+    "en": "If 60% of respondents agree, how many people answered? Sample size affects precision. The standard error also depends on whether you’re estimating a proportion or testing a claim about it.",
+    "zh-Hans": "同样是 60% 的人赞成，问了多少人会影响估计的精度。估计比例和检验比例时，标准误的算法也有区别。",
+    "zh-Hant": "同樣是 60% 的人贊成，問了多少人會影響估計的精度。估計比例和檢定比例時，標準誤的算法也有區別。"
+  },
+  "descriptionHtml": {
+    "ja": "成功と失敗に分けられるデータでは、成功数 x を全体の数 n で割った <b>標本比率 p̂ = x/n</b> を使います。平均のときと似ていますが、標準誤差の見積もりには比率が入ります。まず一つの比率の区間を作り、そこから検定へ進んでみましょう。",
+    "en": "Divide the number of successes x by the number of trials n to get the <b>sample proportion p̂ = x/n</b>. Try building an interval first, then see which proportion enters the standard error in a test.",
+    "zh-Hans": "用成功次数 x 除以试验次数 n，得到<b>样本比例 p̂ = x/n</b>。先构造区间，再看看做检验时标准误用的是哪个比例。",
+    "zh-Hant": "用成功次數 x 除以試驗次數 n，得到<b>樣本比例 p̂ = x/n</b>。先構造區間，再看看做檢定時標準誤用的是哪個比例。"
+  },
+  "ptCiGuideHeading": {
+    "ja": "実験ガイド — 順番に試してみましょう",
+    "en": "Experiment Guide — try these in order",
+    "zh-Hans": "动手试试 — 按顺序操作",
+    "zh-Hant": "動手試試 — 按順序操作"
+  },
+  "ptCiGuideStepHtml": {
+    "ja": "<b>Step 1</b>　15人中8人が賛成したとき、標本比率は53.3%です。95%信頼区間の両端を見てみてください。",
+    "en": "<b>Step 1</b> Start with 8 of 15 in favor, or 53.3%. Find both ends of the 95% confidence interval.",
+    "zh-Hans": "<b>步骤 1</b>　先看 15 人中有 8 人赞成的情况，比例为 53.3%。找找 95% 置信区间的两个端点。",
+    "zh-Hant": "<b>步驟 1</b>　先看 15 人中有 8 人贊成的情況，比例為 53.3%。找找 95% 信賴區間的兩個端點。"
+  },
+  "ptCiGuideStep2Html": {
+    "ja": "<b>Step 2</b>　150人中80人にしてみてください。同じ割合でも、区間の幅はどう変わるでしょうか。",
+    "en": "<b>Step 2</b> Try 80 of 150. The proportion is unchanged. How wide is the interval now?",
+    "zh-Hans": "<b>步骤 2</b>　改为 150 人中有 80 人赞成。比例相同，区间宽度呢？",
+    "zh-Hant": "<b>步驟 2</b>　改為 150 人中有 80 人贊成。比例相同，區間寬度呢？"
+  },
+  "ptCiGuideStep3Html": {
+    "ja": "<b>Step 3</b>　150人中135人が賛成する場合を見てみてください。調査人数を同じにしたまま、賛成の割合だけを変えて幅を比べます。",
+    "en": "<b>Step 3</b> Try 135 of 150. Compare the widths at the same sample size.",
+    "zh-Hans": "<b>步骤 3</b>　再看 150 人中有 135 人赞成的情况。保持人数不变，比较两次的区间宽度。",
+    "zh-Hant": "<b>步驟 3</b>　再看 150 人中有 135 人贊成的情況。保持人數不變，比較兩次的區間寬度。"
+  },
+  "ptCiGuideStep4Html": {
+    "ja": "<b>Step 4</b>　10人中9人にしてみましょう。賛成しなかった人が1人なので、正規近似について注意が出ます。",
+    "en": "<b>Step 4</b> Try 9 of 10. Only one person disagrees. Look for the warning about the normal approximation.",
+    "zh-Hans": "<b>步骤 4</b>　试试 10 人中有 9 人赞成。只有 1 人不赞成，看看关于正态近似的提示。",
+    "zh-Hant": "<b>步驟 4</b>　試試 10 人中有 9 人贊成。只有 1 人不贊成，看看關於常態近似的提示。"
+  },
+  "cyHead": {
+    "ja": "▶ ① 母比率の区間推定",
+    "en": "▶ ① Confidence interval for a proportion",
+    "zh-Hans": "▶ ①总体比例的区间估计",
+    "zh-Hant": "▶ ①母體比例的區間估計"
+  },
+  "ptCiNLabel": {
+    "ja": "標本サイズ n",
+    "en": "Sample size n",
+    "zh-Hans": "样本量 n",
+    "zh-Hant": "樣本數 n"
+  },
+  "ptCiNLabel2": {
+    "ja": "標本の大きさ n",
+    "en": "Observations per sample n",
+    "zh-Hans": "每个样本的观测数 n",
+    "zh-Hant": "每份樣本的觀察值個數 n"
+  },
+  "ptCiXLabel": {
+    "ja": "賛成した人数",
+    "en": "People in favor",
+    "zh-Hans": "赞成的人数",
+    "zh-Hant": "贊成的人數"
+  },
+  "ptCiLvlLabel": {
+    "ja": "信頼水準",
+    "en": "Confidence level",
+    "zh-Hans": "置信水平",
+    "zh-Hant": "信賴水準"
+  },
+  "ptCiLvlLabel2": {
+    "ja": "Confidence level",
+    "en": "Confidence level",
+    "zh-Hans": "置信水平",
+    "zh-Hant": "信賴水準"
+  },
+  "ptCiPVal": {
+    "ja": "15人中8人（53.3%）",
+    "en": "8 of 15 (53.3%)",
+    "zh-Hans": "15人中有8人（53.3%）",
+    "zh-Hant": "15人中有8人（53.3%）"
+  },
+  "ptCiCanvasLabel": {
+    "ja": "母比率の信頼区間の可視化。標本比率を中心に信頼区間がどう広がるかをインタラクティブに確認できる",
+    "en": "Confidence interval for a proportion. Interactively see how the interval widens or narrows around the sample proportion",
+    "zh-Hans": "总体比例的置信区间的可视化。可以互动地查看以样本比例为中心的置信区间如何扩展。",
+    "zh-Hant": "母體比例的信賴區間的視覺化。可以互動地查看以樣本比例為中心的信賴區間如何變寬。"
+  },
+  "ptCiPanelInfo": {
+    "ja": "標準誤差 SE",
+    "en": "Standard error SE",
+    "zh-Hans": "标准误 SE",
+    "zh-Hant": "標準誤 SE"
+  },
+  "ptCiPanelInfo2": {
+    "ja": "信頼区間 下限",
+    "en": "CI lower bound",
+    "zh-Hans": "置信区间 下限",
+    "zh-Hant": "信賴區間 下限"
+  },
+  "ptCiPanelInfo3": {
+    "ja": "信頼区間 上限",
+    "en": "CI upper bound",
+    "zh-Hans": "置信区间 上限",
+    "zh-Hant": "信賴區間 上限"
+  },
+  "ptCiPanelInfo4": {
+    "ja": "誤差幅 E",
+    "en": "Margin of error E",
+    "zh-Hans": "误差幅度 E",
+    "zh-Hant": "誤差幅度 E"
+  },
+  "ptCiCanvasShareTitle": {
+    "ja": "母比率の区間推定",
+    "en": "Proportion CI",
+    "zh-Hans": "总体比例的区间估计",
+    "zh-Hant": "母體比例的區間估計"
+  },
+  "ptCiCanvasShare": {
+    "ja": "💾 画像保存",
+    "en": "💾 Save image",
+    "zh-Hans": "💾 保存图片",
+    "zh-Hant": "💾 儲存圖片"
+  },
+  "ptCiSimGuideHeading": {
+    "ja": "シミュレーション — 「95%」の意味を確かめる",
+    "en": "How often do the intervals cover the population proportion?",
+    "zh-Hans": "有多少区间包含总体比例？",
+    "zh-Hant": "有多少區間包含母體比例？"
+  },
+  "ptCiSimGuideTextHubHtml": {
+    "ja": "「▶ 生成」を押して、200本のうち何本が母比率を含むか見てみてください。<br/>95%は正規近似がうまくいくときの目安です。母比率を5%、n を10、信頼水準を95%にすると、この方法で母比率を含む区間は長い目で見ても約40%です。",
+    "en": "Select “▶ Run” to see how many of 200 intervals contain the population proportion.<br/>The 95% target depends on a good normal approximation. Try a population proportion of 5%, n = 10 and 95% confidence. In the long run, only about 40% of these intervals cover the true proportion.",
+    "zh-Hans": "点击「▶ 生成」，看看 200 个区间中有多少个包含总体比例。<br/>正态近似足够准确时，覆盖率才会接近设定的置信水平。试着把总体比例设为 5%、n 设为 10、置信水平设为 95%。即使反复抽样，长期覆盖率也只有约 40%。",
+    "zh-Hant": "點選「▶ 產生」，看看 200 個區間中有多少個包含母體比例。<br/>常態近似夠準確時，涵蓋率才會接近設定的信賴水準。試著把母體比例設為 5%、n 設為 10、信賴水準設為 95%。即使反覆抽樣，長期涵蓋率也只有約 40%。"
+  },
+  "ptCiSimGuideTextHtml": {
+    "ja": "「▶ 生成」を押して、200本のうち何本が母比率を含むか見てみてください。<br/>95%は正規近似がうまくいくときの目安です。母比率を5%、n を10、信頼水準を95%にすると、この方法で母比率を含む区間は長い目で見ても約40%です。",
+    "en": "Select “▶ Run” to see how many of 200 intervals contain the population proportion.<br/>The 95% target depends on a good normal approximation. Try a population proportion of 5%, n = 10 and 95% confidence. In the long run, only about 40% of these intervals cover the true proportion.",
+    "zh-Hans": "点击「▶ 生成」，看看 200 个区间中有多少个包含总体比例。<br/>正态近似足够准确时，覆盖率才会接近设定的置信水平。试着把总体比例设为 5%、n 设为 10、置信水平设为 95%。即使反复抽样，长期覆盖率也只有约 40%。",
+    "zh-Hant": "點選「▶ 產生」，看看 200 個區間中有多少個包含母體比例。<br/>常態近似夠準確時，涵蓋率才會接近設定的信賴水準。試著把母體比例設為 5%、n 設為 10、信賴水準設為 95%。即使反覆抽樣，長期涵蓋率也只有約 40%。"
+  },
+  "cyHead2": {
+    "ja": "▶ ①-b 信頼区間シミュレーション",
+    "en": "▶ ①-b CI simulation",
+    "zh-Hans": "▶ ①-b 置信区间模拟",
+    "zh-Hant": "▶ ①-b 信賴區間模擬"
+  },
+  "ptCiSimPLabel": {
+    "ja": "母比率 p（真の値）",
+    "en": "True proportion p",
+    "zh-Hans": "总体比例 p（真实值）",
+    "zh-Hant": "母體比例 p（真實值）"
+  },
+  "ptCiSimPLabel2": {
+    "ja": "True proportion p",
+    "en": "True proportion p",
+    "zh-Hans": "真实比例 p",
+    "zh-Hant": "真實比例 p"
+  },
+  "ptCiSimRun": {
+    "ja": "▶ 生成",
+    "en": "▶ Run",
+    "zh-Hans": "▶ 生成",
+    "zh-Hant": "▶ 產生"
+  },
+  "ptCiSimReset": {
+    "ja": "↺ リセット",
+    "en": "↺ Reset",
+    "zh-Hans": "↺ 重置",
+    "zh-Hant": "↺ 重設"
+  },
+  "ptCiSimCanvasLabel": {
+    "ja": "信頼区間シミュレーション。200回の標本抽出で信頼区間が母比率を捕捉する割合を視覚化",
+    "en": "CI simulation. Visualize how often confidence intervals capture the true proportion across 200 samples",
+    "zh-Hans": "置信区间模拟。通过200次样本抽取，可视化显示置信区间捕捉到总体比例的程度",
+    "zh-Hant": "信賴區間模擬。透過200次樣本抽取，視覺化顯示信賴區間捕捉到母體比例的程度"
+  },
+  "ptCiInspectLabel": {
+    "ja": "詳しく見る区間",
+    "en": "Inspect interval",
+    "zh-Hans": "选择区间查看详情",
+    "zh-Hant": "選擇區間查看詳情"
+  },
+  "ptCiSimPanelInfo": {
+    "ja": "生成数",
+    "en": "Generated",
+    "zh-Hans": "生成数",
+    "zh-Hant": "產生數"
+  },
+  "ptCiSimPanelInfo2": {
+    "ja": "捕捉率",
+    "en": "Coverage rate",
+    "zh-Hans": "覆盖率",
+    "zh-Hant": "涵蓋率"
+  },
+  "ptTestGuideHeading": {
+    "ja": "実験ガイド — 比率の検定を体験",
+    "en": "Experiment Guide — experience proportion testing",
+    "zh-Hans": "实验指南——体验比率检验",
+    "zh-Hant": "實驗指南——體驗比率檢定"
+  },
+  "ptTestGuideStepHubHtml": {
+    "ja": "<b>Step 1</b>　n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05 で両側検定を試してみてください。60%という観測値は、50%のもとでどのくらい珍しいでしょうか。",
+    "en": "<b>Step 1</b> Try a two-sided test with n = 100, p̂ = 0.60, p₀ = 0.50 and α = 0.05. Compare the p-value with α.",
+    "zh-Hans": "<b>步骤 1</b>　设 n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05，试试双侧检验，比较 p 值和 α。",
+    "zh-Hant": "<b>步驟 1</b>　設 n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05，試試雙尾檢定，比較 p 值和 α。"
+  },
+  "ptTestGuideStepHtml": {
+    "ja": "<b>Step 1</b>　n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05 で両側検定を試してみてください。<br/><span class=\"inline-dim\">有意水準 α は、帰無仮説を棄却する基準です。</span>",
+    "en": "<b>Step 1</b> Try a two-sided test with n = 100, p̂ = 0.60, p₀ = 0.50 and α = 0.05. Compare the p-value with α.",
+    "zh-Hans": "<b>步骤 1</b>　设 n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05，试试双侧检验，比较 p 值和 α。",
+    "zh-Hant": "<b>步驟 1</b>　設 n = 100、p̂ = 0.60、p₀ = 0.50、α = 0.05，試試雙尾檢定，比較 p 值和 α。"
+  },
+  "ptTestGuideStep2Html": {
+    "ja": "<b>Step 2</b>　p₀ を0.55に変えてみてください。観測した0.60に近づくので、z の絶対値は小さくなります。",
+    "en": "<b>Step 2</b> Change p₀ to 0.55. As it gets closer to 0.60, the absolute value of z falls.",
+    "zh-Hans": "<b>步骤 2</b>　把 p₀ 改为 0.55。离 0.60 更近了，z 的绝对值也变小了。",
+    "zh-Hant": "<b>步驟 2</b>　把 p₀ 改為 0.55。離 0.60 更近了，z 的絕對值也變小了。"
+  },
+  "ptTestGuideStep3Html": {
+    "ja": "<b>Step 3</b>　n を400に増やしてみましょう。観測値と仮説の差を同じにしたまま、p値を比べられます。",
+    "en": "<b>Step 3</b> Raise n to 400. Compare p-values while keeping the difference in proportions fixed.",
+    "zh-Hans": "<b>步骤 3</b>　把 n 增到 400。保持比例之差不变，比较两次的 p 值。",
+    "zh-Hant": "<b>步驟 3</b>　把 n 增到 400。保持比例之差不變，比較兩次的 p 值。"
+  },
+  "ptTestGuideStep4Html": {
+    "ja": "<b>Step 4</b>　p₀ を0.50に戻し、「右側」を選んでみてください。観測値から右側だけを数えるため、p値は両側の場合の半分です。",
+    "en": "<b>Step 4</b> Return p₀ to 0.50 and choose “Right”. For this positive z, the p-value is half its two-sided value.",
+    "zh-Hans": "<b>步骤 4</b>　把 p₀ 调回 0.50，选择「右侧」。这里 z 为正，p 值是双侧检验的一半。",
+    "zh-Hant": "<b>步驟 4</b>　把 p₀ 調回 0.50，選擇「右側」。這裡 z 為正，p 值是雙尾檢定的一半。"
+  },
+  "cyHead3": {
+    "ja": "▶ ② 母比率の検定（1標本z検定）",
+    "en": "▶ ② One-sample z-test for a proportion",
+    "zh-Hans": "▶ ② 总体比例检验（单样本 z 检验）",
+    "zh-Hant": "▶ ② 母體比例檢定（單樣本 z 檢定）"
+  },
+  "description2Html": {
+    "ja": "帰無仮説 H₀: p = p₀ を置き、観測した比率が p₀ から標準誤差の何個分離れたかを z で表します。検定では、標準誤差の式 √(p₀(1−p₀)/n) に仮説の p₀ を使います。",
+    "en": "For the null hypothesis p = p₀, use <b>p₀</b> to compute the standard error. Compare the observed proportion with p₀ in standard-error units.",
+    "zh-Hans": "检验原假设 p = p₀ 时，用 <b>p₀</b> 计算标准误。看看样本比例和 p₀ 相差几个标准误。",
+    "zh-Hant": "檢定虛無假設 p = p₀ 時，用 <b>p₀</b> 計算標準誤。看看樣本比例和 p₀ 相差幾個標準誤。"
+  },
+  "ptTPLabel": {
+    "ja": "標本比率 p̂",
+    "en": "Sample proportion p̂",
+    "zh-Hans": "样本比例 p̂",
+    "zh-Hant": "樣本比例 p̂"
+  },
+  "ptTPLabel2": {
+    "ja": "標本比率 p̂",
+    "en": "Observed proportion p̂",
+    "zh-Hans": "样本中的比例 p̂",
+    "zh-Hant": "樣本中的比例 p̂"
+  },
+  "ptTP0Label": {
+    "ja": "帰無仮説 p₀",
+    "en": "Null hypothesis p₀",
+    "zh-Hans": "原假设 p₀",
+    "zh-Hant": "虛無假設 p₀"
+  },
+  "ptTP0Label2": {
+    "ja": "Null hypothesis p0",
+    "en": "Null hypothesis p0",
+    "zh-Hans": "原假设比例 p₀",
+    "zh-Hant": "虛無假設比例 p₀"
+  },
+  "ptTALabel": {
+    "ja": "有意水準 α",
+    "en": "Significance level α",
+    "zh-Hans": "显著性水平 α",
+    "zh-Hant": "顯著水準 α"
+  },
+  "ptTALabel2": {
+    "ja": "有意水準 α",
+    "en": "Significance level α",
+    "zh-Hans": "检验的显著性水平 α",
+    "zh-Hant": "檢定的顯著水準 α"
+  },
+  "ptTTypeLabel": {
+    "ja": "検定タイプ",
+    "en": "Test type",
+    "zh-Hans": "检验类型",
+    "zh-Hant": "檢定類型"
+  },
+  "ptTTypeLabel2": {
+    "ja": "Test type",
+    "en": "Test type",
+    "zh-Hans": "检验类型",
+    "zh-Hant": "檢定類型"
+  },
+  "ptTTypeTwo": {
+    "ja": "両側",
+    "en": "Two-sided",
+    "zh-Hans": "双侧",
+    "zh-Hant": "雙尾"
+  },
+  "ptTTypeRight": {
+    "ja": "右側",
+    "en": "Right",
+    "zh-Hans": "右侧",
+    "zh-Hant": "右側"
+  },
+  "ptTTypeLeft": {
+    "ja": "左側",
+    "en": "Left",
+    "zh-Hans": "左侧",
+    "zh-Hant": "左側"
+  },
+  "ptTestCanvasLabel": {
+    "ja": "母比率の検定の可視化。検定統計量zと棄却域の関係をインタラクティブに確認できる",
+    "en": "Proportion test visualization. Interactively explore the relationship between the z-statistic and the rejection region",
+    "zh-Hans": "总体比例检验的可视化功能。可以互动式地查看检验统计量z与拒绝域之间的关系。",
+    "zh-Hant": "母體比例檢定的視覺化功能。可以互動式地查看檢定統計量z與拒絕域之間的關係。"
+  },
+  "ptTestPanelInfo": {
+    "ja": "検定統計量 z",
+    "en": "Test statistic z",
+    "zh-Hans": "检验统计量 z",
+    "zh-Hant": "檢定統計量 z"
+  },
+  "ptTestPanelInfo2": {
+    "ja": "臨界値",
+    "en": "Critical value",
+    "zh-Hans": "临界值",
+    "zh-Hant": "臨界值"
+  },
+  "ptTestPanelInfo3": {
+    "ja": "p値",
+    "en": "p-value",
+    "zh-Hans": "p值",
+    "zh-Hant": "p值"
+  },
+  "ptTestPanelInfo4": {
+    "ja": "判定",
+    "en": "Decision",
+    "zh-Hans": "判定",
+    "zh-Hant": "判定"
+  },
+  "ptTestCanvasShareTitle": {
+    "ja": "母比率の検定",
+    "en": "Proportion Test",
+    "zh-Hans": "总体比例检验",
+    "zh-Hant": "母體比例檢定"
+  },
+  "ptTwoGuideHeading": {
+    "ja": "実験ガイド — 2群の比率を比較",
+    "en": "Experiment Guide — compare two groups",
+    "zh-Hans": "实验指南 — 比较两组的比例",
+    "zh-Hant": "實驗指南 — 比較兩組的比例"
+  },
+  "ptTwoGuideStepHtml": {
+    "ja": "<b>Step 1</b>　n₁ = n₂ = 100、p̂₁ = 0.60、p̂₂ = 0.45 にしてみてください。比率が同じと仮定すると、この差はどのくらい珍しいでしょうか。",
+    "en": "<b>Step 1</b> Set n₁ = n₂ = 100, p̂₁ = 0.60 and p̂₂ = 0.45. How unusual is the gap if the population proportions are equal?",
+    "zh-Hans": "<b>步骤 1</b>　设 n₁ = n₂ = 100、p̂₁ = 0.60、p̂₂ = 0.45。假设总体比例相同，这个差距有多罕见？",
+    "zh-Hant": "<b>步驟 1</b>　設 n₁ = n₂ = 100、p̂₁ = 0.60、p̂₂ = 0.45。假設母體比例相同，這個差距有多罕見？"
+  },
+  "ptTwoGuideStep2Html": {
+    "ja": "<b>Step 2</b>　p̂₂ を0.55に近づけてみましょう。比率の差が縮み、z の絶対値が小さくなります。",
+    "en": "<b>Step 2</b> Move p̂₂ toward 0.55. Watch the gap and the absolute value of z shrink.",
+    "zh-Hans": "<b>步骤 2</b>　把 p̂₂ 调到接近 0.55，看看差距和 z 的绝对值如何缩小。",
+    "zh-Hant": "<b>步驟 2</b>　把 p̂₂ 調到接近 0.55，看看差距和 z 的絕對值如何縮小。"
+  },
+  "ptTwoGuideStep3Html": {
+    "ja": "<b>Step 3</b>　n₁ と n₂ を400にしてみてください。二つの割合を固定したまま、人数を増やすとp値がどう動くかが分かります。",
+    "en": "<b>Step 3</b> Raise both sample sizes to 400. Keep the proportions fixed and compare p-values.",
+    "zh-Hans": "<b>步骤 3</b>　把两组人数都调到 400。比例不变时，p 值怎么变？",
+    "zh-Hant": "<b>步驟 3</b>　把兩組人數都調到 400。比例不變時，p 值怎麼變？"
+  },
+  "ptTwoGuideStep4Html": {
+    "ja": "<b>Step 4</b>　n₁ を50、n₂ を200に変えてみましょう。人数が少ない群のほうが、比率のばらつきに大きく影響します。",
+    "en": "<b>Step 4</b> Try n₁ = 50 and n₂ = 200. Which group contributes more to the standard error?",
+    "zh-Hans": "<b>步骤 4</b>　试试 n₁ = 50、n₂ = 200。哪一组对标准误的影响较大？",
+    "zh-Hant": "<b>步驟 4</b>　試試 n₁ = 50、n₂ = 200。哪一組對標準誤的影響較大？"
+  },
+  "cyHead4": {
+    "ja": "▶ ③ 2つの母比率の差の検定",
+    "en": "▶ ③ Two-proportion z-test",
+    "zh-Hans": "▶ ③ 两个总体比例之差的检验",
+    "zh-Hant": "▶ ③ 兩個母體比例之差的檢定"
+  },
+  "description3Html": {
+    "ja": "広告AとBのクリック率に差があるか調べるときは、二つの標本比率を比べます。帰無仮説では母比率が共通だとみなし、両群を合わせた比率で標準誤差を求めます。",
+    "en": "If the two population proportions are equal, both groups help estimate that common proportion. Add up the successes and divide by the total number of trials.",
+    "zh-Hans": "假设两个总体比例相同，就可以用两组的数据一起估计这个共同的比例。把成功次数加起来，再除以试验总次数。",
+    "zh-Hant": "假設兩個母體比例相同，就可以用兩組的資料一起估計這個共同的比例。把成功次數加起來，再除以試驗總次數。"
+  },
+  "ptTwoN1Label": {
+    "ja": "第1群の人数 n₁",
+    "en": "Group 1 size n₁",
+    "zh-Hans": "第 1 组人数 n₁",
+    "zh-Hant": "第 1 組人數 n₁"
+  },
+  "ptTwoP1Label": {
+    "ja": "p̂₁ =",
+    "en": "p̂₁ =",
+    "zh-Hans": "p̂₁ =",
+    "zh-Hant": "p̂₁ ="
+  },
+  "ptTwoP1Label2": {
+    "ja": "第1群の標本比率 p̂₁",
+    "en": "Observed proportion in group 1 p̂₁",
+    "zh-Hans": "第 1 组的样本比例 p̂₁",
+    "zh-Hant": "第 1 組的樣本比例 p̂₁"
+  },
+  "ptTwoN2Label": {
+    "ja": "第2群の人数 n₂",
+    "en": "Group 2 size n₂",
+    "zh-Hans": "第 2 组人数 n₂",
+    "zh-Hant": "第 2 組人數 n₂"
+  },
+  "ptTwoP2Label": {
+    "ja": "p̂₂ =",
+    "en": "p̂₂ =",
+    "zh-Hans": "p̂₂ =",
+    "zh-Hant": "p̂₂ ="
+  },
+  "ptTwoP2Label2": {
+    "ja": "第2群の標本比率 p̂₂",
+    "en": "Observed proportion in group 2 p̂₂",
+    "zh-Hans": "第 2 组的样本比例 p̂₂",
+    "zh-Hant": "第 2 組的樣本比例 p̂₂"
+  },
+  "ptTwoCanvasLabel": {
+    "ja": "2つの母比率の差の検定。2群の標本比率からz値を計算し棄却域との関係を可視化",
+    "en": "Two-proportion z-test. Compute z from two sample proportions and visualize its position relative to the rejection region",
+    "zh-Hans": "对两个总体比例的差值进行检验。根据两组的样本比例计算z值，并可视化其与拒绝域的关系。",
+    "zh-Hant": "對兩個母體比例的差值進行檢定。根據兩組的樣本比例計算z值，並視覺化其與拒絕域的關係。"
+  },
+  "ptTwoPanelInfo": {
+    "ja": "プール比率 p̂",
+    "en": "Pooled proportion p̂",
+    "zh-Hans": "合并比例 p̂",
+    "zh-Hant": "合併比例 p̂"
+  },
+  "ptTwoCanvasShareTitle": {
+    "ja": "2つの母比率の差の検定",
+    "en": "Two-Proportion Test",
+    "zh-Hans": "两个总体比例之差的检验",
+    "zh-Hant": "兩個母體比例之差的檢定"
+  },
+  "readLink": {
+    "ja": "📖 数式・詳細解説を読む → 個別ページへ",
+    "en": "📖 Formulas & detailed explanation → dedicated page",
+    "zh-Hans": "📖 查看公式与详细讲解 →",
+    "zh-Hant": "📖 查看公式與詳細講解 →"
+  },
+  "detailSectionHeading": {
+    "ja": "// ここで使われる公式",
+    "en": "// Formulas used here",
+    "zh-Hans": "// 此处使用的公式",
+    "zh-Hant": "// 此處使用的公式"
+  },
+  "starNoteHtml": {
+    "ja": "<b class=\"star-note__title\">★ 推定と検定で SE の中身が違う</b><br/> <b>推定では SE = √(p̂(1−p̂)/n)、検定では SE = √(p₀(1−p₀)/n)。</b> 同じ「比率の SE」という名前でも、<b>推定は標本の世界</b>（手元のデータが基準）、<b>検定は H₀ の世界</b>（仮定した母比率が基準）を基準にする。下の最初の2式の分母を見比べると、ここだけが違う。",
+    "en": "<b class=\"star-note__title\">★ Estimation and testing put different content inside SE</b><br/> <b>Estimation uses SE = √(p̂(1−p̂)/n); testing uses SE = √(p₀(1−p₀)/n).</b> The label \"SE of a proportion\" is shared, but <b>estimation grounds the SE in the sample world</b> (your data is the reference) while <b>testing grounds it in the H₀ world</b> (the hypothesized proportion is the reference). Compare the denominators of the first two formulas below — that's the only line that changes.",
+    "zh-Hans": "<b class=\"star-note__title\">★ 估计和检验分别用哪个比例？</b><br/> <b>区间估计</b>：这里的 Wald 区间使用样本比例 p̂，SE = √(p̂(1−p̂)/n)。<br/> <b>假设检验</b>：在 H₀: p = p₀ 下，使用假设值 p₀，SE = √(p₀(1−p₀)/n)。",
+    "zh-Hant": "<b class=\"star-note__title\">★ 估計和檢定各用哪個比例？</b><br/> <b>區間估計</b>：這裡的 Wald 區間使用樣本比例 p̂，SE = √(p̂(1−p̂)/n)。<br/> <b>假設檢定</b>：在 H₀: p = p₀ 下，使用假設值 p₀，SE = √(p₀(1−p₀)/n)。"
+  },
+  "h4Cyan": {
+    "ja": "母比率の区間推定（Wald型信頼区間）",
+    "en": "Confidence interval for a proportion (Wald interval)",
+    "zh-Hans": "总体比例的区间估计（Wald型置信区间）",
+    "zh-Hant": "母體比例的區間估計（Wald型信賴區間）"
+  },
+  "detailSectionTextHtml": {
+    "ja": "・p̂ = x/n：標本比率（n人中x人が「成功」）<br/> ・z<sub>α/2</sub>：標準正規分布の上側 α/2 点。α は<b>有意水準</b>（＝「信頼区間の外側に出る確率」）。95% CI なら α=0.05 で z<sub>0.025</sub>=1.96<br/> ・√(p̂(1−p̂)/n)：<b>標本比率の標準誤差</b>。平均の SE = σ/√n と似ているが、分散が p(1−p) で決まるのが比率ならではの特徴",
+    "en": "· p̂ = x/n: sample proportion (x successes out of n trials)<br/> · z<sub>α/2</sub>: upper α/2 quantile of the standard normal. For a 95% CI, α = 0.05 and z<sub>0.025</sub> = 1.96<br/> · √(p̂(1−p̂)/n): <b>standard error of the sample proportion</b>. Similar to SE = σ/√n for means, but the variance is p(1−p) — that's what makes proportions special",
+    "zh-Hans": "・p̂ = x/n：在 n 次试验中成功 x 次，样本比例就是 x/n。<br/>・z<sub>α/2</sub> 是标准正态分布中右尾面积为 α/2 的临界值。对于 95% 置信区间，α = 0.05，z<sub>0.025</sub> ≈ 1.96。<br/>・用样本比例估计<b>标准误</b>，得到 √(p̂(1−p̂)/n)。",
+    "zh-Hant": "・p̂ = x/n：在 n 次試驗中成功 x 次，樣本比例就是 x/n。<br/>・z<sub>α/2</sub> 是標準常態分配中右尾面積為 α/2 的臨界值。對於 95% 信賴區間，α = 0.05，z<sub>0.025</sub> ≈ 1.96。<br/>・用樣本比例估計<b>標準誤</b>，得到 √(p̂(1−p̂)/n)。"
+  },
+  "h4Cyan2": {
+    "ja": "母比率の検定（1標本z検定）",
+    "en": "One-sample z-test for a proportion",
+    "zh-Hans": "总体比例的检验（1样本z检验）",
+    "zh-Hant": "母體比例的檢定（1樣本z檢定）"
+  },
+  "detailSectionText2Html": {
+    "ja": "・p₀：帰無仮説で想定する母比率（「50%である」なら p₀ = 0.5）<br/> ・分母の SE は <b>p₀ を使う</b>（推定ではなく検定なので、H₀ の世界を基準にする）<br/> ・この z が標準正規分布に従うことを使って p値を計算する",
+    "en": "· p₀: the proportion assumed under the null hypothesis (e.g., p₀ = 0.5 for \"50%\")<br/> · The denominator uses <b>p₀</b>, not p̂ — because in a test we work inside the H₀ world<br/> · Under H₀ this z follows a standard normal, which lets us compute the p-value",
+    "zh-Hans": "・p₀ 是原假设指定的总体比例。例如，要检验比例是否为 50%，就取 p₀ = 0.5。<br/>・这里用 <b>p₀</b> 计算标准误。<br/>・若 H₀ 成立且正态近似适用，就可以用标准正态分布求 p 值。",
+    "zh-Hant": "・p₀ 是虛無假設指定的母體比例。例如，要檢定比例是否為 50%，就取 p₀ = 0.5。<br/>・這裡用 <b>p₀</b> 計算標準誤。<br/>・若 H₀ 成立且常態近似適用，就可以用標準常態分配求 p 值。"
+  },
+  "h4Cyan3": {
+    "ja": "2つの母比率の差の検定",
+    "en": "Two-proportion z-test",
+    "zh-Hans": "两个总体比例之差的检验",
+    "zh-Hant": "兩個母體比例之差的檢定"
+  },
+  "detailSectionText3Html": {
+    "ja": "・p̂：<b>プール比率</b>（2群を合算した全体の比率）。H₀: p₁ = p₂ の下では2群の母比率は同じはずなので、合算して推定する<br/> ・分母は「差の標準誤差」。1/n₁ + 1/n₂ が入ることで、サンプルサイズが小さい方がボトルネックになる構造",
+    "en": "· p̂: the <b>pooled proportion</b> — both groups combined. Under H₀: p₁ = p₂ the true rates are the same, so pooling gives a better estimate<br/> · The denominator is the SE of the difference. The 1/n₁ + 1/n₂ term means the smaller sample is the bottleneck",
+    "zh-Hans": "・p̂ 是<b>合并比例</b>。在 H₀: p₁ = p₂ 下，用两组成功次数之和除以两组样本量之和，估计共同的总体比例。<br/> ・分母是两个样本比例之差的标准误。注意其中的 1/n₁ + 1/n₂，哪一组的样本量较小，哪一项就较大。",
+    "zh-Hant": "・p̂ 是<b>合併比例</b>。在 H₀: p₁ = p₂ 下，將兩組成功次數的總和除以兩組樣本數的總和，估計共同的母體比例。<br/> ・分母是兩個樣本比例之差的標準誤。看看其中的 1/n₁ + 1/n₂，哪一組的樣本數較小，哪一項就較大。"
+  },
+  "detailSectionHeading2": {
+    "ja": "// 正規近似の条件 — いつこの方法が使えるのか",
+    "en": "// Normal approximation conditions — when can you use this method?",
+    "zh-Hans": "// 正态近似条件——何时可以使用这种方法",
+    "zh-Hant": "// 常態近似條件——何時可以使用這種方法"
+  },
+  "detailSectionText4Html": {
+    "ja": "比率のz検定・信頼区間は「標本比率 p̂ が正規分布に従う」ことを前提にしている。<br/> この近似が成り立つ目安は：",
+    "en": "The z-test and CI for proportions rely on the sample proportion following a normal distribution.<br/> The rule of thumb for this approximation to hold:",
+    "zh-Hans": "这里的比例 z 检验和 Wald 置信区间都用正态分布近似样本比例 p̂ 的抽样分布。可以先检查以下条件。",
+    "zh-Hant": "這裡的比例 z 檢定和 Wald 信賴區間都用常態分配近似樣本比例 p̂ 的抽樣分配。可以先檢查以下條件。"
+  },
+  "detailSectionItemHtml": {
+    "ja": "<b>np ≥ 5</b> かつ <b>n(1−p) ≥ 5</b>（検定では p₀ を使う）",
+    "en": "<b>np ≥ 5</b> and <b>n(1−p) ≥ 5</b> (use p₀ for tests)",
+    "zh-Hans": "<b>np ≥ 5</b> 以及 <b>n(1−p) ≥ 5</b>（检验中会使用 p₀）",
+    "zh-Hant": "<b>np ≥ 5</b> 以及 <b>n(1−p) ≥ 5</b>（檢定中會使用 p₀）"
+  },
+  "detailSectionItem": {
+    "ja": "直感的には「成功も失敗も5回以上は起きそう」ということ",
+    "en": "Intuitively: \"both successes and failures should occur at least 5 times\"",
+    "zh-Hans": "从直觉上来说，“成功或失败都可能会发生5次以上”",
+    "zh-Hant": "從直覺上來說，「成功或失敗都可能會發生5次以上」"
+  },
+  "detailSectionItem2": {
+    "ja": "p が 0 や 1 に近いと、分布が歪んでしまい正規近似が崩れる",
+    "en": "When p is close to 0 or 1, the distribution becomes skewed and the normal approximation breaks down",
+    "zh-Hans": "当 p 接近 0 或 1 时，如果预期的成功次数或失败次数太少，正态近似可能不够准确。",
+    "zh-Hant": "當 p 接近 0 或 1 時，如果預期的成功次數或失敗次數太少，常態近似可能不夠準確。"
+  },
+  "detailSectionText5Html": {
+    "ja": "条件を満たさない場合は、<b>二項検定（正確検定 / exact binomial test）</b>を使うか、n を増やして出直す。<br/> 上の ① のグラフで n を小さくしたり p̂ を 0.01 に近づけると、⚠ 警告が出るのはこのため。",
+    "en": "If the conditions aren't met, use an <b>exact binomial test</b> or go back and collect more data.<br/> In panel ① above, try shrinking n or pushing p̂ toward 0.01 — the ⚠ warning appears for exactly this reason.",
+    "zh-Hans": "不满足条件时，可以改用<b>精确二项检验</b>。如果还在设计调查，也可以考虑增大样本量 n。<br/> 在图 ① 中，试着减小 n 或把 p̂ 调到 0.01 附近，看看何时出现 ⚠ 提示。",
+    "zh-Hant": "不符合條件時，可以改用<b>精確二項檢定</b>。如果還在規劃調查，也可以考慮增加樣本數 n。<br/> 在圖 ① 中，試著減少 n 或把 p̂ 調到 0.01 附近，看看何時出現 ⚠ 提示。"
+  },
+  "detailSectionHeading3": {
+    "ja": "// 推定と検定の使い分け",
+    "en": "// Estimation vs. testing — when to use which",
+    "zh-Hans": "// 什么时候做估计，什么时候做检验？",
+    "zh-Hant": "// 什麼時候做估計，什麼時候做檢定？"
+  },
+  "detailSectionItem2Html": {
+    "ja": "<b>区間推定</b>：「母比率はだいたいどのあたりか？」を知りたいとき → 信頼区間で幅を提示",
+    "en": "<b>Interval estimation</b>: \"Roughly where is the true proportion?\" → present a confidence interval",
+    "zh-Hans": "<b>区间估计</b>：想知道“总体比例大致在什么范围”时，给出置信区间。",
+    "zh-Hant": "<b>區間估計</b>：想知道「母體比例大致在什麼範圍」時，給出信賴區間。"
+  },
+  "detailSectionItem3Html": {
+    "ja": "<b>検定</b>：「母比率は p₀ と違うのか？」にYES/NOで答えたいとき → p値で判定",
+    "en": "<b>Hypothesis test</b>: \"Is the true proportion different from p₀? Yes or no?\" → decide via the p-value",
+    "zh-Hans": "<b>假设检验</b>：想知道“总体比例是否不同于 p₀”时，把 p 值与显著性水平比较，判断是否有足够证据拒绝原假设。",
+    "zh-Hant": "<b>假設檢定</b>：想知道「母體比例是否不同於 p₀」時，把 p 值與顯著水準比較，判斷是否有足夠證據拒絕虛無假設。"
+  },
+  "detailSectionItem4Html": {
+    "ja": "①の95%信頼区間では標本比率 p̂、②の検定では仮説の比率 p₀ を使って標準誤差を計算します。<b>境目では結論が分かれることがあります。</b>",
+    "en": "The 95% Wald interval in ① uses the sample proportion p̂ to estimate the standard error. The test in ② uses the hypothesized proportion p₀. <b>The two methods can give different answers near the cutoff.</b>",
+    "zh-Hans": "① 的 95% Wald 置信区间用样本比例 p̂ 估计标准误，② 的检验用原假设中的比例 p₀。<b>在临界值附近，两者的结论可能不同。</b>",
+    "zh-Hant": "① 的 95% Wald 信賴區間用樣本比例 p̂ 估計標準誤，② 的檢定用虛無假設中的比例 p₀。<b>接近臨界值時，兩者的結論可能不同。</b>"
+  },
+  "detailSectionText": {
+    "ja": "①で100人中20人が賛成したときの95%信頼区間を見てみましょう。上限は約27.84%で、28%は少し外にあります。②で n = 100、p̂ = 0.20、p₀ = 0.28 にして両側検定をすると、p値は約0.0748です。5%水準では棄却できません。",
+    "en": "In ①, set 20 of 100 people in favor. The upper end of the 95% interval is about 27.84%, just below 28%. In ②, try a two-sided test with n = 100, p̂ = 0.20 and p₀ = 0.28. The p-value is about 0.0748, so we fail to reject H₀ at the 5% level.",
+    "zh-Hans": "在①中，设 100 人中有 20 人赞成。95% 置信区间的上限约为 27.84%，28% 刚好在区间外。在②中，设 n = 100、p̂ = 0.20、p₀ = 0.28，做双侧检验。p 值约为 0.0748，在 5% 的显著性水平下不能拒绝 H₀。",
+    "zh-Hant": "在①中，假設 100 人中有 20 人贊成。95% 信賴區間的上限約為 27.84%，28% 剛好落在區間外。在②中，設定 n = 100、p̂ = 0.20、p₀ = 0.28，做雙尾檢定。p 值約為 0.0748，在 5% 的顯著水準下無法拒絕 H₀。"
+  },
+  "misconceptionBoxHeading": {
+    "ja": "// よくある誤解",
+    "en": "// Common misconceptions",
+    "zh-Hans": "// 常见的误解",
+    "zh-Hant": "// 常見的誤解"
+  },
+  "miscItemHeading": {
+    "ja": "❌「推定の SE と検定の SE は同じ」",
+    "en": "❌ \"The SE for estimation and the SE for testing are the same\"",
+    "zh-Hans": "❌「估计和检验的标准误总是相同」",
+    "zh-Hant": "❌「估計和檢定的標準誤一定相同」"
+  },
+  "miscItemText": {
+    "ja": "推定では SE = √(p̂(1−p̂)/n) と標本比率を使うが、検定では SE = √(p₀(1−p₀)/n) と帰無仮説の値を使う。「どの世界を基準にするか」が違う。",
+    "en": "For estimation, SE = √(p̂(1−p̂)/n) uses the sample proportion; for testing, SE = √(p₀(1−p₀)/n) uses the null value. The difference comes down to \"which world are we basing our calculation on?\"",
+    "zh-Hans": "估计时，Wald 区间用样本比例计算 SE = √(p̂(1−p̂)/n)。检验时，用原假设指定的比例计算 SE = √(p₀(1−p₀)/n)。比较两式，看看 p̂ 和 p₀ 分别从哪里来。",
+    "zh-Hant": "估計時，Wald 區間用樣本比例計算 SE = √(p̂(1−p̂)/n)。檢定時，用虛無假設指定的比例計算 SE = √(p₀(1−p₀)/n)。比較兩式，看看 p̂ 和 p₀ 分別從哪裡來。"
+  },
+  "miscItemHeading2": {
+    "ja": "❌「n が大きければ何でも正規近似でOK」",
+    "en": "❌ \"Large n means the normal approximation always works\"",
+    "zh-Hans": "❌“如果n很大，任何正态近似都没问题”",
+    "zh-Hant": "❌「如果n很大，任何常態近似都沒問題」"
+  },
+  "miscItemText2": {
+    "ja": "p が 0.001 のように極端に小さいと、n=1000 でも np=1 で条件を満たさない。「5以上ルール」は p と n の両方を見る。",
+    "en": "If p is as extreme as 0.001, even n = 1,000 gives np = 1, which fails the condition. The \"rule of 5\" checks both p and n together.",
+    "zh-Hans": "即使 n = 1000，若 p = 0.001，预期成功次数 np 也只有 1，低于这里用作参考的 5 次。判断正态近似是否合适，要同时看 np 和 n(1−p)。",
+    "zh-Hant": "即使 n = 1000，若 p = 0.001，預期成功次數 np 也只有 1，低於這裡用來參考的 5 次。判斷常態近似是否合適，要同時看 np 和 n(1−p)。"
+  },
+  "miscItemHeading3": {
+    "ja": "❌「2群の検定で、各群の SE を個別に計算して足す」",
+    "en": "❌ \"For the two-sample test, compute each group's SE separately and add them\"",
+    "zh-Hans": "❌「比较两组比例时，把两组的标准误相加就可以了」",
+    "zh-Hant": "❌「比較兩組比例時，把兩組的標準誤相加就可以了」"
+  },
+  "miscItemText3": {
+    "ja": "H₀: p₁=p₂ の下では母比率は同じはず。だからプール比率で共通の SE を計算する。個別に計算するのは信頼区間を作るとき。",
+    "en": "Under H₀: p₁ = p₂, the true proportions are the same, so we pool them into a single estimate to build a shared SE. You compute separate SEs only when constructing a confidence interval for the difference.",
+    "zh-Hans": "在 H₀: p₁ = p₂ 下，用合并比例 p̂ 计算两组样本比例之差的标准误 SE = √(p̂(1−p̂)(1/n₁ + 1/n₂))。估计两组比例差的 Wald 置信区间时，则分别使用两组的样本比例。",
+    "zh-Hant": "在 H₀: p₁ = p₂ 下，用合併比例 p̂ 計算兩組樣本比例之差的標準誤 SE = √(p̂(1−p̂)(1/n₁ + 1/n₂))。估計兩組比例差的 Wald 信賴區間時，則分別使用兩組的樣本比例。"
+  },
+  "patternNoteHeading": {
+    "ja": "// どの比率から標準誤差を求める？",
+    "en": "// Which proportion goes into the standard error?",
+    "zh-Hans": "// 用哪个比例算标准误？",
+    "zh-Hant": "// 用哪個比例算標準誤？"
+  },
+  "patternNoteText": {
+    "ja": "推定では観測した比率、検定では仮説の比率を使います。同じ標本で式を見比べてみてください。",
+    "en": "Compare the interval and the test for the same sample.",
+    "zh-Hans": "用同一样本，比较区间估计和检验的公式。",
+    "zh-Hant": "用同一樣本，比較區間估計和檢定的公式。"
+  },
+  "patternNoteItemHtml": {
+    "ja": "<b>母比率の区間</b>。200人中120人が賛成なら p̂=0.6。正規近似の95%区間は 0.6 ± 1.96×√(0.6×0.4/200) です。",
+    "en": "<b>Interval.</b> With 120 of 200 in favor, p̂ = 0.6. The approximate 95% interval is 0.6 ± 1.96 × √(0.6 × 0.4 / 200).",
+    "zh-Hans": "<b>估计比例。</b>200 人中有 120 人赞成，p̂ = 0.6。近似的 95% 置信区间为 0.6 ± 1.96 × √(0.6 × 0.4 / 200)。",
+    "zh-Hant": "<b>估計比例。</b>200 人中有 120 人贊成，p̂ = 0.6。近似的 95% 信賴區間為 0.6 ± 1.96 × √(0.6 × 0.4 / 200)。"
+  },
+  "patternNoteItem2Html": {
+    "ja": "<b>母比率の検定</b>。500個中35個が不良で、仮説の不良率が5%なら、z = (0.07−0.05)/√(0.05×0.95/500) です。",
+    "en": "<b>Test.</b> For 35 defects in 500 items and a hypothesized rate of 5%, z = (0.07−0.05)/√(0.05 × 0.95 / 500).",
+    "zh-Hans": "<b>检验比例。</b>500 件中有 35 件次品，假设次品率为 5%，则 z = (0.07−0.05)/√(0.05 × 0.95 / 500)。",
+    "zh-Hant": "<b>檢定比例。</b>500 件產品中有 35 件不良品。假設不良率為 5%，則 z = (0.07−0.05)/√(0.05 × 0.95 / 500)。"
+  },
+  "patternNoteItem3Html": {
+    "ja": "<b>正規近似を使う前に</b>。np と n(1−p) が十分大きいかを確認します。5を目安にする場合、n=20、p₀=0.1 では np₀=2 と少なめです。",
+    "en": "<b>Normal approximation.</b> Check np and n(1−p). If you use 5 as a rough guide, n = 20 and p₀ = 0.1 give only 2 expected successes.",
+    "zh-Hans": "<b>正态近似。</b>先看 np 和 n(1−p) 是否够大。若用 5 作粗略参考，n = 20、p₀ = 0.1 时，预期成功次数只有 2。",
+    "zh-Hant": "<b>常態近似。</b>先看 np 和 n(1−p) 是否夠大。若用 5 作粗略參考，n = 20、p₀ = 0.1 時，預期成功次數只有 2。"
+  },
+  "patternNoteItem4Html": {
+    "ja": "<b>二つの母比率の比較</b>。比率が等しいという仮説のもとでは、二群の成功数と人数をそれぞれ足して共通の比率を求めます。",
+    "en": "<b>Two proportions.</b> Under the null of equal rates, divide total successes by total trials to estimate the shared rate.",
+    "zh-Hans": "<b>比较两个比例。</b>若假设两组比例相等，用两组的成功总数除以试验总数来估计共同的比例。",
+    "zh-Hant": "<b>比較兩個比例。</b>若假設兩組比例相等，用兩組的成功總數除以試驗總數來估計共同的比例。"
+  },
+  "storyNextLbl": {
+    "ja": "次は —",
+    "en": "UP NEXT —",
+    "zh-Hans": "下一节 —",
+    "zh-Hant": "下一節 —"
+  },
+  "storyNext": {
+    "ja": "σ を知らない世界へ",
+    "en": "into the world where σ is unknown",
+    "zh-Hans": "进入一个不知道σ的世界",
+    "zh-Hant": "進入一個不知道σ的世界"
+  },
+  "storyNextLink": {
+    "ja": "I6 t・χ²・F",
+    "en": "I6 t, χ², F",
+    "zh-Hans": "I6 t・χ²・F",
+    "zh-Hant": "I6 t・χ²・F"
+  },
+  "messages.responses": {
+    "ja": "{n}人中{x}人（{percent}）",
+    "en": "{x} of {n} ({percent})",
+    "zh-Hans": "{n} 人中有 {x}人（{percent}）",
+    "zh-Hant": "{n} 人中有 {x}人（{percent}）"
+  },
+  "messages.dragN": {
+    "ja": "← ドラッグ: n →",
+    "en": "← Drag: n →",
+    "zh-Hans": "← 拖动调整 n →",
+    "zh-Hant": "← 拖曳調整 n →"
+  },
+  "messages.zeroWidth": {
+    "ja": "全員が同じ回答なので、この正規近似では幅が0になります。母比率が確定したわけではありません。",
+    "en": "All responses are the same. This normal approximation gives zero width even though the population proportion is still uncertain.",
+    "zh-Hans": "所有人的回答都一样，所以用这个正态近似得到的区间宽度为 0。总体比例仍不确定。",
+    "zh-Hant": "所有人的回答都一樣，所以用這個常態近似得到的區間寬度為 0。母體比例仍不確定。"
+  },
+  "messages.unreliable": {
+    "ja": "賛成・それ以外のどちらかが5人未満のため、正規近似で求めた区間は不正確になることがあります。",
+    "en": "Fewer than five responses in one group. The normal approximation can give an unreliable interval.",
+    "zh-Hans": "赞成或不赞成的人数少于 5 人，用正态近似算出的区间可能不准确。",
+    "zh-Hant": "贊成或不贊成的人數少於 5 人，用常態近似算出的區間可能不準確。"
+  },
+  "messages.region": {
+    "ja": "棄却域",
+    "en": "Rejection region",
+    "zh-Hans": "拒绝域",
+    "zh-Hant": "拒絕域"
+  },
+  "messages.dragP": {
+    "ja": "← ドラッグ: p̂ →",
+    "en": "← Drag: p̂ →",
+    "zh-Hans": "← 拖动调整 p̂ →",
+    "zh-Hant": "← 拖曳調整 p̂ →"
+  },
+  "messages.reject": {
+    "ja": "H₀ 棄却",
+    "en": "Reject H₀",
+    "zh-Hans": "拒绝 H₀",
+    "zh-Hant": "拒絕 H₀"
+  },
+  "messages.retain": {
+    "ja": "H₀ 棄却できず",
+    "en": "Fail to reject H₀",
+    "zh-Hans": "未能拒绝 H₀",
+    "zh-Hant": "未能拒絕 H₀"
+  },
+  "messages.dragFirst": {
+    "ja": "← ドラッグ: p̂₁ →",
+    "en": "← Drag: p̂₁ →",
+    "zh-Hans": "← 拖动调整 p̂₁ →",
+    "zh-Hant": "← 拖曳調整 p̂₁ →"
+  },
+  "messages.hit": {
+    "ja": "母比率を含む",
+    "en": "contains p",
+    "zh-Hans": "包含总体比例",
+    "zh-Hant": "包含母體比例"
+  },
+  "messages.miss": {
+    "ja": "母比率を含まない",
+    "en": "misses p",
+    "zh-Hans": "不包含总体比例",
+    "zh-Hant": "不包含母體比例"
+  },
+  "messages.trueP": {
+    "ja": "母比率 p = ",
+    "en": "True p = ",
+    "zh-Hans": "总体比例 p = ",
+    "zh-Hant": "母體比例 p = "
+  }
+}

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Set Partial Derivatives to 0? Explore Slices of a Surface | High School Math</title>
+<meta name="description" content="Explore tangents to slices of an interactive surface, the tangent plane, and the gradient. See how they lead to the normal equations for least squares.">
+<meta name="author" content="Sasai Lab">
+<link rel="canonical" href="https://statplay.net/en/math/partial-derivative.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.net/math/partial-derivative.html">
+<link rel="alternate" hreflang="en" href="https://statplay.net/en/math/partial-derivative.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/math/partial-derivative.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/math/partial-derivative.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.net/math/partial-derivative.html">
+<meta property="og:url" content="https://statplay.net/en/math/partial-derivative.html">
+<meta property="og:title" content="Why Set Partial Derivatives to 0? Explore Slices of a Surface | High School Math">
+<meta property="og:description" content="Explore tangents to slices of an interactive surface, the tangent plane, and the gradient. See how they lead to the normal equations for least squares.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:title" content="Why Set Partial Derivatives to 0? Explore Slices of a Surface | High School Math">
+<meta name="twitter:description" content="Explore tangents to slices of an interactive surface, the tangent plane, and the gradient. See how they lead to the normal equations for least squares.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Why Set Partial Derivatives to 0? Explore Slices of a Surface | High School Math", "description": "Explore tangents to slices of an interactive surface, the tangent plane, and the gradient. See how they lead to the normal equations for least squares.", "url": "https://statplay.net/en/math/partial-derivative.html", "inLanguage": "en", "image": "https://statplay.net/og/en-math-partial-derivative-9174a6b38b86.png", "license": "https://creativecommons.org/licenses/by-nc/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.net/en/"}, {"@type": "ListItem", "position": 2, "name": "High School Math", "item": "https://statplay.net/en/math/"}, {"@type": "ListItem", "position": 3, "name": "Why Set Partial Derivatives to 0? Explore Slices of a Surface | High School Math", "item": "https://statplay.net/en/math/partial-derivative.html"}]}]}</script>
+<link rel="stylesheet" href="/math/css/site.css">
+<link rel="stylesheet" href="/math/css/exercise.css">
+<link rel="stylesheet" href="/math/css/math-lab.css">
+<link rel="stylesheet" href="/math/css/footer.css">
+<script type="module" src="/js/modules/site-shell.js"></script>
+<script type="module" src="/math/js/partial-derivative.js"></script>
+<meta property="og:image" content="https://statplay.net/og/en-math-partial-derivative-9174a6b38b86.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — Partial derivatives and least squares"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-math-partial-derivative-9174a6b38b86.png"/>
+<meta name="twitter:image:alt" content="StatPlay — Partial derivatives and least squares"/>
+</head>
+<body class="theme-light math-lab-page">
+<a class="skip-to-main" href="#main">Skip to content</a>
+<nav aria-label="High School Math menu" class="site-nav" id="mainNav">
+<a aria-label="High School Math home" class="logo" href="/en/math/">High School <span>Math</span></a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Menu" id="navToggle" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 21 18" width="21"><path d="M1 3H20M1 9H20M1 15H20" stroke="currentColor" stroke-width="2"></path></svg></button>
+<div class="mp-local-nav" id="navLinks">
+<a data-sp-unit="practice" href="/en/math/#practice">Statistics and Probability</a>
+<a data-sp-unit="functions" href="/en/math/#functions">Functions and Calculus</a>
+<a aria-current="location" data-sp-unit="extension" href="/en/math/#extension">Applications and Extensions</a>
+</div>
+<a class="mp-catalog" data-exercise-link="" href="/en/math/#practice">Lessons</a>
+<a aria-label="StatPlay home" class="mp-statplay" data-statplay="" href="/en/">StatPlay<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 20 20"><path d="M2 10H18M11 3L18 10L11 17"></path></svg></a>
+<details class="language-picker"><summary class="lang-toggle" aria-label="Choose language · English">English</summary><div class="language-list"><a href="/math/partial-derivative.html" id="langToggle" data-site-lang="ja" hreflang="ja" lang="ja">日本語</a><span lang="en" aria-current="true">English</span><a href="/zh/math/partial-derivative.html" data-site-lang="zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/math/partial-derivative.html" data-site-lang="zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details></nav>
+<main class="pd" id="main">
+<div class="wb-top"><a data-exercise-link="" href="/en/math/#chapter-surface">← Applications and Extensions / Advanced Math · From Functions to Surfaces</a><span>2 / 2</span></div>
+<div class="pd-scrolly">
+<div class="pd-stage-wrap">
+<div class="pd-stage">
+<canvas aria-busy="true" aria-describedby="partialSummary" aria-roledescription="Interactive diagram" id="partialSurface" role="img" tabindex="0">The values and sliders at each step also describe the surface.</canvas>
+<dl aria-hidden="true" class="pd-hud" id="pdHud"></dl>
+<div aria-hidden="true" class="pd-counter" id="pdCounter">00 / 12</div>
+<ol aria-label="Steps" class="pd-progress" id="pdProgress"></ol>
+<p aria-hidden="true" class="pd-caption" id="pdCaption"></p>
+<p aria-hidden="true" class="pd-gesture" id="partialInteraction"></p>
+</div>
+</div>
+<div class="pd-steps">
+<section aria-labelledby="pd-title" class="pd-step pd-hero" data-label="Introduction" data-step="intro">
+<div class="pd-card">
+<div class="pd-eyebrow">Advanced High School Math / Partial Derivatives</div>
+<h1 id="pd-title"><span class="pd-kicker">Why set partial derivatives to 0? </span>How many slopes <em>at one point?</em></h1>
+<p class="pd-lead">Two inputs, x and y, determine the height f(x, y) of this surface. The slope at <b class="c-point">point P</b> depends on which way you move. A single number can’t capture every direction.</p>
+<p>Start with a tangent to a single curve. Follow the changing graph to the bottom of the valley where the least squares fit lies.</p>
+<ol aria-label="On this page" class="pd-map">
+<li><a href="#pd-s1"><span>01</span>One slope</a></li>
+<li><a href="#pd-s3"><span>03</span>Take a slice</a></li>
+<li><a href="#pd-s6"><span>06</span>Tangent plane</a></li>
+<li><a href="#pd-s7"><span>07</span>Gradient</a></li>
+<li><a href="#pd-s8"><span>08</span>Valley floor</a></li>
+<li><a href="#pd-s9"><span>09</span>Least squares</a></li>
+</ol>
+<p class="pd-scroll-hint"><span aria-hidden="true">↓</span> Scroll to see the graph change at each step. Drag P to move it.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s1" class="pd-step" data-label="01 One slope" data-step="single">
+<div class="pd-card">
+<span class="pd-no">01</span>
+<h2 id="pd-s1">One path, one slope</h2>
+<p>Start with a single input. You can move either left or right.</p>
+<p>Pick a second point Δx to the right of P and connect the 2 points with the <b class="c-orange">orange line</b>. Its slope Δf/Δx is the average rate of change over that interval. As Δx shrinks, the line approaches the <b class="c-x">tangent line</b> at P. The slope of that tangent is the derivative f′(x).</p>
+<div class="pd-formula">f′(x) = lim<sub>Δx→0</sub> <span class="pd-frac"><span>f(x + Δx) − f(x)</span><span>Δx</span></span></div>
+<div class="pd-control"><label for="pd-h"><span>Shrink Δx</span><input data-bind="h" id="pd-h" max="1" min="0.02" step="0.01" type="range" value="1"/><output data-out="h" for="pd-h">1.00</output></label></div>
+<p class="pd-watch"><span>What to watch </span>As Δx shrinks, the value of Δf/Δx in the upper left gets closer to <b class="c-x" data-read="fx">+1.00</b> (the tangent slope).</p>
+</div>
+</section>
+<section aria-labelledby="pd-s2" class="pd-step" data-label="02 Slope and direction" data-step="directions">
+<div class="pd-card">
+<span class="pd-no">02</span>
+<h2 id="pd-s2">On a surface, slope depends on direction</h2>
+<p>The curve you just saw came from slicing this surface at <b class="c-x">y = <span data-read="py">−1.00</span></b> in step 01. With 2 inputs, the graph becomes a surface that looks like a landscape.</p>
+<p>From P, you can head uphill, downhill, or along a level path, depending on the direction θ. Try turning θ through a full circle. The angle is measured counterclockwise from the positive x-axis.</p>
+<div class="pd-control"><label for="pd-theta1"><span>Direction θ</span><input data-bind="theta" id="pd-theta1" max="359" min="0" step="1" type="range" value="0"/><output data-out="theta" for="pd-theta1">0°</output></label></div>
+<p class="pd-watch"><span>What to watch </span>Keep P in place and turn θ. Watch the arrow switch from pointing uphill to pointing downhill.</p>
+<p class="pd-question">There are infinitely many directions to try. Which ones do you need to measure to work out the rest?</p>
+</div>
+</section>
+<section aria-labelledby="pd-s3" class="pd-step" data-label="03 Take a slice" data-step="cut-x">
+<div class="pd-card">
+<span class="pd-no">03</span>
+<h2 id="pd-s3">Hold y fixed to get a single curve</h2>
+<p>To return to the single slope in step 01, hold y at one value and vary only x. The <b class="c-x">cyan plane</b> cuts the surface along a single curve. That curve is the only path you can follow now.</p>
+<div class="pd-control"><label for="pd-y3"><span>Fixed y</span><input data-bind="py" id="pd-y3" max="2" min="-2" step="0.01" type="range" value="-1"/><output data-out="py" for="pd-y3">−1.00</output></label></div>
+<p class="pd-watch"><span>What to watch </span>Changing the fixed value of y gives you a different slice. Each slice is still a single curve.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s4" class="pd-step" data-label="04 ∂f/∂x" data-step="partial-x">
+<div class="pd-card pd-card--x">
+<span class="pd-no">04</span>
+<h2 id="pd-s4">The slope of the tangent to the slice is ∂f/∂x</h2>
+<p>Look at the slice from the side. With y held fixed, the height depends only on x. The slope of the tangent at P is written <b class="c-x">∂f/∂x</b>  and called the partial derivative of f with respect to x. The symbol ∂ is read as “partial.” Textbooks also use f<sub>x</sub>  for this derivative.</p>
+<div class="pd-formula">∂f/∂x = lim<sub>Δx→0</sub> <span class="pd-frac"><span>f(x + Δx, <u>y</u>) − f(x, <u>y</u>)</span><span>Δx</span></span></div>
+<p>The only change from step 01 is that y has the same value in both terms. Treat y as a constant when you differentiate.</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">Function</span><span class="pd-calc-v">f(x, y) = x² + xy + y²</span></div>
+<div><span class="pd-calc-k">Fix y</span><span class="pd-calc-v">y = <span data-read="py">−1.00</span> gives <br/>f = x² + (<span data-read="py">−1.00</span>)x + (<span data-read="py">−1.00</span>)²</span></div>
+<div><span class="pd-calc-k">∂/∂x</span><span class="pd-calc-v">2x + (<span data-read="py">−1.00</span>)　<span class="pd-calc-note">※ (<span data-read="py">−1.00</span>)x has derivative (<span data-read="py">−1.00</span>) with respect to x. The derivative of the constant is 0.</span></span></div>
+<div><span class="pd-calc-k">Restore y</span><span class="pd-calc-v"><b class="c-x">∂f/∂x = 2x + y</b></span></div>
+<div><span class="pd-calc-k">At P</span><span class="pd-calc-v">2 × (<span data-read="px">1.00</span>) + (<span data-read="py">−1.00</span>) = <b class="c-x" data-read="fx">+1.00</b></span></div>
+</div>
+<div class="pd-control"><label for="pd-x4"><span>Move P along x</span><input data-bind="px" id="pd-x4" max="2" min="-2" step="0.01" type="range" value="1"/><output data-out="px" for="pd-x4">1.00</output></label></div>
+<p class="pd-watch"><span>What to watch </span>The xy term in this function is why y still appears in 2x + y. Changing the fixed value of y affects both the height and the slope of the slice. For f = x² + y², the derivative ∂f/∂x = 2x would stay the same wherever you fixed y.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s5" class="pd-step" data-label="05 ∂f/∂y" data-step="partial-y">
+<div class="pd-card pd-card--y">
+<span class="pd-no">05</span>
+<h2 id="pd-s5">Hold x fixed to find ∂f/∂y</h2>
+<p>Now hold x fixed and vary only y. The figure rotates 90° to show the <b class="c-y">magenta slice</b> from the side. The slope of its tangent is <b class="c-y">∂f/∂y</b>.</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">Fix x</span><span class="pd-calc-v">x = <span data-read="px">1.00</span> gives <br/>f = (<span data-read="px">1.00</span>)² + (<span data-read="px">1.00</span>)y + y²</span></div>
+<div><span class="pd-calc-k">∂/∂y</span><span class="pd-calc-v">(<span data-read="px">1.00</span>) + 2y</span></div>
+<div><span class="pd-calc-k">Restore x</span><span class="pd-calc-v"><b class="c-y">∂f/∂y = x + 2y</b></span></div>
+<div><span class="pd-calc-k">At P</span><span class="pd-calc-v">(<span data-read="px">1.00</span>) + 2 × (<span data-read="py">−1.00</span>) = <b class="c-y" data-read="fy">−1.00</b></span></div>
+</div>
+<div class="pd-control"><label for="pd-y5"><span>Move P along y</span><input data-bind="py" id="pd-y5" max="2" min="-2" step="0.01" type="range" value="-1"/><output data-out="py" for="pd-y5">−1.00</output></label></div>
+<p class="pd-watch"><span>What to watch </span>At the same point P, the x-slope is <b class="c-x" data-read="fx">+1.00</b>, and the y-slope is <b class="c-y" data-read="fy">−1.00</b>. A partial derivative measures the rate of change as one input varies and the others stay fixed.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s6" class="pd-step" data-label="06 Tangent plane" data-step="tangent-plane">
+<div class="pd-card pd-card--point">
+<span class="pd-no">06</span>
+<h2 id="pd-s6">These two tangent lines determine one plane</h2>
+<p>The plane that contains both tangent lines through P is the <b class="c-point">tangent plane</b>. For a smooth surface, the gap between the surface and the tangent plane shrinks as you approach P.</p>
+<p>To estimate the change in height Δf when you move by Δx and Δy, add the contributions from the 2 slopes. In the graph, the steps show the rise or fall in the <b class="c-x">x direction</b> and <b class="c-y">y direction</b>, one after the other.</p>
+<div class="pd-formula">Δf ≈ (∂f/∂x) Δx + (∂f/∂y) Δy</div>
+<p class="pd-small">Current step  Δx = <span data-read="dx">0.40</span>, Δy = <span data-read="dy">−0.20</span></p>
+<dl class="pd-compare pd-compare--3">
+<div><dt>Plane estimate</dt><dd class="c-point" data-read="pred">+0.600</dd></div>
+<div><dt>Actual Δf</dt><dd data-read="actual">+0.720</dd></div>
+<div><dt>Gap</dt><dd class="c-orange" data-read="err">+0.120</dd></div>
+</dl>
+<div class="pd-actions">
+<button class="pd-btn" data-action="halve" type="button">Halve the step</button>
+<button class="pd-btn pd-btn--ghost" data-action="delta-reset" type="button">Reset</button>
+</div>
+<p class="pd-watch"><span>What to watch </span>Select “Halve the step.” The predicted change halves, and for this function the gap drops to 1/4 of its previous size. The gap shrinks faster, so the approximation improves as you approach P. The total differential df = (∂f/∂x)dx + (∂f/∂y)dy gives the exact change on the tangent plane. That’s why textbooks use = here instead of ≈.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s7" class="pd-step" data-label="07 Gradient" data-step="gradient">
+<div class="pd-card pd-card--green">
+<span class="pd-no">07</span>
+<h2 id="pd-s7">Two slopes give you the slope in any direction</h2>
+<p>This contour map shows the surface from above, with the bottom of the valley at the center. A step of length 1 on the map in direction θ moves you cos θ along x and sin θ along y. The formula below gives the corresponding change in height on the tangent plane. This slope in a given direction is called the directional derivative.</p>
+<div class="pd-formula">(∂f/∂x) cos θ + (∂f/∂y) sin θ</div>
+<p>Step 02 gave you infinitely many directions to explore. Combining just the 2 partial derivatives along x and y gives the slope in any direction.</p>
+<figure class="pd-wave">
+<canvas aria-busy="true" aria-label="The slope in direction θ is the sum of the cyan and magenta waves." id="pdWave" role="img"></canvas>
+<figcaption><b>The solid curve</b> shows the slope in each direction. 　<b class="c-x">Dashed cyan curve</b>: (∂f/∂x) cos θ　<b class="c-y">Dashed magenta curve</b>: (∂f/∂y) sin θ　<b class="c-green">The green dot</b> marks the maximum slope.</figcaption>
+</figure>
+<div class="pd-control"><label for="pd-theta2"><span>Direction θ</span><input data-bind="theta" id="pd-theta2" max="359" min="0" step="1" type="range" value="0"/><output data-out="theta" for="pd-theta2">0°</output></label></div>
+<div class="pd-actions"><button class="pd-btn" data-action="steepest" type="button">Show steepest ascent</button></div>
+<p>Pair the 2 partial derivatives to form the vector <b class="c-green">∇f = (∂f/∂x, ∂f/∂y)</b> (∇ is called nabla). This vector is the <b class="c-green">gradient</b>. When it’s nonzero, it points in the direction of steepest ascent. The maximum slope is |∇f| = <b class="c-green" data-read="grad">1.41</b>.</p>
+<p class="pd-watch"><span>What to watch </span>The green arrow meets the contour through P (the <b class="c-point">dashed line</b>) at a right angle. The slope along the contour is 0. Moving opposite the gradient takes you down the steepest slope.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s8" class="pd-step" data-label="08 Valley floor" data-step="zero">
+<div class="pd-card pd-card--green">
+<span class="pd-no">08</span>
+<h2 id="pd-s8">Where both slopes are 0</h2>
+<p>When ∂f/∂x and ∂f/∂y are both 0, the formula in step 07 gives a slope of 0 in every direction. The tangent plane is horizontal.</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k c-x">x direction</span><span class="pd-calc-v">∂f/∂x = 2x + y = 0</span></div>
+<div><span class="pd-calc-k c-y">y direction</span><span class="pd-calc-v">∂f/∂y = x + 2y = 0</span></div>
+<div><span class="pd-calc-k c-green">Intersection</span><span class="pd-calc-v">(x, y) = (0, 0)</span></div>
+</div>
+<p>The <b class="c-x">cyan</b> and <b class="c-y">magenta</b> dashed lines each show where one partial derivative is 0. Both derivatives are 0 only at the single point where the lines cross.</p>
+<div class="pd-actions">
+<button class="pd-btn" data-action="descend" type="button">Move downhill</button>
+<button class="pd-btn pd-btn--ghost" data-action="restart" type="button">Start elsewhere</button>
+</div>
+<p class="pd-watch"><span>What to watch </span>Small steps in the direction opposite the gradient bring you closer to the intersection. That’s the idea behind gradient descent. On this surface, the point where both partial derivatives are 0 is the bottom of a valley. On another surface it could be a peak or a saddle point, where some directions lead uphill and others downhill.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s9" class="pd-step" data-label="09 Least squares" data-step="least-squares">
+<div class="pd-card">
+<span class="pd-no">09</span>
+<h2 id="pd-s9">Fitting a line also gives you a valley</h2>
+<p>Fit a line y = a + bx to 5 points. The vertical difference between a point and the line is its residual e<sub>i</sub> = y<sub>i</sub> − (a + bx<sub>i</sub>). Square each residual and add the squares to get S.</p>
+<div class="pd-formula">S(a, b) = Σ e<sub>i</sub>² = Σ ( y<sub>i</sub> − a − bx<sub>i</sub> )²</div>
+<p>The inputs to S are the parameters that determine the line, <b class="c-x">a (intercept)</b> and  <b class="c-y">b (slope)</b>. Plot a and b along the two horizontal axes, with S as the height, and the graph forms a valley.</p>
+<div class="pd-control"><label for="pd-a9"><span>a (intercept)</span><input data-bind="a" id="pd-a9" max="2.6" min="-0.5" step="0.01" type="range" value="2"/><output data-out="a" for="pd-a9">2.00</output></label></div>
+<div class="pd-control"><label for="pd-b9"><span>b (slope)</span><input data-bind="b" id="pd-b9" max="1.7" min="0.2" step="0.01" type="range" value="0.3"/><output data-out="b" for="pd-b9">0.30</output></label></div>
+<p class="pd-watch"><span>What to watch </span>As the line fits the points more closely, S decreases and the point at (a, b) moves downhill. The method of least squares finds the bottom of this valley.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s10" class="pd-step" data-label="10 ∂S/∂a" data-step="ls-a">
+<div class="pd-card pd-card--x">
+<span class="pd-no">10</span>
+<h2 id="pd-s10">How changing a alone affects the sum of the residuals</h2>
+<p>As in steps 03–04, hold one input fixed. Keep b constant and move only a. The <b class="c-x">cyan curve</b> is a slice through the valley. Its slope is ∂S/∂a.</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">∂/∂a</span><span class="pd-calc-v">∂S/∂a = Σ 2( y<sub>i</sub> − a − bx<sub>i</sub> ) × (−1)<br/>= <b class="c-x">−2 Σ e<sub>i</sub></b></span></div>
+<div><span class="pd-calc-k">Values</span><span class="pd-calc-v">Σ e<sub>i</sub> = <span data-read="sumE">+2.00</span><br/>∂S/∂a = <b class="c-x" data-read="dSa">−4.00</b></span></div>
+</div>
+<p class="pd-small">The expression in parentheses ( y<sub>i</sub> − a − bx<sub>i</sub> ) decreases by 1 when a increases by 1. That’s why the derivative of the square includes a factor of −1 multiplying 2( … ). This is the chain rule.</p>
+<p>When ∂S/∂a = 0, the residuals sum to 0. The vertical differences above and below the line balance out, and the line passes through the <b class="c-x">mean point (<span class="pd-bar">x</span>, <span class="pd-bar">y</span>) = (2, 3)</b>  for these data.</p>
+<div class="pd-control"><label for="pd-a10"><span>a (intercept)</span><input data-bind="a" id="pd-a10" max="2.6" min="-0.5" step="0.01" type="range" value="2"/><output data-out="a" for="pd-a10">2.00</output></label></div>
+<div class="pd-actions"><button class="pd-btn" data-action="best-a" type="button">Set ∂S/∂a to 0 at this b</button></div>
+</div>
+</section>
+<section aria-labelledby="pd-s11" class="pd-step" data-label="11 ∂S/∂b" data-step="ls-b">
+<div class="pd-card pd-card--y">
+<span class="pd-no">11</span>
+<h2 id="pd-s11">How changing b alone affects the residuals across x</h2>
+<p>Now hold a fixed and vary only b. The <b class="c-y">magenta slice</b> has slope ∂S/∂b.</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k">∂/∂b</span><span class="pd-calc-v">∂S/∂b = Σ 2( y<sub>i</sub> − a − bx<sub>i</sub> ) × (−x<sub>i</sub>)<br/>= <b class="c-y">−2 Σ x<sub>i</sub>e<sub>i</sub></b></span></div>
+<div><span class="pd-calc-k">Values</span><span class="pd-calc-v">Σ x<sub>i</sub>e<sub>i</sub> = <span data-read="sumXE">+10.40</span><br/>∂S/∂b = <b class="c-y" data-read="dSb">−20.80</b></span></div>
+</div>
+<p>When ∂S/∂b = 0, multiplying each residual by its x value and adding the products gives 0. Together with the condition in step 10, this means the covariance between x and the residuals is 0. No linear trend with x remains in the residuals.</p>
+<div class="pd-control"><label for="pd-b11"><span>b (slope)</span><input data-bind="b" id="pd-b11" max="1.7" min="0.2" step="0.01" type="range" value="0.3"/><output data-out="b" for="pd-b11">0.30</output></label></div>
+<p class="pd-watch"><span>What to watch </span>If you increase b too far, the line overshoots the points on the right and ∂S/∂b turns positive.</p>
+</div>
+</section>
+<section aria-labelledby="pd-s12" class="pd-step" data-label="12 Regression line" data-step="ls-solve">
+<div class="pd-card pd-card--green">
+<span class="pd-no">12</span>
+<h2 id="pd-s12">The regression line is where both derivatives are 0</h2>
+<p>As in step 08, both partial derivatives are 0 at the bottom of the valley. Together these 2 conditions form a system of equations called the normal equations.</p>
+<div class="pd-calc">
+<div><span class="pd-calc-k c-x">∂S/∂a = 0</span><span class="pd-calc-v">Σ( y<sub>i</sub> − a − bx<sub>i</sub> ) = 0<br/>→ Σy<sub>i</sub> − n·a − b Σx<sub>i</sub> = 0<br/>→ n·a + b Σx<sub>i</sub> = Σy<sub>i</sub></span></div>
+<div><span class="pd-calc-k c-y">∂S/∂b = 0</span><span class="pd-calc-v">Σx<sub>i</sub>( y<sub>i</sub> − a − bx<sub>i</sub> ) = 0<br/>→ a Σx<sub>i</sub> + b Σx<sub>i</sub>² = Σx<sub>i</sub>y<sub>i</sub></span></div>
+<div><span class="pd-calc-k">These 5 points</span><span class="pd-calc-v">5a + 10b = 15<br/>10a + 30b = 39.4</span></div>
+<div><span class="pd-calc-k c-green">Solution</span><span class="pd-calc-v">b = <b data-read="lsB">0.94</b>, a = <b data-read="lsA">1.12</b></span></div>
+</div>
+<p class="pd-small">S(a, b) is quadratic in a and b. As long as the x<sub>i</sub> values aren’t all the same, the surface is bowl-shaped. There are no peaks or saddle points. Both derivatives are 0 at just one point, the bottom of the valley.</p>
+<div class="pd-actions">
+<button class="pd-btn" data-action="solve" type="button">Solve the normal equations</button>
+<button class="pd-btn pd-btn--ghost" data-action="reg-reset" type="button">Restore the original line</button>
+</div>
+<p>Solving the system gives the formulas for the regression coefficients b = Σ(x<sub>i</sub> − <span class="pd-bar">x</span>)(y<sub>i</sub> − <span class="pd-bar">y</span>) ⁄ Σ(x<sub>i</sub> − <span class="pd-bar">x</span>)² and a = <span class="pd-bar">y</span> − b <span class="pd-bar">x</span>. For these 5 points, b = 9.4 ⁄ 10 = 0.94.</p>
+<p>A textbook may say, “Take the partial derivatives of S with respect to a and b and set them to 0.” That single instruction describes the conditions at the bottom of the valley.</p>
+<p class="pd-watch"><span>What to watch </span>The <b class="c-x">cyan</b> and <b class="c-y">magenta</b> dashed lines each mark where one partial derivative is 0. Their intersection gives the pair (a, b) for the regression line.</p>
+</div>
+</section>
+</div>
+</div>
+<p aria-live="polite" class="sr-only" id="partialSummary"></p>
+<section aria-labelledby="pd-outro-title" class="pd-outro">
+<div class="pd-eyebrow">// BACK TO THE TEXTBOOK</div>
+<h2 id="pd-outro-title">Before you return to the textbook</h2>
+<p>Match the symbols in your textbook to what you explored in the graphs.</p>
+<div class="pd-table-wrap">
+<table class="pd-table">
+<thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">What you saw</th></tr></thead>
+<tbody>
+<tr><td class="c-x">∂f/∂x</td><td>Partial derivative with respect to x</td><td>Slope of the tangent to the slice with y fixed (04)</td></tr>
+<tr><td class="c-y">∂f/∂y</td><td>Partial derivative with respect to y</td><td>Slope of the tangent to the slice with x fixed (05)</td></tr>
+<tr><td class="c-point">df = f<sub>x</sub>dx + f<sub>y</sub>dy</td><td>Total differential</td><td>Change in height predicted by the tangent plane (06)</td></tr>
+<tr><td class="c-green">(∂f/∂x) cos θ + (∂f/∂y) sin θ</td><td>Directional derivative</td><td>Slope in direction θ (07)</td></tr>
+<tr><td class="c-green">∇f</td><td>Gradient</td><td>Direction of steepest ascent and the size of that slope (07)</td></tr>
+<tr><td>∂S/∂a = ∂S/∂b = 0</td><td>Normal equations</td><td>The bottom of the least squares valley, which gives the regression line (12)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="pd-next">
+<a class="pd-next-card" href="/en/topics/reg.html"><span class="pd-next-k">Simple Linear Regression</span><span>Move the line to reduce the sum of squared residuals.</span><span aria-hidden="true" class="pd-next-go">→</span></a>
+<a class="pd-next-card" href="/en/topics/mreg.html"><span class="pd-next-k">Multiple Regression</span><span>A partial regression coefficient gives the change in prediction for a 1-unit increase in one predictor, holding the others fixed.</span><span aria-hidden="true" class="pd-next-go">→</span></a>
+</div>
+<p class="pd-caveat">In multiple linear regression, a partial regression coefficient tells you how the prediction changes when one predictor increases by 1 unit and the other predictors stay fixed. It’s the partial derivative of the prediction ŷ with respect to that predictor. In steps 09–12, the derivatives were taken with respect to the parameters a and b. A causal interpretation requires a separate look at the model’s assumptions and at how you select and measure confounders, factors that affect both the predictor and the outcome.</p>
+<aside class="pd-verify"><strong>How the numbers were checked.  </strong>Tests compare the partial derivatives used in the graphs with numerical estimates from central differences at several points. They also check that solving the normal equations directly gives the same regression coefficients a and b as the formulas.</aside>
+</section>
+</main>
+
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>You may use these lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

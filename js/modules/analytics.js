@@ -1,5 +1,6 @@
 // Classic script shared by lessons, columns and the independent lab pages.
 (() => {
+  if (document.documentElement?.dataset?.languageRedirect) return;
   const {gaId, gtmId} = document.currentScript.dataset;
   if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
 

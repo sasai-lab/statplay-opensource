@@ -1,0 +1,619 @@
+{
+  "firstLook": {
+    "ja": "公正なサイコロでも、出た回数はどれくらい偏るでしょう。何度か振って、p値の変化を見てみましょう。",
+    "en": "Roll a fair die several times. How uneven are the counts, and what happens to the p-value?",
+    "zh-Hans": "多掷几次公平骰子，看看各点数的次数差异和 p 值的变化。",
+    "zh-Hant": "多擲幾次公平骰子，看看各點數的次數差異和 p 值的變化。"
+  },
+  "pageLabel": {
+    "ja": "カイ二乗検定",
+    "en": "Chi-Squared Test",
+    "zh-Hans": "卡方检验",
+    "zh-Hant": "卡方檢定"
+  },
+  "openLink": {
+    "ja": "▸ このトピックのページへ",
+    "en": "▸ Dedicated page for this topic",
+    "zh-Hans": "▸ 进入本节",
+    "zh-Hant": "▸ 進入本節"
+  },
+  "tagHubHtml": {
+    "ja": "<span>I7 / カイ二乗検定</span>",
+    "en": "<span>I7 / Chi-Squared Test</span>",
+    "zh-Hans": "<span>I7 / 卡方检验</span>",
+    "zh-Hant": "<span>I7 / 卡方檢定</span>"
+  },
+  "tagHtml": {
+    "ja": "I.06 / CHI-SQUARED TEST",
+    "en": "I.06 / CHI-SQUARED TEST",
+    "zh-Hans": "I.06 / CHI-SQUARED TEST",
+    "zh-Hant": "I.06 / CHI-SQUARED TEST"
+  },
+  "title": {
+    "ja": "カイ二乗検定",
+    "en": "Chi-Squared Test",
+    "zh-Hans": "卡方检验",
+    "zh-Hant": "卡方檢定"
+  },
+  "subtitle": {
+    "ja": "— ズレを数値化する",
+    "en": "— Quantifying the Gap",
+    "zh-Hans": "— 将偏差量化为数值",
+    "zh-Hant": "— 將偏差量化為數值"
+  },
+  "introHtml": {
+    "ja": "サイコロの目やアンケートの選択肢のように、分類ごとの件数を比べたいことがあります。<span class=\"next\">カイ二乗検定</span>では、予想した件数と観測した件数を比べます。",
+    "en": "How far do the counts for each die face or survey answer differ from what you expected? Try comparing a few categories first.",
+    "zh-Hans": "骰子各点数出现的次数，或问卷各选项的人数，与预期相差多少？先挑几类比一比。",
+    "zh-Hant": "骰子各點數出現的次數，或問卷各選項的人數，與預期相差多少？先挑幾類比一比。"
+  },
+  "descriptionHtml": {
+    "ja": "サイコロが公正かを調べるのが適合度検定です。二つの分類、たとえば回答と年代に関連があるかを調べるのが独立性検定です。どちらも、仮説のもとでの期待度数 E に対して、観測度数 O がどれだけずれたかを <b>χ² = Σ (O−E)²/E</b> で集計します。",
+    "en": "A goodness-of-fit test checks a pattern such as equal chances for all six faces. A test of independence asks whether two categories, such as age group and answer, are associated. Both compare observed counts O with expected counts E using <b>χ² = Σ (O−E)²/E</b>.",
+    "zh-Hans": "拟合优度检验可以看骰子各面出现的概率是否相同。独立性检验可以看年龄组和问卷答案是否有关。两者都用 <b>χ² = Σ (O−E)²/E</b> 比较实际频数 O 和期望频数 E。",
+    "zh-Hant": "適合度檢定可以看骰子各面出現的機率是否相同。獨立性檢定可以看年齡組和問卷答案是否有關。兩者都用 <b>χ² = Σ (O−E)²/E</b> 比較實際次數 O 和期望次數 E。"
+  },
+  "chitestGuideHeadingHub": {
+    "ja": "実験ガイド — 順番に試してみましょう",
+    "en": "Experiment Guide — try these in order",
+    "zh-Hans": "动手试试 — 按顺序操作",
+    "zh-Hant": "動手試試 — 按順序操作"
+  },
+  "chitestGuideHeading": {
+    "ja": "実験ガイド — 適合度検定",
+    "en": "Experiment Guide — Goodness-of-Fit",
+    "zh-Hans": "实验指南 — 拟合优度检验",
+    "zh-Hant": "實驗指南 — 適合度檢定"
+  },
+  "chitestGuideStepHubHtml": {
+    "ja": "<b>Step 1</b>　適合度の図で「公正なサイコロ」を自動試行してみてください。公正でも χ² とp値は揺れ、棄却されることがあります。",
+    "en": "<b>Step 1</b> Choose “Fair die” and select “▶ Auto-roll”. Even with a fair die, χ² and the p-value fluctuate. The test sometimes rejects H₀.",
+    "zh-Hans": "<b>步骤 1</b>　选择「公平骰子」，点击「▶ 自动试验」。即使骰子公平，χ² 和 p 值也会波动，有时仍会拒绝原假设。",
+    "zh-Hant": "<b>步驟 1</b>　選擇「公平骰子」，點選「▶ 自動試驗」。即使骰子公平，χ² 和 p 值也會波動，有時仍會拒絕虛無假設。"
+  },
+  "chitestGuideStepHtml": {
+    "ja": "<b>Step 1</b>　「公正なサイコロ」で自動試行してみてください。公正でも χ² とp値は揺れ、棄却されることがあります。",
+    "en": "<b>Step 1</b> Choose “Fair die” and select “▶ Auto-roll”. Even with a fair die, χ² and the p-value fluctuate. The test sometimes rejects H₀.",
+    "zh-Hans": "<b>步骤 1</b>　选择「公平骰子」，点击「▶ 自动试验」。即使骰子公平，χ² 和 p 值也会波动，有时仍会拒绝原假设。",
+    "zh-Hant": "<b>步驟 1</b>　選擇「公平骰子」，點選「▶ 自動試驗」。即使骰子公平，χ² 和 p 值也會波動，有時仍會拒絕虛無假設。"
+  },
+  "chitestGuideStepHub2Html": {
+    "ja": "<b>Step 2</b>　「イカサマ」に切り替え、自動試行してみましょう。出方の偏りが積み重なると、χ² が上がり、p値が下がります。",
+    "en": "<b>Step 2</b> Switch to the loaded die and roll again. As excess sixes accumulate, what happens to χ² and the p-value?",
+    "zh-Hans": "<b>步骤 2</b>　换成更容易掷出 6 的骰子。随着点数 6 出现得越来越多，χ² 和 p 值怎么变？",
+    "zh-Hant": "<b>步驟 2</b>　換成更容易擲出 6 的骰子。隨著點數 6 出現得越來越多，χ² 和 p 值怎麼變？"
+  },
+  "chitestGuideStep2Html": {
+    "ja": "<b>Step 2</b>　「イカサマ」に切り替え、自動試行してみましょう。出方の偏りが積み重なると、χ² が上がり、p値が下がります。",
+    "en": "<b>Step 2</b> Switch to the loaded die and roll again. As excess sixes accumulate, what happens to χ² and the p-value?",
+    "zh-Hans": "<b>步骤 2</b>　换成更容易掷出 6 的骰子。随着点数 6 出现得越来越多，χ² 和 p 值怎么变？",
+    "zh-Hant": "<b>步驟 2</b>　換成更容易擲出 6 的骰子。隨著點數 6 出現得越來越多，χ² 和 p 值怎麼變？"
+  },
+  "chitestGuideStepHub3Html": {
+    "ja": "<b>Step 3</b>　独立性の図で左上のセルだけに観測値を足してみてください。期待度数との差が χ² を大きくします。",
+    "en": "<b>Step 3</b> Lower α to 0.01. How small must the p-value be to reject H₀ now?",
+    "zh-Hans": "<b>步骤 3</b>　把 α 降到 0.01。这时 p 值要多小，才会拒绝原假设？",
+    "zh-Hant": "<b>步驟 3</b>　把 α 降到 0.01。這時 p 值要多小，才會拒絕虛無假設？"
+  },
+  "chitestGuideStep3Html": {
+    "ja": "<b>Step 3</b>　有意水準 α を0.01に下げてみてください。同じp値でも、棄却するにはより小さい値が必要になります。",
+    "en": "<b>Step 3</b> Lower α to 0.01. How small must the p-value be to reject H₀ now?",
+    "zh-Hans": "<b>步骤 3</b>　把 α 降到 0.01。这时 p 值要多小，才会拒绝原假设？",
+    "zh-Hant": "<b>步驟 3</b>　把 α 降到 0.01。這時 p 值要多小，才會拒絕虛無假設？"
+  },
+  "chitestGuideStep4Html": {
+    "ja": "<b>Step 4</b>　リセットして各マスに同じ数を加えてみましょう。観測度数が期待度数に近いと、χ² は小さくなります。",
+    "en": "<b>Step 4</b> Reset and add the same count to each bar. What happens when all six counts match?",
+    "zh-Hans": "<b>步骤 4</b>　重置后给每根柱子加上相同的次数。六个点数出现的次数相同时，χ² 是多少？",
+    "zh-Hant": "<b>步驟 4</b>　重設後給每根柱子加上相同的次數。六個點數出現的次數相同時，χ² 是多少？"
+  },
+  "cyHead": {
+    "ja": "▶ ① 適合度検定 — サイコロは公正か？",
+    "en": "▶ ① Goodness-of-Fit — Is the Die Fair?",
+    "zh-Hans": "▶ ① 拟合优度检验 — 骰子公平吗？",
+    "zh-Hant": "▶ ① 適合度檢定 — 骰子公平嗎？"
+  },
+  "dragHint": {
+    "ja": "🎲 左側のバーをクリックして出目を1つずつ追加（Shift+クリックで−1）",
+    "en": "🎲 Click a bar on the left to add one roll (Shift+click to subtract)",
+    "zh-Hans": "🎲 点击左侧的柱条，频数加 1。按住 Shift 点击可减 1。",
+    "zh-Hant": "🎲 點選左側的長條，次數加 1。按住 Shift 點選可減 1。"
+  },
+  "gofALabel": {
+    "ja": "有意水準 α",
+    "en": "Significance α",
+    "zh-Hans": "显著性水平 α",
+    "zh-Hant": "顯著水準 α"
+  },
+  "gofALabel2": {
+    "ja": "有意水準 α",
+    "en": "Significance level α",
+    "zh-Hans": "检验的显著性水平 α",
+    "zh-Hant": "檢定的顯著水準 α"
+  },
+  "gofDieLabel": {
+    "ja": "Die type",
+    "en": "Die type",
+    "zh-Hans": "骰子类型",
+    "zh-Hant": "骰子類型"
+  },
+  "gofDieFair": {
+    "ja": "公正なサイコロ",
+    "en": "Fair die",
+    "zh-Hans": "公平骰子",
+    "zh-Hant": "公平骰子"
+  },
+  "gofDieLoaded": {
+    "ja": "イカサマ（⚅ 重め）",
+    "en": "Loaded (⚅ heavy)",
+    "zh-Hans": "有偏骰子（⚅ 更常出现）",
+    "zh-Hant": "不公正的骰子（⚅ 更常出現）"
+  },
+  "gofAutoRoll": {
+    "ja": "▶ 自動試行",
+    "en": "▶ Auto-roll",
+    "zh-Hans": "▶ 自动试验",
+    "zh-Hant": "▶ 自動試驗"
+  },
+  "gofReset": {
+    "ja": "↺ リセット",
+    "en": "↺ Reset",
+    "zh-Hans": "↺ 重置",
+    "zh-Hant": "↺ 重設"
+  },
+  "chitestCanvasLabel": {
+    "ja": "適合度検定の可視化。クリックでサイコロの出目を追加しχ²統計量の変化を観察",
+    "en": "Goodness-of-fit test visualization. Click to add dice rolls and watch the chi-squared statistic change",
+    "zh-Hans": "检验的可视化功能。点击即可添加骰子点数，观察χ²统计量的变化。",
+    "zh-Hant": "檢定的視覺化功能。點選即可新增骰子點數，觀察χ²統計量的變化。"
+  },
+  "chitestPanelInfo": {
+    "ja": "試行回数 n",
+    "en": "Rolls n",
+    "zh-Hans": "试验次数 n",
+    "zh-Hant": "試驗次數 n"
+  },
+  "chitestPanelInfo2": {
+    "ja": "検定統計量 χ²",
+    "en": "Test statistic χ²",
+    "zh-Hans": "检验统计量 χ²",
+    "zh-Hant": "檢定統計量 χ²"
+  },
+  "chitestPanelInfo3": {
+    "ja": "自由度 df",
+    "en": "df",
+    "zh-Hans": "自由度 df",
+    "zh-Hant": "自由度 df"
+  },
+  "chitestPanelInfo4": {
+    "ja": "p値",
+    "en": "p-value",
+    "zh-Hans": "p值",
+    "zh-Hant": "p值"
+  },
+  "chitestPanelInfo5": {
+    "ja": "判定",
+    "en": "Decision",
+    "zh-Hans": "判定",
+    "zh-Hant": "判定"
+  },
+  "chitestCanvasShareTitle": {
+    "ja": "適合度検定",
+    "en": "Goodness-of-Fit Test",
+    "zh-Hans": "拟合优度检验",
+    "zh-Hant": "適合度檢定"
+  },
+  "chitestCanvasShare": {
+    "ja": "💾 画像保存",
+    "en": "💾 Save image",
+    "zh-Hans": "💾 保存图片",
+    "zh-Hant": "💾 儲存圖片"
+  },
+  "detailSectionHeading": {
+    "ja": "// ここで使われる公式",
+    "en": "// Formula used here — Goodness of fit",
+    "zh-Hans": "// 此处使用的公式",
+    "zh-Hant": "// 此處使用的公式"
+  },
+  "detailSectionTextHtml": {
+    "ja": "<b>具体例で読む（サイコロを120回振った）</b><br/> ・公正なサイコロなら各目が E=20 回ずつ出るはず<br/> ・実際の結果：[25, 17, 15, 23, 22, 18]<br/> ・1の目：(25−20)²/20 = 1.25<br/> ・2の目：(17−20)²/20 = 0.45 ...と全部足す → χ² = 3.80<br/> ・df=6−1=5 で α=0.05 の臨界値は 11.07。3.80 &lt; 11.07 → 棄却できない。公正と矛盾しない",
+    "en": "<b>Worked example (120 rolls of a die)</b><br/> • A fair die should give E = 20 per face<br/> • Actual results: [25, 17, 15, 23, 22, 18]<br/> • Face 1: (25−20)²/20 = 1.25<br/> • Face 2: (17−20)²/20 = 0.45 … sum all → χ² = 3.80<br/> • df = 6−1 = 5, critical value at α = 0.05 is 11.07. Since 3.80 &lt; 11.07 → fail to reject. Consistent with a fair die",
+    "zh-Hans": "<b>掷骰子 120 次</b><br/> · 假设骰子公平，每个面的期望频数 E = 120/6 = 20。<br/> · 观测频数为 [25, 17, 15, 23, 22, 18]。<br/> · 前两项分别为 (25−20)²/20 = 1.25 和 (17−20)²/20 = 0.45。六项相加，得到 χ² = 3.80。<br/> · df = 5，α = 0.05，临界值约为 11.07。3.80 &lt; 11.07，没有足够证据拒绝骰子公平的假设。",
+    "zh-Hant": "<b>擲骰子 120 次</b><br/> · 假設骰子公平，每一面的期望次數 E = 120/6 = 20。<br/> · 觀察次數為 [25, 17, 15, 23, 22, 18]。<br/> · 前兩項分別為 (25−20)²/20 = 1.25 和 (17−20)²/20 = 0.45。六項相加，得到 χ² = 3.80。<br/> · df = 5，α = 0.05，臨界值約為 11.07。3.80 &lt; 11.07，沒有足夠證據拒絕骰子公平的假設。"
+  },
+  "detailSectionText2Html": {
+    "ja": "<b>各パーツの役割</b><br/> ・O：観測度数（実際に数えた値）<br/> ・E：期待度数（理論が正しいなら「こうなるはず」の値）<br/> ・(O−E)²/E：単純に(O−E)²だと、もともと大きいカテゴリほどズレが大きく出て不公平。E で割って「期待に対する相対的なズレ」にする<br/> ・全カテゴリ分を合計 → 1つの数字で「全体のフィット具合」が分かる",
+    "en": "<b>Each part</b><br/> • O: observed frequency (what you actually counted)<br/> • E: expected frequency (what the theory predicts)<br/> • (O−E)²/E: using raw (O−E)² would unfairly penalize large categories. Dividing by E gives \"relative departure from expectation\"<br/> • Sum across all categories → a single number measuring overall fit",
+    "zh-Hans": "<b>公式各部分的含义</b><br/> · O 是观测频数，E 是原假设成立时的期望频数。<br/> · 同样相差 5 次，E = 10 和 E = 100 时，意义相同吗？把偏差的平方 (O−E)² 除以 E 之后，前者是 2.5，后者只有 0.25。<br/> · 将各项相加，就得到 χ²。",
+    "zh-Hant": "<b>公式各部分的含義</b><br/> · O 是觀察次數，E 是虛無假設成立時的期望次數。<br/> · 同樣相差 5 次，E = 10 和 E = 100 時，意義相同嗎？把偏差的平方 (O−E)² 除以 E 之後，前者是 2.5，後者只有 0.25。<br/> · 將各項相加，就得到 χ²。"
+  },
+  "indGuideHeading": {
+    "ja": "実験ガイド — 独立性検定",
+    "en": "Experiment Guide — Independence Test",
+    "zh-Hans": "实验指南 — 独立性检验",
+    "zh-Hant": "實驗指南 — 獨立性檢定"
+  },
+  "indGuideStepHubHtml": {
+    "ja": "<b>Step 1</b>　左上と右下のセルに観測値を多めに加えてみてください。対角に偏るほど χ² が大きくなります。",
+    "en": "<b>Step 1</b> Add observations to the top-left cell. Compare its count with the expected count and watch χ².",
+    "zh-Hans": "<b>步骤 1</b>　在左上角的单元格里增加几次观测。对照实际频数和期望频数，看看 χ² 的变化。",
+    "zh-Hant": "<b>步驟 1</b>　在左上角的儲存格裡增加幾次觀測。對照實際次數和期望次數，看看 χ² 的變化。"
+  },
+  "indGuideStepHtml": {
+    "ja": "<b>Step 1</b>　左上のセルに観測値を足してみてください。期待度数との差が χ² を大きくします。",
+    "en": "<b>Step 1</b> Add observations to the top-left cell. Compare its count with the expected count and watch χ².",
+    "zh-Hans": "<b>步骤 1</b>　在左上角的单元格里增加几次观测。对照实际频数和期望频数，看看 χ² 的变化。",
+    "zh-Hant": "<b>步驟 1</b>　在左上角的儲存格裡增加幾次觀測。對照實際次數和期望次數，看看 χ² 的變化。"
+  },
+  "indGuideStepHub2Html": {
+    "ja": "<b>Step 2</b>　リセットして各マスに同じ数を加えてみましょう。χ² が小さければ、独立という仮説を棄却できません。",
+    "en": "<b>Step 2</b> Reset and add equal counts to every cell. Is there enough evidence to reject independence?",
+    "zh-Hans": "<b>步骤 2</b>　重置后给每格加上相同的次数。现在有足够证据拒绝相互独立的假设吗？",
+    "zh-Hant": "<b>步驟 2</b>　重設後給每格加上相同的次數。現在有足夠證據拒絕相互獨立的假設嗎？"
+  },
+  "indGuideStep2Html": {
+    "ja": "<b>Step 2</b>　リセットして各マスに同じ数を加えてみましょう。χ² が小さければ、独立という仮説を棄却できません。",
+    "en": "<b>Step 2</b> Reset and add equal counts to every cell. Is there enough evidence to reject independence?",
+    "zh-Hans": "<b>步骤 2</b>　重置后给每格加上相同的次数。现在有足够证据拒绝相互独立的假设吗？",
+    "zh-Hant": "<b>步驟 2</b>　重設後給每格加上相同的次數。現在有足夠證據拒絕相互獨立的假設嗎？"
+  },
+  "indGuideStepHub3Html": {
+    "ja": "<b>Step 3</b>　α を <b>0.01</b> に下げてみてください。データを同じにしたまま、棄却の基準だけを変えられます。",
+    "en": "<b>Step 3</b> Change α. Can the decision change while the p-value stays the same?",
+    "zh-Hans": "<b>步骤 3</b>　试着调整 α。p 值不变时，判断也可能改变吗？",
+    "zh-Hant": "<b>步驟 3</b>　試著調整 α。p 值不變時，判斷也可能改變嗎？"
+  },
+  "indGuideStep3Html": {
+    "ja": "<b>Step 3</b>　α を動かしてみましょう。同じp値でも、有意水準を変えると判定が変わる場合があります。",
+    "en": "<b>Step 3</b> Change α. Can the decision change while the p-value stays the same?",
+    "zh-Hans": "<b>步骤 3</b>　试着调整 α。p 值不变时，判断也可能改变吗？",
+    "zh-Hant": "<b>步驟 3</b>　試著調整 α。p 值不變時，判斷也可能改變嗎？"
+  },
+  "indGuideStep4Html": {
+    "ja": "<b>Step 4</b>　特定のセルに観測値を多く加えてみてください。度数表のどのセルで期待度数との差が開くかも見てみましょう。",
+    "en": "<b>Step 4</b> Add several observations to a single cell. Which cells now differ most from their expected counts?",
+    "zh-Hans": "<b>步骤 4</b>　在同一格里多加几次。现在，哪些格子的实际频数与期望频数相差最大？",
+    "zh-Hant": "<b>步驟 4</b>　在同一格裡多加幾次。現在，哪些格子的實際次數與期望次數相差最大？"
+  },
+  "cyHead2": {
+    "ja": "▶ ② 独立性検定 — 2変数は独立か？",
+    "en": "▶ ② Test of Independence — Are Two Variables Independent?",
+    "zh-Hans": "▶ ② 独立性检验 — 两个变量是否独立？",
+    "zh-Hant": "▶ ② 獨立性檢定 — 兩個變數是否獨立？"
+  },
+  "dragHint2": {
+    "ja": "表のセルをクリックすると観測度数が1増えます。Shiftを押しながらクリックすると1減ります。",
+    "en": "Click a table cell to add one observation. Shift-click to remove one.",
+    "zh-Hans": "点击表格中的单元格可增加一次观测，按住 Shift 点击可减去一次。",
+    "zh-Hant": "點選表格中的儲存格可增加一次觀察，按住 Shift 點選可減少一次。"
+  },
+  "indCanvasLabel": {
+    "ja": "独立性検定の可視化。セルをクリックして観測値を追加しχ²統計量の変化を観察",
+    "en": "Independence test visualization. Click cells to add observations and watch the chi-squared statistic change",
+    "zh-Hans": "独立检验的可视化。点击单元格以添加观测值，观察χ²统计量的变化。",
+    "zh-Hant": "獨立檢定的視覺化。點選儲存格以新增觀測值，觀察χ²統計量的變化。"
+  },
+  "indPanelInfo": {
+    "ja": "総数 n",
+    "en": "Total n",
+    "zh-Hans": "总数 n",
+    "zh-Hant": "總數 n"
+  },
+  "indCanvasShareTitle": {
+    "ja": "独立性検定",
+    "en": "Test of Independence",
+    "zh-Hans": "独立性检验",
+    "zh-Hant": "獨立性檢定"
+  },
+  "readLink": {
+    "ja": "📖 数式・詳細解説を読む → 個別ページへ",
+    "en": "📖 Formulas & detailed explanation → dedicated page",
+    "zh-Hans": "📖 查看公式与详细讲解 →",
+    "zh-Hant": "📖 查看公式與詳細講解 →"
+  },
+  "detailSectionHeading2": {
+    "ja": "// ここで使われる公式",
+    "en": "// Formula used here — Independence test",
+    "zh-Hans": "// 此处使用的公式",
+    "zh-Hant": "// 此處使用的公式"
+  },
+  "detailSectionText3Html": {
+    "ja": "<b>具体例で読む（性別×喫煙の2×2表）</b><br/> ・男性200人中60人が喫煙、女性300人中60人が喫煙、計500人<br/> ・「性別と喫煙が無関係（独立）」なら、男性の喫煙者の期待値は？<br/> ・E = 200×120/500 = 48人 ← 行合計×列合計÷総数<br/> ・「もし独立なら48人のはずなのに実際は60人」→ この差が大きいほど「独立じゃなさそう」",
+    "en": "<b>Worked example (2×2 table: gender × smoking)</b><br/> • 200 men (60 smokers), 300 women (60 smokers), 500 total<br/> • If gender and smoking are independent, expected male smokers?<br/> • E = 200 × 120/500 = 48 ← row total × column total ÷ grand total<br/> • \"Under independence we'd expect 48, but observed 60\" → the larger the gap, the stronger the evidence against independence",
+    "zh-Hans": "<b>性别与吸烟是否独立？</b><br/> 200 名男性中有 60 人吸烟，300 名女性中也有 60 人吸烟。<br/> 假设性别与吸烟相互独立，男性吸烟者的期望人数为 200 × 120 / 500 = 48。<br/> 实际观察到 60 人，比期望多 12 人。把四个格子的偏差一起考虑，再用卡方检验判断是否有足够的证据拒绝独立性假设。",
+    "zh-Hant": "<b>性別與吸菸是否獨立？</b><br/> 200 名男性中有 60 人吸菸，300 名女性中也有 60 人吸菸。<br/> 假設性別與吸菸相互獨立，男性吸菸者的期望人數是 200 × 120 / 500 = 48。<br/> 實際觀察到 60 人，比期望多 12 人。把四格的差異一起考慮，再用卡方檢定判斷是否有足夠的證據拒絕獨立性假設。"
+  },
+  "detailSectionText4Html": {
+    "ja": "<b>自由度 = (r−1)(c−1) の直感</b><br/> ・2×2 表：行合計と列合計が決まれば、1つのセルの値を決めると残り3つは自動的に決まる → df=1<br/> ・3×4 表：df = 2×3 = 6",
+    "en": "<b>Why df = (r−1)(c−1)</b><br/> • In a 2×2 table: once row and column totals are fixed, choosing one cell determines the rest → df = 1<br/> • A 3×4 table: df = 2 × 3 = 6",
+    "zh-Hans": "<b>自由度 = (r−1)(c−1) 的直觉</b><br/> ・2×2 表：一旦确定行总和与列总和，一个单元格的值确定后，其余三个单元格也会自动确定 → df=1<br/> ・3×4 表格：df = 2×3 = 6",
+    "zh-Hant": "<b>自由度 = (r−1)(c−1) 的直覺</b><br/> ・2×2 表：一旦確定列總和與欄總和，只要知道其中一格的值，就能算出其餘三格的值 → df=1<br/> ・3×4 表格：df = 2×3 = 6"
+  },
+  "detailSectionText5Html": {
+    "ja": "<b>注意：期待度数が5未満のセルが多いと</b><br/> ・χ²近似が不正確になる。目安として「Eが5未満のセルが全体の20%以上」なら、小頻度向けの正確検定（exact test）を使うか、カテゴリを統合する",
+    "en": "<b>Caution: expected counts below 5</b><br/> • The χ² approximation becomes unreliable. Rule of thumb: if more than 20% of cells have E &lt; 5, use an exact test for small frequencies or merge categories",
+    "zh-Hans": "<b>如果很多单元格的期望频数小于 5，χ² 近似可能不够准确。</b><br/> 例如，分析 2×2 列联表时，可以考虑 精确检验。",
+    "zh-Hant": "<b>如果許多儲存格的期望次數小於 5，χ² 近似可能不夠準確。</b><br/> 例如，分析 2×2 列聯表時，可以考慮 確切檢定。"
+  },
+  "detailSectionHeading3": {
+    "ja": "// 適合度検定 と 独立性検定 — 何が違う？",
+    "en": "// Goodness of fit vs. independence test — what's the difference?",
+    "zh-Hans": "// 拟合优度检验和独立性检验有什么区别？",
+    "zh-Hant": "// 適合度檢定和獨立性檢定有什麼區別？"
+  },
+  "detailSectionText": {
+    "ja": "どちらも χ² = Σ(O−E)²/E を使うけど、問いが違う：",
+    "en": "Both use χ² = Σ(O−E)²/E, but the question is different:",
+    "zh-Hans": "两者都使用 χ² = Σ(O−E)²/E 这个公式，但问题不同：",
+    "zh-Hant": "兩者都使用 χ² = Σ(O−E)²/E 這個公式，但問題不同："
+  },
+  "detailSectionItemHtml": {
+    "ja": "<b>適合度検定</b>：「このサイコロは公正か？」「このデータは正規分布に従うか？」→ <b>1つの変数</b>を理論分布と比較",
+    "en": "<b>Goodness of fit</b>: \"Is this die fair?\" \"Does this data follow a normal distribution?\" → compares <b>one variable</b> to a theoretical distribution",
+    "zh-Hans": "<b>拟合优度检验</b>：这枚骰子公平吗？六个面出现的概率是否相同？把<b>一个变量</b>的观测频数与假设分布下的期望频数作比较。",
+    "zh-Hant": "<b>適合度檢定</b>：這顆骰子公平嗎？六個面出現的機率是否相同？將<b>一個變數</b>的觀察次數與假設分配下的期望次數作比較。"
+  },
+  "detailSectionItem2Html": {
+    "ja": "<b>独立性検定</b>：「性別と喫煙に関連はあるか？」→ <b>2つの変数</b>の関連を調べる",
+    "en": "<b>Independence test</b>: \"Is gender associated with smoking?\" → examines the relationship between <b>two variables</b>",
+    "zh-Hans": "<b>独立性检验</b>：性别与吸烟有关吗？考察<b>两个变量</b>之间的关系。",
+    "zh-Hant": "<b>獨立性檢定</b>：性別和吸菸有關嗎？探討<b>兩個變數</b>之間的關係。"
+  },
+  "detailSectionText2": {
+    "ja": "期待度数 E の計算方法も違う：",
+    "en": "Expected frequencies are computed differently:",
+    "zh-Hans": "两种检验计算期望频数 E 的方式也不同。",
+    "zh-Hant": "兩種檢定計算期望次數 E 的方式也不同。"
+  },
+  "detailSectionItem": {
+    "ja": "適合度：理論から直接計算（サイコロなら n/6）",
+    "en": "Goodness of fit: directly from theory (e.g., n/6 for a fair die)",
+    "zh-Hans": "拟合优度：根据假设分布计算。例如，公平骰子每个面的期望频数为 n/6。",
+    "zh-Hant": "適合度：根據假設的分配計算。例如，公平骰子每一面的期望次數為 n/6。"
+  },
+  "detailSectionItem2": {
+    "ja": "独立性：データの行合計×列合計÷総数（独立を仮定して逆算）",
+    "en": "Independence: row total × column total ÷ grand total (back-calculated from the independence assumption)",
+    "zh-Hans": "独立性：每个单元格的期望频数等于该行总数乘以该列总数，再除以总人数。",
+    "zh-Hant": "獨立性：每個儲存格的期望次數等於該列總數乘以該欄總數，再除以總人數。"
+  },
+  "detailSectionHeading4": {
+    "ja": "// 常に「右裾だけ」を見る理由",
+    "en": "// Why always a right-tail test?",
+    "zh-Hans": "// 为什么只看右尾？",
+    "zh-Hant": "// 為什麼只看右尾？"
+  },
+  "detailSectionText3": {
+    "ja": "各セルの期待度数が正のとき、χ² は必ず 0 以上です。観測度数と期待度数がすべてのセルで一致すると、χ² は 0 になります。",
+    "en": "With positive expected counts, χ² is always greater than or equal to 0. It equals 0 when the observed count matches the expected count in every cell.",
+    "zh-Hans": "只要各格的期望频数都大于 0，χ² 就一定大于或等于 0。各格的观测频数都等于期望频数时，χ² = 0。",
+    "zh-Hant": "只要各格的期望次數都大於 0，χ² 就不會小於 0。各格的觀察次數都等於期望次數時，χ² = 0。"
+  },
+  "detailSectionItem3": {
+    "ja": "χ² が大きい → 理論と合わない → 棄却",
+    "en": "Large χ² → data doesn't match the theory → reject",
+    "zh-Hans": "χ²值较大 → 与理论不符 → 拒绝",
+    "zh-Hant": "χ²值較大 → 與理論不符 → 拒絕"
+  },
+  "detailSectionItem4": {
+    "ja": "χ² が小さい → 理論とよく合っている → 棄却しない",
+    "en": "Small χ² → good fit → fail to reject",
+    "zh-Hans": "χ²值较小 → 与理论相符 → 不会被拒绝",
+    "zh-Hant": "χ²值較小 → 與理論相符 → 不會被拒絕"
+  },
+  "detailSectionItem5": {
+    "ja": "だから棄却域は常に右裾のみ。左側の棄却域はない",
+    "en": "The rejection region is always in the right tail. There's no left-tail rejection",
+    "zh-Hans": "因此，拒绝域始终只存在于右侧。左侧没有拒绝域。",
+    "zh-Hant": "因此，拒絕域始終只存在於右側。左側沒有拒絕域。"
+  },
+  "misconceptionBoxHeading": {
+    "ja": "// よくある誤解",
+    "en": "// Common misconceptions",
+    "zh-Hans": "// 常见的误解",
+    "zh-Hant": "// 常見的誤解"
+  },
+  "miscItemHeading": {
+    "ja": "❌「χ²検定で有意 = 因果関係がある」",
+    "en": "❌ \"Significant χ² test = causal relationship\"",
+    "zh-Hans": "❌“χ²检验显著 = 存在因果关系”",
+    "zh-Hant": "❌「χ²檢定顯著 = 存在因果關係」"
+  },
+  "miscItemText": {
+    "ja": "「関連がある」と言えるだけ。「喫煙と肺がんに関連」≠「喫煙が原因」。背後に交絡因子がある可能性は排除できない。",
+    "en": "All it can say is \"there's an association.\" \"Smoking is associated with lung cancer\" ≠ \"smoking causes lung cancer.\" Confounding variables can't be ruled out by a χ² test alone.",
+    "zh-Hans": "只能说“有关联”。“吸烟与肺癌有关”≠“吸烟是病因”。无法排除存在其他相关因素的可能性。",
+    "zh-Hant": "只能說「有關聯」。「吸菸與肺癌有關」≠「吸菸是病因」。無法排除存在其他相關因素的可能性。"
+  },
+  "miscItemHeading2": {
+    "ja": "❌「適合度も独立性も自由度は k−1」",
+    "en": "❌ \"Both tests use df = k−1\"",
+    "zh-Hans": "❌“拟合优度、独立性与自由度均为 k−1”",
+    "zh-Hant": "❌「適合度、獨立性與自由度均為 k−1」"
+  },
+  "miscItemText2": {
+    "ja": "適合度は k−1 だけど、独立性は (r−1)(c−1)。2×3 表なら df=2 であって df=5 ではない。",
+    "en": "Goodness of fit uses k−1, but the independence test uses (r−1)(c−1). For a 2×3 table, df = 2, not 5.",
+    "zh-Hans": "拟合优度为 k−1，而独立性为 (r−1)(c−1)。如果是2×3表，则自由度为2，而不是5。",
+    "zh-Hant": "適合度為 k−1，而獨立性為 (r−1)(c−1)。如果是2×3表，則自由度為2，而不是5。"
+  },
+  "miscItemHeading3": {
+    "ja": "❌「χ²値が小さいほうが良い結果」",
+    "en": "❌ \"Smaller χ² is a better result\"",
+    "zh-Hans": "❌“卡方值越小越好”",
+    "zh-Hant": "❌「卡方值越小越好」"
+  },
+  "miscItemText3": {
+    "ja": "χ²が小さいのは「データが理論とよく合っている」だけで、「良い・悪い」の問題ではない。検定の目的は「合っているか疑わしいか」を判定すること。",
+    "en": "A small χ² means the data fits the theory well — but whether that's \"good\" or \"bad\" depends on what you're testing. The test just measures agreement, not quality.",
+    "zh-Hans": "χ² 小，说明观测频数与期望频数接近。检验用来判断数据与理论假设是否相符。即使没有拒绝原假设，也不能据此证明它一定正确。",
+    "zh-Hant": "χ² 小，表示觀察次數與期望次數接近。檢定用來判斷資料與理論假設是否相符。即使未拒絕虛無假設，也不能據此證明它一定正確。"
+  },
+  "patternNoteHeading": {
+    "ja": "// 度数表から検定まで",
+    "en": "// Comparing observed and expected counts",
+    "zh-Hans": "// 比较实际频数和期望频数",
+    "zh-Hant": "// 比較實際次數和期望次數"
+  },
+  "patternNoteText": {
+    "ja": "観測度数と期待度数がどのセルで離れたかを、合計する前にも見てみてください。",
+    "en": "Start with a two-way table and trace each term in χ².",
+    "zh-Hans": "从一张列联表出发，看看 χ² 的每一项从哪里来。",
+    "zh-Hant": "從一張列聯表出發，看看 χ² 的每一項從哪裡來。"
+  },
+  "patternNoteItemHtml": {
+    "ja": "<b>独立性検定の自由度</b>。行数を r、列数を c とすると (r−1)(c−1) です。2×3表なら2になります。",
+    "en": "<b>Degrees of freedom.</b> For independence in an r × c table, use (r−1)(c−1). A 2 × 3 table has 2 degrees of freedom.",
+    "zh-Hans": "<b>自由度。</b>r 行 c 列的独立性检验有 (r−1)(c−1) 个自由度。2 × 3 表的自由度是 2。",
+    "zh-Hant": "<b>自由度。</b>r 列 c 欄的獨立性檢定有 (r−1)(c−1) 個自由度。2 × 3 表的自由度是 2。"
+  },
+  "patternNoteItem2Html": {
+    "ja": "<b>期待度数</b>。独立だと仮定したときの各セルの値は、行合計×列合計÷総数です。",
+    "en": "<b>Expected counts.</b> Under independence, multiply the row and column totals and divide by the grand total.",
+    "zh-Hans": "<b>期望频数。</b>假设相互独立，每格的期望频数等于行合计乘以列合计，再除以总数。",
+    "zh-Hant": "<b>期望次數。</b>假設相互獨立，每格的期望次數等於列合計乘以欄合計，再除以總數。"
+  },
+  "patternNoteItem3Html": {
+    "ja": "<b>χ² 統計量</b>。適合度検定でも独立性検定でも、各項 (O−E)²/E を足します。",
+    "en": "<b>The statistic.</b> Both tests add up (O−E)²/E over the categories or cells.",
+    "zh-Hans": "<b>统计量。</b>两种检验都把各类或各格的 (O−E)²/E 加起来。",
+    "zh-Hant": "<b>統計量。</b>兩種檢定都把各類或各格的 (O−E)²/E 加起來。"
+  },
+  "patternNoteItem4Html": {
+    "ja": "<b>期待度数が小さいとき</b>。χ² 分布による近似が粗くなり得ます。表や仮説に応じて、正確検定などを検討します。",
+    "en": "<b>Small expected counts.</b> The χ² approximation can be poor. Depending on your table and hypothesis, an exact test may be appropriate.",
+    "zh-Hans": "<b>期望频数较小。</b>χ² 近似可能不够准确。可根据表格和假设，考虑使用精确检验。",
+    "zh-Hant": "<b>期望次數較小。</b>χ² 近似可能不夠準確。可根據表格和假設，考慮使用精確檢定。"
+  },
+  "patternCompanion": {
+    "ja": "χ²臨界値は",
+    "en": "Look up χ² critical values by df in the ",
+    "zh-Hans": "可在",
+    "zh-Hant": "可在"
+  },
+  "patternCompanionLink": {
+    "ja": "インタラクティブ確率分布表",
+    "en": "Interactive Distribution Tables",
+    "zh-Hans": "交互式概率分布表",
+    "zh-Hant": "互動式機率分配表"
+  },
+  "patternCompanion2": {
+    "ja": "で自由度を変えながら確認できる",
+    "zh-Hans": "中调整自由度，查看 χ² 临界值。",
+    "zh-Hant": "中調整自由度，查看 χ² 臨界值。"
+  },
+  "storyNextLbl": {
+    "ja": "次は —",
+    "en": "UP NEXT —",
+    "zh-Hans": "下一节 —",
+    "zh-Hant": "下一節 —"
+  },
+  "storyNext": {
+    "ja": "3群以上を一度に比較する",
+    "en": "comparing three or more groups at once",
+    "zh-Hans": "一次性比较3个以上群体",
+    "zh-Hant": "一次性比較3個以上群體"
+  },
+  "storyNextLink": {
+    "ja": "I8 分散分析（ANOVA）",
+    "en": "I8 ANOVA",
+    "zh-Hans": "I8 方差分析（ANOVA）",
+    "zh-Hant": "I8 變異數分析（ANOVA）"
+  },
+  "messages.distribution": {
+    "ja": "分布 (df={df})",
+    "en": "(df={df})",
+    "zh-Hans": "分布（df={df})",
+    "zh-Hant": "分配（df={df})"
+  },
+  "messages.region": {
+    "ja": "棄却域",
+    "en": "Reject H₀",
+    "zh-Hans": "拒绝域",
+    "zh-Hant": "拒絕域"
+  },
+  "messages.reject": {
+    "ja": "H₀ 棄却",
+    "en": "Reject H₀",
+    "zh-Hans": "拒绝 H₀",
+    "zh-Hant": "拒絕 H₀"
+  },
+  "messages.retain": {
+    "ja": "H₀ 棄却できず",
+    "en": "Fail to reject H₀",
+    "zh-Hans": "不拒绝 H₀",
+    "zh-Hant": "不拒絕 H₀"
+  },
+  "messages.roll": {
+    "ja": "▶ 自動試行",
+    "en": "▶ Auto-roll",
+    "zh-Hans": "▶ 自动试验",
+    "zh-Hant": "▶ 自動試驗"
+  },
+  "messages.stop": {
+    "ja": "■ 停止",
+    "en": "■ Stop",
+    "zh-Hans": "■ 停止",
+    "zh-Hant": "■ 停止"
+  },
+  "messages.editBars": {
+    "ja": "クリック = +1 / Shift+クリック = −1",
+    "en": "Click bar = +1 / Shift+Click = -1",
+    "zh-Hans": "点击 +1 / Shift + 点击 −1",
+    "zh-Hant": "點選 +1 / Shift + 點選 −1"
+  },
+  "messages.emptyBars": {
+    "ja": "バーをクリックで開始",
+    "en": "Click bars to start",
+    "zh-Hans": "点击柱子开始",
+    "zh-Hant": "點選柱子開始"
+  },
+  "messages.column1": {
+    "ja": "列1",
+    "en": "Col 1",
+    "zh-Hans": "第 1 列",
+    "zh-Hant": "欄 1"
+  },
+  "messages.column2": {
+    "ja": "列2",
+    "en": "Col 2",
+    "zh-Hans": "第 2 列",
+    "zh-Hant": "欄 2"
+  },
+  "messages.total": {
+    "ja": "計",
+    "en": "Total",
+    "zh-Hans": "合计",
+    "zh-Hant": "合計"
+  },
+  "messages.row1": {
+    "ja": "行1",
+    "en": "Row 1",
+    "zh-Hans": "第 1 行",
+    "zh-Hant": "列 1"
+  },
+  "messages.row2": {
+    "ja": "行2",
+    "en": "Row 2",
+    "zh-Hans": "第 2 行",
+    "zh-Hant": "列 2"
+  },
+  "messages.editCells": {
+    "ja": "クリック = +1 / Shift+クリック = −1",
+    "en": "Click cell = +1 / Shift+Click = -1",
+    "zh-Hans": "点击 +1 / Shift + 点击 −1",
+    "zh-Hant": "點選 +1 / Shift + 點選 −1"
+  },
+  "messages.emptyCells": {
+    "ja": "セルをクリックで開始",
+    "en": "Click cells to start",
+    "zh-Hans": "点击单元格开始",
+    "zh-Hant": "點選儲存格開始"
+  },
+  "lnCyan": {
+    "en": "Interactive Distribution Tables"
+  },
+  "panel": {
+    "en": "— look up χ² critical values for any df"
+  }
+}

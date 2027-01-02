@@ -1,4 +1,4 @@
-import { localize } from './localize.js';
+import { msg } from './strings-general.js';
 // StatPlay — module: SHARE / SAVE IMAGE
 import { themeColors, isEn, getLang } from '../utils.js';
 
@@ -77,20 +77,14 @@ export function initShare(){
     document.body.appendChild(a);a.click();
     setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},100);
   }
-  const SHARE_CONFIG={
-    ja:{tweet:t=>t+localize(' — スライダーで触ると統計の直感がつかめる', " — 拖动滑块，直观理解统计学", " — 拖曳滑桿，直觀理解統計學"),hashtags:localize('StatPlay,統計学,統計学入門', "StatPlay,统计学,统计学入门", "StatPlay,統計學,統計學入門")},
-    en:{tweet:t=>t+' — slide to build statistical intuition',hashtags:'StatPlay'}
-  };
   function resolveTitle(btn){
     return (isEn() && btn.dataset.titleEn) ? btn.dataset.titleEn : btn.dataset.title;
   }
   function tweetText(title){
-    const c=SHARE_CONFIG[isEn() ? 'en' : 'ja'];
-    return c.tweet(title);
+    return title + msg('share.tagline');
   }
   function hashtagsFor(){
-    const c=SHARE_CONFIG[isEn() ? 'en' : 'ja'];
-    return c.hashtags;
+    return msg('share.hashtags');
   }
   function openX(text,url,hashtags){
     const intent='https://twitter.com/intent/tweet'
@@ -118,14 +112,14 @@ export function initShare(){
   }
   async function doShare(kind,srcId,title){
     const src=document.getElementById(srcId);
-    if(!src){toast(isEn()?'Target not found':localize('対象が見つかりません', "找不到目标", "找不到目標"));return;}
+    if(!src){toast(msg('share.target-not-found'));return;}
     // URL share — copy a deep-link that encodes slider state for this graph.
     if(kind==='url'){
       const url=buildGraphURL(srcId);
       const ok=await copyToClipboard(url);
       toast(ok
-        ? (isEn()?'Link copied · '+url.length+' chars':localize('URL をコピーしました（', "已复制链接（", "已複製連結（")+url.length+localize('文字）', " 个字符）", " 個字元）"))
-        : (isEn()?'Copy failed — see console for URL':localize('コピー失敗（コンソールに URL を出力）', "复制失败（链接已输出至控制台）", "複製失敗（連結已輸出至控制台）")));
+        ? (msg('share.link-copied-chars', { length: url.length }))
+        : (msg('share.copy-failed-see-console-for')));
       if(!ok) console.log('Graph URL:', url);
       return;
     }
@@ -133,7 +127,7 @@ export function initShare(){
     // X will fetch the page's OG image to show a card preview.
     if(kind==='x'){
       openX(tweetText(title), buildGraphURL(srcId), hashtagsFor());
-      toast(isEn()?'Opening X…':localize('Xを開いています…', "正在打开 X…", "正在開啟 X…"));
+      toast(msg('share.opening-x'));
       return;
     }
     // Native share: open the system share sheet with title+text+URL (no files).
@@ -142,24 +136,24 @@ export function initShare(){
       try{
         if(navigator.share){
           await navigator.share({title:title,text:tweetText(title)+' #'+hashtagsFor(),url:shareURL});
-          toast(isEn()?'Shared':localize('シェアしました', "已分享", "已分享"));
+          toast(msg('share.shared'));
           return;
         }
       }catch(e){
         if(e && e.name==='AbortError') return;
       }
       openX(tweetText(title),shareURL,hashtagsFor());
-      toast(isEn()?'Opening X…':localize('Xを開いています…', "正在打开 X…", "正在開啟 X…"));
+      toast(msg('share.opening-x'));
       return;
     }
     // Download — still builds a per-graph image for personal saving.
     let canvas;
-    try{canvas=buildImage(srcId);}catch(e){console.error('buildImage error',e);toast(isEn()?'Failed to build image':localize('画像の組み立てに失敗', "生成图片失败", "產生圖片失敗"));return;}
+    try{canvas=buildImage(srcId);}catch(e){console.error('buildImage error',e);toast(msg('share.failed-to-build-image'));return;}
     const filename='statcyber_'+srcId+'.png';
     canvas.toBlob(blob=>{
-      if(!blob){toast(isEn()?'Failed to render image':localize('画像化に失敗しました', "无法生成图片", "無法產生圖片"));return;}
+      if(!blob){toast(msg('share.failed-to-render-image'));return;}
       downloadBlob(blob,filename);
-      toast(isEn()?'Saved image':localize('画像を保存しました', "已保存图片", "已儲存圖片"));
+      toast(msg('share.saved-image'));
     },'image/png');
   }
   // Inject companion SNS buttons (X + native share) next to each existing download button
@@ -172,20 +166,20 @@ export function initShare(){
     const uBtn=document.createElement('button');
     uBtn.className='share-btn url';
     uBtn.dataset.share=srcId;uBtn.dataset.title=title;if(titleEn)uBtn.dataset.titleEn=titleEn;uBtn.dataset.kind='url';
-    uBtn.innerHTML=localize('<span data-lang="ja">🔗 URLコピー</span><span data-lang="en">🔗 Copy URL</span>', "🔗 复制链接", "🔗 複製連結");
+    uBtn.textContent=msg('share.copy');
     dlBtn.insertAdjacentElement('afterend',uBtn);
     // X (Twitter) button
     const xBtn=document.createElement('button');
     xBtn.className='share-btn x';
     xBtn.dataset.share=srcId;xBtn.dataset.title=title;if(titleEn)xBtn.dataset.titleEn=titleEn;xBtn.dataset.kind='x';
-    xBtn.innerHTML=localize('<span data-lang="ja">𝕏 でシェア</span><span data-lang="en">Share on 𝕏</span>', "分享到 𝕏", "分享到 𝕏");
+    xBtn.textContent=msg('share.x');
     uBtn.insertAdjacentElement('afterend',xBtn);
     // Native share button (only on devices/browsers that support it)
     if(hasNativeShare){
       const nBtn=document.createElement('button');
       nBtn.className='share-btn native';
       nBtn.dataset.share=srcId;nBtn.dataset.title=title;if(titleEn)nBtn.dataset.titleEn=titleEn;nBtn.dataset.kind='native';
-      nBtn.innerHTML=localize('<span data-lang="ja">📤 シェア</span><span data-lang="en">📤 Share</span>', "📤 分享", "📤 分享");
+      nBtn.textContent=msg('share.native');
       xBtn.insertAdjacentElement('afterend',nBtn);
     }
   });

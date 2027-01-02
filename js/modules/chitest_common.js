@@ -47,7 +47,7 @@ export function drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, re
   const rp = { x: midX + 10, y: 20, w: w - midX - 20, h: h - 50 };
 
   ctx.fillStyle = tc.text; ctx.font = 'bold 11px "Courier New"';
-  ctx.fillText('χ² ' + (lessonText('chitest', 'distribution', { df })), rp.x, 14);
+  ctx.fillText('χ² ' + (lessonText('chitest', 'distribution', { df })), rp.x, 14, rp.w);
 
   const xMax = Math.max(df * 3 + 2, critVal * 1.8, chiSq * 1.5, 8);
 
@@ -84,14 +84,6 @@ export function drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, re
   ctx.strokeStyle = withAlpha(tc.yellow, .8); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(xToPx(critVal), rp.y); ctx.lineTo(xToPx(critVal), rp.y + rp.h); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.yellow; ctx.font = '9px "Courier New"';
-  ctx.fillText('c=' + critVal.toFixed(2), xToPx(critVal) + 3, rp.y + 12);
-  ctx.fillStyle = tc.magenta;
-  ctx.fillText('α=' + alpha.toFixed(2), xToPx(critVal) + 3, rp.y + 24);
-  ctx.fillStyle = withAlpha(tc.magenta, .8); ctx.font = 'bold 9px "Courier New"';
-  const rejText = lessonText('chitest', 'region');
-  ctx.fillText(rejText, Math.min(xToPx(critVal) + 40, rp.x + rp.w - 60), rp.y + 38);
-
   const statColor = reject ? tc.magenta : tc.green;
   ctx.strokeStyle = statColor; ctx.lineWidth = tc.light ? 2.5 : 2;
   ctx.shadowBlur = tc.light ? 2 : reject ? 16 : 10; ctx.shadowColor = statColor;
@@ -105,14 +97,34 @@ export function drawChi2Curve(ctx, w, h, tc, alpha, chiSq, df, critVal, pval, re
     ctx.shadowBlur = 0;
   }
 
+  // Use a solid background so reference lines cannot obscure the annotations.
+  ctx.save();
+  ctx.font = 'bold 10px "Courier New"';
+  const notes = [
+    ['c=' + critVal.toFixed(2), tc.yellow],
+    ['α=' + alpha.toFixed(2), tc.magenta],
+    [lessonText('chitest', 'region'), tc.magenta],
+  ];
+  const boxW = Math.min(rp.w, Math.max(...notes.map(([label]) => ctx.measureText(label).width)) + 10);
+  const boxX = Math.min(xToPx(critVal) + 5, rp.x + rp.w - boxW);
+  ctx.fillStyle = tc.bg;
+  ctx.fillRect(boxX, rp.y, boxW, 44);
+  notes.forEach(([label, color], i) => {
+    ctx.fillStyle = color;
+    ctx.fillText(label, boxX + 5, rp.y + 12 + i * 14, boxW - 10);
+  });
+  ctx.restore();
+
   ctx.fillStyle = statColor; ctx.font = 'bold 10px "Courier New"';
   const chiLabel = 'χ²=' + chiSq.toFixed(2);
-  const labelX = chiSq > xMax * 0.7 ? xToPx(chiSq) - ctx.measureText(chiLabel).width - 6 : xToPx(chiSq) + 4;
-  ctx.fillText(chiLabel, labelX, rp.y + rp.h - 6);
+  // Keep both statistics below the axis even as the observed line moves.
+  ctx.fillText(chiLabel, rp.x, h - 3, rp.w * 0.46);
 
   ctx.fillStyle = tc.orange; ctx.font = 'bold 10px "Courier New"';
   const pLabel = 'p=' + (pval < 0.0001 ? pval.toExponential(1) : pval.toFixed(4));
-  ctx.fillText(pLabel, rp.x + rp.w - ctx.measureText(pLabel).width - 4, rp.y + rp.h - 6);
+  ctx.textAlign = 'right';
+  ctx.fillText(pLabel, rp.x + rp.w, h - 3, rp.w * 0.5);
+  ctx.textAlign = 'left';
 
   ctx.fillStyle = tc.dim; ctx.font = '10px "Courier New"';
   const nTicks = Math.min(8, Math.ceil(xMax));

@@ -38,7 +38,7 @@ main.workbook {
 .workbook .wb-note { font-size:14px; color:var(--muted); max-width:62em }
 .wb-more { margin:24px 0; border-block:1px solid var(--line); padding:11px 0 }
 .wb-more summary { padding:9px 0; cursor:pointer; color:var(--cyan); font-weight:750 }
-.wb-more summary::before { content:'もう一問'; display:inline-block; margin:0 12px 0 4px; color:var(--magenta); font-size:14px }
+.wb-more summary::before { content:attr(data-prompt); display:inline-block; margin:0 12px 0 4px; color:var(--magenta); font-size:14px }
 .wb-more p { max-width:48em; padding:3px 0 15px }
 @media(max-width:800px) {
   main.workbook { max-width:570px; font-size:15px; padding-top:18px }
@@ -55,7 +55,6 @@ main.workbook {
 .wb-table caption { font-size:13px; color:var(--muted); text-align:left }
 .wb-table td,.wb-table th { padding:2px 4px; border-bottom:1px solid var(--line) }
 .wb-table .wb-pick { background:var(--cyan); color:var(--bg); font-weight:800 }
-.wb-more.chapter-check summary::before { content:'章末チェック' }
 .wb-more.chapter-check { margin-top:12px; border-top:0 }
 .wb-top > a { flex:1; min-width:0 }
 .wb-top > span { white-space:nowrap }

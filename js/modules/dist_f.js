@@ -11,30 +11,33 @@ export function fdist(){
   const sdAS = $('fSdA'), sdBS = $('fSdB'), gnS = $('fGroupN');
   if(!sdAS || !sdBS || !gnS) return;
 
-  function getDf(){
-    return Math.min(30, Math.max(1, parseInt(gnS.value) - 1));
+  function render(){
+    // The two groups have the same n. Use the same two-sided test for the
+    // plotted curve, the annotations and the result panel at every sample size.
+    const df = Number(gnS.value) - 1;
+    const sA = Number(sdAS.value), sB = Number(sdBS.value);
+    const fStat = (Math.max(sA, sB) / Math.min(sA, sB)) ** 2;
+    const pVal = Math.min(1, 2 * fPval(fStat, df, df));
+    const critF = fCritVal(0.025, df, df);
+    const result = {sA, sB, d1: df, d2: df, fStat, pVal, critF};
+    if ($('fDfLabel')) $('fDfLabel').textContent = df;
+    draw(result);
+    drawGroupBars(result);
+    updateInfo(result);
   }
-  function updateDfLabel(){
-    const el = $('fDfLabel');
-    if(el) el.textContent = getDf();
-  }
-  updateDfLabel();
 
-  const sched=throttledDraw(()=>{ draw(); drawGroupBars(); updateInfo(); });
+  const sched = throttledDraw(render);
   window.addEventListener('resize',sched);
   sdAS.oninput = () => { $('fSdAVal').textContent = sdAS.value; sched(); };
   sdBS.oninput = () => { $('fSdBVal').textContent = sdBS.value; sched(); };
-  gnS.oninput = () => { $('fGroupNVal').textContent = gnS.value; updateDfLabel(); sched(); };
+  gnS.oninput = () => { $('fGroupNVal').textContent = gnS.value; sched(); };
 
-  function draw(){
-    const d1 = getDf(), d2 = getDf();
-    const c = $('fCanvas');
-    const {ctx,w,h} = resizeCanvas(c);
+  function draw({d1, d2, fStat, pVal, critF}){
+    const {ctx,w,h} = resizeCanvas($('fCanvas'));
     drawGrid(ctx,w,h);
-    const tc = themeColors();    let xmax = 4;
-    const sA = parseInt(sdAS.value), sB = parseInt(sdBS.value);
-    const fStat = Math.max(sA * sA, sB * sB) / Math.max(1, Math.min(sA * sA, sB * sB));
-    if (fStat > 3.5) xmax = Math.min(20, Math.ceil(fStat * 1.5));
+    const tc = themeColors();
+    let xmax = Math.max(4, Math.ceil(critF * 1.1));
+    if (fStat > 3.5) xmax = Math.max(xmax, Math.min(20, Math.ceil(fStat * 1.5)));
     let peak=0;
     for(let x=0.01;x<=xmax;x+=xmax/300){const y=fPDF(x,d1,d2);if(y>peak)peak=y;}
     if(d2>4){
@@ -81,10 +84,6 @@ export function fdist(){
     const fconv = (d1 >= 20 && d2 >= 20) ? (lessonText('dists', 'approx')) : (lessonText('dists', 'skew'));
     ctx.fillText(fconv, 100, 14);
 
-    const n = parseInt(gnS.value);
-    const testD1 = n - 1, testD2 = n - 1;
-    const pVal = Math.min(1, 2 * fPval(fStat, testD1, testD2));
-    const critF = fCritVal(0.025, d1, d2);
     if (critF < xmax) {
       const rejPts = [];
       for (let px = Math.max(0, Math.floor(xToPx(critF))); px <= w; px++) {
@@ -115,15 +114,16 @@ export function fdist(){
       : (lessonText('dists', 'similar'));
     ctx.fillStyle = pVal < 0.05 ? tc.magenta : (tc.green || tc.cyan);
     ctx.font = 'bold 11px "Courier New"';
-    ctx.fillText('F=' + fStat.toFixed(2) + '  p=' + (pVal < 0.001 ? '<0.001' : pVal.toFixed(3)) + '  ' + verdict, 8, h - 32);
+    ctx.fillText('F=' + fStat.toFixed(2) + (pVal < 0.001 ? '  p<0.001' : '  p=' + pVal.toFixed(3)), 8, h - 50);
+    ctx.fillText(verdict, 8, h - 35, w - 16);
   }
 
-  function drawGroupBars() {
+  function drawGroupBars({sA, sB}) {
     const c = $('fGroupCanvas');
     if (!c) return;
     const {ctx,w,h} = resizeCanvas(c);
     if (!ctx) return;
-    const tc = themeColors();    const sA = parseInt(sdAS.value), sB = parseInt(sdBS.value);
+    const tc = themeColors();
     ctx.clearRect(0, 0, w, h);
     const maxSD = Math.max(sA, sB, 1) * 1.3;
     const barArea = Math.max(60, w - 220);
@@ -156,12 +156,7 @@ export function fdist(){
     ctx.textAlign = 'start';
   }
 
-  function updateInfo(){
-    const sA = parseInt(sdAS.value), sB = parseInt(sdBS.value);
-    const d1 = getDf(), d2 = getDf();
-    const fStat = Math.max(sA*sA, sB*sB) / Math.max(1, Math.min(sA*sA, sB*sB));
-    const pVal = Math.min(1, 2 * fPval(fStat, d1, d2));
-    const critF = fCritVal(0.025, d1, d2);
+  function updateInfo({sA, sB, d1, d2, fStat, pVal, critF}){
     const el = (id) => $(id);
     const e1 = el('fInfoSdA'); if(e1) e1.textContent = sA;
     const e2 = el('fInfoSdB'); if(e2) e2.textContent = sB;
@@ -179,7 +174,5 @@ export function fdist(){
     }
   }
 
-  draw();
-  drawGroupBars();
-  updateInfo();
+  render();
 }

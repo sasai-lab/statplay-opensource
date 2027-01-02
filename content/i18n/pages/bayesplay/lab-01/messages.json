@@ -1,0 +1,386 @@
+{
+  "body-lab-page-header-sec-tag": {
+    "ja": "LAB 01 / PRIOR + DATA -> POSTERIOR",
+    "zh-Hans": "实验 01 / 先验 + 数据 → 后验",
+    "zh-Hant": "實驗 01 / 先驗 + 資料 → 後驗",
+    "en": "LAB 01 / PRIOR + DATA -> POSTERIOR"
+  },
+  "page-title-01": {
+    "ja": "見えない成功率を、観測で少しずつ読み直す",
+    "zh-Hans": "观测越多，对成功率的判断会怎么变？",
+    "zh-Hant": "觀測越多，對成功率的判斷會怎麼變？",
+    "en": "Revising an unknown success rate, one observation at a time"
+  },
+  "body-lab-page-header-p": {
+    "ja": "10回のうち7回成功したので、今のところ成功した割合は70%です。成功や失敗を1回ずつ足してみると、成功率の見積もりはどのくらい動くでしょうか。",
+    "zh-Hans": "10 次试验中有 7 次成功，观察到的成功比例是 70%。每次增加一次成功或失败，成功率的估计会怎样变化？",
+    "zh-Hant": "10 次試驗中有 7 次成功，觀察到的成功比例是 70%。每次增加一次成功或失敗，成功率的估計值會怎麼變？",
+    "en": "Seven successes in 10 trials give an observed success rate of 70%. Add one success or failure at a time. How much does the estimate move?"
+  },
+  "body-lab-page-header-bp-breadcrumb": {
+    "ja": "← 7つのラボ / LAB 01",
+    "zh-Hans": "← 7 个实验 / 实验 01",
+    "zh-Hant": "← 7 個實驗 / 實驗 01",
+    "en": "← Seven labs / LAB 01"
+  },
+  "body-bp-reading-summary": {
+    "ja": "事前分布・尤度・事後分布について",
+    "zh-Hans": "先验分布、似然与后验分布",
+    "zh-Hant": "先驗分配、概似與後驗分配",
+    "en": "About the prior, likelihood, and posterior"
+  },
+  "column-note-01": {
+    "ja": "出発点と観測を、分布で合わせる",
+    "zh-Hans": "把起点和观测结果对应到图上",
+    "zh-Hant": "把起點和觀測結果對應到圖上",
+    "en": "Combine a starting distribution with observations"
+  },
+  "body-column-note-section-p": {
+    "ja": "まず「まだ結果を見ていない時点では、どの成功率がありそうか」を山にします。これが事前分布です。次に、候補の成功率ごとに、今回の結果がどれくらい起こりやすいかを比べます。この比較に使うのが尤度です。",
+    "zh-Hans": "先用一条曲线表示看结果之前哪些成功率更可能，这就是先验分布。再比较在每个候选成功率下，这组观测出现的可能性，用到的就是似然。",
+    "zh-Hant": "先用一條曲線表示看結果之前哪些成功率更可能，這就是先驗分配。再比較在每個候選成功率下，這組觀測出現的可能性，用到的就是概似。",
+    "en": "The prior distribution expresses which success rates seem plausible before observing the data. The likelihood expresses how well each possible success rate explains what was observed."
+  },
+  "body-column-note-section-p.2": {
+    "ja": "二つを掛け合わせ、面積を1にそろえると、観測後の見方を表す事後分布になります。「{label:addSuccess}」を押したら、平均と一緒に、帯の幅も見てみてください。",
+    "zh-Hans": "把两者相乘并将面积调为1，就得到观测更新后的后验分布。按下「{label:addSuccess}」后，除了均值，也看看区间的宽度。",
+    "zh-Hant": "把兩者相乘並將面積調為1，就得到觀測更新後的後驗分配。按下「{label:addSuccess}」後，除了平均數，也看看區間的寬度。",
+    "en": "Multiply the two and normalize the area to one to obtain the posterior distribution. Select “{label:addSuccess}” and compare the mean and the width of the interval before and after the update."
+  },
+  "lab-title": {
+    "ja": "成功と失敗を加えて、分布を更新する",
+    "zh-Hans": "每增加一次成功或失败，就更新一次分布。",
+    "zh-Hant": "每增加一次成功或失敗，就更新一次分配。",
+    "en": "Add successes and failures to update the distribution"
+  },
+  "updateGuide.aria-label": {
+    "ja": "ベイズ更新の流れ",
+    "zh-Hans": "贝叶斯更新流程",
+    "zh-Hant": "貝氏更新流程",
+    "en": "Bayesian update sequence"
+  },
+  "body-updateGuide-process-steps.aria-label": {
+    "ja": "表示する更新段階",
+    "zh-Hans": "表示更新阶段",
+    "zh-Hant": "表示更新階段",
+    "en": "Update stage to display"
+  },
+  "body-process-step.rich": {
+    "ja": "<span>1</span>\n<strong>出発点</strong>",
+    "zh-Hans": "<span>1</span>\n<strong>起点</strong>",
+    "zh-Hant": "<span>1</span>\n<strong>起點</strong>",
+    "en": "<span>1</span>\n<strong>Prior</strong>"
+  },
+  "body-process-step.rich.2": {
+    "ja": "<span>2</span>\n<strong>観測を重ねる</strong>",
+    "zh-Hans": "<span>2</span>\n<strong>叠加观测数据</strong>",
+    "zh-Hant": "<span>2</span>\n<strong>疊加觀測資料</strong>",
+    "en": "<span>2</span>\n<strong>Add data</strong>"
+  },
+  "body-process-step.rich.3": {
+    "ja": "<span>3</span>\n<strong>更新後</strong>",
+    "zh-Hans": "<span>3</span>\n<strong>更新后</strong>",
+    "zh-Hant": "<span>3</span>\n<strong>更新後</strong>",
+    "en": "<span>3</span>\n<strong>Posterior</strong>"
+  },
+  "processNarrative": {
+    "ja": "強さ10件分は、成功側5・失敗側5に相当する仮の重みで、実際の観測ではありません。",
+    "zh-Hans": "先验强度相当于 10 条观测，成功和失败各占 5 条的权重。这些权重并非实际的观测记录。",
+    "zh-Hant": "先驗強度相當於 10 筆觀測，成功和失敗各占 5 筆的權重。這些權重並非實際的觀測紀錄。",
+    "en": "A prior strength of 10 corresponds to hypothetical weights of five successes and five failures. These are not actual observations."
+  },
+  "body-beta-binomial-viz-panel.aria-label": {
+    "ja": "Beta-Binomial visualization panel",
+    "zh-Hans": "贝塔分布与二项分布交互图",
+    "zh-Hant": "貝塔分配與二項分配互動圖",
+    "en": "Beta-Binomial visualization panel"
+  },
+  "posteriorCanvas.aria-label": {
+    "ja": "事前分布、尤度、事後分布を重ねたグラフ",
+    "zh-Hans": "叠加了先验分布、似然和后验分布的图表",
+    "zh-Hant": "疊加了先驗分配、概似和後驗分配的圖表",
+    "en": "Overlaid prior, likelihood, and posterior curves"
+  },
+  "body-beta-binomial-legend-row.aria-label": {
+    "ja": "Graph legend",
+    "zh-Hans": "图例",
+    "zh-Hant": "圖例",
+    "en": "Graph legend"
+  },
+  "body-beta-binomial-legend-row.rich": {
+    "ja": "<span><i class=\"legend-swatch legend-prior\"></i>出発点（事前分布）</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>観測が支持する形（尤度・相対値）</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>更新後（事後分布）</span>\n<span><i class=\"legend-band\"></i>95%信用区間</span><span>点線：直前の更新後（観測を変えると表示）</span>",
+    "zh-Hans": "<span><i class=\"legend-swatch legend-prior\"></i>出发点（先验分布）</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>观测所支持的形态（似然・相对值）</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>更新后（后验分布）</span>\n<span><i class=\"legend-band\"></i>95%可信区间</span><span>点线：更新前的状态（更改观测方式时显示）</span>",
+    "zh-Hant": "<span><i class=\"legend-swatch legend-prior\"></i>出發點（先驗分配）</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>觀測所支援的形態（概似・相對值）</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>更新後（後驗分配）</span>\n<span><i class=\"legend-band\"></i>95%可信區間</span><span>點線：更新前的狀態（更改觀測方式時顯示）</span>",
+    "en": "<span><i class=\"legend-swatch legend-prior\"></i>Prior distribution</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>Likelihood (relative scale)</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>Posterior distribution</span>\n<span><i class=\"legend-band\"></i>95% credible interval</span><span>Dotted line: previous posterior (appears when data change)</span>"
+  },
+  "body-beta-binomial-canvas-note": {
+    "ja": "横軸の p は未知の成功率、縦軸は確率密度。尤度（破線）は形の比較用に高さを調整しています。",
+    "zh-Hans": "横轴上的 p 代表未知的成功概率，纵轴上则是概率密度。似然（虚线）是通过调整高度来用于比较形状的。",
+    "zh-Hant": "橫軸上的 p 代表未知的成功機率，縱軸上則是機率密度。概似（虛線）是透過調整高度來用於比較形狀的。",
+    "en": "The horizontal axis p is the unknown success rate; the vertical axis is probability density. The dashed likelihood is rescaled only for comparing shapes."
+  },
+  "continuePrediction": {
+    "ja": "この観測条件で予測を見る →",
+    "zh-Hans": "在这些观测条件下查看预测结果 →",
+    "zh-Hant": "在這些觀測條件下查看預測結果 →",
+    "en": "See predictions under these observations →"
+  },
+  "densityScaleNote": {
+    "ja": "端の密度が大きいため、縦軸の表示上限で切り取っています。分布の面積の比較には使えません。",
+    "zh-Hans": "由于密度较大，因此被切掉了纵轴显示的上限。无法用于比较分布面积。",
+    "zh-Hant": "由於密度較大，因此被切掉了縱軸顯示的上限。無法用於比較分配面積。",
+    "en": "Density is high near the boundary, so the plot clips it at the vertical limit. Do not use this display to compare areas under the curves."
+  },
+  "resultReadout.aria-label": {
+    "ja": "Posterior summary",
+    "zh-Hans": "后验分布摘要",
+    "zh-Hant": "後驗分配摘要",
+    "en": "Posterior summary"
+  },
+  "body-resultReadout-span": {
+    "ja": "更新後の平均（事後平均）",
+    "zh-Hans": "更新后的均值（后验均值）",
+    "zh-Hant": "更新後的平均數（後驗平均數）",
+    "en": "Posterior mean"
+  },
+  "body-resultReadout-span.2": {
+    "ja": "95%信用区間",
+    "zh-Hans": "95%可信区间",
+    "zh-Hant": "95%可信區間",
+    "en": "95% credible interval"
+  },
+  "body-resultReadout-span.3": {
+    "ja": "次の1回の予測",
+    "zh-Hans": "下一次的预测",
+    "zh-Hant": "下一次的預測",
+    "en": "Prediction for the next trial"
+  },
+  "body-resultReadout-span.4": {
+    "ja": "事前の重み",
+    "zh-Hans": "先验权重",
+    "zh-Hant": "先驗權重",
+    "en": "Prior strength"
+  },
+  "body-beta-binomial-update-equation.aria-label": {
+    "ja": "更新式",
+    "zh-Hans": "更新式",
+    "zh-Hant": "更新式",
+    "en": "Update formula"
+  },
+  "body-beta-binomial-flow-label": {
+    "ja": "出発点（事前分布）",
+    "zh-Hans": "出发点（先验分布）",
+    "zh-Hant": "出發點（先驗分配）",
+    "en": "Prior distribution"
+  },
+  "flowPrior": {
+    "ja": "仮の成功側 5 / 仮の失敗側 5",
+    "zh-Hans": "暂时的成功方 5 / 暂时的失败方 5",
+    "zh-Hant": "暫時的成功方 5 / 暫時的失敗方 5",
+    "en": "Hypothetical success weight 5 / failure weight 5"
+  },
+  "body-beta-binomial-flow-label.2": {
+    "ja": "観測が支持する形（尤度・相対値）",
+    "zh-Hans": "观测所支持的形态（似然・相对值）",
+    "zh-Hant": "觀測所支援的形態（概似・相對值）",
+    "en": "Likelihood (relative scale)"
+  },
+  "flowEvidence": {
+    "ja": "観測で重みづける",
+    "zh-Hans": "用观测结果加权",
+    "zh-Hant": "用觀測結果加權",
+    "en": "Weight by the data"
+  },
+  "body-beta-binomial-flow-operator": {
+    "ja": "→",
+    "zh-Hans": "→",
+    "zh-Hant": "→",
+    "en": "→"
+  },
+  "body-beta-binomial-flow-label.3": {
+    "ja": "更新後（事後分布）",
+    "zh-Hans": "更新后（后验分布）",
+    "zh-Hant": "更新後（後驗分配）",
+    "en": "Posterior distribution"
+  },
+  "flowPosterior": {
+    "ja": "更新後で現れる",
+    "zh-Hans": "更新后显示",
+    "zh-Hant": "更新後顯示",
+    "en": "Appears after updating"
+  },
+  "body-beta-binomial-observation-line.aria-label": {
+    "ja": "Observed data",
+    "zh-Hans": "观测数据",
+    "zh-Hant": "觀測資料",
+    "en": "Observed data"
+  },
+  "body-beta-binomial-span.text": {
+    "ja": "観測",
+    "zh-Hans": "观测",
+    "zh-Hant": "觀測",
+    "en": "Data"
+  },
+  "trialDots.aria-label": {
+    "ja": "成功と失敗の観測要約",
+    "zh-Hans": "成功与失败的观察总结",
+    "zh-Hant": "成功與失敗的觀察總結",
+    "en": "Summary of observed successes and failures"
+  },
+  "body-control-panel.aria-label": {
+    "ja": "Controls",
+    "zh-Hans": "操作面板",
+    "zh-Hant": "操作面板",
+    "en": "Controls"
+  },
+  "body-control-panel-h2": {
+    "ja": "条件を変える",
+    "zh-Hans": "改变条件",
+    "zh-Hant": "改變條件",
+    "en": "Change the conditions"
+  },
+  "body-control-panel-p": {
+    "ja": "出発点の平均と強さを変え、山の位置と幅を比べます。",
+    "zh-Hans": "试着改变先验分布的均值和强度，比较曲线的位置和宽度。",
+    "zh-Hant": "試著改變先驗分配的平均數和強度，比較曲線的位置和寬度。",
+    "en": "Change the prior mean and strength, then compare the curve's position and width."
+  },
+  "body-control-panel-h3": {
+    "ja": "出発点（事前分布）",
+    "zh-Hans": "出发点（先验分布）",
+    "zh-Hant": "出發點（先驗分配）",
+    "en": "Prior distribution"
+  },
+  "body-control-span.text": {
+    "ja": "事前平均",
+    "zh-Hans": "先验均值",
+    "zh-Hant": "先驗平均數",
+    "en": "Prior mean"
+  },
+  "body-control-span.text.2": {
+    "ja": "事前分布の強さ",
+    "zh-Hans": "先验分布的强度",
+    "zh-Hant": "先驗分配的強度",
+    "en": "Prior strength"
+  },
+  "body-control-panel-h3.2": {
+    "ja": "観測",
+    "zh-Hans": "观测",
+    "zh-Hant": "觀測",
+    "en": "Data"
+  },
+  "body-control-span.text.3": {
+    "ja": "成功数",
+    "zh-Hans": "成功次数",
+    "zh-Hant": "成功次數",
+    "en": "Successes"
+  },
+  "body-control-span.text.4": {
+    "ja": "失敗数",
+    "zh-Hans": "失败次数",
+    "zh-Hant": "失敗次數",
+    "en": "Failures"
+  },
+  "addSuccess": {
+    "ja": "+ 成功",
+    "zh-Hans": "+ 成功",
+    "zh-Hant": "+ 成功",
+    "en": "+ Success"
+  },
+  "addFailure": {
+    "ja": "+ 失敗",
+    "zh-Hans": "+ 失败",
+    "zh-Hant": "+ 失敗",
+    "en": "+ Failure"
+  },
+  "resetData": {
+    "ja": "リセット",
+    "zh-Hans": "重置",
+    "zh-Hant": "重設",
+    "en": "Reset"
+  },
+  "body-control-panel-h3.3": {
+    "ja": "表示",
+    "zh-Hans": "显示",
+    "zh-Hant": "顯示",
+    "en": "Display"
+  },
+  "body-toggle-row-span": {
+    "ja": "尤度を重ねる（Step 2以降）",
+    "zh-Hans": "叠加似然（步骤2及以后）",
+    "zh-Hant": "疊加概似（步驟2及以後）",
+    "en": "Show likelihood (from Step 2)"
+  },
+  "body-toggle-row-span.2": {
+    "ja": "信用区間を表示（Step 3）",
+    "zh-Hans": "显示可信区间（步骤3）",
+    "zh-Hant": "顯示可信區間（步驟3）",
+    "en": "Show credible interval (Step 3)"
+  },
+  "learn-after-01": {
+    "ja": "観測が増えると、幅はいつも狭くなる？",
+    "zh-Hans": "观测次数越多，可信区间一定越窄吗？",
+    "zh-Hant": "觀測次數越多，可信區間一定越窄嗎？",
+    "en": "Does the interval always narrow as data accumulate?"
+  },
+  "body-learning-section-p": {
+    "ja": "事前分布と観測が大きく違うと、成功や失敗を加えた途中で95%信用区間が広がることもあります。2本の横棒で、更新前後の幅を比べられます。",
+    "zh-Hans": "当观测结果与先验分布相差很大时，随着一次次加入成功或失败的记录，95% 可信区间可能会变宽。对比两条横线，看看更新前后的区间宽度。",
+    "zh-Hant": "當觀測結果與先驗分配相差很大時，逐次加入成功或失敗的紀錄，95% 可信區間可能會變寬。比較兩條橫線，看看更新前後的區間寬度。",
+    "en": "When the prior and data disagree strongly, adding a success or failure can temporarily widen the 95% credible interval. Compare the before and after widths using the two horizontal bars."
+  },
+  "statplay-related-title": {
+    "ja": "// StatPlayで関連するテーマを試す",
+    "zh-Hans": "// 在StatPlay中尝试相关主题",
+    "zh-Hant": "// 在StatPlay中嘗試相關主題",
+    "en": "// RELATED IDEAS IN STATPLAY"
+  },
+  "body-learning-section-a": {
+    "ja": "StatPlayのベイズの定理",
+    "zh-Hans": "StatPlay的贝叶斯定理",
+    "zh-Hant": "StatPlay的貝氏定理",
+    "en": "Bayes' theorem in StatPlay"
+  },
+  "body-learning-section-li.text": {
+    "ja": "— 検査の例で、事前確率と事後確率の関係を確かめられます。",
+    "zh-Hans": "— 以检测为例，可以验证先验概率与后验概率之间的关系。",
+    "zh-Hant": "— 以檢測為例，可以驗證先驗機率與後驗機率之間的關係。",
+    "en": "— Use a testing example to examine the relationship between prior and posterior probabilities."
+  },
+  "body-learning-section-a.2": {
+    "ja": "StatPlayのトップ",
+    "zh-Hans": "StatPlay 首页",
+    "zh-Hant": "StatPlay 首頁",
+    "en": "StatPlay home"
+  },
+  "body-learning-section-li.text.2": {
+    "ja": "— ほかの統計の可視化も試せます。",
+    "zh-Hans": "— 也可以尝试对其他统计数据进行可视化展示。",
+    "zh-Hant": "— 也可以嘗試對其他統計資料進行視覺化展示。",
+    "en": "— Explore other statistical visualizations."
+  },
+  "body-main-content-lab-page-nav.aria-label": {
+    "ja": "ラボページ移動",
+    "zh-Hans": "切换实验",
+    "zh-Hant": "切換實驗",
+    "en": "Lab navigation"
+  },
+  "body-main-content-a": {
+    "ja": "← ベイズ統計",
+    "zh-Hans": "← 贝叶斯统计",
+    "zh-Hant": "← 貝氏統計",
+    "en": "← BayesPlay"
+  },
+  "body-main-content-a.2": {
+    "ja": "目次へ戻る",
+    "zh-Hans": "返回目录",
+    "zh-Hant": "回到目錄",
+    "en": "Back to labs"
+  },
+  "body-main-content-a.3": {
+    "ja": "Lab 02 →",
+    "zh-Hans": "实验 02 →",
+    "zh-Hant": "實驗 02 →",
+    "en": "Lab 02 →"
+  }
+}

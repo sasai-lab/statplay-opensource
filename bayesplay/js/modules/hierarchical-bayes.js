@@ -1,4 +1,4 @@
-import { localize } from '../../../js/modules/localize.js';
+import { msg } from '../../../js/modules/strings-bayes.js';
 import { drawGroupPlot, renderGroupTable } from '../ui/group-plot.js';
 import {
   $, debouncedResize, throttledDraw
@@ -7,7 +7,6 @@ import { createStateAnimator, interpolateNumberState } from '../ui/graph-motion.
 import {
   clampRate, poolingStrengthFromSpread, weightedRate, withPooledMeans
 } from '../math/pooling.js';
-import { text } from '../i18n.js';
 
 const els = {};
 const state = {
@@ -70,13 +69,10 @@ function syncOutputs() {
   const summary = hierarchicalSummary();
   renderGroupTable(summary.groups, summary.globalMean, summary.poolingStrength);
   els.hbGlobalMean.textContent = pct(summary.globalMean, 1);
-  els.hbPoolingStrength.textContent = text(`${Math.round(summary.poolingStrength)}${localize("件分", "条观测", "筆觀測")}`,
-    `${Math.round(summary.poolingStrength)} trials`);
+  els.hbPoolingStrength.textContent = msg('hierarchical-bayes.trials', { poolingStrength: Math.round(summary.poolingStrength) });
   els.hbSmallGroupPull.textContent = `${(summary.smallGroupPull * 100).toFixed(1)}pt`;
   if (els.hbGuideText) {
-    els.hbGuideText.textContent = text(
-      `${localize("全体の中心は ", "总体中心为 ", "整體中心為 ")}${pct(summary.globalMean, 1)}${localize("。グループ間の違いが ", "。组间差异为 ", "。組間差異為 ")}${fixed(state.spread, 2)}${localize(" のとき、共有の強さは約 ", " 时，共享信息的强度约相当于 ", " 時，共享資訊的強度約相當於 ")}${Math.round(summary.poolingStrength)}${localize(" 件分です。", " 条观测。", " 筆觀測。")}`,
-      `The shared center is ${pct(summary.globalMean, 1)}. At between-group spread ${fixed(state.spread, 2)}, sharing strength is equivalent to about ${Math.round(summary.poolingStrength)} trials in this illustration.`);
+    els.hbGuideText.textContent = msg('hierarchical-bayes.the-shared-center-is-at', { globalMean: pct(summary.globalMean, 1), spread: fixed(state.spread, 2), poolingStrength: Math.round(summary.poolingStrength) });
   }
 }
 

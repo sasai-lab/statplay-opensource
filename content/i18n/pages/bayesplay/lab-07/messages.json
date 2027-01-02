@@ -1,0 +1,194 @@
+{
+  "body-lab-page-header-sec-tag": {
+    "ja": "LAB 07 / HIERARCHICAL BAYES ENTRY",
+    "zh-Hans": "实验 07 / 分层贝叶斯入门",
+    "zh-Hant": "實驗 07 / 分層貝氏入門",
+    "en": "LAB 07 / HIERARCHICAL BAYES ENTRY"
+  },
+  "page-title-07": {
+    "ja": "グループごとの違いを残しながら、全体の情報も借りる",
+    "zh-Hans": "怎样让各组共享信息，又保留各自的差异？",
+    "zh-Hant": "怎樣讓各組共享資訊，又保留各自的差異？",
+    "en": "Borrow information while preserving group differences"
+  },
+  "body-lab-page-header-p": {
+    "ja": "全体の情報を使うと、各グループの推定値はどれくらい中心へ寄るでしょうか。グループ間の違いを変えて比べます。",
+    "zh-Hans": "参考其他组的数据，各组的估计值会向总体中心靠近多少？试着改变组间差异，看看各组的变化。",
+    "zh-Hant": "參考其他組的資料，各組的估計值會向整體中心靠近多少？試著改變組間差異，看看各組的變化。",
+    "en": "How far do group estimates move toward the center when they share information? Change the between-group spread and compare."
+  },
+  "body-lab-page-header-bp-breadcrumb": {
+    "ja": "← 7つのラボ / LAB 07",
+    "zh-Hans": "← 7 个实验 / 实验 07",
+    "zh-Hant": "← 7 個實驗 / 實驗 07",
+    "en": "← Seven labs / LAB 07"
+  },
+  "body-bp-reading-summary": {
+    "ja": "部分プーリングについて",
+    "zh-Hans": "什么是部分汇聚？",
+    "zh-Hant": "什麼是部分池化？",
+    "en": "About partial pooling"
+  },
+  "column-note-07": {
+    "ja": "グループの違いを残して、情報を共有する",
+    "zh-Hans": "保留组间差异，共享信息",
+    "zh-Hant": "保留組間差異，共享資訊",
+    "en": "Share information while retaining differences"
+  },
+  "body-column-note-section-p": {
+    "ja": "グループを別々に推定すると、観測数が少ないグループの推定値は、大きくばらつくことがあります。全グループをまとめて1つの値を推定すると、グループごとの違いは表せません。",
+    "zh-Hans": "每组单独估计时，观测次数少的组，估计值可能起伏很大。如果把所有组放在一起，只估计一个值，各组的差异又看不出来了。",
+    "zh-Hant": "每組分開估計時，觀測次數少的組別，估計值可能起伏很大。如果把所有組放在一起，只估計一個值，各組的差異又看不出來了。",
+    "en": "Separate estimates can vary widely for groups with few observations. A single pooled estimate, however, cannot show differences among groups."
+  },
+  "body-column-note-section-p.2": {
+    "ja": "部分プーリングでは、各グループの観測と全体の傾向の両方を使います。各グループの推定値が全体の中心へ寄りながらも、それぞれの違いが残ります。",
+    "zh-Hans": "部分汇聚同时利用每组的观测和总体趋势。各组的估计值向总体中心靠拢，又保留了组与组之间的差异。",
+    "zh-Hant": "部分池化同時利用每組的觀測和整體趨勢。各組的估計值向整體中心靠攏，又保留了組與組之間的差異。",
+    "en": "Partial pooling uses both each group's observations and the overall pattern. Estimates move toward the shared center while retaining differences among groups."
+  },
+  "hierarchical-title": {
+    "ja": "グループの違いと、情報の共有を見る",
+    "zh-Hans": "看看组间差异如何影响信息共享。",
+    "zh-Hant": "看看組間差異如何影響資訊共享。",
+    "en": "See group differences and shared information"
+  },
+  "hierarchicalCanvas.aria-label": {
+    "ja": "階層ベイズの部分プーリング可視化",
+    "zh-Hans": "分层贝叶斯模型中的部分汇聚",
+    "zh-Hant": "分層貝氏模型中的部分池化",
+    "en": "Visualization of partial pooling in a hierarchical Bayes setting"
+  },
+  "poolingModelNote": {
+    "ja": "部分プーリングの動きを見るための概念図です。共有の強さはスライダーに応じた規則で設定しており、階層モデルの事後分布を計算したものではありません。共有が弱まっても、元の観測値が全体の中心から遠くなると、移動量は大きくなることがあります。",
+    "zh-Hans": "这张示意图展示的是部分汇聚。共享强度按滑块的设定和预先给定的规则计算。图中没有拟合分层模型来求后验分布。即使共享变弱，只要观测比例原本离总体中心更远，估计值仍可能移动得更远。",
+    "zh-Hant": "這張示意圖呈現部分池化的效果。共享強度依滑桿設定和預先給定的規則計算。圖中沒有套用分層模型來求後驗分配。即使共享變弱，只要觀測比例原本離整體中心更遠，估計值仍可能移動得更遠。",
+    "en": "This diagram illustrates partial pooling. The slider sets sharing strength by a fixed rule. It does not fit a hierarchical model or compute its posterior. A group can move farther even with weaker sharing if its observed rate starts farther from the shared center."
+  },
+  "body-bp-table-details-summary": {
+    "ja": "グラフの数値を見る",
+    "zh-Hans": "查看图中数据",
+    "zh-Hant": "查看圖中資料",
+    "en": "Read the graph values"
+  },
+  "body-hierarchical-bayes-legend-row.rich": {
+    "ja": "<span><i class=\"legend-swatch legend-likelihood\"></i>グループの観測</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>部分プーリング後</span>\n<span><i class=\"legend-swatch legend-prior\"></i>データから読んだ全体中心</span>",
+    "zh-Hans": "<span><i class=\"legend-swatch legend-likelihood\"></i>各组观测比例</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>部分汇聚后</span>\n<span><i class=\"legend-swatch legend-prior\"></i>根据数据估计的总体中心</span>",
+    "zh-Hant": "<span><i class=\"legend-swatch legend-likelihood\"></i>各組觀測比例</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>部分池化後</span>\n<span><i class=\"legend-swatch legend-prior\"></i>從資料估計的整體中心</span>",
+    "en": "<span><i class=\"legend-swatch legend-likelihood\"></i>Group observations</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>After partial pooling</span>\n<span><i class=\"legend-swatch legend-prior\"></i>Data-based overall center</span>"
+  },
+  "body-hierarchical-bayes-span": {
+    "ja": "全体の中心",
+    "zh-Hans": "整体中心",
+    "zh-Hant": "整體中心",
+    "en": "Shared center"
+  },
+  "body-hierarchical-bayes-span.2": {
+    "ja": "共有の強さ",
+    "zh-Hans": "共享强度",
+    "zh-Hant": "共享強度",
+    "en": "Sharing strength"
+  },
+  "body-hierarchical-bayes-span.3": {
+    "ja": "小標本の移動",
+    "zh-Hans": "小样本组的移动幅度",
+    "zh-Hant": "小樣本組的移動幅度",
+    "en": "Small-sample shift"
+  },
+  "body-bp-lab-controls.aria-label": {
+    "ja": "実験の条件",
+    "zh-Hans": "实验条件",
+    "zh-Hant": "實驗條件",
+    "en": "Experiment settings"
+  },
+  "body-bp-lab-controls-mini-guide.aria-label": {
+    "ja": "Lab 07 操作の流れ",
+    "zh-Hans": "实验 07 操作流程",
+    "zh-Hant": "實驗 07 操作流程",
+    "en": "Lab 07 activity steps"
+  },
+  "body-bp-lab-controls-mini-guide__label": {
+    "ja": "比べてみるところ",
+    "zh-Hans": "试着比一比",
+    "zh-Hant": "試著比一比",
+    "en": "What to compare"
+  },
+  "body-bp-lab-controls-mini-guide__prompt": {
+    "ja": "「{label:body-control-span.text}」を広げてみてください。共有の強さと、元の観測値から黄色の点までの距離を見比べましょう。",
+    "zh-Hans": "试着增大「{label:body-control-span.text}」。比较共享强度，再看看黄色点离各组原来的观测比例有多远。",
+    "zh-Hant": "試著增大「{label:body-control-span.text}」。比較共享強度，再看看黃色點離各組原來的觀測比例有多遠。",
+    "en": "Increase “{label:body-control-span.text}”. Compare the sharing strength with the distance from each observed rate to its yellow marker."
+  },
+  "hbGuideText": {
+    "ja": "現在の全体中心と共有の強さを計算しています。",
+    "zh-Hans": "正在计算总体中心和共享强度。",
+    "zh-Hant": "正在計算整體中心和共享強度。",
+    "en": "The current overall center and sharing strength are being calculated."
+  },
+  "body-bp-lab-controls-preset-row.aria-label": {
+    "ja": "グループ差 プリセット",
+    "zh-Hans": "群体差异 预设定",
+    "zh-Hant": "群體差異 預設定",
+    "en": "Between-group spread presets"
+  },
+  "body-preset-btn": {
+    "ja": "似ている",
+    "zh-Hans": "很相似",
+    "zh-Hant": "很相似",
+    "en": "Similar"
+  },
+  "body-preset-btn.2": {
+    "ja": "標準",
+    "zh-Hans": "标准",
+    "zh-Hant": "標準",
+    "en": "Default"
+  },
+  "body-preset-btn.3": {
+    "ja": "違いが大きい",
+    "zh-Hans": "差异很大",
+    "zh-Hant": "差異很大",
+    "en": "More different"
+  },
+  "body-control-span.text": {
+    "ja": "グループ間の違い",
+    "zh-Hans": "组间差异",
+    "zh-Hant": "組間差異",
+    "en": "Between-group spread"
+  },
+  "body-control-span.text.2": {
+    "ja": "観測数の倍率",
+    "zh-Hans": "观测次数倍数",
+    "zh-Hant": "觀測次數倍數",
+    "en": "Sample-size multiplier"
+  },
+  "body-control-span.text.3": {
+    "ja": "グループ数",
+    "zh-Hans": "组数",
+    "zh-Hant": "組數",
+    "en": "Number of groups"
+  },
+  "body-main-content-lab-page-nav.aria-label": {
+    "ja": "ラボページ移動",
+    "zh-Hans": "切换实验",
+    "zh-Hant": "切換實驗",
+    "en": "Lab navigation"
+  },
+  "body-main-content-a": {
+    "ja": "← Lab 06",
+    "zh-Hans": "← 实验 06",
+    "zh-Hant": "← 實驗 06",
+    "en": "← Lab 06"
+  },
+  "body-main-content-a.2": {
+    "ja": "目次へ戻る",
+    "zh-Hans": "返回目录",
+    "zh-Hant": "回到目錄",
+    "en": "Back to labs"
+  },
+  "body-main-content-a.3": {
+    "ja": "ベイズ統計 →",
+    "zh-Hans": "贝叶斯统计 →",
+    "zh-Hant": "貝氏統計 →",
+    "en": "BayesPlay →"
+  }
+}

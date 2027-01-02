@@ -533,7 +533,7 @@ body.theme-light .progress-bar { box-shadow: none; }
         },
         {
           "@type": "Question",
-          "name": "样本量较少会如何影响误差呢？",
+          "name": "样本量小会怎样影响两类错误？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "固定显著性水平 α 时，人数减少会增大漏检差异的概率 β。标准误增大，存在差异和不存在差异时的分布更难区分。"
@@ -541,7 +541,7 @@ body.theme-light .progress-bar { box-shadow: none; }
         },
         {
           "@type": "Question",
-          "name": "为什么不能说“无意为之=没有差异”？",
+          "name": "为什么「差异不显著」不等于「没有差异」？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "「不显著」表示现有数据提供的证据还不足以断定存在差异。即使确有差异，检验功效较低时，漏检概率 β 也会较高。还可以结合估计值的置信区间，看看多小的差异与数据相容。"
@@ -588,7 +588,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <nav aria-label="StatPlay 导航" class="site-nav column-nav" id="mainNav">
 <a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
 <button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
-<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a aria-current="page" href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a href="/zh/about.html">关于本站</a></div>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a aria-current="page" href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a class="site-experience" href="/zh/math/">高中数学</a><a href="/zh/about.html">关于本站</a></div>
 <div class="site-utilities">
 <button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
 <details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/error_types.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/error_types.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/columns/error_types.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
@@ -601,17 +601,15 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-alpha">α</span><span class="hi-beta">β</span></div>
 <div class="hero-mat">
 <button class="hero-mat-cell phase-2" data-outcome="00" type="button"><span class="hm-tag">1−α</span><span class="hm-prob">判断正确</span><span class="hm-note">置信水平</span></button>
-<button class="hero-mat-cell phase-1" data-outcome="01" type="button"><span class="hm-tag">α</span><span class="hm-prob">错判无辜</span><span class="hm-note">第一种</span></button>
-<button class="hero-mat-cell phase-1" data-outcome="10" type="button"><span class="hm-tag">β</span><span class="hm-prob">真凶逃走了</span><span class="hm-note">第二种</span></button>
-<button class="hero-mat-cell phase-2" data-outcome="11" type="button"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">检验功效</span></span><span class="hm-note">检验功效</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="01" type="button"><span class="hm-tag">α</span><span class="hm-prob">错判无辜</span><span class="hm-note">第一类</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="10" type="button"><span class="hm-tag">β</span><span class="hm-prob">漏掉真凶</span><span class="hm-note">第二类</span></button>
+<button class="hero-mat-cell phase-2" data-outcome="11" type="button"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">检验功效</span></span><span class="hm-note">Power</span></button>
 </div>
 <h1 class="hero-in-target" id="heroTitle">第一类和第二类错误，哪一种是漏检？</h1>
 <p class="hook-sub hero-in-target" id="heroSub">有没有差异？检验有没有发现差异？试着点选四个格子。</p>
-<div class="article-meta hero-in-target" id="heroMeta">
-<span>5分钟就能读完</span>
+<div class="article-meta hero-in-target" id="heroMeta"><span>5分钟就能读完</span>
 <span>3个交互式元素</span>
-<span>Sasai Lab</span>
-</div>
+<span>Sasai Lab</span></div>
 </div>
 <a class="hero-scroll" href="#outcomes" id="heroScroll">查看四种结果 <span aria-hidden="true">↓</span></a>
 <!-- IntersectionObserver sentinel for Phase 2 cell reveal -->
@@ -623,35 +621,23 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="col-divider"><span class="divider-num">01</span></div>
 <div class="col-section">
 <h2>// α、β 和检验功效，你分得清吗？</h2>
-<p>
-原假设是否成立，以及检验是否拒绝原假设，是两个问题。<b style="color:var(--yellow)">不妨先把问题拆成两步</b>。
-</p>
-<p>
-在 StatPlay 的检验图里，α 和 β 各有一块阴影。<b style="color:var(--cyan)">只看面积大小</b>，容易忽略它们各自的前提。
-</p>
-<p>
-试着把四种情况放进 <b style="color:var(--text)">同一张表</b> 。把「H₀ 是否成立」和「是否拒绝 H₀」交叉起来，就能 <b style="color:var(--magenta)">列出四种情况</b>。看看 α 和 β 分别在哪一格。
-</p>
+<p>原假设是否成立，以及检验是否拒绝原假设，是两个问题。<b style="color:var(--yellow)">不妨先把问题拆成两步</b>。</p>
+<p>在 StatPlay 的检验图里，α 和 β 各有一块阴影。<b style="color:var(--cyan)">只看面积大小</b>，容易忽略它们各自的前提。</p>
+<p>试着把四种情况放进 <b style="color:var(--text)">同一张表</b> 。把「H₀ 是否成立」和「是否拒绝 H₀」交叉起来，就能 <b style="color:var(--magenta)">列出四种情况</b>。看看 α 和 β 分别在哪一格。</p>
 </div>
 <!-- ═══ 02. ONE AXIS ═══ -->
 <div class="col-divider"><span class="divider-num">02</span></div>
 <div class="col-section">
 <h2>// 先分清两个问题</h2>
-<p>
-错误问题容易引发波动，原因很简单。<b style="color:var(--cyan)">将错误当作“一个概率”来讨论</b>因此。
-</p>
-<p>
-例如，可能会说“第二类错误是进入拒绝域的概率”。虽然这没有错误，但这种表述方式缺乏至关重要的信息。<b style="color:var(--magenta)">“是当H₀为真时的情形，还是当H₁为真时的情形？”</b>它漏出了。
-</p>
-<p>实际上，当面对待这个问题时，会发现正确答案是以如下方式成对出现的。</p>
+<p>两类错误之所以容易混淆，一个原因是我们常常<b style="color:var(--cyan)">把犯错的概率当成一个数</b>。先分清原假设是否成立，再看检验作出了什么判断。</p>
+<p>说到第二类错误，我们可能会先想到「检验统计量没有落入拒绝域」。这里还少了一个条件。<b style="color:var(--magenta)">究竟是 H₀ 成立，还是 H₁ 成立？</b>只有在 H₁ 成立时，没有拒绝 H₀ 才是第二类错误。</p>
+<p>分别看这两种情况，就容易分清了。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--text)">第一类错误</b>：H₀在真实世界中“被拒绝”的概率</li>
-<li><b style="color:var(--text)">第二类错误</b>：H₁ 在真实世界中“无法拒绝”的概率</li>
+<li><b style="color:var(--text)">第一类错误</b>：H₀ 成立时，检验却拒绝了 H₀。这种错误的概率为 α。</li>
+<li><b style="color:var(--text)">第二类错误</b>：H₁ 成立时，检验未能拒绝 H₀。给定具体的备择假设，这种错误的概率为 β。</li>
 </ul>
-<p>
-也就是说，错误是 <b style="color:var(--yellow)">“世界（H₀ 真／H₁ 真）”与“判定（拒绝／不拒绝）”的组合</b>由它决定的数量。如果仅从“进入拒绝域/不进入拒绝域”的角度来谈论，就相当于忽略了其中一个轴，必然会在某个地方产生波动。
-</p>
-<p>为了从轴的角度来看，将在下一节中重新整理成表格。</p>
+<p>判断是否出错，要同时看 <b style="color:var(--yellow)">实际情况（H₀ 或 H₁ 成立）和检验结果（是否拒绝 H₀）</b>。只看统计量有没有落入拒绝域，还不能判断是否出错。</p>
+<p>把这两个条件放在同一张表里看看。</p>
 </div>
 <!-- ═══ 03. 2x2 MATRIX ═══ -->
 <div class="col-divider"><span class="divider-num">03</span></div>
@@ -662,7 +648,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <thead>
 <tr>
 <th></th>
-<th scope="col">拒绝 H₀<u>不拒绝</u></th>
+<th scope="col">不拒绝 H₀</th>
 <th scope="col">拒绝 H₀</th>
 </tr>
 </thead>
@@ -685,7 +671,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <td class="cell-error error-beta">
 <div class="cell-tag">第二类错误</div>
 <div class="cell-prob">β</div>
-<div class="cell-note">≒ 真凶逃走了</div>
+<div class="cell-note">≒ 漏掉真凶</div>
 </td>
 <td class="cell-correct cell-power">
 <div class="cell-tag">判断正确</div>
@@ -696,28 +682,24 @@ body.theme-light .progress-bar { box-shadow: none; }
 </tbody>
 </table>
 <p>纵轴代表“实际上身处哪个世界”，横轴代表“做出的判断”。4个格子中，2个是正确的，2个则是错误的。</p>
-<p>
-请在这里稍作停顿，仔细看看表格。重点在于……<b style="color:var(--cyan)">这4个格子的概率，并非是加上了另一个世界的数值。</b>即如此。从横看的话，第一行表示“在真实世界中，拒绝不发生 + 拒绝发生＝1”；另一行则表示“在虚假世界中，拒绝不发生 + 拒绝发生＝1”。也就是说<b style="color:var(--text)">每一步相加等于1</b>在表格中，α和β位于不同的行。
-</p>
-<p>这种“行不同”的事实，就是下一个螺旋结构的本质。</p>
+<p>读表时，先看清楚每一行的条件。<b style="color:var(--cyan)">每一行只考虑一种实际情况</b>。第一行假设 H₀ 成立，第二行假设 H₁ 成立。无论在哪一行，结果只有拒绝 H₀ 和不拒绝 H₀ 两种。所以<b style="color:var(--text)">同一行的两个概率相加等于 1</b>，而 α 和 β 分属两行。</p>
+<p>接下来看看这两行分别对应哪条曲线。</p>
 </div>
 <!-- ═══ 04. INTERACTIVE 1 ═══ -->
 <div class="col-divider"><span class="divider-num">04 · 动手试试</span></div>
 <div class="col-section" id="outcomes">
 <h2>// 表里四个格子对应图上的哪些区域？</h2>
-<p>
-至此，“错误是2×2”这一框架已经形成。但仅看表格的话，无法知道这4个位置对应着分布中的哪个区域。在下面的迷你可视化中，点击表格上的4个位置后，对应的分布区域会被高亮显示。<b style="color:var(--cyan)">首先进行预测。</b>请点击一下吧。“这里可能是α”“这里可能是β”这种猜测的感觉，之后会派上用场。
-</p>
+<p>表中的四个格子分别对应曲线下的哪一块？<b style="color:var(--cyan)">请先预测一下，再点击查看。</b>试着找出代表 α 和 β 的两个区域。</p>
 <div class="judge-block">
 <div class="judge-grid">
 <div aria-label="从2×2矩阵中选择一个格子" id="judgeMatrix" role="radiogroup">
 <table class="judge-mat">
 <thead>
-<tr><th></th><th>不会拒绝</th><th>拒绝</th></tr>
+<tr><th></th><th>不拒绝 H₀</th><th>拒绝</th></tr>
 </thead>
 <tbody>
 <tr>
-<th class="row-h0" scope="row">H₀ 真实</th>
+<th class="row-h0" scope="row">H₀ 成立</th>
 <td aria-pressed="true" class="cell-clickable judge-cell-correct" data-cell="00" role="button" tabindex="0">
 <div class="cb-tag">1−α</div><div class="cb-prob">判断正确</div>
 </td>
@@ -726,9 +708,9 @@ body.theme-light .progress-bar { box-shadow: none; }
 </td>
 </tr>
 <tr>
-<th class="row-h1" scope="row">H₀ 假</th>
+<th class="row-h1" scope="row">H₀ 不成立</th>
 <td aria-pressed="false" class="cell-clickable judge-cell-error" data-cell="10" role="button" tabindex="0">
-<div class="cb-tag">β</div><div class="cb-prob">真凶逃走了</div>
+<div class="cb-tag">β</div><div class="cb-prob">漏掉真凶</div>
 </td>
 <td aria-pressed="false" class="cell-clickable judge-cell-power" data-cell="11" role="button" tabindex="0">
 <div class="cb-tag">1−β</div><div class="cb-prob">检验功效</div>
@@ -741,42 +723,38 @@ body.theme-light .progress-bar { box-shadow: none; }
 </div>
 <p aria-live="polite" class="judge-narration" id="judgeNarration"></p>
 </div>
-<p>触摸之后，大概可以看到以下两件事。</p>
+<p>点选这四个格子，留意两块区域。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--text)">α 对应蓝色曲线（H₀ 成立时）两端的尾部</b>H₁ 的峰值与无关。</li>
-<li><b style="color:var(--text)">β位于紫色之山（H₁ 真实世界）中，青色之山的临界值内部区域。</b>是在与H₀曲线不同的曲线上进行的测量。</li>
+<li><b style="color:var(--text)">α 是蓝色曲线（H₀ 成立）下两端的面积之和</b>。它不随紫色曲线的位置变化。</li>
+<li><b style="color:var(--text)">先在蓝色曲线上找到两个临界值。两者之间的紫色曲线下的面积就是 β。</b> 它表示实际存在图中所示的差异，却未能拒绝 H₀ 的概率。</li>
 </ul>
-<p>这个“<b style="color:var(--magenta)">α和β位于不同的山峰上。</b>“”这种视角，正是下一节的主题。</p>
+<p>留意一下，<b style="color:var(--magenta)">α 和 β 分别取自两条不同曲线下的面积</b>。接下来看看为什么。</p>
 </div>
 <!-- ═══ 05. DIFFERENT WORLDS ═══ -->
 <div class="col-divider"><span class="divider-num">05</span></div>
 <div class="col-section">
 <h2>// 计算 α 和 β 时，假设的条件有什么不同？</h2>
-<p>这是这个专栏最值得关注的部分。也是最能发挥不同情况作用的环节。</p>
-<p>α和β是，<b style="color:var(--yellow)">原本是在其他前提条件下定义的概率</b>。</p>
+<p>先想想两条曲线各自代表什么。</p>
+<p>α 和 β 是<b style="color:var(--yellow)">在不同条件下计算的概率</b>。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--cyan)">α</b> 即“H₀为真实世界”时，产生拒绝的概率。</li>
-<li><b style="color:var(--magenta)">β</b> 即“H₁是真实世界”中无法被拒绝的概率。</li>
+<li><b style="color:var(--cyan)">α</b>  是 H₀ 成立时拒绝 H₀ 的概率。</li>
+<li><b style="color:var(--magenta)">β</b>  是在给定的备择假设 H₁ 成立时，未能拒绝 H₀ 的概率。</li>
 </ul>
-<p>也就是说，两者是<b style="color:var(--text)">不在相同的概率空间里</b>在文章中就能轻松表述出来，但这其实具有相当重要的意义，例如以下这类问题就可以被清晰地梳理出来。</p>
-<blockquote class="col-quote">“α + β 代表什么？”</blockquote>
-<p>
-答案：<b style="color:var(--yellow)">什么也不表示</b>本来，2×2的表格是<b style="color:var(--text)">这不是纵向相加的表格。</b>通过每一步相加等于1的构造方式，在真实世界中H₀为0。 <code>(1−α) + α = 1</code>、H₁ 在真实的世界中 <code>β + (1−β) = 1</code>。把不同行的概率加起来，没有直接的概率解释。表中每一行的条件相同，“拒绝”和“不拒绝”的概率相加才等于 1。
-</p>
-<p>还有一点，经常被提及的是<b style="color:var(--cyan)">非对称性</b>从这里就可以自然地进行整理。</p>
+<p>计算 α 和 β 时，<b>假设成立的条件不同</b>。试着把表中的数字加起来看看。</p>
+<blockquote class="col-quote">“α + β 一定等于 1 吗？”</blockquote>
+<p>不一定。<b>同一行中的两个概率</b>相加才一定等于 1。在 H₀ 成立时，<code>(1−α) + α = 1</code>。在给定的 H₁ 成立时，<code>β + (1−β) = 1</code>。</p>
+<p>从这里也能看出两类错误的<b style="color:var(--cyan)">非对称性</b>。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--text)">α</b> 为<b style="color:var(--cyan)">只要确定H₀值，就能画出。</b>（分布形态已确定）。因此，在实验开始之前就可以确定“α为0.05”。</li>
-<li><b style="color:var(--text)">β</b> 为<b style="color:var(--magenta)">如果不确定H₁在何处，就无法进行绘制。</b>如果不假设H₁ 的峰与H₀ 的间距有多大（即后续出现的效应量δ），就无法提取出该区域的面积。</li>
+<li><b style="color:var(--text)">α</b> 为<b style="color:var(--cyan)">在假定 H₀ 成立的分布下计算的</b>。在实验开始前就可以选定 α，例如 0.05。</li>
+<li><b style="color:var(--text)">β</b> 为<b style="color:var(--magenta)">在给定具体的备择假设 H₁ 后才能算出的</b>。在图中需要知道两条曲线的中心相距多远，也就是效应量 δ。</li>
 </ul>
-<p>α的确定顺序决定了β的运作方式。这种非对称性可以视为“只有一方世界被具体化”这一分类直接结果。</p>
+<p>试着固定 α，只改变 δ，看看 β 会怎样变化。</p>
 </div>
 <!-- ═══ 06. INTERACTIVE 2 ═══ -->
 <div class="col-divider"><span class="divider-num">06 · 动手试试</span></div>
 <div class="col-section">
 <h2>// 试着改变 δ，看看 β 对应的面积</h2>
-<p>
-“如果无法确定H₁的位置，就无法画出β”这是最易触及的部分。在下面的图中，α和效应量δ可以独立变化。当改变其中一个时，另一个则保持不动。<b style="color:var(--cyan)">FIXED 表示是“正在固定中”的信号</b>是的（它并没有被锁定，因此随时可以移动另一侧）。<b style="color:var(--magenta)">首先只移动α部分。</b> 看看 β 会怎么变。然后 <b style="color:var(--magenta)">α固定不变，只有δ可以移动。</b> 看看 β 会怎么变。比较两次的变化，可区分哪些量在 H₀ 条件下定义，哪些量在 H₁ 条件下定义。
-</p>
+<p>换一个效应量 δ，为什么 β 也会跟着变？可以在下图分别调整 α 和 δ。<b style="color:var(--cyan)">FIXED 表示这一项暂时保持不变</b>，随时可以调整。<b style="color:var(--magenta)">先只调整 α，</b> 看看 β 会怎么变。然后 <b style="color:var(--magenta)">固定 α，只调整 δ，</b> 看看 β 会怎么变。比较两次的变化，可区分哪些量在 H₀ 条件下定义，哪些量在 H₁ 条件下定义。</p>
 <canvas aria-busy="true" aria-label="α・δ独立滑块联动分布" id="deltaAlphaCanvas"></canvas>
 <div class="slider-pair">
 <div class="slider-cell" data-param="alpha">
@@ -785,52 +763,37 @@ body.theme-light .progress-bar { box-shadow: none; }
 <input aria-label="α（显著性水平）" id="etAlphaSlider" max="0.10" min="0.001" step="0.001" type="range" value="0.05"/>
 </div>
 <div class="slider-cell is-active" data-param="delta">
-<div class="slider-status">δ（效度）</div>
+<div class="slider-status">δ（效应量）</div>
 <label class="slider-label">δ = <span class="slider-val" id="etDeltaVal">2.00</span></label>
-<input aria-label="δ（效度）" id="etDeltaSlider" max="4" min="0" step="0.05" type="range" value="2.0"/>
+<input aria-label="δ（效应量）" id="etDeltaSlider" max="4" min="0" step="0.05" type="range" value="2.0"/>
 </div>
 </div>
 <div class="live-stats">
 <div class="stat"><span class="stat-label">α</span><span class="stat-val" data-stat="alpha">0.050</span></div>
 <div class="stat"><span class="stat-label">β</span><span class="stat-val" data-stat="beta">—</span></div>
-<div class="stat"><span class="stat-label">检验功效 1−β</span><span class="stat-val" data-stat="检验功效">—</span></div>
+<div class="stat"><span class="stat-label">检验功效 1−β</span><span class="stat-val" data-stat="power">—</span></div>
 <div class="stat"><span class="stat-label">临界值</span><span class="stat-val" data-stat="crit">—</span></div>
 </div>
 <div class="iso-buttons">
 <button id="etIsoAlpha" type="button">只改变 α</button>
 <button id="etIsoDelta" type="button">再只改变 δ</button>
 </div>
-<p style="margin-top:24px">把图里看到的变化用一句话说出来。</p>
-<ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--cyan)">只让α移动</b>这样一来，蓝色山丘的填涂面积就会发生变化。<b style="color:var(--text)">主角是α</b>可以认为β基本不会发生变化。</li>
-<li><b style="color:var(--magenta)">只让δ移动</b>此时，紫色山丘在左右滑动，β（紫色山丘的临界值区间面积）则发生显著变化。α则完全不动。</li>
-</ul>
-<p>也就是说，<b style="color:var(--yellow)">α是H₀世界的工具，β是H₁世界的工具。</b>只是将它们排列在同一个屏幕上，但所处的世界却截然不同。各种不同的主张也直接显示在屏幕上。</p>
-<aside aria-label="补充" class="col-aside">
-<span class="col-aside-tag">// 提示</span>严格来说，调整α值会导致临界值发生变化，从而也会对β产生二次影响。不过在此，先专注于“主要变化”方面。包含检验功效在内的整体情况将在第07节中讨论。
-</aside>
+<p style="margin-top:24px">固定 δ = 2，把 α 从 0.05 调低到 0.01。蓝色曲线两端的拒绝域变窄，漏掉真实差异的概率 β 就会升高。</p>
+<p>接着固定 α，把 δ 从 2 调到 3。紫色曲线向右移动，两个临界值之间的紫色面积随之减小。这块面积就是 β。</p>
 </div>
 <!-- ═══ 07. POWER ═══ -->
 <div class="col-divider"><span class="divider-num">07</span></div>
 <div class="col-section">
-<h2>// 检验功效就是 1−β</h2>
-<p>“除了α和β之外，还有第三个特征——检验功效。”起初可能会这样认为。但经过分类分析后就会发现，检验功效并非新特征。</p>
-<div class="col-formula">1 − β = 检验功效</div>
-<p>这是<b style="color:var(--green)">在相同的H₁世界里，能够被拒绝的概率</b>即β的背面。那是表格右下角的那个格子。区别仅在于是用“被遗漏的比例”来描述这一事实，还是用“能够被准确检测到的比例”来描述。</p>
-<p>那么，为什么专门有“检验功效”这个词呢？<b style="color:var(--cyan)">易于作为样本尺寸设计的输入使用</b>因此。</p>
-<ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li>“希望将β值控制在0.2以下”不如“希望确保检验功效达到0.8以上”作为目标更为积极，也更容易直接投入到计算所需n值的公式中。</li>
-<li>在StatPlay中调整α和n的数值，就能直接看到检验功效1−β是如何相互关联的（后续的交互式界面会展示这一点）。</li>
-</ul>
-<p>因此，不需要将“α、β和检验功效”这三者并列来记忆。<b style="color:var(--yellow)">实体仍然是2×2的4个格子。</b>将“检验功效”重新定义为“β的另一种表述”，这样就更清晰了。</p>
+<h2>// 漏掉真实差异的概率是 20%，检验功效是多少？</h2>
+<p>假设确实存在某个大小的差异。在相同条件下重复检验，如果有 20% 的机会漏掉这个差异，就有 80% 的机会发现它。这 80% 就是检验功效。</p>
+<div class="col-formula">检验功效 = 1 − β = 1 − 0.20 = 0.80</div>
+<p>如果要检测的差异大小和显著性水平 α 都不变，怎样才能减少漏检？</p>
 </div>
 <!-- ═══ 08. INTERACTIVE 3 ═══ -->
 <div class="col-divider"><span class="divider-num">08 · 动手试试</span></div>
 <div class="col-section">
 <h2>// 增大 n 会有什么变化？</h2>
-<p>
-最后还有一点，想要提及的数量。样本大小 <code>n</code> 是的。经常听到“α和β是相互制约的，降低其中一个，另一个就会上升”这样的说法，但其中也有其背后的机制。<b style="color:var(--magenta)">增加n值后，这种权衡关系本身就会变得宽松。</b>在下面的图中，请只移动n这个位置。<b style="color:var(--cyan)">α为固定值（0.05）</b>。
-</p>
+<p>下图把显著性水平固定在 5%，总体效应量固定在 0.5。把样本量 n 从 30 增加到 100，比较 β 和检验功效的变化。</p>
 <canvas aria-busy="true" aria-label="根据样本量n的分布情况" id="nCanvas"></canvas>
 <div class="n-slider-row">
 <label>样本量 n = <span class="slider-val" id="etNVal">30</span></label>
@@ -847,45 +810,37 @@ body.theme-light .progress-bar { box-shadow: none; }
 <span class="n-card-val">—</span>
 <div class="n-card-arrow">↓↓↓</div>
 </div>
-<div class="n-card" data-card="检验功效">
+<div class="n-card" data-card="power">
 <div class="n-card-label">检验功效 1−β</div>
 <span class="n-card-val">—</span>
 <div class="n-card-arrow">↑↑↑</div>
 </div>
 </div>
-<p class="n-takeaway">
-当n=30时，即使效果大小相同，被判定为“无效果”的风险（β）也很大。如果n=300，这一风险就会大幅降低。这就是原因。<b style="color:var(--magenta)">“把n的取值调大一些吧”</b>当被问到时，究竟发生了什么。<b style="color:var(--text)">唯一能减少β值而不牺牲α的方法，就是避免它（而不是牺牲α）。</b>。
-</p>
-<p style="margin-top:24px">将移动到的状态用语言表达出来吧。</p>
-<ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--cyan)">α不会移动</b>青色的面积占5%。</li>
-<li><b style="color:var(--yellow)">只有β在下降</b>因为山体变瘦了，重叠度也减少了。</li>
-<li>结果如下<b style="color:var(--green)">检验功效 1−β 提高</b>。</li>
-</ul>
-<p>“α和β是跷跷板”这一解释有半分是真实的，跷跷板的支点就是…… <code>n</code> 所谓“可以操作”，从分类的角度来看，就是整体情况。</p>
+<p class="n-takeaway">增加样本量后，α 仍为 5%，β 从约 22% 降到约 0.1%。</p>
+<p>样本量越大，标准误越小。同样大小的差异就越容易从抽样波动中分辨出来。</p>
 </div>
 <!-- ═══ 09. SEND-OFF ═══ -->
 <div class="col-divider"><span class="divider-num">09</span></div>
 <div class="col-section">
-<h2>// 如果还想更深入地探讨一下的话</h2>
-<p>至此，错误率的2×2、α与β的差异、与检验功效的关系，以及n的作用方式都已经明确。</p>
-<p>在实际的检验流程中，α、β、检验功效、效应量以及样本量等参数也至关重要。 <b style="color:var(--yellow)">同时</b> 如果想要尝试了解其运行方式，在检验主题的“两个错误”部分，有完整的 Canvas 版本可供参考。</p>
+<h2>// 换一组条件试试</h2>
+<p>前面用 2×2 表区分了两类错误。换一个样本量，图中表示 β 的面积会怎样变化？</p>
+<p>想动手看看 α、β、检验功效、效应量和样本量如何<b style="color:var(--yellow)">相互影响</b>，可以打开假设检验页面的“两类错误”部分。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><a href="/zh/topics/test.html#test_err" style="color:var(--cyan)">检验主题 / 2个错误章节 →</a></li>
-<li>带预设定值效应链接：</li>
-<li style="margin-left:1em"><a href="/zh/topics/test.html?eD=0.5&amp;eA=0.05#test_err" style="color:var(--cyan)">以较弱的效果量（δ=0.5）展开 →</a></li>
-<li style="margin-left:1em"><a href="/zh/topics/test.html?eD=2.0&amp;eA=0.05#test_err" style="color:var(--cyan)">以中等效果量（δ=2.0）展开 →</a></li>
+<li><a href="/zh/topics/test.html#test_err" style="color:var(--cyan)">假设检验 · 两类错误 →</a></li>
+<li>也可以从下面两种效应量开始。</li>
+<li style="margin-left:1em"><a href="/zh/topics/test.html?eD=0.5&amp;eA=0.05#test_err" style="color:var(--cyan)">以较小效应量（δ = 0.5）打开 →</a></li>
+<li style="margin-left:1em"><a href="/zh/topics/test.html?eD=2.0&amp;eA=0.05#test_err" style="color:var(--cyan)">以中等效应量（δ = 2.0）打开 →</a></li>
 </ul>
-<p>这个专栏扮演的是“整理的场所”的角色，而另一方的可视化功能则承担“互动玩耍的场所”的功能。请按照先整理、再玩耍的顺序来操作。</p>
+<p>试着保持 α 和样本量不变，比较两种效应量下的检验功效。</p>
 </div>
 <!-- ═══ KEY TAKEAWAY ═══ -->
 <div class="takeaway">
 <h3>// 要点</h3>
 <ul>
-<li><b style="color:var(--cyan)">错误在 2×2的矩阵中更容易梳理清楚</b> — H₀真/假 × 拒绝/不拒绝的分类。如果以1轴作为轴，必然会出现波动。</li>
-<li><b style="color:var(--magenta)">α和β可以视为不同世界中的概率，并进行整理。</b> — α代表H₀世界，β代表H₁世界。将两者相加则无法成为具有意义的量。</li>
-<li><b style="color:var(--green)">检验功效 = 1 − β，即 β的反方向值</b> — 同一事实的正反两面。可以直接用于样本量设计中的积极表述方式，并非新的概念。</li>
-<li><b style="color:var(--yellow)">n 不牺牲 α，只降低 β</b> — 可以整理为：能够移动交易交换的支点本身所允许的幅度。</li>
+<li><b style="color:var(--cyan)">只从单一维度思考，很容易混淆。</b>在 2×2 表里，分别看 H₀ 是否成立，以及检验是否拒绝 H₀。</li>
+<li><b style="color:var(--magenta)">α 和 β 的前提不同。</b>α 在 H₀ 成立时计算，β 则在给定的 H₁ 成立时计算，两者相加不一定等于 1。</li>
+<li><b style="color:var(--green)">检验功效 = 1 − β。</b>在给定的 H₁ 成立时，漏掉效应的概率是 β，检出效应的概率就是 1 − β。</li>
+<li><b style="color:var(--yellow)">增加样本量 n，可以在 α 不变的情况下降低 β。</b>当真实效应不变时，样本量越大，越容易检出这个效应。两类错误之间的权衡关系也随之改变。</li>
 </ul>
 </div>
 <!-- ═══ FAQ ═══ -->
@@ -895,29 +850,27 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">α和β相加后会是多少？</button>
 <div class="faq-a">
-<p>按不同情况分类来看，就是容易整理的问题。α则是 <b style="color:var(--cyan)">H₀在真实世界中的拒绝率</b>、β 是 <b style="color:var(--magenta)">H₁在真实世界中的拒绝率</b>，两者的前提不同，相加没有直接的概率解释。表中每一行的“拒绝”和“不拒绝”两项相加才等于 1。</p>
+<p>α 是 H₀ 成立时拒绝 H₀ 的概率，β 是给定 H₁ 成立时不拒绝 H₀ 的概率。两者的前提不同，相加不一定等于 1。表中同一行的两个概率相加一定等于 1。</p>
 </div>
 </div>
 <div class="faq-item">
-<button aria-expanded="false" class="faq-q" type="button">样本量较少会如何影响误差呢？</button>
+<button aria-expanded="false" class="faq-q" type="button">样本量小会怎样影响两类错误？</button>
 <div class="faq-a">
 <p>固定显著性水平 α，减少人数时，漏检差异的概率 <b style="color:var(--yellow)">β 会增大</b>。标准误增大，使得存在差异和不存在差异时的分布更难区分。</p>
 </div>
 </div>
 <div class="faq-item">
-<button aria-expanded="false" class="faq-q" type="button">为什么不能说“无意为之=没有差异”？</button>
+<button aria-expanded="false" class="faq-q" type="button">为什么「差异不显著」不等于「没有差异」？</button>
 <div class="faq-a">
-<p>「不显著」表示<b style="color:var(--text)">现有数据还不足以断定存在差异</b>。即使确有差异，检验功效较低时，漏检概率 β 也会较高。还可以结合估计值的置信区间，看看多小的差异与数据相容。</p>
+<p>结果不显著，说明现有数据不足以证明存在差异。即使检验功效很高，也可能漏掉真实存在的差异。要判断差异是否小到可以忽略，可以先确定能接受的差异范围，再看置信区间是否完全落在这个范围内。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
 <p class="cta-headline">理解了 2×2 表，再回到图上试一试。</p>
-<p class="cta-sub">
-如果能够将α和β整理为不同的变量，那么下一步就是探讨它们在实际检验（z检验、t检验）中如何同时发挥作用。<br/>
-与置信区间的对应关系，从错误表中来看也呈现出不同的景象。
-</p>
+<p class="cta-sub">如果能够将α和β整理为不同的变量，那么下一步就是探讨它们在实际检验（z检验、t检验）中如何同时发挥作用。<br/>
+与置信区间的对应关系，从错误表中来看也呈现出不同的景象。</p>
 </div>
 <aside id="col-relations">
 <div class="col-topic-cta">
@@ -961,7 +914,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+<p class="fr-more"><a href="/zh/#columns">« 查看全部专栏</a></p>
 </div>
 </aside>
 </main>

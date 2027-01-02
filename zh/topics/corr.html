@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="自由绘制散点图，感受相关系数 r 在 -1 到 +1 之间的变化。通过四个象限的颜色划分，就能理解公式的含义。以 Anscombe的例子为例，就能体会到“仅凭数字是无法理解的”这一道理。" name="description"/>
-<meta content="相关系数、皮尔逊、散点图、协方差、安斯康姆、R²" name="keywords"/>
+<meta content="相关系数、皮尔逊、散点图、协方差、安斯库姆、R²" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <title>相关系数 — 从散点图看懂 r — StatPlay</title>
@@ -108,7 +108,7 @@
 <nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
 <a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
 <button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
-<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a aria-current="page" href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a href="/zh/about.html">关于本站</a></div>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a aria-current="page" href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a class="site-experience" href="/zh/math/">高中数学</a><a href="/zh/about.html">关于本站</a></div>
 <div class="site-utilities">
 <button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
 <details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/corr.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/corr.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/corr.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
@@ -127,7 +127,7 @@
 <div class="controls">
 <div class="ctrl">
 <label><span>目标 r</span> = <span class="val" id="corrTargetR">0.80</span></label>
-<input aria-label="目标相关系数 r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
+<input aria-label="希望达到的相关系数 r" id="corrR" max="1" min="-1" step="0.01" type="range" value="0.80"/>
 </div>
 <div class="ctrl">
 <label><span>点数 n</span> = <span class="val" id="corrTargetN">50</span></label>
@@ -148,7 +148,7 @@
 </div>
 <div>R²<strong id="corrR2val">—</strong></div>
 <div>
-<span>共方差 Cov</span>
+<span>协方差 Cov</span>
 <strong id="corrCov">—</strong>
 </div>
 </div>
@@ -165,14 +165,15 @@
 <li><b>步骤 4</b>　点击「↺ 重置」，把点排成<b>对称的 U 形</b>。即使曲线很清楚，r 也可能接近 0。</li>
 </ol>
 </div></div>
+<a class="math-review" data-review="outlier" href="/zh/math/outlier.html?from=corr"><span>复习高中数学</span><strong>一个极端值能让均值改变多少？</strong><span aria-hidden="true">→</span></a>
 <div class="story-bridge">学习时间越长、分数往往越高时，散点图里的点大致向右上方排列。<b>相关系数 r</b> 能描述这种排列的哪些特点？</div>
 <p class="sec-desc"> 所有点都在一条上升直线上时，r = +1，下降直线则为 −1。试着在远离两条均值线的地方加一个点，看看它的位置怎样影响线性相关。 </p>
 
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><msqrt><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i - \bar{x})^2 \cdot \sum(y_i - \bar{y})^2}}</annotation></semantics></math></div>
-<p><b>分子分解——四象限的含义</b><br/> ・(xᵢ − x̄)：各点的x值与平均值相差多少。<br/> ・(yᵢ − ȳ)：各点的 y 值与平均值的偏差程度<br/> ・相乘：如果向同一方向偏移，则……<b>正</b>（绿色象限），若反向则<b>负</b>（红色象限）<br/> ・总计：正贡献与负贡献<b>拔河</b>如果为正，则 r &gt; 0；如果为负，则 r &lt; 0。</p>
-<p><b>分母的作用</b><br/> ・将 x 和 y 的标准差分别除以该值，然后进行归一化，使得 -1 ≤ r ≤ 1。<br/> ・不依赖于单位（无论是厘米还是英寸，都会产生相同的r）</p>
+<p><b>分子与四个象限</b><br/> · 每个点的两个坐标分别减去各自的均值，得到 xᵢ − x̄ 和 yᵢ − ȳ。<br/> · 两个偏差同号，乘积为<b>正</b>（绿色象限），异号则为<b>负</b>（红色象限）。<br/> · 正负贡献相互抵消。总和为正时 r &gt; 0，总和为负时 r &lt; 0。</p>
+<p><b>分母的作用</b><br/> · 用 x 和 y 的协方差除以两者标准差的乘积，就得到相关系数 r，范围是 −1 ≤ r ≤ 1。<br/> · 只要两者的标准差都不为零，把身高从厘米换算成英寸，r 也不会改变。</p>
 <div class="formula" data-tex="R^2 = r^2"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2 = r^2</annotation></semantics></math></div>
 <p><b>R² 的含义</b><br/> ・“y的变化中，可以用与x的线性关系来解释的比例”<br/> ・R² = 0.64 → y的离散程度的64%可以通过x来解释<br/> ・剩余的36%则由其他因素或随机离散程度导致</p>
 </div>
@@ -191,7 +192,7 @@
 <div class="controls controls--tight">
 <button class="btn" id="anscombeReplay"><span>▶ 播放</span></button>
 </div>
-<canvas aria-busy="true" aria-label="安斯科姆的4个例子。表明即使相关系数相同，模式也截然不同。" class="canvas-block" height="360" id="anscombeCanvas"></canvas>
+<canvas aria-busy="true" aria-label="安斯库姆的4个例子。表明即使相关系数相同，模式也截然不同。" class="canvas-block" height="360" id="anscombeCanvas"></canvas>
 <div class="share-row">
 <button class="share-btn dl" data-kind="dl" data-share="anscombeCanvas" data-title="安斯库姆四重奏"><span>💾 保存图片</span></button>
 </div>
@@ -200,12 +201,12 @@
 
 <div class="detail-section">
 <h3>// 安斯库姆四重奏说明什么？</h3>
-<p>1973年，统计学家弗朗西斯·安斯科姆创建了这个数据集，旨在证明“相同的汇总统计指标，其数据形态可能截然不同”。</p>
+<p>1973年，统计学家弗朗西斯·安斯库姆创建了这个数据集，旨在证明“相同的汇总统计指标，其数据形态可能截然不同”。</p>
 <ul>
 <li><b>I</b>理想的直线关系。r 能够正常地发挥作用。</li>
 <li><b>II</b>：一种二次函数式的关系。由于只能看到“作为直线的关联”，因此无法把握曲线特征。</li>
-<li><b>III</b>一个异常值导致了 r 的下降。对这种异常值来说，系统非常脆弱。</li>
-<li><b>IV</b>x仅偏离1点，而这一1点就构成了r的“构成”。杠杆率很高。</li>
+<li><b>III</b>：一个异常值就让 r 变小了。相关系数 r 对异常值非常敏感。</li>
+<li><b>IV</b>：只有一个点的 x 值远离其他点，几乎是这一个点撑起了整个相关系数 r。这样的点叫作高杠杆点。</li>
 </ul>
 <p><b>教训</b>：计算 r 或回归方程<b>之前</b>必须绘制散点图。这是统计分析的基本原则。</p>
 </div>
@@ -213,15 +214,15 @@
 <h3>// 常见的误解</h3>
 <div class="misc-item">
 <b>❌“相关性高 = 存在因果关系”</b>
-<p>冰块的销量与溺水事故之间存在较强的正相关关系。不过，冰块并非导致人们溺水的原因。共同的因素——“气温”——才是驱动这两种现象的要素（混杂因素）。这种相关性只能说“两者相互关联”，而不能说“原因导致结果”。</p>
+<p>天气热时，冰淇淋销量和溺水事故数可能同时上升。气温会影响两者，单凭这种相关关系，不能断定吃冰淇淋会导致溺水。</p>
 </div>
 <div class="misc-item">
-<b>❌“r = 0时则无关紧要”</b>
-<p>U型数据即使在r ≈ 0的情况下也存在较强的关联。r仅仅用于衡量“线性关联的强度”，而非线性关系则被忽视了。在第四步中已经有过相关体验。</p>
+<b>❌「r = 0 就说明两个变量没有关系」</b>
+<p>r 衡量线性关系。即使 r = 0，散点也可能排成明显的 U 形。试着看看散点图。</p>
 </div>
 <div class="misc-item">
 <b>❌“只要看到 r 的值就足够了”</b>
-<p>正如安斯康姆的例子所表明的，即使 r 相同，数据的结构也可能截然不同。“首先绘制散点图”是统计分析的基本原则。</p>
+<p>正如安斯库姆的例子所表明的，即使 r 相同，数据的结构也可能截然不同。“首先绘制散点图”是统计分析的基本原则。</p>
 </div>
 </div>
 <div class="pattern-note">
@@ -242,7 +243,7 @@
 <li><a href="/zh/topics/mreg.html">多元线性回归</a> — 改变解释变量之间的相关性，观察回归系数怎么变。</li>
 <li><a href="/zh/topics/test.html">假设检验</a> — 假设总体相关为0时，看看如何用 p 值判断。</li>
 <li><a href="/zh/columns/income_prediction.html">《年收入与统计》专栏</a> — 用实际数据同时查看数据分布与回归预测。</li>
-<li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能实现的事情》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
+<li><a href="/zh/columns/multivariate_analysis.html">《多变量分析能做什么？》专栏</a> — 从同一份问卷中，可以通过动态图表来查看对结果的预测以及各项内容的汇总情况。</li>
 </ul>
 </div><div class="further-reading">
 <h3>// 继续阅读</h3>
@@ -250,11 +251,11 @@
 <span aria-hidden="true" class="fr-icon">💰</span>
 <span class="fr-body">
 <span class="fr-title">年收入预测 — 统计学能猜多准？</span>
-<span class="fr-desc">通过年龄、性别、都道府县这3个变量来反映年收入的差异，即多元线性回归分析的故事版</span>
+<span class="fr-desc">调整年龄、性别、都道府县、学历、企业规模这 5 项条件，比较平均年收入的置信区间与个人年收入的预测区间。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+<p class="fr-more"><a href="/zh/#columns">« 查看全部专栏</a></p>
 </div>
 <div class="story-next"><span class="lbl">下一节 —</span>将关系转化为“预测”。 <span class="story-arrow">▸</span> <a href="/zh/topics/reg.html">M1 一元线性回归分析</a></div>
 </section>

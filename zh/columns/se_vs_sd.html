@@ -846,7 +846,7 @@ body.theme-light .progress-bar { box-shadow: none; }
           "name": "如果将 n 扩大10倍，SE会缩小到原来的1/10吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "这就是√n的作用。由于SE = σ/√n，即使将n扩大10倍，SE也只会缩小约√10≈3.16倍。如果想要将SE减半，就需要将n扩大4倍；如果想要将其缩小到10分之一，则需要将n扩大100倍。虽然“增加样本量能提升精度”这一直觉是正确的，但无论以线性方式还是非线性方式增加样本量，所能获得的精度都是非线性的。"
+            "text": "不会。由 SE = σ/√n 可知，当 σ 不变、n 增至原来的 10 倍时，SE 降至原来的 1/√10，约为 31.6%。要将 SE 减半，n 需要增至 4 倍。要让 SE 降至原来的 1/10，n 需要增至 100 倍。"
           }
         },
         {
@@ -898,7 +898,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <nav aria-label="StatPlay 导航" class="site-nav column-nav" id="mainNav">
 <a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
 <button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
-<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a aria-current="page" href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a href="/zh/about.html">关于本站</a></div>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a aria-current="page" href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a class="site-experience" href="/zh/math/">高中数学</a><a href="/zh/about.html">关于本站</a></div>
 <div class="site-utilities">
 <button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
 <details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/columns/se_vs_sd.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/columns/se_vs_sd.html" hreflang="en" id="columnLangSwitch" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/columns/se_vs_sd.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
@@ -911,11 +911,9 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
 <h1 class="hero-in-target" id="heroTitle">增加样本量，什么的波动会变小？</h1>
 <p class="hook-sub hero-in-target" id="heroSub">从同一总体反复抽样。比较个人数值的离散程度和各次样本平均值的离散程度。</p>
-<div class="article-meta hero-in-target" id="heroMeta">
-<span>5分钟就能读完</span>
+<div class="article-meta hero-in-target" id="heroMeta"><span>5分钟就能读完</span>
 <span>2个交互式元素</span>
-<span>Sasai Lab</span>
-</div>
+<span>Sasai Lab</span></div>
 </div>
 <a class="hero-scroll" href="#sample-size" id="heroScroll">调整样本量 <span aria-hidden="true">↓</span></a>
 </div>
@@ -924,6 +922,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="col-divider"><span class="divider-num">动手试试</span></div>
 <div class="col-section" id="sample-size">
 <h2>// 增大 n，哪张图会变窄？</h2>
+<p>假设学生的身高服从均值 μ = 172 cm、标准差 σ = 6 cm 的正态分布。先从每次测量 30 人开始。拖动滑块，改变每次测量的人数 <code>n</code> ，比较下图中个人身高的分布与上图中平均身高的分布。</p>
 <div class="intA-block">
 <div class="intA-controls">
 <div class="ctrl-row">
@@ -938,7 +937,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 </div>
 </div>
 <div class="intA-stack">
-<canvas aria-busy="true" aria-label="样本均值的分布与贝尔曲线，下方为SE条带" id="seCanvasTier2" role="img"></canvas>
+<canvas aria-busy="true" aria-label="样本均值的直方图和正态曲线，下方为标准误条" id="seCanvasTier2" role="img"></canvas>
 <canvas aria-busy="true" aria-label="各数据的分布与总体分布，下方为标准差条" id="seCanvasTier1" role="img"></canvas>
 <div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
 </div>
@@ -950,60 +949,30 @@ body.theme-light .progress-bar { box-shadow: none; }
 <button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="标准差与标准误的区别">📤 分享</button>
 </div>
 </div>
-<p style="margin-top:24px">触摸之后，应该会看到这样的动作。</p>
+<p style="margin-top:24px">拖动滑块后，看看两张图分别有什么变化。</p>
 <ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--magenta)">下方点的分布（SD）</b>即使移动n，变化也几乎不大（σ ≈ 6cm）。这是关于“身高本身的分布”问题，因此在样本大小范围内不会缩小。</li>
-<li><b style="color:var(--cyan)">上方的直方图（样本均值）的峰</b>当n增加时 <b>通过√n来减肥</b>中心保持为μ，仅宽度会缩小。</li>
-<li>从并排的 SD/SE 条状图来看，SD条几乎保持不变，只有SE条从n=30→100→900逐渐变短。<b style="color:var(--yellow)">SD/SE = √n</b> 这就是可以如此解读的关系。</li>
+<li><b style="color:var(--magenta)">下图中各点的离散程度（SD）</b>随 n 的变化不大。身高本身的标准差 σ 为 6 cm，增加样本量不会改变它。</li>
+<li><b style="color:var(--cyan)">上图中样本均值的直方图</b>的中心仍在 μ 附近，但分布越来越窄。样本均值的标准差为 <b>σ/√n</b> 。</li>
+<li>把 n 从 30 增加到 100，再增加到 900。SD 条的长度基本不变，SE 条却越来越短。比较两者的长度，可以看到<b style="color:var(--yellow)">SD/SE = √n</b> 。</li>
 </ul>
 </div>
-<!-- ═══ 04. WHY √n ═══ --><p>
-
-主题是 <b style="color:var(--text)">30名学生身体测量（身高）</b>。总体 <code>μ=172cm, σ=6cm</code> 正态分布<b style="color:var(--text)">μ</b>＝“μ”，表示总体平均值的希腊字母）。通过滑块进行 <code>n</code>请尝试调整“每次收集的人数＝样本大小”这一数值。
-
-</p>
-<p>
-
-希望大家关注的是 <b style="color:var(--magenta)">下图的（各个数据）分布几乎没有变化。</b>但是，<b style="color:var(--cyan)">只有上图中样本均值的分布变窄了，宽度与 1/√n 成正比。</b>即SD和SE“向不同的方向移动”就是这个意思。
-
-</p>
 <!-- ═══ 01. INTRO ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
 <h2>说到波动，指的是哪个量？</h2>
-<p>
-
-标准差（SD）和标准误（SE）都用来描述波动。<b style="color:var(--yellow)">读到这里，不妨先想一想，</b>究竟是什么在变？
-
-</p>
-<p>
-
-试着增加每次抽样的人数。<b style="color:var(--magenta)">下图中各个观测值的分散程度变化不大，上图中样本均值的分布却变窄了。</b> 如果每次都换一组人来测量，平均身高会变动多少？把<b style="color:var(--magenta)">这两张图</b> 放在一起，看看各自的宽度。
-
-</p>
-<p>
-
-图中用两种颜色区分<b style="color:var(--magenta)">SD（单个值的分散程度）</b>和 <b style="color:var(--cyan)">SE（样本均值的标准误）</b>。调整样本量时，留意这两种颜色各自对应的范围。
-
-</p>
-<p>
-
-看完图以后，试着<b style="color:var(--text)">用一句话说说 SD 和 SE 的区别</b>。再读到“波动”时，先看看说的是单个观测值还是样本均值。
-
-</p>
+<p>标准差（SD）和标准误（SE）都用来描述波动。<b style="color:var(--yellow)">读到这里，不妨先想一想，</b>究竟是什么在变？</p>
+<p>试着增加每次抽样的人数。<b style="color:var(--magenta)">下图中各个观测值的分散程度变化不大，上图中样本均值的分布却变窄了。</b> 如果每次都换一组人来测量，平均身高会变动多少？把<b style="color:var(--magenta)">这两张图</b> 放在一起，看看各自的宽度。</p>
+<p>图中用两种颜色区分<b style="color:var(--magenta)">SD（单个值的分散程度）</b>和 <b style="color:var(--cyan)">SE（样本均值的标准误）</b>。看上面的图时，可以按颜色比较这两种离散程度。</p>
+<p>看完图以后，试着<b style="color:var(--text)">用一句话说说 SD 和 SE 的区别</b>。再读到“波动”时，先看看说的是单个观测值还是样本均值。</p>
 </div>
 <!-- ═══ 02. TWO-TIER STRUCTURE ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
 <h2>// 对照两张图，看单个观测值和样本均值</h2>
-<p>
-
-SD 描述单个取值的波动，SE 描述重新抽样时估计值的波动。
-
-</p>
+<p>SD 描述单个取值的波动，SE 描述重新抽样时估计值的波动。</p>
 <div class="tier-figure">
 <div class="tier-row tier-mean">
-<div class="tier-label"><span class="tier-tag">// 2层</span><span class="tier-name">样本均值</span></div>
+<div class="tier-label"><span class="tier-tag">// 第 2 层</span><span class="tier-name">样本均值</span></div>
 <div class="tier-bar">
 <div class="tier-narrow"></div>
 <div class="tier-mu"></div>
@@ -1015,7 +984,7 @@ SD 描述单个取值的波动，SE 描述重新抽样时估计值的波动。
 </div>
 </div>
 <div class="tier-row">
-<div class="tier-label"><span class="tier-tag">// 1阶</span><span class="tier-name">各个数据</span></div>
+<div class="tier-label"><span class="tier-tag">// 第 1 层</span><span class="tier-name">个体数据</span></div>
 <div class="tier-bar">
 <div class="tier-pop"></div>
 <div class="tier-mu"></div>
@@ -1031,91 +1000,47 @@ SD 描述单个取值的波动，SE 描述重新抽样时估计值的波动。
 </div>
 <div class="tier-caption">下：各数据的离散程度（SD ≈ σ）／上：样本均值的精度（SE = σ/√n）</div>
 </div>
-<p>
-
-下一层（1层）那里 <b style="color:var(--magenta)">各个数据</b>它们分散在各处。如果测量30名学生的身高，这里就会出现30个点。这是判断范围的大致标准。 <b style="color:var(--magenta)">SD</b>。
-
-</p>
-<p>
-
-上层（2楼）那里 <b style="color:var(--cyan)">样本均值</b> “测量30人的身高并取平均值”。在多次重复这项实验时，该平均值会如何分布呢？这是判断分布范围的参考标准。 <b style="color:var(--cyan)">SE</b>。<b style="color:var(--text)">虽然源自相同的数据，所处理的量级别却不同。</b> — 这个专栏将一心追求这种观看方式。
-
-</p>
-<div class="col-formula">
-<span class="sd">SD（单个值的分散程度）</span> ≈ σ    /    <span class="se">SE（样本均值的标准误）</span> = σ / √n
-
-</div>
-<p style="font-size:13px;color:var(--dim);margin-top:-6px;">
-
-（符号的读法： <b style="color:var(--text)">σ</b> ＝“Sigma”，表示总体的标准差的希腊字母。<b style="color:var(--text)">√n</b> ＝“n的平方根”。<b style="color:var(--text)">≈</b> 即“几乎相同”。
-
-</p>
-<p>
-
-两个公式只差一个 √n。可从这里开始，一幅图画的是每个人，另一幅图画的是每组的平均值。
-
-</p>
+<p>第 1 层（下图）展示的是<b style="color:var(--magenta)">个体数据</b>。测量 30 名学生的身高，就有 30 个点。身高有多分散，可以用标准差 <b style="color:var(--magenta)">SD</b> 来衡量。</p>
+<p>第 2 层（上图）展示的是<b style="color:var(--cyan)">样本均值</b>。每次抽取 30 名学生，算出一个平均身高。重复抽样，这些平均身高会怎样分布？它们的标准差就是标准误 <b style="color:var(--cyan)">SE</b>。</p>
+<div class="col-formula"><span class="sd">SD（单个值的分散程度）</span> ≈ σ    /    <span class="se">SE（样本均值的标准误）</span> = σ / √n</div>
+<p style="font-size:13px;color:var(--dim);margin-top:-6px;">（符号的读法：<b style="color:var(--text)">σ</b> 读作“西格玛”，这里表示总体标准差。<b style="color:var(--text)">√n</b> 读作“根号 n”。<b style="color:var(--text)">≈</b> 读作“约等于”。）</p>
+<p>两个公式只差一个 √n。可从这里开始，一幅图画的是每个人，另一幅图画的是每组的平均值。</p>
 </div>
 <!-- ═══ 03. INTERACTIVE A ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
 <h2>// 样本量增加到 4 倍，标准误为什么只减半？</h2>
-<p>
-
-SE = σ/√n <b style="color:var(--magenta)">√n</b> 是，<b style="color:var(--text)">“当样本量增加后，平均精度会提升多少？”</b>决定速率的部分。具体输入数值后，就能更直观地感知到效果如何。
-
-</p>
-<div class="col-formula">
-
-n=10  →  SE ≈ 6/√10  ≈ <span class="se">1.90</span> cm<br/>
+<p>在 SE = σ/√n 中，<b style="color:var(--magenta)">√n</b> 决定了<b style="color:var(--text)">样本量增加时，均值估计的精度会提高多少</b>。固定 σ，把样本量增加到原来的 4 倍，看看 SE 会变成多少。</p>
+<div class="col-formula">n=10  →  SE ≈ 6/√10  ≈ <span class="se">1.90</span> cm<br/>
 
 n=100  →  SE ≈ 6/√100 ≈ <span class="se">0.60</span> cm<br/>
 
-n=900  →  SE ≈ 6/√900 ≈ <span class="se">0.20</span> cm
-
-</div>
-<p>
-
-把 n 从 10 增大到 100（原来的 10 倍），SE 就从 1.90 降到 0.60，也就是 <b style="color:var(--yellow)">只缩小到原来的3倍</b>如果希望缩小10倍，就需要将n放大到100倍（10 → 1000）。<b style="color:var(--cyan)">如果要将 SE 减半，则 n 需要扩大4倍</b>这就是√n的运作机制的核心。
-
-</p>
-<p>
-
-“数据越多，精度就越高”这种直觉是正确的。 <b style="color:var(--text)">不会随着样本大小而缩小</b>存在一种特性：即使提升两倍，精度也只相当于√2约1.4倍。当将调查对象范围从30扩大到100，再扩大到1000时，就会遇到这样一个需要暂停的情况。
-
-</p>
-<aside class="col-aside">
-<span class="col-aside-tag">// 提示</span>如果无法得知总体的 σ值，则可以用样本标准差 s替代σ，使用 SE = s/√n。此时，用于置信区间或检验的“系数”会从标准正态（z）转换为t分布，这一原理可以在相关主题中的“t / χ² / F 分布家族”部分进行具体说明。
-
-</aside>
+n=900  →  SE ≈ 6/√900 ≈ <span class="se">0.20</span> cm</div>
+<p>把 n 从 10 增大到 100（原来的 10 倍），SE 就从 1.90 降到 0.60，也就是 <b style="color:var(--yellow)">约为原来的 31.6%</b>。要把 SE 降到原来的 1/10，n 需要从 10 增加到 1000。<b style="color:var(--cyan)">如果要将 SE 减半，则 n 需要扩大4倍</b>这就是√n的运作机制的核心。</p>
+<p>增加样本量可以提高精度，但标准误 <b style="color:var(--text)">并不与样本量成反比</b>。样本量加倍后，标准误变为原来的 1/√2，约为 70.7%。</p>
+<aside class="col-aside"><span class="col-aside-tag">// 提示</span>如果无法得知总体的 σ值，则可以用样本标准差 s替代σ，使用 SE = s/√n。此时，用于置信区间或检验的“系数”会从标准正态（z）转换为t分布，这一原理可以在相关主题中的“t / χ² / F 分布家族”部分进行具体说明。</aside>
 </div>
 <!-- ═══ 05. INTERACTIVE B ═══ -->
 <div class="col-divider"><span class="divider-num">动手试试</span></div>
 <div class="col-section">
 <h2>// 使用标准误的两种场合</h2>
-<aside class="col-aside" style="margin-top:0;">
-<span class="col-aside-tag">// 本部分的前提条件</span>从这里开始，<b style="color:var(--cyan)">区间推定</b>和 <b style="color:var(--magenta)">检验</b>会出现它。<b>区间推定</b>＝“那个可能处于这个区间的真正平均值所在的乐队”<b>检验</b>只需将“它是用来判断观测值是否属于随机波动的工具”作为重点即可（深入讨论请参考相关主题“置信区间”“假设检验”。本部分将介绍这些内容）。<b style="color:var(--yellow)">“两者中都有相同的SE条作为零件被填入其中。”</b>只要能看到“事情”即可，没问题。
-
-</aside>
-<p>
-
-SE很少单独使用，通常会与其他元素一起使用。 <b style="color:var(--cyan)">区间推定</b>还是 <b style="color:var(--magenta)">检验</b>作为零件被包含在其中一方中。<br/>
-
-上部分为区间估计（中心值 ± 1.96·SE），下部分为检验。<code>z = (x̄ − μ₀)/SE</code>。<b style="color:var(--text)">x̄</b>＝“X bar”＝样本（手边的n个）的平均值<b style="color:var(--text)">μ₀</b>＝“μ = 0”＝在检验中被判定为“就是它”的假设值。<b style="color:var(--yellow)">相同粗细的SE线在两幅图例中上下排列出现。</b>。
-
-</p>
+<aside class="col-aside" style="margin-top:0;"><span class="col-aside-tag">// 本部分的前提条件</span>上图以样本均值为中心，左右各延伸 1.96 个标准误，得到一个区间。下图衡量样本均值与假设值相差多少个标准误。比较一下，同一个 SE 在两张图中分别起什么作用？</aside>
+<p>无论是做<b style="color:var(--cyan)">区间估计</b>还是<b style="color:var(--magenta)">假设检验</b>，这里两张图用到的都是同一个 SE。<br/>上图是区间估计（样本均值 ± 1.96·SE），下图是假设检验（<code>z = (x̄ − μ₀)/SE</code>）。<b style="color:var(--text)">x̄</b> 表示 n 个观测值的均值。<b style="color:var(--text)">μ₀</b> 读作“mu 下标零”，表示原假设指定的总体均值。<b style="color:var(--yellow)">请比较上下两张图中表示 SE 的线段长度。</b></p>
 <div class="intB-controls">
 <label>n
+
 
 <input aria-label="样本量 n（B）" id="seBN" max="900" min="10" step="10" type="range" value="30"/>
 <span class="slider-val" id="seBNVal">30</span>
 </label>
 <label>x̄ (cm)
 
+
 <input aria-label="样本均值 x̄" id="seBXbar" max="178" min="166" step="0.1" type="range" value="173.5"/>
 <span class="slider-val" id="seBXbarVal">173.50</span>
 </label>
 <label>μ₀ (cm)
+
 
 <input aria-label="原假设值 μ₀" id="seBMu" max="178" min="166" step="0.1" type="range" value="172.0"/>
 <span class="slider-val" id="seBMuVal">172.00</span>
@@ -1123,7 +1048,7 @@ SE很少单独使用，通常会与其他元素一起使用。 <b style="color:v
 </div>
 <div class="intB-stack">
 <canvas aria-busy="true" aria-label="置信区间与 SE 线" id="seCiCanvas" role="img"></canvas>
-<canvas aria-busy="true" aria-label="检验统计量和 SE 条次" id="seTestCanvas" role="img"></canvas>
+<canvas aria-busy="true" aria-label="检验统计量和标准误条" id="seTestCanvas" role="img"></canvas>
 </div>
 <div class="intB-shared" id="seBSeVal">SE = σ/√n ≈ 1.10</div>
 <div class="intB-readout">
@@ -1137,64 +1062,52 @@ SE很少单独使用，通常会与其他元素一起使用。 <b style="color:v
 <button class="share-btn" data-kind="x" data-share="seCiCanvas" data-title="区间推测与检验中的SE条带">分享到 𝕏</button>
 <button class="share-btn" data-kind="native" data-share="seCiCanvas" data-title="区间推测与检验中的SE条带">📤 分享</button>
 </div>
-<p style="margin-top:24px">
-
-上述区间估计 <b style="color:var(--cyan)">“从中心值 x̄ 向外延伸 ±1.96·SE 的区间”</b>。下面的检验 <b style="color:var(--magenta)">“x̄与μ₀的偏差，相当于多少个SE？”</b>通过两者来移动n。当对两者进行操作时。<b style="color:var(--yellow)">两个画面中的SE条都同样变细了。</b>会出现波动。区间估计的幅度会缩小，同时检验统计量z的值也会增大（即使存在相同的偏差）。由于SE是共享组件，两者会相互联动而发生变化。
-
-</p>
-<p>
-
-“区间推定与检验是两种不同的方法”，这是人们常会记住的两点，从结构来看则…… <b style="color:var(--text)">安装在名为SE的同一部件上的双胞胎部件</b>看起来也如此。
-
-</p>
+<p style="margin-top:24px">上图的置信区间是 <b style="color:var(--cyan)">以 x̄ 为中心，左右各延伸 1.96 个标准误的区间</b>。下图的检验要回答 <b style="color:var(--magenta)">「x̄ 与 μ₀ 相差多少个标准误？」</b>试着增大 n。<b style="color:var(--yellow)">两张图中表示 SE 的线段会一起缩短</b>。置信区间变窄。如果 x̄ 与 μ₀ 的差保持不变且不为零，|z| 就会增大。</p>
+<p>区间估计和假设检验回答的问题不同，但 <b style="color:var(--text)">两者用的是同一个标准误</b>。</p>
 </div>
 <!-- ═══ ONE-LINER ═══ -->
 <div class="takeaway">
 <h3>// 一句话总结</h3>
-<p style="font-size:16px; line-height:1.8; margin:0;"><b style="color:var(--magenta)">SD是数据本身所蕴含的特质</b>，<b style="color:var(--cyan)">SE 表示估计的可靠性程度是一个参考指标。</b>。<span style="color:var(--dim)">看似相同的两个式子，当改变n的值后，会朝不同的方向变化——这就是两者之间作用差异的体现。</span></p>
+<p style="font-size:16px; line-height:1.8; margin:0;"><b style="color:var(--magenta)">SD 描述每个人的身高有多大差异。</b>想象每次随机抽取同样多的人，分别算出平均身高。<b style="color:var(--cyan)">SE 描述这些样本均值的波动程度。</b></p>
 </div>
 <!-- ═══ FAQ ═══ -->
 <div class="col-divider"><span class="divider-num">常见问题</span></div>
 <div class="col-section">
 <h2>// 常见问题</h2>
 <div class="faq-item">
-<button aria-expanded="false" class="faq-q" type="button">如果测量整体，SD和SE会是多少？</button>
+<button aria-expanded="false" class="faq-q" type="button">如果测量总体中的每个人，SD 和 SE 会变成多少？</button>
 <div class="faq-a">
-<p>最初可能会觉得应该读作“两者都缩小到0”，但回到公式上来看，它们会分别到达不同的终点。</p>
-<p><b style="color:var(--magenta)">SD = √( (1/n) · Σᵢ (xᵢ − μ)² )</b> 这是个体之间的差异。<code>n = N</code> 即使增加到这个数量，180厘米和165厘米的人仍然会同时存在，<b style="color:var(--magenta)">SD = σ</b> 仅仅到达那里，就不会缩小到0。</p>
-<p>一方 <b style="color:var(--cyan)">SE = √ Var(<code>x̄</code>)</b> 这是样本均值的偏差。如果测量所有人， <code>x̄</code> 是确定的数值（每次都如此） <code>μ</code>）变成这样，<code>Var(x̄) = 0</code> ⇒ <b style="color:var(--cyan)">SE = 0</b>那种随机波动的可能性本身也就消失了。</p>
-<p>SD 是 <b>数据本身的性质</b>、SE 是 <b>推测的确定性</b>。<code>SE = σ/√n</code> 的 <code>√n</code> 可以将其视为位于区分这两部分的楼层边界处的符号。</p>
+<p>考虑一个人数有限的总体，抽样时不放回。两者都会降到零吗？</p>
+<p><b style="color:var(--magenta)">SD = √( (1/n) · Σᵢ (xᵢ − μ)² )</b>  描述个体之间的差异。当<code>n = N</code>  时，身高 180 cm 和 165 cm 的人仍然存在。因此<b style="color:var(--magenta)">SD = σ</b> ，仍能看出身高的差异。</p>
+<p>另一方面，<b style="color:var(--cyan)">SE = √Var(<code>x̄</code>)</b> 衡量样本均值的波动。如果把这个有限总体中的每个人都测量一遍，<code>x̄</code> 就等于总体均值 μ。此时没有抽样波动，<code>Var(x̄) = 0</code>，所以 <b style="color:var(--cyan)">SE = 0</b>。</p>
+<p>SD 衡量<b>各个观测值的离散程度</b>，这里的 SE 衡量<b>重复抽样时样本均值的波动程度</b>。从同一总体独立抽样时，<code>SE = σ/√n</code>。样本量增至原来的 4 倍，SE 就减半。</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">SD和SE哪个应该写呢？</button>
 <div class="faq-a">
-<p>根据目的不同，答案也会不同。<b style="color:var(--magenta)">“数据本身存在多大的差异？”</b>想要传达时用SD。<b style="color:var(--cyan)">“根据推测的平均值，如果重新收集数据的话，会有多大的偏差呢？”</b>想要传达时使用“SE”。论文的错误标记线导致含义出现两种解释的原因就在这里，如果在正文或说明中注明“是SD还是SE”，读者就会少很多困惑。</p>
+<p>想说明<b style="color:var(--magenta)">数据本身有多大差异</b>时用 SD。想说明<b style="color:var(--cyan)">重复抽样时，样本均值会波动多少</b>时用 SE。画误差线时，请在图注中注明用的是 SD 还是 SE。</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">如果将 n 扩大10倍，SE会缩小到原来的1/10吗？</button>
 <div class="faq-a">
-<p>这就是√n的效应所在。<code>SE = σ/√n</code> 因此，即使将 n 扩大10倍，SE 仍然不变 <b style="color:var(--yellow)">√10 仅缩小到3.16倍左右。</b>如果想要将 SE 减半，就需要将 n 扩大4倍；如果想要将其缩小到10分之一，则需要将 n 扩大100倍。“增加样本量就能提高精度”这一直觉是正确的，但无论是线性增长还是非线性增长，所付出的成本都是不变的，而获得的精度则属于次线性水平。</p>
+<p>不会。根据<code>SE = σ/√n</code> ，当 σ 不变、n 增至原来的 10 倍时，SE 降至 <b style="color:var(--yellow)">原来的 1/√10，约为 31.6%</b>。要将 SE 减半，n 需要增至 4 倍。要让 SE 降至原来的 1/10，n 需要增至 100 倍。</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button">如果无法得知总体的σ值该怎么办？</button>
 <div class="faq-a">
-<p>用样本标准差 s 代替 σ <code>SE = s/√n</code> 就如此吧。这并非结束，还有更多。<b style="color:var(--text)">在区间推定和检验中使用的倍数，也会从 z（标准正态）转换为 t（t 分布）</b>当 n 较小时，t 的尾部会变宽，区间的估计范围也会扩大。SE 虽然同样是“σ/√n”的估计值，但乘以的倍率从标准正态分布转变为 t 分布，这就是这一阶段的关键所在。</p>
+<p>用样本标准差 s 代替 σ，得到 <code>SE = s/√n</code> 。从正态总体独立抽样时，<b style="color:var(--text)">计算均值的置信区间或进行均值检验，应改用 t 分布的临界值</b>。样本量越小，t 分布的尾部越厚，取相同的置信水平，区间也会比使用 z 临界值时更宽。</p>
 </div>
 </div>
 </div>
 <!-- ═══ CTA ═══ -->
 <div class="col-cta">
 <p class="cta-headline">标准误怎样影响置信区间的宽度？</p>
-<p class="cta-sub">
+<p class="cta-sub">标准误既影响区间宽度，也会出现在检验统计量的分母里。<br/>
 
-标准误既影响区间宽度，也会出现在检验统计量的分母里。<br/>
-
-试着调整置信水平，看看区间两端如何随 ±k·SE 变化。
-
-</p>
+试着调整置信水平，看看区间两端如何随 ±k·SE 变化。</p>
 </div>
 <aside id="col-relations">
 <div class="col-topic-cta">
@@ -1237,7 +1150,7 @@ SE很少单独使用，通常会与其他元素一起使用。 <b style="color:v
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+<p class="fr-more"><a href="/zh/#columns">« 查看全部专栏</a></p>
 </div>
 </aside>
 </main>

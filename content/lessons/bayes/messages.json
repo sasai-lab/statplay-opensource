@@ -1,0 +1,404 @@
+{
+  "firstLook": {
+    "ja": "検査の性能が同じでも、陽性の人のうち実際に病気の人の割合は変わるでしょうか。有病率を動かしてみてください。",
+    "en": "Keep the test unchanged. Vary the prevalence and see what fraction of positive results are true positives.",
+    "zh-Hans": "检测性能不变，改变患病率，看看阳性结果中真正患病的比例。",
+    "zh-Hant": "檢測效能不變，改變盛行率，看看陽性結果中真正患病的比例。"
+  },
+  "pageLabel": {
+    "ja": "ベイズ定理",
+    "en": "Bayes' Theorem",
+    "zh-Hans": "贝叶斯定理",
+    "zh-Hant": "貝氏定理"
+  },
+  "openLink": {
+    "ja": "▸ このトピックのページへ",
+    "en": "▸ Dedicated page for this topic",
+    "zh-Hans": "▸ 进入本节",
+    "zh-Hant": "▸ 進入本節"
+  },
+  "tagHub": {
+    "ja": "P4 / ベイズの定理",
+    "en": "P4 / Bayes' Theorem",
+    "zh-Hans": "P4 / 贝叶斯定理",
+    "zh-Hant": "P4 / 貝氏定理"
+  },
+  "tag": {
+    "ja": "P.04 / BAYES THEOREM",
+    "en": "P.04 / BAYES THEOREM",
+    "zh-Hans": "P.04 / BAYES THEOREM",
+    "zh-Hant": "P.04 / BAYES THEOREM"
+  },
+  "title": {
+    "ja": "ベイズの定理",
+    "en": "Bayes' Theorem",
+    "zh-Hans": "贝叶斯定理",
+    "zh-Hant": "貝氏定理"
+  },
+  "subtitle": {
+    "ja": "— 陽性になった人の中で考える",
+    "en": "— What does a positive test tell us?",
+    "zh-Hans": "— 检测结果为阳性，意味着什么？",
+    "zh-Hant": "— 檢測結果為陽性，意味著什麼？"
+  },
+  "introHtml": {
+    "ja": "感度99%の検査で陽性が出たら、病気の確率も99%でしょうか。検査を受けた全員から、<span class=\"next\">陽性になった人だけ</span>を集めて考えてみましょう。",
+    "en": "A test detects 99% of people who have a disease. If someone tests positive, is their chance of having the disease also 99%? Try looking just at the people who tested positive.",
+    "zh-Hans": "检测能找出 99% 的患者。结果呈阳性的人中，患病的也占 99% 吗？试着只看结果为阳性的人。",
+    "zh-Hant": "檢測能找出 99% 的患者。結果呈陽性的人中，患病的也佔 99% 嗎？試著只看結果為陽性的人。"
+  },
+  "descriptionHubHtml": {
+    "ja": "有病率1%、感度99%、特異度95%とします。1,000人あたり、真陽性は9.9人、偽陽性は49.5人と見込まれます。陽性は合わせて59.4人です。<b>陽性になった人の中で実際に病気なのは約17%</b>になります。",
+    "en": "With 1% prevalence, 99% sensitivity, and 95% specificity, expect 9.9 true positives and 49.5 false positives per 1,000 people, for 59.4 positives in total. <b>About 17% of people who test positive have the disease.</b>",
+    "zh-Hans": "假设患病率为1%、灵敏度为99%、特异度为95%。每1000人中，预计有9.9人真阳性、49.5人假阳性，合计59.4人呈阳性。<b>阳性者中约17%确实患病。</b>",
+    "zh-Hant": "假設盛行率為1%、敏感度為99%、特異度為95%。每1000人中，預計有9.9人真陽性、49.5人偽陽性，合計59.4人呈陽性。<b>陽性者中約17%確實罹病。</b>"
+  },
+  "descriptionHtml": {
+    "ja": "有病率1%、感度99%、特異度95%とします。1,000人あたり、真陽性は9.9人、偽陽性は49.5人と見込まれます。陽性は合わせて59.4人です。<b>陽性になった人の中で実際に病気なのは約17%</b>になります。",
+    "en": "With 1% prevalence, 99% sensitivity, and 95% specificity, expect 9.9 true positives and 49.5 false positives per 1,000 people, for 59.4 positives in total. <b>About 17% of people who test positive have the disease.</b>",
+    "zh-Hans": "假设患病率为1%、灵敏度为99%、特异度为95%。每1000人中，预计有9.9人真阳性、49.5人假阳性，合计59.4人呈阳性。<b>阳性者中约17%确实患病。</b>",
+    "zh-Hant": "假設盛行率為1%、敏感度為99%、特異度為95%。每1000人中，預計有9.9人真陽性、49.5人偽陽性，合計59.4人呈陽性。<b>陽性者中約17%確實罹病。</b>"
+  },
+  "bayesGuideHeading": {
+    "ja": "実験ガイド — 順番に試してみましょう",
+    "en": "Experiment Guide — try these in order",
+    "zh-Hans": "动手试试 — 按顺序操作",
+    "zh-Hant": "動手試試 — 按順序操作"
+  },
+  "bayesGuideStepHtml": {
+    "ja": "<b>Step 1</b>　感度99%、特異度95%のまま、有病率を 1人 / 1,000（0.001）から 400人 / 1,000（0.4）へ動かしてみてください。陽性的中率は1.94%から92.96%に変わります。",
+    "en": "<b>Step 1</b> Keep sensitivity at 99% and specificity at 95%. Move the prevalence slider from 1 in 1,000 (0.001) to 400 in 1,000 (0.4). The chance of disease given a positive result rises from 1.94% to 92.96%.",
+    "zh-Hans": "<b>步骤 1</b> 保持灵敏度为 99%、特异度为 95%，把患病率从 1人 / 1,000（0.001）调到 400人 / 1,000（0.4）。阳性预测值从 1.94% 升到 92.96%。",
+    "zh-Hant": "<b>步驟 1</b> 維持敏感度 99%、特異度 95%，把盛行率從 1人 / 1,000（0.001）調到 400人 / 1,000（0.4）。陽性預測值從 1.94% 升到 92.96%。"
+  },
+  "bayesGuideStep2Html": {
+    "ja": "<b>Step 2</b>　1人 / 1,000（0.001）に戻してみましょう。陽性になった人が100人いたら、実際に病気の人は平均で約2人です。",
+    "en": "<b>Step 2</b> Return to 1 in 1,000 (0.001). On average, about 2 in 100 people who test positive have the disease.",
+    "zh-Hans": "<b>步骤 2</b> 调回 1人 / 1,000（0.001）。平均每 100 名检测结果为阳性的人中，约有 2 人确实患病。",
+    "zh-Hant": "<b>步驟 2</b> 調回 1人 / 1,000（0.001）。平均每 100 名檢測結果為陽性的人中，約有 2 人確實罹病。"
+  },
+  "bayesGuideStep3Html": {
+    "ja": "<b>Step 3</b>　1人 / 1,000（0.001）のまま、特異度を <b>99.9%</b> に上げてみてください。偽陽性の人数はどう変わるでしょうか。",
+    "en": "<b>Step 3</b> Keep prevalence at 1 in 1,000 (0.001) and raise specificity to <b>99.9%</b>. What happens to the number of false positives?",
+    "zh-Hans": "<b>步骤 3</b> 保持患病率为 1人 / 1,000（0.001），把特异度提高到 <b>99.9%</b>。假阳性人数有什么变化？",
+    "zh-Hant": "<b>步驟 3</b> 維持盛行率 1人 / 1,000（0.001），把特異度提高到 <b>99.9%</b>。偽陽性人數會怎麼變？"
+  },
+  "bayesGuideStep4Html": {
+    "ja": "<b>Step 4</b>　1,000人の図で、真陽性と偽陽性の人数を比べてみましょう。",
+    "en": "<b>Step 4</b> Compare the true and false positives in the diagram of 1,000 people.",
+    "zh-Hans": "<b>步骤 4</b>　在 1,000 人的图中，比较真阳性和假阳性的人数。",
+    "zh-Hant": "<b>步驟 4</b>　在 1,000 人的圖中，比較真陽性和偽陽性的人數。"
+  },
+  "bPdLabel": {
+    "ja": "有病率 — 1000人のうち何人が病気？",
+    "en": "Prevalence — how many of 1,000 are sick?",
+    "zh-Hans": "患病率——1000人中有多少人患病？",
+    "zh-Hant": "盛行率——1000人中有多少人罹病？"
+  },
+  "bPdVal": {
+    "ja": "10人 / 1,000",
+    "en": "10 in 1,000",
+    "zh-Hans": "10人 / 1,000",
+    "zh-Hant": "10人 / 1,000"
+  },
+  "bPdLabel2": {
+    "ja": "Prevalence",
+    "en": "Prevalence",
+    "zh-Hans": "患病率",
+    "zh-Hant": "盛行率"
+  },
+  "bSensLabel": {
+    "ja": "感度 — 病気の人を「陽性」と当てる割合",
+    "en": "Sensitivity — % of sick people the test correctly flags",
+    "zh-Hans": "灵敏度——将患病者标记为“阳性”的比例",
+    "zh-Hant": "敏感度——將罹病者標記為「陽性」的比例"
+  },
+  "bSensLabel2": {
+    "ja": "Sensitivity",
+    "en": "Sensitivity",
+    "zh-Hans": "灵敏度",
+    "zh-Hant": "敏感度"
+  },
+  "bSpecLabel": {
+    "ja": "特異度 — 健康な人を「陰性」と判定する割合",
+    "en": "Specificity — % of healthy people correctly cleared",
+    "zh-Hans": "特异度——将健康人判定为“阴性”的比例",
+    "zh-Hant": "特異度——將健康人判定為「陰性」的比例"
+  },
+  "bSpecLabel2": {
+    "ja": "Specificity",
+    "en": "Specificity",
+    "zh-Hans": "特异度",
+    "zh-Hant": "特異度"
+  },
+  "bPositives": {
+    "ja": "陽性の人だけを見る",
+    "en": "Show positive results",
+    "zh-Hans": "只看阳性者",
+    "zh-Hant": "只看陽性者"
+  },
+  "bayesCanvasLabel": {
+    "ja": "Bayes theorem visualization",
+    "en": "Bayes theorem visualization",
+    "zh-Hans": "贝叶斯定理示意图",
+    "zh-Hant": "貝氏定理示意圖"
+  },
+  "bayesPanelInfo": {
+    "ja": "図の真陽性人数 / 全陽性人数",
+    "en": "True positives / all positives shown",
+    "zh-Hans": "图中的真阳性人数 / 全部阳性人数",
+    "zh-Hant": "圖中的真陽性人數 / 全部陽性人數"
+  },
+  "bayesPanelInfo2": {
+    "ja": "真陽性 TP（病気 & 陽性）",
+    "en": "True positives (sick & tested +)",
+    "zh-Hans": "真阳性 TP（疾病 & 阳性）",
+    "zh-Hant": "真陽性 TP（疾病 & 陽性）"
+  },
+  "bayesPanelInfo3": {
+    "ja": "偽陽性 FP（健康なのに陽性）",
+    "en": "False positives (healthy but tested +)",
+    "zh-Hans": "假阳性 FP（健康却呈阳性）",
+    "zh-Hant": "偽陽性 FP（健康卻呈陽性）"
+  },
+  "bayesPanelInfo4": {
+    "ja": "理論値：陽性だった人が本当に病気の確率",
+    "en": "Theoretical chance of disease given a positive result",
+    "zh-Hans": "理论值：检测阳性者确实患病的概率",
+    "zh-Hant": "理論值：檢測陽性者確實罹病的機率"
+  },
+  "bayesPanelInfo5": {
+    "ja": "陰性だった人が本当に健康な確率",
+    "en": "If you tested −, chance you're healthy",
+    "zh-Hans": "阴性的人真正健康的概率",
+    "zh-Hant": "陰性的人真正健康的機率"
+  },
+  "bayesCanvasShare": {
+    "ja": "💾 画像保存",
+    "en": "💾 Save image",
+    "zh-Hans": "💾 保存图片",
+    "zh-Hant": "💾 儲存圖片"
+  },
+  "readLink": {
+    "ja": "📖 数式・詳細解説を読む → 個別ページへ",
+    "en": "📖 Formulas & detailed explanation → dedicated page",
+    "zh-Hans": "📖 查看公式与详细讲解 →",
+    "zh-Hant": "📖 查看公式與詳細講解 →"
+  },
+  "detailSectionHeading": {
+    "ja": "// ここで使われる公式",
+    "en": "// Formula used here",
+    "zh-Hans": "// 此处使用的公式",
+    "zh-Hant": "// 此處使用的公式"
+  },
+  "detailSectionTextHtml": {
+    "ja": "<span class=\"symbol-note\">A は「病気」、B は「検査で陽性」を表します。</span><br/> P(A|B) は、陽性になった人のうち実際に病気である割合です。感度 P(B|A) と有病率 P(A) を掛けて真陽性の確率を求め、偽陽性も含めた陽性の確率 P(B) で割ります。上の例では 9.9 ÷ 59.4 ≈ 16.67% です。",
+    "en": "<span class=\"symbol-note\">A means having the disease, and B means testing positive.</span><br/> Multiply sensitivity P(B|A) by prevalence P(A) to obtain the probability of a true positive. Divide by P(B), the probability of any positive result, including false positives. In the example above, 9.9 ÷ 59.4 ≈ 16.67%.",
+    "zh-Hans": "<span class=\"symbol-note\">A 表示患病，B 表示检测呈阳性。</span><br/> 用灵敏度 P(B|A) 乘以患病率 P(A)，得到真阳性的概率，再除以包括假阳性在内的阳性概率 P(B)。在上面的例子中，9.9 ÷ 59.4 ≈ 16.67%。",
+    "zh-Hant": "<span class=\"symbol-note\">A 表示罹病，B 表示檢測呈陽性。</span><br/> 用敏感度 P(B|A) 乘以盛行率 P(A)，得到真陽性的機率，再除以包括偽陽性在內的陽性機率 P(B)。在上面的例子中，9.9 ÷ 59.4 ≈ 16.67%。"
+  },
+  "misconceptionBoxHeading": {
+    "ja": "// よくある誤解",
+    "en": "// Common misconceptions",
+    "zh-Hans": "// 常见的误解",
+    "zh-Hant": "// 常見的誤解"
+  },
+  "miscItemHeading": {
+    "ja": "❌「陽性 = 病気」",
+    "en": "❌ \"Positive test = disease\"",
+    "zh-Hans": "❌“阳性 = 疾病”",
+    "zh-Hant": "❌「陽性 = 疾病」"
+  },
+  "miscItemText": {
+    "ja": "有病率1%、感度95%、特異度90%なら、陽性的中率は約8.8%です。陽性100人の内訳は、平均で約9人が真陽性、約91人が偽陽性です。有病率だけを下げて、比率がどう動くか確かめてみてください。",
+    "en": "With 1% prevalence, 95% sensitivity, and 90% specificity, the positive predictive value is only about 8.8%. Of 100 people who test positive, roughly 9 actually have the disease — the other 91 are healthy false positives. Drag the prevalence slider down in the simulation above and watch this ratio shift before your eyes.",
+    "zh-Hans": "如果患病率为1%，灵敏度为95%，特异度为90%，那么阳性预测值仅为8.8%。在100个阳性病例中，实际上只有9人患病，其余91人虽然健康却被判定为阳性（假阳性）。在上述模拟中，当降低患病率时，这一比例会逐步变化。",
+    "zh-Hant": "如果盛行率為1%，敏感度為95%，特異度為90%，那麼陽性預測值僅為8.8%。在100個陽性病例中，實際上只有9人罹病，其餘91人雖然健康卻被判定為陽性（偽陽性）。在上述模擬中，當降低盛行率時，這一比例會逐步變化。"
+  },
+  "miscItemHeading2": {
+    "ja": "❌「感度と特異度が高ければ安心」",
+    "en": "❌ \"High sensitivity and specificity are enough\"",
+    "zh-Hans": "❌「灵敏度和特异度都很高，阳性结果就一定可靠吗？」",
+    "zh-Hant": "❌「敏感度和特異度都很高，陽性結果就一定可靠嗎？」"
+  },
+  "miscItemText2": {
+    "ja": "感度と特異度を両方99%にしてみましょう。陽性の人が実際に病気である確率は、有病率が1%なら50%、0.1%なら約9%です。同じ検査でも、検査を受ける集団の有病率で変わります。",
+    "en": "Set both sensitivity and specificity to 99%. Among people who test positive, 50% have the disease when prevalence is 1%. At a prevalence of 0.1%, that share drops to about 9%, even with the same test.",
+    "zh-Hans": "把灵敏度和特异度都设为 99%。患病率为 1% 时，检测阳性的人中有 50% 确实患病。患病率降到 0.1% 时，同一项检测的阳性预测值降到约 9%。",
+    "zh-Hant": "把敏感度和特異度都設為 99%。盛行率為 1% 時，檢測陽性的人中有 50% 確實罹病。盛行率降到 0.1% 時，同一項檢測的陽性預測值降到約 9%。"
+  },
+  "miscItemHeading3": {
+    "ja": "❌「ベイズの定理は1回使って終わり」",
+    "en": "❌ \"Bayes' theorem is a one-shot calculation\"",
+    "zh-Hans": "❌“贝叶斯定理只用一次就结束了”",
+    "zh-Hant": "❌「貝氏定理只用一次就結束了」"
+  },
+  "miscItemText3": {
+    "ja": "1回目の結果で更新した確率を、2回目の出発点にできます。同じ感度・特異度で計算を繰り返せるのは、病気の人と病気でない人のそれぞれで、2回の検査結果が独立とみなせる場合です。同じ原因で誤判定が続くと、2回目の陽性を過大評価することがあります。",
+    "en": "The first result gives us a new starting probability. To reuse the same sensitivity and specificity, we assume the two results are independent within each group, both with and without the disease. If the same source of error affects both tests, a second positive may tell us less than we think.",
+    "zh-Hans": "第一次检测后的概率可以作为第二次的起点。再次使用同样的灵敏度和特异度时，要假设在患病者和未患病者中，两次检测结果各自相互独立。如果两次误判有共同原因，就可能高估第二次阳性结果提供的信息。",
+    "zh-Hant": "第一次檢測後的機率可以作為第二次的起點。再次使用相同的敏感度和特異度時，要假設在罹病者和未罹病者這兩組中，兩次檢測結果各自獨立。如果兩次誤判有共同原因，就可能高估第二次陽性結果提供的資訊。"
+  },
+  "patternNoteHeading": {
+    "ja": "// 「陽性の人の中で」を数える",
+    "en": "// Who counts in the denominator?",
+    "zh-Hans": "// 分母里有哪些人？",
+    "zh-Hant": "// 分母裡有哪些人？"
+  },
+  "patternNoteText": {
+    "ja": "病気だった人と健康だった人を別々に数え、一度陽性の側に集めてみましょう。",
+    "en": "Start with everyone who tested positive.",
+    "zh-Hans": "先把所有检测结果为阳性的人找出来。",
+    "zh-Hant": "先把所有檢測結果為陽性的人找出來。"
+  },
+  "patternNoteItemHtml": {
+    "ja": "<b>病気の確率を求める</b>。まず陽性になった人を集めます。その人数のうち、実際に病気の人が何割かを求めます。",
+    "en": "<b>Among positive results,</b> what fraction are true positives? That fraction is the positive predictive value.",
+    "zh-Hans": "<b>阳性者中有多少人患病？</b>真阳性人数占全部阳性人数的比例，就是阳性预测值。",
+    "zh-Hant": "<b>陽性者中有多少人患病？</b>真陽性人數佔全部陽性人數的比例，就是陽性預測值。"
+  },
+  "patternNoteItemHeading": {
+    "ja": "陽性になった人全体",
+    "en": "All positive results",
+    "zh-Hans": "所有阳性结果",
+    "zh-Hant": "所有陽性結果"
+  },
+  "patternNoteItem": {
+    "ja": "：",
+    "en": ". ",
+    "zh-Hans": "。",
+    "zh-Hant": "。"
+  },
+  "patternNoteItem2": {
+    "ja": "は、病気で陽性になった人と、健康で陽性になった人を合わせた確率です。",
+    "en": "The two terms give the probabilities of a true positive and a false positive.",
+    "zh-Hans": "把真阳性和假阳性的概率相加，就得到检测结果为阳性的概率。",
+    "zh-Hant": "把真陽性和偽陽性的機率相加，就得到檢測結果呈陽性的機率。"
+  },
+  "patternNoteItem2Html": {
+    "ja": "<b>1,000人に置き直す</b>。割合だけで追いにくいときは、1,000人なら何人ずつになるかを数えてみてください。どの人数で割るのかが見えます。",
+    "en": "<b>Try counts.</b> Imagine testing 1,000 people. How many are in each group, and which groups go in the denominator?",
+    "zh-Hans": "<b>换成人数。</b>假设有 1,000 人接受检测，各组分别有多少人？分母需要把哪几组加起来？",
+    "zh-Hant": "<b>換成人數。</b>假設有 1,000 人接受檢測，各組分別有多少人？分母需要把哪幾組加起來？"
+  },
+  "storyNextLbl": {
+    "ja": "次は —",
+    "en": "UP NEXT —",
+    "zh-Hans": "下一节 —",
+    "zh-Hant": "下一節 —"
+  },
+  "storyNext": {
+    "ja": "二項分布・ポアソン分布・指数分布",
+    "en": "discrete and exponential distributions",
+    "zh-Hans": "二项分布、泊松分布与指数分布",
+    "zh-Hant": "二項分配、卜瓦松分配與指數分配"
+  },
+  "storyNextLink": {
+    "ja": "P5 二項・ポアソン・指数分布",
+    "en": "P5 Discrete & Exponential",
+    "zh-Hans": "P5 二项・泊松・指数分布",
+    "zh-Hant": "P5 二項・卜瓦松・指數分配"
+  },
+  "roundingHint": {
+    "ja": "図では真陽性と偽陽性を整数に丸めています。初期設定では10人と50人を描くので、図の人数は10人／60人です。陽性的中率は丸める前の値から求めています。",
+    "en": "The chart rounds true and false positives to whole people. The initial counts are 10 and 50, so it shows 10 out of 60. The positive predictive value uses the unrounded counts.",
+    "zh-Hans": "图中将真阳性和假阳性人数分别四舍五入。初始值分别为10人和50人，因此图中显示60人中有10人。阳性预测值用舍入前的数据计算。",
+    "zh-Hant": "圖中將真陽性與偽陽性人數各自四捨五入。初始值分別為10人與50人，所以圖中顯示60人中有10人。陽性預測值以四捨五入前的資料計算。"
+  },
+  "messages.population": {
+    "ja": "{n}人 / 1,000",
+    "en": "{n} in 1,000",
+    "zh-Hans": "{n}人 / 1,000",
+    "zh-Hant": "{n}人 / 1,000"
+  },
+  "messages.everyone": {
+    "ja": "全員を見る",
+    "en": "Show everyone",
+    "zh-Hans": "查看所有人",
+    "zh-Hant": "查看所有人"
+  },
+  "messages.showPositive": {
+    "ja": "陽性の人だけを見る",
+    "en": "Show positive results",
+    "zh-Hans": "只看阳性者",
+    "zh-Hant": "只看陽性者"
+  },
+  "messages.positive": {
+    "ja": "陽性の人",
+    "en": "Positive results",
+    "zh-Hans": "检测呈阳性的人",
+    "zh-Hant": "檢測呈陽性的人"
+  },
+  "messages.truePositive": {
+    "ja": "真陽性",
+    "en": "True positive",
+    "zh-Hans": "真阳性",
+    "zh-Hant": "真陽性"
+  },
+  "messages.falsePositive": {
+    "ja": "偽陽性",
+    "en": "False positive",
+    "zh-Hans": "假阳性",
+    "zh-Hant": "偽陽性"
+  },
+  "messages.town": {
+    "ja": "1000人の町 ▸ 全員に検査",
+    "en": "TOWN OF 1,000 ▸ test everyone",
+    "zh-Hans": "1000 人的小镇 ▸ 全员检测",
+    "zh-Hant": "1000 人的小鎮 ▸ 全員檢測"
+  },
+  "messages.sickShort": {
+    "ja": "病気·{count}",
+    "en": "SICK·{count}",
+    "zh-Hans": "患病 · {count}",
+    "zh-Hant": "罹病 · {count}"
+  },
+  "messages.sick": {
+    "ja": "病気·{count}人",
+    "en": "SICK·{count}",
+    "zh-Hans": "患病 · {count}人",
+    "zh-Hant": "罹病 · {count}人"
+  },
+  "messages.healthyShort": {
+    "ja": "健康·{count}",
+    "en": "HEALTHY·{count}",
+    "zh-Hans": "健康 · {count}",
+    "zh-Hant": "健康 · {count}"
+  },
+  "messages.healthy": {
+    "ja": "健康·{count}人",
+    "en": "HEALTHY·{count}",
+    "zh-Hans": "健康 · {count}人",
+    "zh-Hant": "健康 · {count}人"
+  },
+  "messages.positiveSymbol": {
+    "ja": "陽",
+    "en": "+",
+    "zh-Hans": "阳",
+    "zh-Hant": "陽"
+  },
+  "messages.negativeSymbol": {
+    "ja": "陰",
+    "en": "−",
+    "zh-Hans": "阴",
+    "zh-Hant": "陰"
+  },
+  "messages.people": {
+    "ja": "{count}人",
+    "en": "{count} ppl",
+    "zh-Hans": "{count}人",
+    "zh-Hant": "{count}人"
+  },
+  "messages.hint": {
+    "ja": "列幅≒人数　行の高さ≒検査の正解率",
+    "en": "Column width ≈ population.  Row height ≈ test accuracy.",
+    "zh-Hans": "列宽 ≈ 人数　行高 ≈ 判断正确率",
+    "zh-Hant": "列寬 ≈ 人數　行高 ≈ 判斷正確率"
+  },
+  "messages.explanation": {
+    "ja": "列の幅 ≒ 人数（病気の人は少ない）。行の高さ ≒ 検査で正しく判定された割合。",
+    "en": "Column width ≈ population size.  Row height ≈ test-correctness ratio.",
+    "zh-Hans": "列宽表示人数（患病的人很少），行高表示检测结果正确的比例。",
+    "zh-Hant": "列寬表示人數（罹病的人很少），行高表示檢測結果正確的比例。"
+  }
+}

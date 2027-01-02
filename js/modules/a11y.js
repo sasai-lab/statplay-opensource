@@ -1,4 +1,4 @@
-import { localize } from './localize.js';
+import { msg } from './strings-general.js';
 // StatPlay - module: A11Y - keyboard support + focus-visible plumbing.
 //
 // 1. Makes draggable canvases keyboard-operable (Arrow keys / Home / End /
@@ -11,29 +11,33 @@ import { localize } from './localize.js';
 // add a new draggable canvas there, append it here too.
 
 export function initA11y(){
-  // [canvasId, primarySliderId, secondarySliderId|null, label]
+  // [canvasId, primarySliderId, secondarySliderId|null]
   const MAP = [
-    ['snCanvas',       'snK',  null,    'Standard normal: |k| (sigma)'],
-    ['snMorphCanvas',  'snT',  null,    'Standardize morph progress'],
-    ['normalCanvas',   'nA',   'nB',    'Normal interval [a, b]'],
-    ['testCanvas',     'tZ',   null,    document.documentElement.lang==='en'?'Observed z':localize('観測値 z', "观测值 z", "觀測值 z")],
-    ['errCanvas',      'eA',   null,    'Type-I/II error alpha'],
-    ['tDistCanvas',    'tN',   null,    't-distribution sample size'],
-    ['chiCanvas',      'chiDf',null,    'chi-squared degrees of freedom'],
-    ['fCanvas',        'fGroupN', null, 'F-distribution sample size'],
-    ['binomCanvas',    'binomN', 'binomP', 'Binomial n / p (Shift for p)'],
-    ['poissonCanvas',  'poisL',  null,     'Poisson lambda'],
-    ['expCanvas',      'expL',   null,     'Exponential lambda'],
-    ['descCanvas',     'descN',  'descSkew','Descriptive stats: n / skew (Shift for skew)'],
-    ['corrCanvas',     'corrR',  null,     'Correlation target r'],
-    ['probCanvas',     'probPA', 'probPB', 'Probability P(A) / P(B) (Shift for P(B))'],
-    ['chitestCanvas',  'gofA',null,    'Goodness-of-fit test alpha (click bars to add data)'],
-    ['indCanvas',      'indA',null,    'Independence test alpha (click cells to add data)'],
-    ['anovaCanvas',    'anovaEffect','anovaWithin','ANOVA effect / within SD (Shift for SD)'],
-    ['ptCiCanvas',     'ptCiN',  'ptCiX',  document.documentElement.lang==='en'?'Sample size (Shift: people in favour)':localize('標本サイズ（Shiftで賛成した人数）', "样本量（按住 Shift 调整赞成人数）", "樣本數（按住 Shift 調整贊成人數）")],
-    ['ptTestCanvas',   'ptTN',   'ptTP',   'Proportion test: n / p̂ (Shift for p̂)'],
-    ['ptTwoCanvas',    'ptTwoN1','ptTwoP1','Two-proportion test: n₁ / p̂₁ (Shift for p̂₁)'],
+    ['snCanvas', 'snK', null],
+    ['snMorphCanvas', 'snT', null],
+    ['normalCanvas', 'nA', 'nB'],
+    ['testCanvas', 'tZ', null],
+    ['errCanvas', 'eA', null],
+    ['tDistCanvas', 'tN', null],
+    ['chiCanvas', 'chiDf', null],
+    ['fCanvas', 'fGroupN', null],
+    ['binomCanvas', 'binomN', 'binomP'],
+    ['poissonCanvas', 'poisL', null],
+    ['expCanvas', 'expL', null],
+    ['descCanvas', 'descN', 'descSkew'],
+    ['corrCanvas', 'corrR', null],
+    ['probCanvas', 'probPA', 'probPB'],
+    ['chitestCanvas', 'gofA', null],
+    ['indCanvas', 'indA', null],
+    ['anovaCanvas', 'anovaEffect', 'anovaWithin'],
+    ['ptCiCanvas', 'ptCiN', 'ptCiX'],
+    ['ptTestCanvas', 'ptTN', 'ptTP'],
+    ['ptTwoCanvas', 'ptTwoN1', 'ptTwoP1'],
   ];
+
+  function controlName(input){
+    return input.getAttribute('aria-label') || input.labels?.[0]?.querySelector('span')?.textContent || '';
+  }
 
   function step(slider, dir, big){
     if(!slider) return;
@@ -62,7 +66,7 @@ export function initA11y(){
     cv.setAttribute('aria-valuenow', slider.value);
   }
 
-  MAP.forEach(([cvId, slAId, slBId, label]) => {
+  MAP.forEach(([cvId, slAId, slBId]) => {
     const cv = document.getElementById(cvId);
     const slA = document.getElementById(slAId);
     const slB = slBId ? document.getElementById(slBId) : null;
@@ -70,15 +74,20 @@ export function initA11y(){
 
     cv.setAttribute('tabindex', '0');
     cv.setAttribute('role', 'slider');
+    const graph = cv.getAttribute('aria-label') || '';
+    const primary = controlName(slA);
+    const secondary = slB ? controlName(slB) : '';
+    const label = slB
+      ? msg('a11y.drag-pair', {graph, primary, secondary})
+      : msg('a11y.drag-one', {graph, primary});
     cv.setAttribute('aria-label', label);
-    syncAria(cv, slA);
-
-    // Keep aria-valuenow in sync as slider changes (drag, keyboard, programmatic).
-    slA.addEventListener('input', () => syncAria(cv, slA));
-    if(slB) slB.addEventListener('input', () => {
-      // For two-handle canvases, expose the secondary as well via valuetext.
-      cv.setAttribute('aria-valuetext', slA.value + ' / ' + slB.value);
-    });
+    function sync(){
+      syncAria(cv, slA);
+      if(slB) cv.setAttribute('aria-valuetext', primary + ' ' + slA.value + ', ' + secondary + ' ' + slB.value);
+    }
+    sync();
+    slA.addEventListener('input', sync);
+    if(slB) slB.addEventListener('input', sync);
 
     cv.addEventListener('keydown', (e) => {
       // SHIFT modifies which slider for two-axis canvases (F df1 vs df2,

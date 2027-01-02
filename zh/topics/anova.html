@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。" name="description"/>
+<meta content="比较三组或更多组的均值时，为什么不直接反复做 t 检验？试着改变组间差异和组内变异，看看 F 值怎样变化。" name="description"/>
 <meta content="方差分析，ANOVA，F值，单因素方差分析，组间方差，组内方差，多重比较" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
@@ -16,13 +16,13 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="方差分析（ANOVA）— F 值比较的是什么？" property="og:title"/>
-<meta content="当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。" property="og:description"/>
+<meta content="比较三组或更多组的均值时，为什么不直接反复做 t 检验？试着改变组间差异和组内变异，看看 F 值怎样变化。" property="og:description"/>
 <meta content="https://statplay.net/zh/topics/anova.html" property="og:url"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="方差分析（ANOVA）— F 值比较的是什么？" name="twitter:title"/>
-<meta content="当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。" name="twitter:description"/>
+<meta content="比较三组或更多组的均值时，为什么不直接反复做 t 检验？试着改变组间差异和组内变异，看看 F 值怎样变化。" name="twitter:description"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -40,14 +40,14 @@
     {
       "@type": "LearningResource",
       "name": "方差分析（ANOVA）— F 值比较的是什么？",
-      "description": "当比较3个以上群体的平均值时，为什么不能反复进行t检验呢？可以通过滑块来调整群体间方差与群体内方差的比值，从而直观地理解这一原理。",
+      "description": "比较三组或更多组的均值时，为什么不直接反复做 t 检验？试着改变组间差异和组内变异，看看 F 值怎样变化。",
       "inLanguage": "zh-Hans",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
       "teaches": [
         "方差分析",
         "F值",
-        "群体方差与群体内方差",
+        "组间变异与组内变异",
         "多重比较问题"
       ],
       "isPartOf": {
@@ -108,7 +108,7 @@
 <nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
 <a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
 <button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
-<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a aria-current="page" href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a href="/zh/about.html">关于本站</a></div>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a aria-current="page" href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a class="site-experience" href="/zh/math/">高中数学</a><a href="/zh/about.html">关于本站</a></div>
 <div class="site-utilities">
 <button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
 <details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/anova.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/anova.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/anova.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
@@ -165,7 +165,7 @@
 
 <div class="sim-layout">
 <div class="guided-steps">
-<p class="sim-warning">这种检验能够避免上述模拟中出现的“假阳性现象”，也就是通过一次检验就能实现这一点。</p>
+<p class="sim-warning">下方的方差分析（F 检验）通过一次整体检验，避免了上面多次比较导致的假阳性率膨胀问题。</p>
 <b>动手试试 — 比较各组均值</b>
 <ol>
 <li><b>步骤 1</b>　把组间差异设为 0。重新抽样几次，看看 F 值怎么变。</li>
@@ -179,15 +179,15 @@
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>组间差异</span> = <span class="val" id="anovaEffectVal">1.5</span></label>
-<input aria-label="组间差异" id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5"/>
+<input aria-label="组间均值差异" id="anovaEffect" max="5" min="0" step="0.1" type="range" value="1.5"/>
 </div>
 <div class="ctrl">
 <label><span>组内标准差 σ</span> = <span class="val" id="anovaWithinVal">1.5</span></label>
-<input aria-label="组内标准差 σ" id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
+<input aria-label="各组共用的组内标准差 σ" id="anovaWithin" max="5" min="0.3" step="0.1" type="range" value="1.5"/>
 </div>
 <div class="ctrl">
 <label><span>每组样本量 n</span> = <span class="val" id="anovaNkVal">20</span></label>
-<input aria-label="每组人数 n" id="anovaNk" max="80" min="5" step="1" type="range" value="20"/>
+<input aria-label="各组观测数 n" id="anovaNk" max="80" min="5" step="1" type="range" value="20"/>
 </div>
 <button class="btn" id="anovaGen"><span>↻ 重新生成</span></button>
 </div>
@@ -198,11 +198,11 @@
 <strong id="anovaF">—</strong>
 </div>
 <div>
-<span>群间 df</span>
+<span>组间 df</span>
 <strong id="anovaDfB">—</strong>
 </div>
 <div>
-<span>群内 df</span>
+<span>组内 df</span>
 <strong id="anovaDfW">—</strong>
 </div>
 <div>
@@ -250,7 +250,7 @@
 </thead>
 <tbody>
 <tr>
-<td><span>群间（B）</span></td>
+<td><span>组间（B）</span></td>
 <td data-cell="ssb">—</td>
 <td data-cell="dfb">—</td>
 <td data-cell="msb">—</td>
@@ -258,7 +258,7 @@
 <td data-cell="p">—</td>
 </tr>
 <tr>
-<td><span>群内（W）</span></td>
+<td><span>组内（W）</span></td>
 <td data-cell="ssw">—</td>
 <td data-cell="dfw">—</td>
 <td data-cell="msw">—</td>
@@ -280,21 +280,21 @@
 <div class="detail-section">
 <h3>// F值到底是用来做什么的？</h3>
 <p>假设想要比较三个班级的测试结果。<br/> “各班级的平均水平差异较大”＝教学方式可能存在差异。<br/> “但班级内每个人的差异也很大”＝ 也许只是偶然而已。</p>
-<p>F值就是比较这二者所得出的数字。<br/> <b>“各班级间的离散程度”÷“各班级内的离散程度”</b> —— 就这些。<br/> 分子越大，就可以判断“各群体之间存在差异”。</p>
+<p>F 值比较的是<b>组间均方与组内均方</b>。组内的波动相同时，各班平均分相差越多，F 值就越大。</p>
 <p>按照公式来说就是这样，不必一下子就记住。<br/> 先拖动上面的图表，在拖动滑块的同时观察效果会更好。</p>
 <div class="formula" data-tex="F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mtext>MSB</mtext><mtext>MSW</mtext></mfrac><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{\text{MSB}}{\text{MSW}} = \frac{SS_B / (k-1)}{SS_W / (N-k)}</annotation></semantics></math></div>
-<p>・SS<sub>B</sub>（群体变化）= 组均值与整体平均值的偏差程度<br/> ・SS<sub>W</sub>（群内变化）= 各个组中数据分布得有多散乱<br/> ・通过除以df，以“每自由度”为单位进行整理，即MS<br/> 、<b>F ≈ 1</b> 那么“不能说有差距”<b>F 很大</b>似乎“差距很大”</p>
-<p>达到何种程度才算具有显著性，取决于自由度与显著性水平α。<br/> <a class="ln-cyan" href="/zh/tables/index.html?dist=f">交互式概率分布表</a>可以确认出临界值。</p>
+<p>· 组间变异 SS<sub>B</sub>：各组均值与总均值之差的平方，按各组人数加权后求和。<br/> · 组内变异 SS<sub>W</sub>：每个人的分数与本组均值之差的平方和。<br/> · 两项分别除以各自的自由度，得到均方（MS）。<br/> · <b>F ≈ 1</b> 时，没有足够证据表明各组总体均值不同。自由度相同时，<b>F 越大</b>，组间存在差异的证据越强。</p>
+<p>F 值多大才算显著，取决于分子和分母的自由度以及显著性水平 α。<br/> 可在  <a class="ln-cyan" href="/zh/tables/index.html?dist=f">交互式概率分布表</a>中查看临界值。</p>
 </div>
 <div class="detail-section">
 <h3>// 动手算一算 — 考试成绩的例子</h3>
-<p>假设由15人分别比较了三种教学方法A、B、C。</p>
-<p>① 首先看平均值。<br/>　群A = 65分，群B = 72分，群C = 73分，整体平均 = 70分</p>
-<p>② 群体间变化 SS<sub>B</sub> 进行计算<br/>　各群体的人数 × (群体均值 - 整体均值)² 相加<br/>　= 15×(65−70)² + 15×(72−70)² + 15×(73−70)² = 15×(25+4+9) = <b>570</b></p>
-<p>③ 群内波动 SS<sub>W</sub><br/>　各群中数据与平均值的偏差总和 = 假设如此 <b>2520</b></p>
-<p>④ 获得自由度<br/>　df<sub>B</sub> = 群体数量−1 = 3−1 = 2<br/>　df<sub>W</sub> = 总人数 - 群体数量 = 45 - 3 = 42</p>
-<p>⑤ 输出MS值至F值<br/>　MSB = 570÷2 = 285、MSW = 2520÷42 = 60<br/>　<b>F = 285÷60 = 4.75</b></p>
-<p>⑥ 判定<br/>　F(2, 42)的临界值（α=0.05）约为3.22。<br/>　4.75 &gt; 3.22 → <b>拒绝</b>（至少与其中一个群体存在差异）。<br/>　——不过，“属于哪一组与哪一组”目前还不清楚（→ 需要进行多重比较）。</p>
+<p>假设要比较三种教学方法，A、B、C 三组各 15 人。</p>
+<p>① 计算均值<br/>　A 组 65 分，B 组 72 分，C 组 73 分，总均值为 70 分。</p>
+<p>② 组间变异 SS<sub>B</sub><br/>　将各组人数乘以该组均值与总均值之差的平方，再相加。<br/>　15 × (65−70)² + 15 × (72−70)² + 15 × (73−70)² = <b>570</b></p>
+<p>③ 组内变异 SS<sub>W</sub><br/>　各组内数据偏离本组均值的平方和，此处假设为 <b>2520</b>。</p>
+<p>④ 计算自由度<br/>　组间 df<sub>B</sub> = 组数 − 1 = 3 − 1 = 2<br/>　组内 df<sub>W</sub> = 总人数 − 组数 = 45 − 3 = 42</p>
+<p>⑤ 计算均方（MS）与 F 值<br/>　MSB = 570 ÷ 2 = 285，MSW = 2520 ÷ 42 = 60<br/>　<b>F = 285 ÷ 60 = 4.75</b></p>
+<p>⑥ 判断<br/>　F(2, 42) 在 α = 0.05 时的临界值约为 3.22。<br/>　4.75 &gt; 3.22，<b>拒绝各组总体均值相等的原假设</b>。至少有两组的总体均值不同。要知道具体是哪两组，还需要进行多重比较。</p>
 </div>
 <div class="misconception-box">
 <h3>// 容易卡住的地方</h3>
@@ -304,7 +304,7 @@
 </div>
 <div class="misc-item">
 <b>“多次进行t检验不就好了？”</b>
-<p>对比A与B、A与C、B与C的情况，每个组的数据各被使用两次。由于三种检验结果之间存在关联，无法使用独立的3次检验公式1 - 0.95³，该公式无法用于至少一次出现“显著”结果的概率。图的实际值，即至少出现一次“显著”结果的频率。<br/> 像这个实验那样，如果满足正态性、等方差和样本独立性条件，那么就可以在5%的显著性水平下，一次性对“整个群体均值相等”的假设进行检验。</p>
+<p>比较 A 和 B、A 和 C、B 和 C 时，每组数据都会用到两次。三次检验的结果相互关联，不能套用独立检验的公式 1 − 0.95³ 来计算至少出现一次假阳性的概率。图中显示的是模拟中实际出现的频率。<br/> 在样本独立、总体服从正态分布且方差相等时，可以用一次 F 检验，在 5% 的显著性水平下检验各组总体均值是否相等。</p>
 </div>
 <div class="misc-item">
 <b>“F值大 = 效果也大”？</b>
@@ -336,11 +336,11 @@
 <span aria-hidden="true" class="fr-icon">⚠️</span>
 <span class="fr-body">
 <span class="fr-title">第一类错误和第二类错误有什么区别呢？——在2×2的表格中就能看清楚。</span>
-<span class="fr-desc">第一种和第二种错误以及检验功效，并非分开处理，而是可以在同一个2×2矩阵中同时解决。</span>
+<span class="fr-desc">在一张 2×2 表里同时理清第一类错误、第二类错误与检验功效。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+<p class="fr-more"><a href="/zh/#columns">« 查看全部专栏</a></p>
 </div>
 <div class="story-next"><span class="lbl">下一节 —</span>测量两个变量的“关联”程度 <span class="story-arrow">▸</span> <a href="/zh/topics/corr.html">M0 相关系数</a></div>
 </section>

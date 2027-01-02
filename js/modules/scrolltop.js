@@ -1,10 +1,10 @@
-import { localize } from './localize.js';
+import { msg } from './strings-general.js';
 // StatPlay - module: scroll-to-top floating button.
 export function initScrolltop(){
   const btn = document.createElement('button');
   btn.className = 'scroll-top-btn';
   btn.type = 'button';
-  btn.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Scroll to top' : localize('ページの先頭へ', "返回页首", "回到頁首"));
+  btn.setAttribute('aria-label', msg('scrolltop.scroll-to-top'));
   btn.innerHTML = '&#x25B2;';
   document.body.appendChild(btn);
 

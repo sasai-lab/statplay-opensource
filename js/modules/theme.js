@@ -1,4 +1,4 @@
-import { localize } from './localize.js';
+import { msg } from './strings-general.js';
 // StatPlay — module: THEME TOGGLE (dark <-> light)
 //
 // Behaviour:
@@ -25,10 +25,8 @@ export function initTheme(){
     // the user can see what they'll get on click.
     //   Currently dark  -> show "LIGHT"  (click to go light)
     //   Currently light -> show "DARK"   (click to go dark)
-    btn.textContent = mode === 'light' ? localize('DARK', '深色', "深色") : localize('LIGHT', '浅色', "淺色");
-    const targetLabel = document.documentElement.lang === 'en'
-      ? (mode === 'light' ? 'Switch to dark theme' : 'Switch to light theme')
-      : (mode === 'light' ? localize('暗いテーマに切り替える', "切换到深色模式", "切換到深色模式") : localize('明るいテーマに切り替える', "切换到浅色模式", "切換到淺色模式"));
+    btn.textContent = mode === 'light' ? msg('theme.dark') : msg('theme.light');
+    const targetLabel = mode === 'light' ? msg('theme.to-dark') : msg('theme.to-light');
     btn.setAttribute('aria-label', targetLabel);
     btn.setAttribute('title', targetLabel);
     btn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');

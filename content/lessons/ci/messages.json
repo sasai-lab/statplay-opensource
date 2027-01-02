@@ -1,0 +1,392 @@
+{
+  "firstLook": {
+    "ja": "95%の信頼区間を300本作ると、母平均を外すのは何本でしょう。縦の破線に届かない区間を探してみてください。",
+    "en": "Make 300 intervals at 95% confidence. How many miss the dashed line marking the population mean?",
+    "zh-Hans": "生成 300 个 95% 置信区间。有几个没有覆盖表示总体均值的竖虚线？",
+    "zh-Hant": "產生 300 個 95% 信賴區間。有幾個沒有涵蓋代表母體平均數的垂直虛線？"
+  },
+  "hubTag": {
+    "ja": "I3 / 信頼区間",
+    "en": "I3 / Confidence Intervals",
+    "zh-Hans": "I3 / 置信区间",
+    "zh-Hant": "I3 / 信賴區間"
+  },
+  "open": {
+    "ja": "▸ このトピックのページへ",
+    "en": "▸ Dedicated page for this topic",
+    "zh-Hans": "▸ 进入本节",
+    "zh-Hant": "▸ 進入本節"
+  },
+  "read": {
+    "ja": "📖 数式・詳細解説を読む → 個別ページへ",
+    "en": "📖 Formulas & detailed explanation → dedicated page",
+    "zh-Hans": "📖 查看公式与详细讲解 →",
+    "zh-Hant": "📖 查看公式與詳細講解 →"
+  },
+  "title": {
+    "ja": "信頼区間",
+    "en": "Confidence Interval",
+    "zh-Hans": "置信区间",
+    "zh-Hant": "信賴區間"
+  },
+  "subtitle": {
+    "ja": "— 95%の本当の意味",
+    "en": "— What 95% Really Means",
+    "zh-Hans": "— 95% 到底指什么？",
+    "zh-Hant": "— 95% 到底指什麼？"
+  },
+  "introHtml": {
+    "ja": "この実験では、母平均が0の正規分布から値を独立に取ります。大数の法則によると、観測を重ねるにつれて標本平均は0に近づきます。手元に30個の値しかないとき、母平均をどのくらいの幅で推定できるでしょうか。標本平均を中心に<span class=\"next\">信頼区間</span>を作ってみましょう。",
+    "en": "Draw independent observations from a normal distribution with mean 0. The law of large numbers tells us where the sample mean is headed. With just 30 values, how wide an interval would you draw around it?",
+    "zh-Hans": "从均值为 0 的正态分布独立抽样。大数定律告诉我们样本均值趋近哪里。手头只有 30 个值时，围绕样本均值画多宽的区间合适呢？",
+    "zh-Hant": "從平均數為 0 的常態分配獨立抽樣。大數法則告訴我們樣本平均數趨近哪裡。手頭只有 30 個值時，圍繞樣本平均數畫多寬的區間合適呢？"
+  },
+  "descriptionHtml": {
+    "ja": "<b>95%信頼区間</b>は、同じ手順で何度も標本を取り直すと、作った区間のおよそ95%が真の平均を含むという意味です。<br/>図では、真の平均を含まなかった区間がピンクです。300本ずつ作って、ピンクの割合が5%前後でばらつく様子を見てみてください。",
+    "en": "Repeat the same sampling procedure many times. In the long run about 95% of the resulting <b>95% confidence intervals</b> contain the true mean. Generate 300 intervals at a time and watch the share of pink intervals that miss the mean fluctuate around 5%.",
+    "zh-Hans": "用同一方法反复抽样并构造 <b>95% 置信区间</b>，长期来看，约 95% 的区间会包含真实的总体均值。试着每次生成 300 个区间，看看没包含总体均值的粉色区间占比如何在 5% 附近波动。",
+    "zh-Hant": "用同一方法反覆抽樣並構造 <b>95% 信賴區間</b>，長期來看，約 95% 的區間會包含真實的母體平均數。試著每次產生 300 個區間，看看沒包含母體平均數的粉色區間佔比如何在 5% 附近波動。"
+  },
+  "guide": {
+    "ja": "実験ガイド",
+    "en": "Experiment guide",
+    "zh-Hans": "动手试试",
+    "zh-Hant": "動手試試"
+  },
+  "axis": {
+    "ja": "縦の破線は母平均です。何本の区間がそこまで届くか見てみてください。",
+    "en": "Draw one interval and compare its endpoints with the dashed line at μ = 0.",
+    "zh-Hans": "先画一个区间，看看两端和 μ = 0 的虚线分别在哪里。",
+    "zh-Hant": "先畫一個區間，看看兩端和 μ = 0 的虛線分別在哪裡。"
+  },
+  "inspect": {
+    "ja": "「外れた区間をたどる」で1本を選んでみてください。区間の端と母平均の間にどれくらい隙間がありますか。",
+    "en": "Use “Inspect a miss” to see the gap between its nearest endpoint and the population mean.",
+    "zh-Hans": "点击“逐个查看未覆盖的区间”。区间端点离总体均值还差多少？",
+    "zh-Hant": "點選「逐個查看未涵蓋的區間」。區間端點離母體平均數還差多少？"
+  },
+  "repeat": {
+    "ja": "300本作って、母平均を含む割合を確かめてみましょう。信頼度や標本サイズを変えて試せます。",
+    "en": "Generate 300 intervals. How does coverage change if you repeat the experiment?",
+    "zh-Hans": "生成 300 个区间。再做几次，覆盖率有什么变化？",
+    "zh-Hant": "產生 300 個區間。再做幾次，涵蓋率有什麼變化？"
+  },
+  "sampleLabel": {
+    "ja": "標本サイズ n",
+    "en": "Sample size n",
+    "zh-Hans": "样本量 n",
+    "zh-Hant": "樣本數 n"
+  },
+  "levelLabel": {
+    "ja": "信頼度",
+    "en": "Confidence level",
+    "zh-Hans": "置信水平",
+    "zh-Hant": "信賴水準"
+  },
+  "confidence": {
+    "ja": "信頼度",
+    "en": "Confidence",
+    "zh-Hans": "置信水平",
+    "zh-Hant": "信賴水準"
+  },
+  "canvas": {
+    "ja": "標本平均と区間の両端、真の平均の位置を示した信頼区間",
+    "en": "Confidence interval with endpoints, sample mean and population mean",
+    "zh-Hans": "显示样本均值、区间两端和总体均值位置的置信区间图",
+    "zh-Hant": "顯示樣本平均數、區間兩端和母體平均數位置的信賴區間圖"
+  },
+  "one": {
+    "ja": "区間を1本つくる",
+    "en": "Draw one interval",
+    "zh-Hans": "生成一个区间",
+    "zh-Hant": "產生一個區間"
+  },
+  "run": {
+    "ja": "▶ 300回 生成",
+    "en": "▶ Generate 300",
+    "zh-Hans": "▶ 生成 300 个区间",
+    "zh-Hant": "▶ 產生 300 個區間"
+  },
+  "compare": {
+    "ja": "同じ標本で 80% → 95%",
+    "en": "Same samples: 80% → 95%",
+    "zh-Hans": "同一批样本，80% → 95%",
+    "zh-Hant": "同一批樣本，80% → 95%"
+  },
+  "miss": {
+    "ja": "外れた区間をたどる",
+    "en": "Inspect a miss",
+    "zh-Hans": "逐个查看未覆盖的区间",
+    "zh-Hant": "逐個查看未涵蓋的區間"
+  },
+  "reset": {
+    "ja": "↺ リセット",
+    "en": "↺ Reset",
+    "zh-Hans": "↺ 重置",
+    "zh-Hant": "↺ 重設"
+  },
+  "made": {
+    "ja": "作成した区間",
+    "en": "Intervals built",
+    "zh-Hans": "区间总数",
+    "zh-Hant": "區間總數"
+  },
+  "cov": {
+    "ja": "捕捉率",
+    "en": "Coverage",
+    "zh-Hans": "覆盖率",
+    "zh-Hant": "涵蓋率"
+  },
+  "exp": {
+    "ja": "期待値",
+    "en": "Expected",
+    "zh-Hans": "理论覆盖率",
+    "zh-Hant": "理論涵蓋率"
+  },
+  "imageTitle": {
+    "ja": "信頼区間",
+    "en": "Confidence Interval",
+    "zh-Hans": "置信区间",
+    "zh-Hant": "信賴區間"
+  },
+  "save": {
+    "ja": "💾 画像保存",
+    "en": "💾 Save image",
+    "zh-Hans": "💾 保存图片",
+    "zh-Hant": "💾 儲存圖片"
+  },
+  "formula": {
+    "ja": "// ここで使われる公式",
+    "en": "// Formula used here",
+    "zh-Hans": "// 此处使用的公式",
+    "zh-Hant": "// 此處使用的公式"
+  },
+  "partsHtml": {
+    "ja": "<b>各パーツの役割</b><br/> ・x̄（標本平均）：区間の中心。「今回の調査結果で一番もっともらしい値」<br/> ・z<sub>α/2</sub>：信頼度に応じた\"幅の倍率\"。95%なら1.96、99%なら2.576<br/> ・σ/√n（標準誤差）：推定のブレ幅。σ が大きいほど広がり、n が大きいほど縮む",
+    "en": "<b>Each part</b><br/> • x̄ (sample mean): center of the interval — our best single guess<br/> • z<sub>α/2</sub>: width multiplier determined by confidence level (95% → 1.96, 99% → 2.576)<br/> • σ/√n (standard error): the estimation wobble. Larger σ widens it; larger n shrinks it",
+    "zh-Hans": "<b>公式各部分的含义</b><br/> ・x̄（样本均值）：区间的中心值。即“本次调查结果中最可信的数值”。<br/> ・z<sub>α/2</sub>：与置信水平相关的“宽度倍率”。95%时为1.96，99%时为2.576<br/> ・σ/√n（标准误）：估计值的波动幅度。σ越大，波动越明显；n越大，波动则越小。",
+    "zh-Hant": "<b>公式各部分的含義</b><br/> ・x̄（樣本平均數）：區間的中心值。即「本次調查結果中最可信的數值」。<br/> ・z<sub>α/2</sub>：與信賴水準相關的「寬度倍率」。95%時為1.96，99%時為2.576<br/> ・σ/√n（標準誤）：估計值的波動幅度。σ越大，波動越明顯；n越大，波動則越小。"
+  },
+  "intuitionHtml": {
+    "ja": "<b>組み立ての直感</b><br/> ・「中心 ± 倍率 × ブレ幅」で\"網\"を張る<br/> ・n を4倍にすると √n が2倍 → 区間の幅が半分に。精度を2倍にするにはデータが4倍要る<br/> ・信頼度を上げると z<sub>α/2</sub> が大きくなり、網は広がるが「当たる確率」が上がる",
+    "en": "<b>From the center to the endpoints</b><br/>Multiply the standard error by the critical value. Extend that distance on either side of the sample mean. For a fixed confidence level and population standard deviation, quadrupling n halves the width.",
+    "zh-Hans": "<b>置信区间是怎样构造的？</b><br/> · 以样本均值为中心，向左右各延伸“临界值 × 标准误”的距离。<br/> · 其余条件不变时，样本量 n 增加到 4 倍，√n 就增大到 2 倍，区间宽度减半。<br/> · 提高置信水平，临界值 z<sub>α/2</sub> 也会增大。区间更宽，长期覆盖率也更高。",
+    "zh-Hant": "<b>信賴區間是怎樣構造的？</b><br/> · 以樣本平均數為中心，向左右各延伸「臨界值 × 標準誤」的距離。<br/> · 其餘條件不變時，樣本數 n 增加到 4 倍，√n 就增大到 2 倍，區間寬度減半。<br/> · 提高信賴水準，臨界值 z<sub>α/2</sub> 也會增大。區間更寬，長期涵蓋率也更高。"
+  },
+  "unknownHtml": {
+    "ja": "<b>σ が分からないときは？</b><br/> 上の公式は母標準偏差 σ が既知の場合。実際には σ が分からないことがほとんどで、その場合は σ の代わりに標本標準偏差 s を使い、z の代わりに <b>t 分布</b>の臨界値を使う。n が大きくなると t 分布は標準正規分布に近づくので、z で代用しても差は小さくなる。t 分布の詳細は<a>t分布セクション</a>で扱う。",
+    "en": "<b>What if σ is unknown?</b><br/> The formula above assumes the population standard deviation σ is known. In practice, σ is almost never known — you replace it with the sample standard deviation s and swap z for the <b>t-distribution</b> critical value. As n grows, the t-distribution approaches the standard normal, so the z-interval becomes a good approximation. Details are in the <a>t-distribution section</a>.",
+    "zh-Hans": "<b>如果不知道 σ 呢？</b><br/> 上面的公式假设知道总体标准差 σ。可现实中通常只知道样本标准差 s。对于来自正态总体的独立样本，可用 s 代替 σ，再用 <b>t 分布</b>的临界值代替 z。样本量越大，t 分布越接近标准正态分布，两个临界值的差距也越小。详情可在<a>t 分布一节</a>查看。",
+    "zh-Hant": "<b>如果不知道 σ 呢？</b><br/> 上面的公式假設知道母體標準差 σ。可現實中通常只知道樣本標準差 s。對於來自常態母體的獨立樣本，可用 s 代替 σ，再用 <b>t 分配</b>的臨界值代替 z。樣本數越大，t 分配越接近標準常態分配，兩個臨界值的差距也越小。詳情可在<a>t 分配一節</a>查看。"
+  },
+  "misconceptions": {
+    "ja": "// よくある誤解",
+    "en": "// Common misconceptions",
+    "zh-Hans": "// 常见的误解",
+    "zh-Hant": "// 常見的誤解"
+  },
+  "probabilityClaim": {
+    "ja": "❌「95%信頼区間 = 真値がここに入る確率が95%」← いちばんハマりやすい誤解",
+    "en": "❌ “There’s a 95% chance the true mean is inside this particular interval.”",
+    "zh-Hans": "❌“总体均值有 95% 的概率落在这个已算出的区间里。”",
+    "zh-Hant": "❌「母體平均數有 95% 的機率落在這個已算出的區間裡。」"
+  },
+  "probabilityHtml": {
+    "ja": "真の平均 μ は固定されています。標本を取り直すと動くのは区間のほうです。300本のうち、ピンクの区間が占める割合も確認してみてください。",
+    "en": "The population mean μ is fixed. Once the endpoints have been calculated, the interval either contains μ or misses it. The 95% describes how often this procedure covers μ over repeated samples.",
+    "zh-Hans": "总体均值 μ 是固定的。算出的区间要么包含 μ，要么不包含。95% 描述的是反复抽样并用同一方法构造区间时的长期覆盖率。",
+    "zh-Hant": "母體平均數 μ 是固定的。算出的區間要麼包含 μ，要麼不包含。95% 描述的是反覆抽樣並用同一方法構造區間時的長期涵蓋率。"
+  },
+  "accuracyClaim": {
+    "ja": "❌「信頼区間が狭い = 正しい」",
+    "en": "❌ \"A narrow interval means a correct answer\"",
+    "zh-Hans": "❌“区间越窄就越准确。”",
+    "zh-Hant": "❌「區間越窄就越準確。」"
+  },
+  "accuracyHtml": {
+    "ja": "狭いのは「精度が高い」ことの現れだが、真値を含んでいるかは別問題。信頼度を下げれば幅は狭くなるけど、外す確率が上がる。",
+    "en": "Narrow means \"precise,\" not \"right.\" Lower the confidence level and the interval shrinks — but the chance of missing the true value grows. Narrowness reflects precision, not accuracy.",
+    "zh-Hans": "窄区间看起来更精确，却未必包含真值。降低置信水平就能让区间变窄，代价是漏掉真值的机会也变大了。",
+    "zh-Hant": "窄區間看起來更精確，卻未必包含真值。降低信賴水準就能讓區間變窄，代價是漏掉真值的機會也變大了。"
+  },
+  "parametersClaim": {
+    "ja": "❌「信頼区間は平均にだけ使う」",
+    "en": "❌ \"Confidence intervals only work for means\"",
+    "zh-Hans": "❌“只有均值才有置信区间。”",
+    "zh-Hant": "❌「只有平均數才有信賴區間。」"
+  },
+  "parametersHtml": {
+    "ja": "ここで扱う母平均の信頼区間は「推定値 ± 倍率 × 標準誤差」で求めます。母分散の信頼区間などでは、推定値から上限と下限までの距離が違うこともあります。",
+    "en": "The interval for the population mean shown here takes the form estimate ± critical value × standard error. Other intervals can be asymmetric. For example, the endpoints of an interval for a population variance can lie at different distances from the estimate.",
+    "zh-Hans": "这里用“估计值 ± 临界值 × 标准误”计算总体均值的置信区间。其他置信区间可能不对称。例如，总体方差的置信区间上下限到估计值的距离可以不同。",
+    "zh-Hant": "這裡用「估計值 ± 臨界值 × 標準誤」計算母體平均數的信賴區間。其他信賴區間可能不對稱。例如，母體變異數的信賴區間上下限與估計值的距離可能不同。"
+  },
+  "patterns": {
+    "ja": "// 平均から区間の両端を求める",
+    "en": "// From a mean to two endpoints",
+    "zh-Hans": "// 怎样从均值算出区间两端？",
+    "zh-Hant": "// 怎樣從平均數算出區間兩端？"
+  },
+  "patternsIntro": {
+    "ja": "中心を標本平均に置き、左右に同じ幅を取ります。",
+    "en": "Start at the sample mean and extend the same distance on either side.",
+    "zh-Hans": "从样本均值出发，向左右各延伸相同的距离。",
+    "zh-Hant": "從樣本平均數出發，向左右各延伸相同的距離。"
+  },
+  "exampleHtml": {
+    "ja": "<b>中心と両端</b>。標本平均が50、母標準偏差が10、標本サイズが25なら、95%信頼区間は 50 ± 1.96 × (10 ÷ 5) で、46.08から53.92です。",
+    "en": "<b>Endpoints.</b> With sample mean 50, σ = 10 and n = 25, the 95% interval is 50 ± 1.96 × (10 ÷ 5), or [46.08, 53.92].",
+    "zh-Hans": "<b>两个端点。</b>样本均值为 50、σ = 10、n = 25 时，95% 置信区间为 50 ± 1.96 × (10 ÷ 5)，即 [46.08, 53.92]。",
+    "zh-Hant": "<b>兩個端點。</b>樣本平均數為 50、σ = 10、n = 25 時，95% 信賴區間為 50 ± 1.96 × (10 ÷ 5)，即 [46.08, 53.92]。"
+  },
+  "widthHtml": {
+    "ja": "<b>標本サイズと幅</b>。標準誤差は 1/√n に比例します。ばらつきと信頼度を固定したまま幅を半分にしたいときは、標本サイズを4倍にします。",
+    "en": "<b>Width.</b> With σ and the confidence level fixed, quadrupling n halves the standard error and the interval width.",
+    "zh-Hans": "<b>区间宽度。</b>固定 σ 和置信水平，将样本量增至 4 倍，标准误和区间宽度都会减半。",
+    "zh-Hant": "<b>區間寬度。</b>固定 σ 和信賴水準，將樣本數增至 4 倍，標準誤和區間寬度都會減半。"
+  },
+  "testingHtml": {
+    "ja": "<b>仮説検定とのつながり</b>。同じ前提と方法で作った95%信頼区間が [2.1, 4.3] なら、μ₀ = 2 は区間の外にあるため、5%の両側検定で棄却されます。",
+    "en": "<b>Testing.</b> If the 95% interval is [2.1, 4.3], the matching two-sided test at 5% rejects μ₀ = 2 because 2 is outside the interval.",
+    "zh-Hans": "<b>与检验的关系。</b>若 95% 置信区间为 [2.1, 4.3]，2 在区间外，因此相应的 5% 双侧检验会拒绝 μ₀ = 2。",
+    "zh-Hant": "<b>與檢定的關係。</b>若 95% 信賴區間為 [2.1, 4.3]，2 在區間外，因此相應的 5% 雙尾檢定會拒絕 μ₀ = 2。"
+  },
+  "levelHtml": {
+    "ja": "<b>信頼度と幅</b>。信頼度を95%から99%に上げると、標準正規分布の倍率が1.96から2.576に変わり、区間の幅が広がります。",
+    "en": "<b>Confidence level.</b> Raising it from 95% to 99% increases the normal critical value from 1.96 to 2.576 and widens the interval.",
+    "zh-Hans": "<b>置信水平。</b>从 95% 提高到 99% 时，标准正态临界值从 1.96 增到 2.576，区间随之变宽。",
+    "zh-Hant": "<b>信賴水準。</b>從 95% 提高到 99% 時，標準常態臨界值從 1.96 增到 2.576，區間隨之變寬。"
+  },
+  "tablesHtml": {
+    "ja": "1.96と2.576の違いは、<a>インタラクティブ確率分布表</a>で中央の面積を95%と99%にして見比べてみてください。",
+    "en": "Compare the central 95% and 99% areas in the <a>interactive distribution tables</a>. Where do 1.96 and 2.576 fall?",
+    "zh-Hans": "在<a>交互式概率分布表</a>里，分别把中央面积设为 95% 和 99%，比较 1.96 和 2.576 的位置。",
+    "zh-Hant": "在<a>互動式機率分配表</a>裡，分別把中央面積設為 95% 和 99%，比較 1.96 和 2.576 的位置。"
+  },
+  "next": {
+    "ja": "次は —",
+    "en": "UP NEXT —",
+    "zh-Hans": "下一节 —",
+    "zh-Hant": "下一節 —"
+  },
+  "nextIntro": {
+    "ja": "幅から YES/NO へ",
+    "en": "from width to yes/no",
+    "zh-Hans": "从区间到判断",
+    "zh-Hant": "從區間到判斷"
+  },
+  "nextTitle": {
+    "ja": "I4 仮説検定",
+    "en": "I4 Hypothesis Testing",
+    "zh-Hans": "I4 假设检验",
+    "zh-Hant": "I4 假設檢定"
+  },
+  "pageLabel": {
+    "ja": "信頼区間",
+    "en": "Confidence Intervals",
+    "zh-Hans": "置信区间",
+    "zh-Hant": "信賴區間"
+  },
+  "messages.position": {
+    "ja": "区間 {index} / {count}",
+    "en": "Interval {index} / {count}",
+    "zh-Hans": "区间 {index} / {count}",
+    "zh-Hant": "區間 {index} / {count}"
+  },
+  "messages.empty": {
+    "ja": "区間はまだありません",
+    "en": "No intervals",
+    "zh-Hans": "尚未生成区间",
+    "zh-Hant": "尚未產生區間"
+  },
+  "messages.hit": {
+    "ja": "区間 {index}　[{low}, {high}]　母平均 0 を含みます。",
+    "en": "Interval {index}　[{low}, {high}]　contains μ = 0.",
+    "zh-Hans": "区间 {index}　[{low}, {high}]　包含总体均值 0。",
+    "zh-Hant": "區間 {index}　[{low}, {high}]　包含母體平均數 0。"
+  },
+  "messages.miss": {
+    "ja": "区間 {index}　[{low}, {high}]　母平均 0 は区間の外です。",
+    "en": "Interval {index}　[{low}, {high}]　misses μ = 0.",
+    "zh-Hans": "区间 {index}　[{low}, {high}]　总体均值 0 在区间外。",
+    "zh-Hant": "區間 {index}　[{low}, {high}]　母體平均數 0 在區間外。"
+  },
+  "messages.summary": {
+    "ja": "母平均 0 を含む区間は {hits}本。外れた区間は {misses}本です。",
+    "en": "{hits} of 300 intervals contain μ = 0. Misses: {misses}.",
+    "zh-Hans": "包含总体均值 0 的区间有 {hits} 个，未包含的有 {misses} 个。",
+    "zh-Hant": "包含母體平均數 0 的區間有 {hits} 個，未包含的有 {misses} 個。"
+  },
+  "messages.comparing": {
+    "ja": "標本平均の位置はそのままです。",
+    "en": "The sample means stay in place.",
+    "zh-Hans": "样本均值的位置不变。",
+    "zh-Hant": "樣本平均數的位置不變。"
+  },
+  "messages.comparison": {
+    "ja": "同じ標本で母平均を含む本数　80% → 95%　{pair}",
+    "en": "Intervals covering μ, 80% → 95%: {pair}",
+    "zh-Hans": "同一批样本中覆盖总体均值的区间数　80% → 95%　{pair}",
+    "zh-Hant": "同一批樣本中覆蓋母體平均數的區間數　80% → 95%　{pair}"
+  },
+  "messages.title": {
+    "ja": "{confidence}% 信頼区間",
+    "en": "{confidence}% intervals",
+    "zh-Hans": "{confidence}% 置信区间",
+    "zh-Hant": "{confidence}% 信賴區間"
+  },
+  "messages.caps": {
+    "ja": "点線の端は80%の幅",
+    "en": "Dotted caps: 80%",
+    "zh-Hans": "虚线标出 80% 区间的两端",
+    "zh-Hant": "虛線標出 80% 區間的兩端"
+  },
+  "messages.size": {
+    "ja": "標本サイズ n = {n}",
+    "en": "Sample size n = {n}",
+    "zh-Hans": "样本量 n = {n}",
+    "zh-Hant": "樣本數 n = {n}"
+  },
+  "messages.ratio": {
+    "ja": "母平均を含む / 全区間",
+    "en": "cover μ / total",
+    "zh-Hans": "覆盖总体均值的区间数 / 总区间数",
+    "zh-Hant": "覆蓋母體平均數的區間數 / 總區間數"
+  },
+  "messages.population": {
+    "ja": "母平均 μ = 0",
+    "en": "Population μ = 0",
+    "zh-Hans": "总体均值 μ = 0",
+    "zh-Hant": "母體平均數 μ = 0"
+  },
+  "messages.mean": {
+    "ja": "標本平均 {mean}",
+    "en": "Mean {mean}",
+    "zh-Hans": "样本均值 {mean}",
+    "zh-Hant": "樣本平均數 {mean}"
+  },
+  "messages.tinyGap": {
+    "ja": "0.001 未満",
+    "en": "< 0.001",
+    "zh-Hans": "小于 0.001",
+    "zh-Hant": "小於 0.001"
+  },
+  "messages.contains": {
+    "ja": "母平均を含む",
+    "en": "Contains μ",
+    "zh-Hans": "包含总体均值",
+    "zh-Hant": "包含母體平均數"
+  },
+  "messages.distance": {
+    "ja": "母平均まであと {gap}",
+    "en": "Misses μ by {gap}",
+    "zh-Hans": "距总体均值还差 {gap}",
+    "zh-Hant": "距母體平均數還差 {gap}"
+  },
+  "messages.missCount": {
+    "ja": "外れ  {count}",
+    "en": "MISSES  {count}",
+    "zh-Hans": "未覆盖  {count}",
+    "zh-Hant": "未涵蓋  {count}"
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有偏抽样 900 人和随机抽样 100 人，哪个更接近全市赞成率？ | StatPlay</title>
+<meta name="description" content="问 900 人似乎更可靠，但如果只问一个赞成者较多的群体呢？假设全市赞成率为 50%，该群体为 70%。把上下两种调查各重复 300 次，比较结果。">
+<meta name="author" content="Sasai Lab">
+<link rel="canonical" href="https://statplay.net/zh/practice/sampling.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.net/practice/sampling.html">
+<link rel="alternate" hreflang="en" href="https://statplay.net/en/practice/sampling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/practice/sampling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/practice/sampling.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.net/practice/sampling.html">
+<meta property="og:url" content="https://statplay.net/zh/practice/sampling.html">
+<meta property="og:title" content="有偏抽样 900 人和随机抽样 100 人，哪个更接近全市赞成率？ | StatPlay">
+<meta property="og:description" content="问 900 人似乎更可靠，但如果只问一个赞成者较多的群体呢？假设全市赞成率为 50%，该群体为 70%。把上下两种调查各重复 300 次，比较结果。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:title" content="有偏抽样 900 人和随机抽样 100 人，哪个更接近全市赞成率？ | StatPlay">
+<meta name="twitter:description" content="问 900 人似乎更可靠，但如果只问一个赞成者较多的群体呢？假设全市赞成率为 50%，该群体为 70%。把上下两种调查各重复 300 次，比较结果。">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "有偏抽样 900 人和随机抽样 100 人，哪个更接近全市赞成率？ | StatPlay", "description": "问 900 人似乎更可靠，但如果只问一个赞成者较多的群体呢？假设全市赞成率为 50%，该群体为 70%。把上下两种调查各重复 300 次，比较结果。", "url": "https://statplay.net/zh/practice/sampling.html", "inLanguage": "zh-Hans", "image": "https://statplay.net/og/zh-practice-sampling-021ed32a2ff6.png", "license": "https://creativecommons.org/licenses/by-nc/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.net/zh/"}, {"@type": "ListItem", "position": 2, "name": "解读数据", "item": "https://statplay.net/zh/practice/"}, {"@type": "ListItem", "position": 3, "name": "有偏抽样 900 人和随机抽样 100 人，哪个更接近全市赞成率？ | StatPlay", "item": "https://statplay.net/zh/practice/sampling.html"}]}]}</script>
+<link rel="stylesheet" href="/css/stat_cyber.css">
+<link rel="stylesheet" href="/math/css/exercise.css">
+<script type="module" src="/js/modules/site-shell.js"></script>
+<script type="module" src="/js/modules/practice.js"></script>
+<meta property="og:image" content="https://statplay.net/og/zh-practice-sampling-021ed32a2ff6.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 调查了 900 人，还是有偏差？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-practice-sampling-021ed32a2ff6.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 调查了 900 人，还是有偏差？"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">跳至正文</a>
+<nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
+<a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a class="site-experience" href="/zh/math/">高中数学</a><a href="/zh/about.html">关于本站</a></div>
+<div class="site-utilities">
+<button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
+<details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/practice/sampling.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/practice/sampling.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/practice/sampling.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main class="workbook" data-exercise="sampling" id="main-content">
+<div class="wb-top"><a data-exercise-link="" href="/zh/math/#chapter-reading">← 应用与拓展　/　数据汇总与调查偏差</a><span>2 / 2</span></div>
+<div class="wb-layout">
+<div class="wb-intro">
+<p class="wb-label">StatPlay　/　抽样调查</p>
+<h1>有偏抽样 900 人和随机抽样 100 人，哪个更接近全市赞成率？</h1>
+<p>问 900 人似乎更可靠，但如果只问一个赞成者较多的群体呢？全市赞成率为 50%，该群体为 70%。上图每次从全市抽取 100 人，下图每次从选定的群体中抽取指定人数，两种调查各重复 300 次。</p>
+<div id="wb-controls"></div>
+</div>
+<div class="wb-figure">
+<div id="wb-chart"></div>
+<div aria-atomic="true" id="wb-result" role="status"></div>
+<p class="wb-watch"><strong>观察要点</strong> 先把下图的调查人数调到 100 人，再逐步增加。如果始终从有偏的群体中抽样，分布即使变窄，中心也不会向 50% 这条线靠近。</p>
+</div>
+</div>
+<p class="wb-note">横轴表示赞成率，柱高表示调查次数。虚线标出全市的赞成率 50%。超出显示范围的结果计入两端的柱子。每次独立抽取 1 人，每次改变条件都会重新模拟调查。</p>
+<details class="wb-more"><summary data-prompt="再做 1 题">从全市随机抽取 900 人，样本比例的波动有多大？</summary><p>样本比例的标准差为 √(0.5 × 0.5 ÷ n)。抽取 100 人时为 5 个百分点，抽取 900 人时约为 1.67 个百分点。从同一总体抽样，人数增至原来的 9 倍，标准差就降到原来的三分之一。调查人数影响的是反复抽样时结果的波动大小。</p></details>
+<div class="wb-end"><a data-exercise-link="" href="/zh/practice/">← 上一节　汇总后的逆转</a><a data-exercise-link="" href="/zh/math/#chapter-reading">本单元目录 →</a></div>
+</main>
+
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// 技术栈</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">无运行时框架依赖 · PWA · 静态托管</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 制作工具</div>
+<div class="built">
+        借助 Claude 制作<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// 许可证</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>注明出处后，教材、图表和代码可用于非营利教学和学习。</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version"></span> · <a href="/zh/privacy.html">隐私政策</a></div>
+</div>
+</footer>
+</body>
+</html>

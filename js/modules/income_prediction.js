@@ -1,4 +1,4 @@
-import { localize } from './localize.js';
+import { msg } from './strings-columns.js';
 import { buildGraphURL } from './share.js';
 /*!
  * StatPlay — income prediction column module
@@ -6,55 +6,16 @@ import { buildGraphURL } from './share.js';
  */
 import { $, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, debouncedResize, isEn } from '../utils.js';
 
-const L = (ja, en) => isEn() ? en : ja;
 
-const AGE_INCOME_TABLE = {
-  22: 280, 23: 292, 24: 304, 25: 340, 26: 352, 27: 364, 28: 376, 29: 388,
-  30: 420, 31: 432, 32: 444, 33: 456, 34: 468,
-  35: 480, 36: 492, 37: 504, 38: 516, 39: 528,
-  40: 540, 41: 550, 42: 560, 43: 570, 44: 580,
-  45: 590, 46: 596, 47: 602, 48: 608, 49: 614,
-  50: 620, 51: 624, 52: 628, 53: 632, 54: 636,
-  55: 640, 56: 628, 57: 616, 58: 604, 59: 592,
-  60: 580, 61: 560, 62: 540, 63: 520, 64: 500, 65: 480
-};
+import { income } from './example-data.js';
 
-const GENDER_EFFECT = { male: 0, female: -120 };
-
-const PREFECTURE_EFFECT_JA = {
-  '東京都': 130, '神奈川県': 80, '大阪府': 50, '愛知県': 40, '千葉県': 30,
-  '埼玉県': 25, '京都府': 20, '兵庫県': 15, '茨城県': 10, '静岡県': 10,
-  '広島県': 5, '福岡県': 5, '三重県': 5, '栃木県': 0, '群馬県': 0,
-  '岐阜県': 0, '長野県': 0, '富山県': 0, '滋賀県': 5, '奈良県': 0,
-  '石川県': 0, '福井県': 0, '山梨県': -5, '新潟県': -10, '和歌山県': -10,
-  '岡山県': -10, '香川県': -15, '徳島県': -15, '山口県': -20, '愛媛県': -20,
-  '大分県': -25, '福島県': -25, '山形県': -30, '岩手県': -35, '佐賀県': -35,
-  '熊本県': -40, '長崎県': -40, '鹿児島県': -45, '島根県': -45, '鳥取県': -50,
-  '高知県': -50, '秋田県': -55, '北海道': -30, '宮城県': -5,
-  '青森県': -70, '沖縄県': -80, '宮崎県': -60
-};
-
-const PREFECTURE_EFFECT_EN = {
-  'Tokyo': 130, 'Kanagawa': 80, 'Osaka': 50, 'Aichi': 40, 'Chiba': 30,
-  'Saitama': 25, 'Kyoto': 20, 'Hyogo': 15, 'Ibaraki': 10, 'Shizuoka': 10,
-  'Hiroshima': 5, 'Fukuoka': 5, 'Mie': 5, 'Tochigi': 0, 'Gunma': 0,
-  'Gifu': 0, 'Nagano': 0, 'Toyama': 0, 'Shiga': 5, 'Nara': 0,
-  'Ishikawa': 0, 'Fukui': 0, 'Yamanashi': -5, 'Niigata': -10, 'Wakayama': -10,
-  'Okayama': -10, 'Kagawa': -15, 'Tokushima': -15, 'Yamaguchi': -20, 'Ehime': -20,
-  'Oita': -25, 'Fukushima': -25, 'Yamagata': -30, 'Iwate': -35, 'Saga': -35,
-  'Kumamoto': -40, 'Nagasaki': -40, 'Kagoshima': -45, 'Shimane': -45, 'Tottori': -50,
-  'Kochi': -50, 'Akita': -55, 'Hokkaido': -30, 'Miyagi': -5,
-  'Aomori': -70, 'Okinawa': -80, 'Miyazaki': -60
-};
-
-const EDUCATION_EFFECT = { high_school: -80, vocational: -40, university: 0, graduate: 80 };
-const COMPANY_SIZE_EFFECT = { small: -60, medium: -20, large: 0, enterprise: 60 };
-
-const PRED_SD = 100;
-const CONF_SD = 10;
+const {age: AGE_INCOME_TABLE, gender: GENDER_EFFECT, education: EDUCATION_EFFECT,
+  companySize: COMPANY_SIZE_EFFECT, predictionSD: PRED_SD, confidenceSE: CONF_SD, critical} = income;
+const ages = Object.keys(AGE_INCOME_TABLE).map(Number);
+const minAge = Math.min(...ages), maxAge = Math.max(...ages);
 
 function interpolateAge(age) {
-  age = Math.max(22, Math.min(65, age));
+  age = Math.max(minAge, Math.min(maxAge, age));
   if (AGE_INCOME_TABLE[age] !== undefined) return AGE_INCOME_TABLE[age];
   const keys = Object.keys(AGE_INCOME_TABLE).map(Number).sort((a, b) => a - b);
   let lo = keys[0], hi = keys[keys.length - 1];
@@ -71,10 +32,10 @@ function predict(age, gender, prefEffect, eduEffect, compEffect) {
   const mean = interpolateAge(age) + GENDER_EFFECT[gender] + prefEffect + eduEffect + compEffect;
   return {
     mean,
-    predLower: mean - 1.96 * PRED_SD,
-    predUpper: mean + 1.96 * PRED_SD,
-    confLower: mean - 1.96 * CONF_SD,
-    confUpper: mean + 1.96 * CONF_SD
+    predLower: mean - critical * PRED_SD,
+    predUpper: mean + critical * PRED_SD,
+    confLower: mean - critical * CONF_SD,
+    confUpper: mean + critical * CONF_SD
   };
 }
 
@@ -87,12 +48,16 @@ function initPredictor() {
   const eduSelect = $('incomeEdu');
   const compSelect = $('incomeComp');
   const vAge = $('incomeAgeVal');
+  // Model coefficients are in units of ¥10,000. Keep the English readout in millions.
+  const amount = v => (isEn() ? (Math.round(v) / 100).toFixed(2) : String(Math.round(v))).replace('-', '−');
+  const estimate = v => (isEn() ? '¥' : '') + amount(v);
   const vMean = $('incomeMean');
+  const warning = $('incomeLimit');
   const vRange = $('incomeRange');
   const vConfRange = $('incomeConfRange');
   if (!canvas || !ageSlider) return;
 
-  const prefEffects = isEn() ? PREFECTURE_EFFECT_EN : PREFECTURE_EFFECT_JA;
+  const prefEffects = Object.fromEntries(income.prefectures.map(([ja, en, effect]) => [isEn() ? en : ja, effect]));
   let currentGender = 'male';
   let animAge = null, animEffect = null;
   let targetAge = 35, targetEffect = 0;
@@ -136,9 +101,10 @@ function initPredictor() {
       compSelect ? (COMPANY_SIZE_EFFECT[compSelect.value] || 0) : 0);
 
     vAge.textContent = age;
-    vMean.textContent = Math.round(result.mean);
-    vRange.textContent = Math.round(Math.max(0, result.predLower)) + L(localize('万円 〜 ', "万日元至 ", "萬日圓至 "), '×10k¥ – ') + Math.round(result.predUpper) + L(localize('万円', "万日元", "萬日圓"), '×10k¥');
-    if (vConfRange) vConfRange.textContent = Math.round(result.confLower) + L(localize('万円 〜 ', "万日元至 ", "萬日圓至 "), '×10k¥ – ') + Math.round(result.confUpper) + L(localize('万円', "万日元", "萬日圓"), '×10k¥');
+    if (warning) warning.hidden = result.predLower >= 0;
+    vMean.textContent = estimate(result.mean);
+    vRange.textContent = msg('income_prediction.interval', { low: amount(result.predLower), high: amount(result.predUpper) });
+    if (vConfRange) vConfRange.textContent = msg('income_prediction.interval', { low: amount(result.confLower), high: amount(result.confUpper) });
     canvas.setAttribute('aria-valuenow', age);
 
     if (animAge === null) animAge = targetAge;
@@ -176,7 +142,12 @@ function initPredictor() {
     const ph = h - pad.t - pad.b;
     plotPadL = pad.l; plotW = pw;
 
-    const aMin = 22, aMax = 65, yMin = 0, yMax = 1100;
+    // Show the full linear prediction, including impossible negative bounds.
+    const aMin = minAge, aMax = maxAge;
+    const low = Math.min(...Object.values(AGE_INCOME_TABLE)) + curEff - critical * PRED_SD;
+    const high = Math.max(...Object.values(AGE_INCOME_TABLE)) + curEff + critical * PRED_SD;
+    const yMin = Math.min(0, 200 * Math.floor(low / 200));
+    const yMax = Math.max(1100, 100 * Math.ceil(high / 100));
     const toX = a => pad.l + (a - aMin) / (aMax - aMin) * pw;
     const toY = v => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
     const baseY = toY(yMin);
@@ -190,19 +161,19 @@ function initPredictor() {
     ctx.fillStyle = tc.dim;
     ctx.font = '10px "Courier New",monospace';
     ctx.textAlign = 'right';
-    for (let y = 0; y <= 1000; y += 200) {
+    for (let y = yMin; y <= yMax - 50; y += 200) {
       const yp = toY(y);
       ctx.beginPath(); ctx.moveTo(pad.l - 3, yp); ctx.lineTo(pad.l, yp); ctx.stroke();
-      ctx.fillText(y, pad.l - 5, yp + 3);
-      if (y > 0) { ctx.save(); ctx.globalAlpha = 0.06; ctx.beginPath(); ctx.moveTo(pad.l, yp); ctx.lineTo(pad.l + pw, yp); ctx.stroke(); ctx.restore(); }
+      ctx.fillText(isEn() ? y / 100 : y, pad.l - 5, yp + 3);
+      if (y > yMin) { ctx.save(); ctx.globalAlpha = y === 0 ? 0.6 : 0.06; ctx.beginPath(); ctx.moveTo(pad.l, yp); ctx.lineTo(pad.l + pw, yp); ctx.stroke(); ctx.restore(); }
     }
     ctx.textAlign = 'left';
-    ctx.fillText(L(localize('(万円)', "（万日元）", "（萬日圓）"), '(×10k¥)'), pad.l - 4, pad.t - 5);
+    ctx.fillText(msg('income_prediction.axis-unit'), pad.l - 4, pad.t - 5);
 
     // x ticks (age) — skip ticks near cursor
     ctx.textAlign = 'center';
     const aStep = pw < 280 ? 10 : 5;
-    for (let a = 25; a <= 65; a += aStep) {
+    for (let a = 25; a <= maxAge; a += aStep) {
       if (Math.abs(a - Math.round(curAge)) < 3) continue;
       const x = toX(a);
       ctx.fillStyle = tc.dim;
@@ -210,7 +181,7 @@ function initPredictor() {
       ctx.fillText(a, x, baseY + 13);
     }
     ctx.fillStyle = tc.dim;
-    ctx.fillText(L(localize('年齢（歳）', "年龄（岁）", "年齡（歲）"), 'Age'), pad.l + pw / 2, baseY + 27);
+    ctx.fillText(msg('income_prediction.age'), pad.l + pw / 2, baseY + 27);
 
     // compute band data
     const predTop = [], predBot = [], confTop = [], confBot = [], meanPts = [];
@@ -218,10 +189,10 @@ function initPredictor() {
       const m = interpolateAge(a) + curEff;
       const x = toX(a);
       meanPts.push([x, toY(m)]);
-      predTop.push([x, toY(Math.min(yMax, m + 1.96 * PRED_SD))]);
-      predBot.push([x, toY(Math.max(yMin, m - 1.96 * PRED_SD))]);
-      confTop.push([x, toY(Math.min(yMax, m + 1.96 * CONF_SD))]);
-      confBot.push([x, toY(Math.max(yMin, m - 1.96 * CONF_SD))]);
+      predTop.push([x, toY(Math.min(yMax, m + critical * PRED_SD))]);
+      predBot.push([x, toY(Math.max(yMin, m - critical * PRED_SD))]);
+      confTop.push([x, toY(Math.min(yMax, m + critical * CONF_SD))]);
+      confBot.push([x, toY(Math.max(yMin, m - critical * CONF_SD))]);
     }
 
     // prediction band (cyan)
@@ -248,8 +219,8 @@ function initPredictor() {
     ctx.restore();
 
     // prediction range bracket at cursor
-    const pLo = toY(Math.max(yMin, curMean - 1.96 * PRED_SD));
-    const pHi = toY(Math.min(yMax, curMean + 1.96 * PRED_SD));
+    const pLo = toY(Math.max(yMin, curMean - critical * PRED_SD));
+    const pHi = toY(Math.min(yMax, curMean + critical * PRED_SD));
     ctx.save();
     ctx.strokeStyle = tc.cyan; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.5;
     ctx.beginPath(); ctx.moveTo(cx - 4, pLo); ctx.lineTo(cx + 4, pLo); ctx.stroke();
@@ -267,25 +238,27 @@ function initPredictor() {
     ctx.fillStyle = tc.yellow;
     ctx.font = 'bold 12px "Courier New",monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(Math.round(curMean) + L(localize('万円', "万日元", "萬日圓"), '×10k¥'), cx, toY(curMean) - 10);
+    const label = estimate(curMean) + msg('income_prediction.amount-unit');
+    const halfLabel = ctx.measureText(label).width / 2 + 3;
+    ctx.fillText(label, Math.max(halfLabel, Math.min(w - halfLabel, cx)), toY(curMean) - 10);
 
     // age label (highlighted)
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New",monospace';
-    ctx.fillText(Math.round(curAge) + L(localize('歳', "岁", "歲"), ''), cx, baseY + 13);
+    ctx.fillText(Math.round(curAge) + msg('income_prediction.age-unit'), cx, baseY + 13);
 
     // legend
     ctx.font = '10px "Courier New",monospace'; ctx.textAlign = 'left';
     const ly = pad.t + 5;
     ctx.fillStyle = tc.cyan; ctx.globalAlpha = 0.4;
     ctx.fillRect(pad.l + 5, ly, 10, 6); ctx.globalAlpha = 1;
-    ctx.fillText(L(localize('95% 予測区間', "95% 预测区间", "95% 預測區間"), '95% Prediction'), pad.l + 19, ly + 6);
+    ctx.fillText(msg('income_prediction.prediction'), pad.l + 19, ly + 6);
     ctx.fillStyle = tc.yellow; ctx.globalAlpha = 0.6;
     ctx.fillRect(pad.l + 5, ly + 11, 10, 6); ctx.globalAlpha = 1;
-    ctx.fillText(L(localize('95% 信頼区間', "95% 置信区间", "95% 信賴區間"), '95% Confidence'), pad.l + 19, ly + 17);
+    ctx.fillText(msg('income_prediction.confidence'), pad.l + 19, ly + 17);
 
     ctx.fillStyle = tc.dim; ctx.textAlign = 'right';
-    ctx.fillText(L(localize('← ドラッグで年齢操作 →', "← 拖动调整年龄 →", "← 拖曳調整年齡 →"), '← drag to change age →'), pad.l + pw - 2, ly + 6);
+    ctx.fillText(msg('income_prediction.drag-to-change-age'), pad.l + pw - 2, ly + 6);
   }
 
   /* ── Drag → age ── */
@@ -293,7 +266,7 @@ function initPredictor() {
     const rect = canvas.getBoundingClientRect();
     const cx = e.clientX;
     const ratio = (cx - rect.left - plotPadL) / plotW;
-    return Math.round(22 + Math.max(0, Math.min(1, ratio)) * (65 - 22));
+    return Math.round(minAge + Math.max(0, Math.min(1, ratio)) * (maxAge - minAge));
   }
 
   canvas.style.cursor = 'grab';
@@ -319,17 +292,17 @@ function initPredictor() {
   /* ── Keyboard a11y ── */
   canvas.setAttribute('tabindex', '0');
   canvas.setAttribute('role', 'slider');
-  canvas.setAttribute('aria-valuemin', '22');
-  canvas.setAttribute('aria-valuemax', '65');
+  canvas.setAttribute('aria-valuemin', String(minAge));
+  canvas.setAttribute('aria-valuemax', String(maxAge));
   canvas.setAttribute('aria-valuenow', ageSlider.value);
-  canvas.setAttribute('aria-label', L(localize('年齢スライダー（左右キーで操作）', "年龄滑块（用左右方向键调整）", "年齡滑桿（用左右方向鍵調整）"), 'Age slider (use arrow keys)'));
+  canvas.setAttribute('aria-label', msg('income_prediction.age-slider-use-arrow-keys'));
 
   canvas.addEventListener('keydown', e => {
     let age = +ageSlider.value;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') age = Math.min(65, age + 1);
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') age = Math.max(22, age - 1);
-    else if (e.key === 'Home') age = 22;
-    else if (e.key === 'End') age = 65;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') age = Math.min(maxAge, age + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') age = Math.max(minAge, age - 1);
+    else if (e.key === 'Home') age = minAge;
+    else if (e.key === 'End') age = maxAge;
     else return;
     e.preventDefault(); ageSlider.value = age; update();
   });
@@ -388,7 +361,7 @@ function buildImage(srcId, title) {
   ctx.fillStyle = tg; ctx.shadowBlur = 14; ctx.shadowColor = '#00f3ff';
   ctx.fillText(title, 20, 36); ctx.shadowBlur = 0;
   ctx.font = '12px "Courier New",monospace'; ctx.fillStyle = '#7a8aa6';
-  ctx.fillText(L(localize('StatPlay - 統計をさわって学ぶ', "StatPlay - 动手学统计", "StatPlay - 動手學統計"), 'StatPlay - Interactive Statistics'), 20, 62);
+  ctx.fillText(msg('income_prediction.statplay-interactive-statistics'), 20, 62);
   ctx.strokeStyle = 'rgba(0,243,255,.3)'; ctx.lineWidth = 1;
   ctx.strokeRect(20, headerH, srcLW, srcLH);
   ctx.drawImage(src, 0, 0, src.width, src.height, 20, headerH, srcLW, srcLH);
@@ -401,28 +374,28 @@ async function doShare(kind, srcId, title) {
   if (kind === 'url') {
     const url = buildGraphURL(srcId);
     const ok = await copyToClipboard(url);
-    toast(ok ? L(localize('URL をコピーしました', "已复制链接", "已複製連結"), 'Link copied') : L(localize('コピー失敗', "复制失败", "複製失敗"), 'Copy failed'));
+    toast(ok ? msg('income_prediction.link-copied') : msg('income_prediction.copy-failed'));
     return;
   }
   if (kind === 'x') {
-    const text = isEn() ? title + ' — interactive statistics viz at StatPlay' : title + localize(' - StatPlay で可視化したよ', " - 用 StatPlay 绘制", " - 用 StatPlay 繪製");
+    const text = msg('income_prediction.interactive-statistics-viz-at-statplay', { title });
     window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(buildGraphURL(srcId)) + '&hashtags=StatPlay', '_blank', 'noopener,noreferrer');
-    toast(L(localize('Xを開いています…', "正在打开 X…", "正在開啟 X…"), 'Opening X…'));
+    toast(msg('income_prediction.opening-x'));
     return;
   }
   if (kind === 'native') {
-    try { if (navigator.share) { await navigator.share({ title, text: title + ' #StatPlay', url: buildGraphURL(srcId) }); toast(L(localize('シェアしました', "已分享", "已分享"), 'Shared')); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.share) { await navigator.share({ title, text: title + ' #StatPlay', url: buildGraphURL(srcId) }); toast(msg('income_prediction.shared')); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     doShare('x', srcId, title);
     return;
   }
   if (kind === 'dl') {
     let c;
-    try { c = buildImage(srcId, title); } catch (_) { toast(L(localize('画像の生成に失敗', "生成图片失败", "產生圖片失敗"), 'Failed to build image')); return; }
-    if (!c) { toast(L(localize('対象が見つかりません', "找不到目标", "找不到目標"), 'Target not found')); return; }
+    try { c = buildImage(srcId, title); } catch (_) { toast(msg('income_prediction.failed-to-build-image')); return; }
+    if (!c) { toast(msg('income_prediction.target-not-found')); return; }
     c.toBlob(blob => {
-      if (!blob) { toast(L(localize('画像化に失敗しました', "无法生成图片", "無法產生圖片"), 'Failed to render image')); return; }
+      if (!blob) { toast(msg('income_prediction.failed-to-render-image')); return; }
       downloadBlob(blob, 'statplay_income.png');
-      toast(L(localize('画像を保存しました', "已保存图片", "已儲存圖片"), 'Saved image'));
+      toast(msg('income_prediction.saved-image'));
     }, 'image/png');
   }
 }

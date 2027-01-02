@@ -1,4 +1,5 @@
-import { localize } from './localize.js';
+import { errors as example } from './example-data.js';
+import { msg } from './strings-columns.js';
 /*!
  * StatPlay — error_types column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
@@ -10,7 +11,7 @@ import { localize } from './localize.js';
 import {
   $, normPDF, zCritical, betaTwoSided,
   resizeCanvas, drawGrid, neonLine, neonFill,
-  themeColors, withAlpha, throttledDraw, debouncedResize, isEn, makeAxisMap
+  themeColors, withAlpha, throttledDraw, debouncedResize, makeAxisMap
 } from '../utils.js';
 
 const reduced = () => !!window.__REDUCED_MOTION ||
@@ -86,8 +87,8 @@ function drawTwoWorldFrame(ctx, w, h, opts){
 
   // World-declaration labels (cyan for H₀, magenta for H₁), echoing errs.js
   const labelFont = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-  const h0Label = isEn() ? 'H₀: TRUE WORLD' : localize('H₀: 真の世界', "H₀ 成立时", "H₀ 成立時");
-  const h1Label = (isEn() ? 'H₁: TRUE WORLD (δ=' : localize('H₁: 真の世界 (δ=', "H₁ 成立时 (δ=", "H₁ 成立時 (δ=")) + delta.toFixed(2) + ')';
+  const h0Label = msg('error_types.h-true-world');
+  const h1Label = (msg('error_types.h-true-world-2')) + delta.toFixed(2) + ')';
   ctx.save(); ctx.globalAlpha = h0Alpha;
   ctx.fillStyle = tc.cyan; ctx.font = labelFont;
   ctx.fillText(h0Label, xToPx(0) - 8, yToPx(peak) - 6);
@@ -175,25 +176,13 @@ function initInteractive1() {
 
   const cells = Array.from(matrix.querySelectorAll('.cell-clickable'));
   // Default selection: 1−α (cell 00) per Round 2 decision.
-  const state = (window.__et_judge = window.__et_judge || { cell: '00', delta: 2.0, alpha: 0.05 });
+  const state = (window.__et_judge = window.__et_judge || { cell: '00', delta: example.delta, alpha: example.alpha });
 
   const NARRATIONS = {
-    '00': {
-      ja: localize('正解（信頼度 1−α）：H₀ が真の世界で、棄却しなかった確率。青の山の中央域。', "正确判断（置信水平 1−α）：当 H₀ 成立时，未拒绝它的概率。图中为蓝色曲线中间的区域。", "正確判斷（信賴水準 1−α）：當 H₀ 成立時，未拒絕它的機率。圖中為藍色曲線中間的區域。"),
-      en: 'Correct (confidence 1−α): in the H₀-true world, the probability you do NOT reject. Central area of the blue mountain.'
-    },
-    '01': {
-      ja: localize('第一種の過誤 α：H₀ が真の世界で、誤って棄却してしまう確率。青の山の両尾。', "第一类错误 α：当 H₀ 成立时，错误地拒绝它的概率。图中为蓝色曲线的两端。", "第一類錯誤 α：當 H₀ 成立時，錯誤地拒絕它的機率。圖中為藍色曲線的兩端。"),
-      en: 'Type I error α: in the H₀-true world, the probability you reject by mistake. Both tails of the blue mountain.'
-    },
-    '10': {
-      ja: localize('第二種の過誤 β：H₁ が真の世界で、棄却し損ねる確率。紫の山の臨界値の内側。', "第二类错误 β：当 H₁ 成立时，没能拒绝 H₀ 的概率。图中为紫色曲线在两个临界值之间的区域。", "第二類錯誤 β：當 H₁ 成立時，沒能拒絕 H₀ 的機率。圖中為紫色曲線在兩個臨界值之間的區域。"),
-      en: 'Type II error β: in the H₁-true world, the probability you fail to reject. Area between critical values under the purple mountain.'
-    },
-    '11': {
-      ja: localize('検出力 1−β：H₁ が真の世界で、ちゃんと棄却できる確率。紫の山の両裾。', "检验功效 1−β：当 H₁ 成立时，正确拒绝 H₀ 的概率。图中为紫色曲线在两个临界值以外的区域。", "檢定力 1−β：當 H₁ 成立時，正確拒絕 H₀ 的機率。圖中為紫色曲線在兩個臨界值以外的區域。"),
-      en: 'Power 1−β: in the H₁-true world, the probability you correctly reject. Both tails of the purple mountain.'
-    }
+    '00': msg('error_types.true-negative'),
+    '01': msg('error_types.false-positive'),
+    '10': msg('error_types.false-negative'),
+    '11': msg('error_types.true-positive')
   };
 
   function dimWorldOf(cell) {
@@ -224,7 +213,7 @@ function initInteractive1() {
     });
     if (narration) {
       const n = NARRATIONS[cellId];
-      narration.textContent = isEn() ? n.en : n.ja;
+      narration.textContent = n;
     }
     sched();
     // Mobile: scroll the canvas into view so the user sees the result of the tap.
@@ -351,15 +340,15 @@ function initInteractive2() {
 
   // Guide buttons reset to a baseline that isolates one variable.
   isoAlphaBtn?.addEventListener('click', () => {
-    aS.value = '0.05';
-    dS.value = '2.0';
+    aS.value = example.alpha;
+    dS.value = example.delta;
     state.active = 'alpha';
     pulse(aStat);
     sched();
     aS.focus();
   });
   isoDeltaBtn?.addEventListener('click', () => {
-    aS.value = '0.05';
+    aS.value = example.alpha;
     dS.value = '1.0';
     state.active = 'delta';
     pulse(bStat); pulse(pStat);
@@ -385,10 +374,10 @@ function initInteractive3() {
   const pArrow = document.querySelector('.n-card[data-card="power"] .n-card-arrow');
   if (!nS) return;
 
-  // Fixed effect-size constants (per design doc): δ_pop = 0.5, α = 0.05.
+  // Use the same population effect and threshold as the explanation.
   // Effective δ on the standardized scale = δ_pop · √n.
-  const ALPHA = 0.05;
-  const DELTA_POP = 0.5;
+  const ALPHA = example.alpha;
+  const DELTA_POP = example.effect;
   let prevBeta = null;
 
   const sched = throttledDraw(draw);

@@ -17,7 +17,8 @@ export function clampToDomain(value) { return Math.max(DOMAIN_MIN, Math.min(DOMA
 
 /** Five points for the least-squares finale (x, y). */
 export const REG_POINTS = Object.freeze([[0, 1.0], [1, 2.3], [2, 2.9], [3, 3.9], [4, 4.9]]);
-export const REG_A_RANGE = Object.freeze([-0.5, 2.5]);
+// The step 10 optimum a = 3 − 2b must be reachable even at b = 0.2.
+export const REG_A_RANGE = Object.freeze([-0.5, 2.6]);
 export const REG_B_RANGE = Object.freeze([0.2, 1.7]);
 export function residuals(a, b, pts = REG_POINTS) { return pts.map(([x, y]) => y - (a + b * x)); }
 export function sse(a, b, pts = REG_POINTS) { return residuals(a, b, pts).reduce((s, e) => s + e * e, 0); }

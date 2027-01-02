@@ -1,12 +1,11 @@
-import { localize } from './localize.js';
+import { msg } from './strings-columns.js';
 /*!
  * StatPlay — deviation column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
  */
-import { $, normPDF, normCDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, throttledDraw, debouncedResize, isEn } from '../utils.js';
+import { $, normPDF, normCDF, resizeCanvas, drawGrid, neonLine, neonFill, themeColors, throttledDraw, debouncedResize } from '../utils.js';
 import { initShare } from './share.js';
 
-const L = (ja, en) => isEn() ? en : ja;
 
 /* ── Quiz ── */
 function initQuiz() {
@@ -132,7 +131,7 @@ function initSimulator() {
     ctx.fillStyle = tc.magenta;
     ctx.font = 'bold 13px "Courier New", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(L(`${localize("上位 ", "前 ", "前 ")}${pctText}%`, `Top ${pctText}%`), annoX, pad.t + 14);
+    ctx.fillText(msg('deviation.top', { pctText }), annoX, pad.t + 14);
 
     // axis labels (deviation scale)
     for (let d = 25; d <= 75; d += 5) {
@@ -151,7 +150,7 @@ function initSimulator() {
     ctx.fillStyle = tc.dim;
     ctx.font = '11px "Courier New", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(L(localize('偏差値', "偏差值", "偏差值"), 'Deviation'), pad.l + plotW / 2, pad.t + plotH + 32);
+    ctx.fillText(msg('deviation.deviation'), pad.l + plotW / 2, pad.t + plotH + 32);
   }
 
   // slider → draw
@@ -287,12 +286,12 @@ function initSkewDemo() {
       ctx.fillStyle = tc.magenta;
       ctx.font = 'bold 12px "Courier New", monospace';
       const pctX = Math.min(sx + 40, offsetX + halfW - 30);
-      ctx.fillText(L(localize('上位 ', "前 ", "前 "), 'Top ') + pctText, pctX, pad.t + 6);
+      ctx.fillText(msg('deviation.top-2') + pctText, pctX, pad.t + 6);
 
       // deviation label
       ctx.fillStyle = tc.dim;
       ctx.font = '10px "Courier New", monospace';
-      ctx.fillText(L(localize('偏差値 ', "偏差值 ", "偏差值 "), 'Dev ') + dev, sx, pad.t + plotH + 14);
+      ctx.fillText(msg('deviation.dev') + dev, sx, pad.t + plotH + 14);
     }
 
     // find max Y for consistent scaling
@@ -303,8 +302,8 @@ function initSkewDemo() {
     }
     const maxY = Math.max(maxNorm, maxSkew) * 1.08;
 
-    drawPanel(pad.l, v => normPDF(v), L(localize('正規分布', "正态分布", "常態分配"), 'Normal'), normalPct, maxY);
-    drawPanel(pad.l + halfW + gap2, v => skewAt(v, skew).density, L(localize('歪みを変えた分布', "调整偏度后的分布", "調整偏態後的分配"), 'Skew model'), actualPct, maxY);
+    drawPanel(pad.l, v => normPDF(v), msg('deviation.normal'), normalPct, maxY);
+    drawPanel(pad.l + halfW + gap2, v => skewAt(v, skew).density, msg('deviation.skew-model'), actualPct, maxY);
   }
 
   const schedDraw2=throttledDraw(draw);

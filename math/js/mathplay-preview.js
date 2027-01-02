@@ -1,13 +1,29 @@
-import { localize } from './localize.js';
+import { msg } from '../../js/modules/strings-workbook.js';
 /* Small MathPlay entrance preview. The full lesson owns the detailed 3D controls. */
 import { surface, partialX, partialY, fmt } from './partial-derivative-model.js';
 import { resizeCanvas, themeColors } from './utils.js';
 
-const canvas = document.getElementById('mathplayPreview');
+const LIMIT = 1.5;
+const TANGENT_REACH = .45;
+
+export function previewProjector(width, height) {
+  // Fit the far corner and both tangent tips, using one scale for the entire slider range.
+  const extent = 2 * LIMIT + TANGENT_REACH;
+  const topZ = surface(LIMIT, LIMIT) + partialX(LIMIT, LIMIT) * TANGENT_REACH;
+  const scale = Math.min((width / 2 - 12) / extent, 80);
+  const originY = height * .82;
+  const depth = scale * .28;
+  const rise = Math.min((originY - 12 - extent * depth) / topZ, 31);
+  return (a, b, z = surface(a, b)) => ({
+    x: width / 2 + (a - b) * scale,
+    y: originY + (a + b) * depth - z * rise,
+  });
+}
+
+const canvas = typeof document !== 'undefined' && document.getElementById('mathplayPreview');
 if (canvas) {
   const xInput = document.getElementById('mp-x');
   const yInput = document.getElementById('mp-y');
-  const english = document.documentElement.lang === 'en';
   const signed = value => `${value > 0 ? '+' : ''}${fmt(value)}`;
 
   function draw() {
@@ -18,12 +34,7 @@ if (canvas) {
     const { cyan, magenta, yellow, dim } = themeColors();
     const x = Number(xInput.value);
     const y = Number(yInput.value);
-    const scale = Math.min(width / 6.5, 80);
-    const rise = Math.min(height / 11, 31);
-    const project = (a, b, z = surface(a, b)) => ({
-      x: width / 2 + (a - b) * scale,
-      y: height * .7 + (a + b) * scale * .28 - z * rise,
-    });
+    const project = previewProjector(width, height);
     const stroke = (points, color, lineWidth, alpha = 1) => {
       context.beginPath();
       points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
@@ -34,18 +45,18 @@ if (canvas) {
       context.globalAlpha = 1;
     };
     const line = (fixed, alongX, samples = 45) => Array.from({ length: samples + 1 }, (_, index) => {
-      const value = -1.5 + 3 * index / samples;
+      const value = -LIMIT + 2 * LIMIT * index / samples;
       return alongX ? project(value, fixed) : project(fixed, value);
     });
 
-    for (let i = -1.5; i <= 1.501; i += .3) {
+    for (let i = -LIMIT; i <= LIMIT + .001; i += .3) {
       stroke(line(i, true), dim, .7, .24);
       stroke(line(i, false), dim, .7, .24);
     }
     stroke(line(y, true, 70), cyan, 2.5);
     stroke(line(x, false, 70), magenta, 2.5);
     const z = surface(x, y);
-    const tangent = (alongX, derivative) => [-.45, .45].map(t => alongX
+    const tangent = (alongX, derivative) => [-TANGENT_REACH, TANGENT_REACH].map(t => alongX
       ? project(x + t, y, z + derivative * t)
       : project(x, y + t, z + derivative * t));
     stroke(tangent(true, partialX(x, y)), cyan, 4);
@@ -66,9 +77,7 @@ if (canvas) {
     document.getElementById('mp-y-value').textContent = fmt(y);
     document.getElementById('mp-fx').textContent = signed(partialX(x, y));
     document.getElementById('mp-fy').textContent = signed(partialY(x, y));
-    document.getElementById('mp-demo-summary-lead').textContent = english
-      ? `At P (${fmt(x)}, ${fmt(y)}), the x-slope is `
-      : `${localize("点 P (", "点 P (", "點 P (")}${fmt(x)}, ${fmt(y)}${localize(") では、x 方向の傾き ", ") 处沿 x 方向的斜率为 ", ") 處沿 x 方向的斜率為 ")}`;
+    document.getElementById('mp-demo-summary-lead').textContent = `${msg('e0725')}${fmt(x)}, ${fmt(y)}${msg('e0736')}`;
   }
 
   xInput.addEventListener('input', draw);

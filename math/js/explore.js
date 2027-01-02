@@ -1,3 +1,4 @@
+import { msg } from '../../js/modules/strings-workbook.js';
 import { drawCalculus } from './calculus.js';
 import { lessons, proportionCI } from './lessons.js';
 
@@ -15,17 +16,20 @@ for (const button of choices) {
   const {low,high} = proportionCI(n);
   const row = document.createElement('div');
   row.className = 'row';
-  row.innerHTML = `<span>${n}人</span><div class="track"><div class="band" style="left:${position(low)};width:${(high-low)/0.3*100}%"></div></div>`;
+  row.innerHTML = `<span></span><div class="track"><div class="band" style="left:${position(low)};width:${(high-low)/0.3*100}%"></div></div>`;
+  row.firstElementChild.textContent = msg('bandSampleSize', {n});
   plot.append(row);
   button.addEventListener('click', () => {
     choices.forEach((b,i) => {
       b.setAttribute('aria-pressed', String(button === b));
       plot.children[i].classList.toggle('selected', button === b);
     });
-    byId('interval-result').innerHTML = pc(low) + '<span> 〜 </span>' + pc(high) + '%';
-    byId('decision').textContent = n + '人中' + Math.round(n*0.56) + '人が賛成。' +
-      (low > 0.5 ? '区間全体が50%を超え、市全体でも過半数が賛成と考えられます。' : '区間は50%を含むので、過半数とは言い切れません。');
-    byId('margin').textContent = '1.96 × √(0.56 × 0.44 / ' + n + ') ≈ ' + pc((high-low)/2) + ' ポイント';
+    const separator = document.createElement('span');
+    separator.textContent = msg('rangeSeparator');
+    byId('interval-result').replaceChildren(pc(low) + '%', separator, pc(high) + '%');
+    byId('decision').textContent = n + msg('e0675') + Math.round(n*0.56) + msg('e0676') +
+      (low > 0.5 ? msg('e0677') : msg('e0678'));
+    byId('margin').textContent = '1.96 × √(0.56 × 0.44 / ' + n + ') ≈ ' + pc((high-low)/2) + msg('e0679');
   });
 }
 plot.insertAdjacentHTML('beforeend','<div class="scale"><span>40%</span><strong>50%</strong><span>60%</span><span>70%</span></div>');
@@ -35,21 +39,21 @@ for (const button of answers) {
   button.addEventListener('click', () => {
     answers.forEach(b => b.setAttribute('aria-pressed', String(button === b)));
     byId('feedback').textContent = ({
-      3:'正解です。√900 ÷ √100 = 3。分母が3倍なので、幅は1/3倍です。人数を9倍にしても、観測のばらつきは平方根の分だけ小さくなります。',
-      9:'人数は9倍です。式では人数の平方根で割るので、√9 を考えてみましょう。',
-      1:'56%の位置は同じです。上の図で、100人と900人の左右の端を比べてみましょう。'
+      3:msg('e0680'),
+      9:msg('e0681'),
+      1:msg('e0682')
     })[button.dataset.answer];
   });
 }
 const slider = byId('value');
 const checks = {
-  sample:['利用者とそれ以外の人を半数ずつ選ぶと？','0.8 × 0.5 + 0.2 × 0.5 = 0.5。期待される賛成率は市全体と同じ50%です。人数が同じでも、誰に聞いたかで答えの出方が変わります。'],
-  bernoulli:['全員が賛成するなら分散は？','必ず1になるため、平均は1、分散は0です。どの人を選んでも答えが同じなら、散らばる余地がありません。'],
-  binomial:['100人が独立に確率0.5で賛成するときの標準偏差は？','分散は100 × 0.5 × 0.5 = 25。平方根を取ると5人です。50人を中心にどれくらい散らばるかを、人の数で読めます。'],
-  normal:['平均より標準偏差2個分だけ高いのは何点？','60 + 2 × 10 = 80点です。同じ20点差でも、この例では標準偏差10点の2個分と読めます。次は表から右側の面積を求めてみましょう。'],
-  mean:['100人から400人に増やすと、標本比率の標準偏差は？','0.5 ÷ √100 = 0.05 から 0.5 ÷ √400 = 0.025 へ。5ポイントから2.5ポイントに半減します。人数が4倍でも、横の散らばりは4分の1まで縮みません。'],
-  estimate:['標本平均60点、100人なら区間の両端は？','60 ± 1.96 × 10 ÷ √100 なので58.04点と61.96点です。平均60点を真ん中に置いたまま、左右に1.96点ずつ取っています。'],
-  test:['賛成者が58人と59人で判断が変わるのはなぜ？','片側の確率は58人以上で約6.66%、59人以上で約4.43%。あらかじめ定めた5%を境に判定が分かれます。58人と59人の差が急に大きくなったというより、ここで判断の線をまたいだわけです。']
+  sample:[msg('e0683'),msg('e0684')],
+  bernoulli:[msg('e0685'),msg('e0686')],
+  binomial:[msg('e0687'),msg('e0688')],
+  normal:[msg('e0689'),msg('e0690')],
+  mean:[msg('e0691'),msg('e0692')],
+  estimate:[msg('e0693'),msg('e0694')],
+  test:[msg('e0695'),msg('e0696')]
 };
 function show(unit) {
   [byId('check-question').textContent,byId('check-answer').textContent] = checks[unit.id];
@@ -61,6 +65,8 @@ function show(unit) {
   byId('deeper').textContent = unit.bridge;
   const home = document.querySelector('nav [data-statplay]').href;
   byId('deeper').href = new URL('topics/' + unit.topic + '.html', home).href;
+  // The same page can switch topics without reloading the StatPlay shell.
+  byId('deeper').parentElement.hidden = document.querySelector('main > [data-review-back]')?.dataset.reviewBack === unit.topic;
   [slider.min,slider.max,slider.step,slider.value] = unit.range;
   function refresh() {
     const x = Number(slider.value);
@@ -105,7 +111,7 @@ function route(initial=false) {
     byId('lesson-head').replaceChildren(head.cloneNode(true));
     byId('lesson-end').replaceChildren(end.cloneNode(true));
     if (unit) show(unit);
-    document.title = step.querySelector('strong').textContent+' | 高校数学';
+    document.title = step.querySelector('strong').textContent+msg('e0697');
   } else document.title = originalTitle;
   if (!initial || hash) {
     const target = chapter || byId(guide?'reading':'practice');

@@ -1,6 +1,6 @@
 # StatPlay
 
-**[StatPlay 公式サイト / Live site](https://statplay.net/)** · [高校数学](https://statplay.net/math/) · [ベイズ統計](https://statplay.net/bayesplay/) · v4.0.11
+**[StatPlay 公式サイト / Live site](https://statplay.net/)** · [高校数学](https://statplay.net/math/) · [ベイズ統計](https://statplay.net/bayesplay/) · v4.1.0
 
 2026年12月30日に公開サイトを **https://statplay.net/** に移転しました。旧ドメインのリンクからも各教材を引き続き開けます。新しく共有するときは `statplay.net` のURLをお使いください。
 
@@ -13,10 +13,18 @@ StatPlay moved to **https://statplay.net/** on December 30, 2026. Existing lesso
 A cyberpunk-themed interactive visualizer for learning statistics by doing.
 
 - バニラ JS + Canvas 2D のみ。ランタイム依存ゼロ / Zero runtime dependencies
-- [日本語](https://statplay.net/) · [English](https://statplay.net/en/) · [简体中文](https://statplay.net/zh/) · [繁體中文](https://statplay.net/zh-hant/)（高校数学は日本語のみ）
+- [日本語](https://statplay.net/) · [English](https://statplay.net/en/) · [简体中文](https://statplay.net/zh/) · [繁體中文](https://statplay.net/zh-hant/)
 - ダーク（サイバーパンク）& ライトモード対応 / Dark & light theme
 - PWA — オフラインで動作 / Works offline
 - 検索エンジンが各トピックを個別にインデックスできる per-page 構成（sitemap / hreflang / JSON-LD 付き）
+
+## v4.1.0
+
+- 高校数学と応用問題を含む全49ページを、日本語・英語・簡体字・繁体字で読めるようにしました。目次の25項目から、各言語の図と確認問題を開けます。
+- トップではブラウザの優先言語を参照し、対応する言語がなければ英語を表示します。手動で選んだ言語を優先します。
+- 二項分布の棒の高さ、正規分布の面積、偏微分の図と操作を見直しました。
+
+All 49 pages are available in four languages. The high school math guide includes 25 activities. The home page follows your language preference, and links to individual lessons keep their language.
 
 ## v4.0.4
 
@@ -113,15 +121,19 @@ Also works out of the box on GitHub Pages (`Settings → Pages → main / root`)
 
 ### 高校数学 / 数学Bの統計・数学Ⅱの微積分・発展教材
 
-[高校数学の学習目次](https://statplay.net/math/)は日本語のライト表示です。StatPlayのテーマ設定は変わりません。公開用のHTML、CSS、JavaScriptは [math/](math/) にあります。
+高校数学の目次から4言語で25項目を開けます。`/math/` 配下はライト表示に固定し、StatPlayのテーマ設定は変えません。トップに直接アクセスすると、明示した言語、保存済みの選択、ブラウザの優先言語の順で表示言語を選びます。対応する言語がなければ英語で開きます。教材への直接リンクは指定した言語で開きます。
+
+1. 高校数学と応用問題の共通画面、原稿、復習リンクは [workbooks](content/i18n/workbooks/) で編集します。操作後に表示する文は [workbook.json](content/i18n/widgets/workbook.json)、図と計算は `math/js/` と `js/modules/practice.js` で管理します。
+2. `npm run build` で4言語のページを生成します。旧版の `import:mathplay` を実行すると翻訳対応済みのJSとCSSを上書きするため、通常の更新には使いません。
+3. `npm run test:mathplay:ui` と `npm run test:localization` で画面、操作、言語の切り替えを確認します。
 
 ### 図で確かめる、12の問い
 
-[高校数学の目次](https://statplay.net/math/#practice) は、統計と確率、関数と微積分、応用と発展の3分野です。高校数学8問は最初の2分野に、StatPlayの集計・標本調査2問とベイズ統計の応用2問は「応用と発展」に配置しています。授業で直接開けるように各問にURLがあります。後半4問はこのプロジェクトの `practice/`、`bayesplay/umbrella.html`、`bayesplay/runs.html`、`js/modules/practice.js` で管理します。操作部品とスタイルは取り込み済みの `math/js/exercise.js` と `math/css/exercise.css` を共用します。後半4問ではStatPlayのテーマを選べます。
+[高校数学の目次](math/index.html#practice) は、統計と確率、関数と微積分、応用と発展の3分野です。高校数学8問は最初の2分野に、StatPlayの集計・標本調査2問とベイズ統計の応用2問は「応用と発展」に配置しています。授業で直接開けるように各問にURLがあります。後半4問の公開先は `practice/`、`bayesplay/umbrella.html`、`bayesplay/runs.html` です。操作部品とスタイルは `math/js/exercise.js` と `math/css/exercise.css` を共用します。後半4問ではStatPlayのテーマを選べます。
 
-日本語のトピックとトップの実験には、`content/topics.json` の `math_review` を登録した単元だけ「高校数学で復習」を表示します。たとえば `/topics/ci.html` から `/math/?from=ci#interval` に進むと、教材の冒頭と末尾から信頼区間に戻れます。トップの実験からは `from=hub-ci` とし、戻り先は `/#ci` になります。戻り先は登録済みの単元に限ります。
+各言語のトピックとトップの実験には、`content/topics.json` の `math_review` を登録した単元だけ「高校数学で復習」を表示します。たとえば `/topics/ci.html` から `/math/?from=ci#interval` に進むと、教材の冒頭と末尾から信頼区間に戻れます。トップの実験からは `from=hub-ci` とし、戻り先は `/#ci` になります。戻り先は登録済みの単元に限ります。
 
-新規の日本語教材は `content/topics.json` に登録します。StatPlayの2問はトップの「参考書のどこで止まった？」から、ベイズ統計の応用2問はベイズ統計の目次と予測のラボから開けます。ベイズ統計の番号付きナビゲーションには多言語版のある7ラボを載せています。統合後の操作テストは `npm run test:mathplay:ui`、配布版の計測テストは `npm run minify && npm run test:analytics` です。
+新規の教材は `content/topics.json` に登録します。StatPlayの2問はトップの「参考書のどこで止まった？」から、ベイズ統計の応用2問はベイズ統計の目次と予測のラボから開けます。ベイズ統計の番号付きナビゲーションには多言語版のある7ラボを載せています。統合後の操作テストは `npm run test:mathplay:ui`、配布版の計測テストは `npm run minify && npm run test:analytics` です。
 
 ### ベイズ統計 / BayesPlay
 
@@ -173,6 +185,7 @@ js/
 content/
   topics.json                  Master metadata for all topics & columns (single source of truth)
   hub.html                     Shared hub with lesson slots in catalog order
+  share-cards.json             Generated mapping of page paths to social images
   lessons/<slug>/              One template and four localized copies per experiment
   partials/                     Reusable content blocks injected at build time
     column_header.html         Shared header template for every page
@@ -181,6 +194,8 @@ scripts/
   site_routes.py               Public language URLs, menu destinations and sitemap entries
   lesson.py                    Shared lesson compiler and translation checks
   build_columns.py             JA / EN multivariate column build
+  social/cards.mjs             Localized image headlines, routes and chart choices
+  social/draw.mjs              1200 × 630 social card illustrations
   site_header.py               Shared header assembly from topics.json + template
   bump_version.py              Version bump (package.json + version.js)
   minify.mjs                   Minify JS/CSS into dist/
@@ -224,10 +239,18 @@ python3 -m http.server 8080
 # Lint
 npm run lint
 
+# Only when changing headlines, routes or graphics in scripts/social/
+npm run cards              # refresh og/*.png and content/share-cards.json
+
 # Build (per-topic pages + sitemap + robots + content-derived SW cache)
 npm run build
 # If `python` is unavailable: python3 scripts/build_topics.py
 python3 scripts/build_topics.py --check  # detect stale generated files without writing
+
+# Local review of the built site and all social images
+npm run minify
+python3 scripts/preview_experiments.py  # http://127.0.0.1:4173/review.html
+# Restart the preview after rebuilding. The review page is absent from dist/.
 
 # Tests
 npm run test              # routing, math, a11y maps, content, shared shell, and SEO
@@ -255,7 +278,7 @@ npm run bump -- --level patch   # explicit level
 
 ### GA4 のページビュー
 
-ページビューと教材の操作を、登録済みのGoogle タグ マネージャー（GTM）を通してGA4に送ります。取り込み用JSON、イベント一覧、公開前の検証方法、直接送信に戻す手順は開発用リポジトリの `scripts/gtm/README.md`にまとめています。
+ページビューと教材の操作を、登録済みのGoogle タグ マネージャー（GTM）を通してGA4に送ります。取り込み用JSON、イベント一覧、公開前の検証方法、直接送信に戻す手順は[Google タグ マネージャーの設定](scripts/gtm/README.md)にまとめています。
 
 新しい教材やコラムは従来どおりカタログに登録します。個別のタグは不要です。全言語の生成後に `scripts/build_analytics.py` が各ページへ `js/modules/analytics.js` を追加します。測定IDは `--ga-id`、環境変数 `GA_MEASUREMENT_ID`、`content/topics.json` の公開設定 `ga_measurement_id` の順で決まります。別のIDでビルドするときは検証時にも同じ環境変数を設定してください。ローカルの開発サーバー（localhost、127.0.0.1、[::1]）ではGoogleタグを読み込みません。
 
@@ -263,11 +286,15 @@ npm run bump -- --level patch   # explicit level
 
 Requires Node >= 20 and Python 3 for builds and SEO checks. Dev dependencies: `eslint`, `jsdom`, `@playwright/test`, `@axe-core/playwright`, `terser`, `clean-css-cli`, `beautifulsoup4`, and `lxml`.
 
+### 翻訳と例題の変更
+
+[翻訳の編集箇所と4言語の確認方法](content/i18n/README.md) に、教材別の原稿、例題の数値、操作後の表示と差分レビューの手順をまとめています。
+
 ### Adding a lesson or column
 
 Register topics, columns, navigation and published experiences in `content/topics.json`. A new topic also needs a lazy widget entry in `js/main.js`. The public URL map is built by `scripts/site_routes.py`. Each translation keeps its own canonical URL. Light and dark use the same HTML. The privacy pages have language links and stay out of the sitemap.
 
-All 16 experiments use `content/lessons/<slug>/section.html` and four language files. Edit the matching JSON for headings, instructions, labels and runtime messages. The hub source is `content/hub.html`. Keep its lesson slots in catalog order. All four hubs and the 64 individual topic pages are generated files. See [the editing guide](content/lessons/README.md).
+All 16 experiments use `content/lessons/<slug>/section.html` and a shared `messages.json` file. Edit the four translations together for headings, instructions, labels and runtime messages. The hub source is `content/hub.html`. Keep its lesson slots in catalog order. All four hubs and the 64 individual topic pages are generated files. See [the editing guide](content/lessons/README.md).
 
 Source-backed columns declare `styles`, `module`, `body_class` and `source_dependencies` in the catalog. Common site strings and translated catalog data use `content/zh-Hans.json` and `content/zh-Hant.json`. The guide exceptions file documents why a dedicated lesson differs from its hub.
 

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="用于验证骰子公平性的拟合检验，以及通过十字统计表探究两个变量之间独立性的独立性检验。将观测值与期望值的差异以χ²统计量形式呈现出来，并以交互式方式展示其与拒绝域的关系。" name="description"/>
+<meta content="用拟合优度检验判断骰子是否公平，用独立性检验分析列联表中两个变量是否有关。比较观测频数与期望频数，看看 χ² 怎样变化。" name="description"/>
 <meta content="卡方检验、拟合优度检验、独立性检验、交叉统计表、χ²统计量、期望频数" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
@@ -16,13 +16,13 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="卡方检验 — 拟合优度与独立性" property="og:title"/>
-<meta content="用于验证骰子公平性的拟合检验，以及通过十字统计表探究两个变量之间独立性的独立性检验。将观测值与期望值的差异以χ²统计量形式呈现出来，并以交互式方式展示其与拒绝域的关系。" property="og:description"/>
+<meta content="用拟合优度检验判断骰子是否公平，用独立性检验分析列联表中两个变量是否有关。比较观测频数与期望频数，看看 χ² 怎样变化。" property="og:description"/>
 <meta content="https://statplay.net/zh/topics/chitest.html" property="og:url"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="卡方检验 — 拟合优度与独立性" name="twitter:title"/>
-<meta content="用于验证骰子公平性的拟合检验，以及通过十字统计表探究两个变量之间独立性的独立性检验。将观测值与期望值的差异以χ²统计量形式呈现出来，并以交互式方式展示其与拒绝域的关系。" name="twitter:description"/>
+<meta content="用拟合优度检验判断骰子是否公平，用独立性检验分析列联表中两个变量是否有关。比较观测频数与期望频数，看看 χ² 怎样变化。" name="twitter:description"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -40,7 +40,7 @@
     {
       "@type": "LearningResource",
       "name": "卡方检验 — 拟合优度与独立性",
-      "description": "用于验证骰子公平性的拟合检验，以及通过十字统计表探究两个变量之间独立性的独立性检验。将观测值与期望值的差异以χ²统计量形式呈现出来，并以交互式方式展示其与拒绝域的关系。",
+      "description": "用拟合优度检验判断骰子是否公平，用独立性检验分析列联表中两个变量是否有关。比较观测频数与期望频数，看看 χ² 怎样变化。",
       "inLanguage": "zh-Hans",
       "educationalLevel": "intermediate",
       "learningResourceType": "interactive visualization",
@@ -108,7 +108,7 @@
 <nav aria-label="StatPlay 导航" class="site-nav" id="mainNav">
 <a aria-label="StatPlay 首页" class="logo" href="/zh/">StatPlay</a>
 <button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
-<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a aria-current="page" href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a href="/zh/about.html">关于本站</a></div>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">专栏 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/zh/#columns">查看全部</a><a href="/zh/columns/deviation.html">偏差值是什么？</a><a href="/zh/columns/birthday.html">生日悖论</a><a href="/zh/columns/standardization.html">什么是标准化？</a><a href="/zh/columns/income_prediction.html">年收入与统计学</a><a href="/zh/columns/error_types.html">用 2×2 表看两类错误</a><a href="/zh/columns/se_vs_sd.html">标准差与标准误</a><a href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">工具 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/zh/#dist-tables">查看全部</a><a href="/zh/tables/index.html">交互式概率分布表</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">概率分布 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/zh/#cat-probability">查看全部</a><a href="/zh/topics/stdnorm.html">标准正态分布</a><a href="/zh/topics/normal.html">正态分布与标准化</a><a href="/zh/topics/prob.html">概率的基本法则</a><a href="/zh/topics/morep.html">二项分布、泊松分布与指数分布</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-current="location" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">推断统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/zh/#cat-inference">查看全部</a><a href="/zh/topics/clt.html">中心极限定理</a><a href="/zh/topics/lln.html">大数定律</a><a href="/zh/topics/ci.html">置信区间</a><a href="/zh/topics/test.html">假设检验</a><a href="/zh/topics/proptest.html">总体比例的检验与估计</a><a href="/zh/topics/dists.html">三种常用的检验分布</a><a aria-current="page" href="/zh/topics/chitest.html">卡方检验</a><a href="/zh/topics/anova.html">方差分析（ANOVA）</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">建模 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/zh/#cat-modeling">查看全部</a><a href="/zh/topics/corr.html">相关系数</a><a href="/zh/topics/reg.html">一元线性回归</a><a href="/zh/topics/mreg.html">多元线性回归</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">贝叶斯统计 <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/zh/bayesplay/">体验贝叶斯统计</a><a href="/zh/topics/bayes.html">贝叶斯定理</a></div></div><a class="site-experience" href="/zh/math/">高中数学</a><a href="/zh/about.html">关于本站</a></div>
 <div class="site-utilities">
 <button aria-label="切换到深色模式" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">深色</button>
 <details class="language-picker"><summary aria-label="选择语言 · 简体中文" class="lang-toggle">简体中文</summary><div class="language-list"><a data-site-lang="ja" href="/topics/chitest.html" hreflang="ja" lang="ja">日本語</a><a data-site-lang="en" href="/en/topics/chitest.html" hreflang="en" id="langToggle" lang="en">English</a><span aria-current="true" lang="zh-Hans">简体中文</span><a data-site-lang="zh-hant" href="/zh-hant/topics/chitest.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
@@ -116,7 +116,7 @@
 </nav>
 <main id="main-content">
 <h1 class="topic-h1"><a href="/zh/" style="color:inherit;text-decoration:none">卡方检验 — 拟合优度与独立性</a></h1>
-<p class="topic-lead">把骰子点数或调查答案和预期频数对照。先从图上找出偏差最大的一类。</p>
+<p class="topic-lead">把骰子点数或调查答案的观测频数与期望频数对照。先从图上找出偏差最大的一类。</p>
 <section class="reveal in" data-messages='{"distribution":"分布（df={df})","region":"拒绝域","reject":"拒绝 H₀","retain":"不拒绝 H₀","roll":"▶ 自动试验","stop":"■ 停止","editBars":"点击 +1 / Shift + 点击 −1","emptyBars":"点击柱子开始","column1":"第 1 列","column2":"第 2 列","total":"合计","row1":"第 1 行","row2":"第 2 行","editCells":"点击 +1 / Shift + 点击 −1","emptyCells":"点击单元格开始"}' id="chitest">
 
 <div class="sec-tag">I.06 / CHI-SQUARED TEST</div>
@@ -126,12 +126,12 @@
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ① 拟合优度检验 — 骰子公平吗？</h3>
 <div class="drag-hint drag-hint--tight">
-<span>🎲 点击左侧的条状条，依次添加一个数值（使用Shift+点击则减1）</span>
+<span>🎲 点击左侧的柱条，频数加 1。按住 Shift 点击可减 1。</span>
 </div>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>显著性水平 α</span> = <span class="val" id="gofAVal">0.05</span></label>
-<input aria-label="显著性水平 α" id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
+<input aria-label="检验的显著性水平 α" id="gofA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
 </div>
 <div class="ctrl ctrl--narrow">
 <select aria-label="骰子类型" class="select-cyan" id="gofDie">
@@ -184,8 +184,8 @@
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><msub><mi>E</mi><mi>i</mi></msub></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>d</mi><mi>f</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\,,\quad df = k - 1</annotation></semantics></math></div>
-<p><b>以具体例子来说明（掷了120次骰子）</b><br/> ・如果是公平的骰子，每个面出现 E=20 次是理所当然的<br/> ・实际结果：[25, 17, 15, 23, 22, 18]<br/> ・第1项：(25−20)²/20 = 1.25<br/> ・第2项：(17−20)²/20 = 0.45 … 将其全部相加 → χ² = 3.80<br/> ・当df=6−1=5且α=0.05时，临界值为11.07。3.80 &lt; 11.07 → 无法拒绝该假设。这与公正原则不矛盾。</p>
-<p><b>各部件的作用</b><br/> ・O：观测次数（实际统计的数值）<br/> ・E：预期度数（如果理论正确，则“应该会如此”的数值）<br/> ・(O−E)²/E：如果直接计算(O−E)²，那么类别越大，偏差就越大，这不公平。通过E进行除法运算后，就得到了“与预期相对的偏差”这一指标。<br/> ・将所有类别相加 → 用一个数字就能了解“整体契合度”如何。</p>
+<p><b>掷骰子 120 次</b><br/> · 假设骰子公平，每个面的期望频数 E = 120/6 = 20。<br/> · 观测频数为 [25, 17, 15, 23, 22, 18]。<br/> · 前两项分别为 (25−20)²/20 = 1.25 和 (17−20)²/20 = 0.45。六项相加，得到 χ² = 3.80。<br/> · df = 5，α = 0.05，临界值约为 11.07。3.80 &lt; 11.07，没有足够证据拒绝骰子公平的假设。</p>
+<p><b>公式各部分的含义</b><br/> · O 是观测频数，E 是原假设成立时的期望频数。<br/> · 同样相差 5 次，E = 10 和 E = 100 时，意义相同吗？把偏差的平方 (O−E)² 除以 E 之后，前者是 2.5，后者只有 0.25。<br/> · 将各项相加，就得到 χ²。</p>
 </div>
 
 <div class="sim-layout">
@@ -201,12 +201,12 @@
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ② 独立性检验 — 两个变量是否独立？</h3>
 <div class="drag-hint drag-hint--tight">
-<span>点击左侧的单元格，观察值加1（使用Shift+点击则减1）。</span>
+<span>点击表格中的单元格可增加一次观测，按住 Shift 点击可减去一次。</span>
 </div>
 <div class="controls controls--tight">
 <div class="ctrl">
 <label><span>显著性水平 α</span> = <span class="val" id="indAVal">0.05</span></label>
-<input aria-label="显著性水平 α" id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
+<input aria-label="检验的显著性水平 α" id="indA" max="0.10" min="0.01" step="0.01" type="range" value="0.05"/>
 </div>
 <button class="btn magenta" id="indReset"><span>↺ 重置</span></button>
 </div>
@@ -244,24 +244,24 @@
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac><mtext> </mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mi>d</mi><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E_{ij} = \frac{R_i \times C_j}{n}\,,\quad df = (r-1)(c-1)</annotation></semantics></math></div>
-<p><b>以具体案例为例（性别×吸烟的2×2表）</b><br/> ・200名男性中有60人吸烟，300名女性中有60人吸烟，总计500人。<br/> ・如果“性别与吸烟无关（独立）”的话，男性吸烟者的预期值是多少？<br/> ・E = 200×120/500 = 48人 ← 行合计×列合计÷总数<br/> ・“如果真的是独立组织的话，应该只有48人，但实际上有60人”→这个差距越大，就越说明“并非独立组织”。</p>
+<p><b>性别与吸烟是否独立？</b><br/> 200 名男性中有 60 人吸烟，300 名女性中也有 60 人吸烟。<br/> 假设性别与吸烟相互独立，男性吸烟者的期望人数为 200 × 120 / 500 = 48。<br/> 实际观察到 60 人，比期望多 12 人。把四个格子的偏差一起考虑，再用卡方检验判断是否有足够的证据拒绝独立性假设。</p>
 <p><b>自由度 = (r−1)(c−1) 的直觉</b><br/> ・2×2 表：一旦确定行总和与列总和，一个单元格的值确定后，其余三个单元格也会自动确定 → df=1<br/> ・3×4 表格：df = 2×3 = 6</p>
-<p><b>注意：如果有很多单元格的期待度数为5以下，</b><br/> ・χ²近似的精度会下降。作为参考标准，如果“E值低于5的单元格占整体样本的20%以上”，则应使用小频率类型的精确检验（exact test），或者对类别进行整合处理。</p>
+<p><b>如果很多单元格的期望频数小于 5，χ² 近似可能不够准确。</b><br/> 例如，分析 2×2 列联表时，可以考虑 精确检验。</p>
 </div>
 <div class="detail-section">
 <h3>// 拟合优度检验和独立性检验有什么区别？</h3>
 <p>两者都使用 χ² = Σ(O−E)²/E 这个公式，但问题不同：</p>
 <ul>
-<li><b>拟合优度检验</b>：“这个骰子是正态分布吗？”“这些数据遵循正态分布吗？” <b>一个变量</b>与理论分布进行比较</li>
-<li><b>独立性检验</b>“性别与吸烟有关联吗？”→ <b>两个变量</b>调查其关联。</li>
+<li><b>拟合优度检验</b>：这枚骰子公平吗？六个面出现的概率是否相同？把<b>一个变量</b>的观测频数与假设分布下的期望频数作比较。</li>
+<li><b>独立性检验</b>：性别与吸烟有关吗？考察<b>两个变量</b>之间的关系。</li>
 </ul>
-<p>期待度E的计算方法也不同：</p>
+<p>两种检验计算期望频数 E 的方式也不同。</p>
 <ul>
-<li>适配度：直接根据理论计算（如果是骰子，则为n/6）</li>
-<li>独立性：数据行总和×列总和÷总数（基于独立性的假设进行反推）</li>
+<li>拟合优度：根据假设分布计算。例如，公平骰子每个面的期望频数为 n/6。</li>
+<li>独立性：每个单元格的期望频数等于该行总数乘以该列总数，再除以总人数。</li>
 </ul>
 <h3>// 为什么只看右尾？</h3>
-<p>χ²值属于“偏差的平方之和”，因此必定大于0。偏差越大，数值就越高。</p>
+<p>只要各格的期望频数都大于 0，χ² 就一定大于或等于 0。各格的观测频数都等于期望频数时，χ² = 0。</p>
 <ul>
 <li>χ²值较大 → 与理论不符 → 拒绝</li>
 <li>χ²值较小 → 与理论相符 → 不会被拒绝</li>
@@ -280,7 +280,7 @@
 </div>
 <div class="misc-item">
 <b>❌“卡方值越小越好”</b>
-<p>χ²值较小仅仅意味着“数据与理论非常吻合”，并非“好与坏”的问题。检验的目的就是判断“是否值得怀疑是否吻合”。</p>
+<p>χ² 小，说明观测频数与期望频数接近。检验用来判断数据与理论假设是否相符。即使没有拒绝原假设，也不能据此证明它一定正确。</p>
 </div>
 </div>
 <div class="pattern-note">
@@ -292,7 +292,7 @@
 <li><b>统计量。</b>两种检验都把各类或各格的 (O−E)²/E 加起来。</li>
 <li><b>期望频数较小。</b>χ² 近似可能不够准确。可根据表格和假设，考虑使用精确检验。</li>
 </ul>
-<p class="pattern-companion pattern-companion--mt">χ²临界值<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=chi2">交互式概率分布表</a>通过改变自由度来确认</p>
+<p class="pattern-companion pattern-companion--mt">可在<a class="pattern-companion-link ln-cyan" href="/zh/tables/index.html?dist=chi2">交互式概率分布表</a>中调整自由度，查看 χ² 临界值。</p>
 </div>
 <div class="related-topics">
 <h3>// 相关主题</h3>
@@ -313,7 +313,7 @@
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>
-<p class="fr-more"><a href="/zh/#columns">“所有专栏列表”</a></p>
+<p class="fr-more"><a href="/zh/#columns">« 查看全部专栏</a></p>
 </div>
 <div class="story-next"><span class="lbl">下一节 —</span>一次性比较3个以上群体 <span class="story-arrow">▸</span> <a href="/zh/topics/anova.html">I8 方差分析（ANOVA）</a></div>
 </section>

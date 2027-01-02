@@ -1,4 +1,5 @@
 // Lightweight shell: no StatPlay chart modules are imported here.
+import { msg } from './strings-general.js';
 import { initPrefs } from './prefs.js';
 import { initNav } from './nav.js';
 import { initLang } from './lang.js';
@@ -16,10 +17,19 @@ function showReviewReturn() {
   const back = document.createElement('a');
   back.className = 'mp-review-back';
   back.dataset.reviewBack = slug;
-  back.textContent = '← StatPlayの「'+labels[slug]+'」に戻る';
-  back.href = source.startsWith('hub-') ? '/#'+slug : '/topics/'+slug+'.html';
+  const home = document.querySelector('#mainNav [data-statplay]')?.pathname || '/';
+  const topic = home+'topics/'+slug+'.html';
+  back.textContent = msg('math.back', {label: labels[slug]});
+  back.href = source.startsWith('hub-') ? home+'#'+slug : topic;
   main.prepend(back);
-  (main.querySelector('#reading') || main).append(back.cloneNode(true));
+  // A return to a hub section also covers its standalone topic link.
+  const bridge = main.querySelector('.wb-bridge a[href]');
+  if (bridge && bridge.origin === location.origin && bridge.pathname === topic) {
+    bridge.parentElement.hidden = true;
+  }
+  const bottom = back.cloneNode(true);
+  bottom.classList.add('mp-return-end');
+  (main.querySelector('#reading') || main).append(bottom);
 }
 
 const siteShellInitialized = new WeakSet();

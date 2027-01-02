@@ -1,0 +1,147 @@
+<section aria-labelledby="page-title-01" class="lab-page-header reveal in">
+<div class="sec-tag">[[body-lab-page-header-sec-tag]]</div>
+<h1 class="sec-title" id="page-title-01">[[page-title-01]]</h1>
+<p>[[body-lab-page-header-p]]</p>
+<!-- english -->
+<a class="bp-breadcrumb" href="/en/bayesplay/#lab-index">[[body-lab-page-header-bp-breadcrumb]]</a>
+<!-- otherwise -->
+<a class="bp-breadcrumb" href="/bayesplay/#lab-index">[[body-lab-page-header-bp-breadcrumb]]</a>
+<!-- end language --></section>
+<details class="bp-reading">
+<summary>[[body-bp-reading-summary]]</summary>
+<section aria-labelledby="column-note-01" class="column-note-section reveal in">
+<h2 class="sec-title" id="column-note-01">[[column-note-01]]</h2>
+<div class="column-note-prose">
+<p>[[body-column-note-section-p]]</p>
+<p>[[body-column-note-section-p.2]]</p>
+</div>
+</section>
+</details>
+<section aria-labelledby="lab-title" class="lab-workspace reveal in" id="beta-binomial">
+<div class="section-copy bp-workspace-heading"><h2 class="sec-title" id="lab-title">[[lab-title]]</h2></div>
+<div class="lab-stage">
+<div aria-label="[[updateGuide.aria-label]]" class="update-guide" id="updateGuide">
+<div aria-label="[[body-updateGuide-process-steps.aria-label]]" class="process-steps" role="group">
+<button aria-pressed="true" class="process-step is-active" data-update-step="prior" type="button">[[body-process-step.rich]]</button>
+<button aria-pressed="false" class="process-step" data-update-step="evidence" type="button">[[body-process-step.rich.2]]</button>
+<button aria-pressed="false" class="process-step" data-update-step="posterior" type="button">[[body-process-step.rich.3]]</button>
+</div>
+<div aria-live="polite" class="process-narrative" id="processNarrative">[[processNarrative]]</div>
+<p class="process-detail" hidden="" id="processDetail"></p>
+</div>
+<div aria-label="[[body-beta-binomial-viz-panel.aria-label]]" class="viz-panel">
+<canvas aria-busy="true" aria-describedby="processNarrative processDetail credibleInterval" aria-label="[[posteriorCanvas.aria-label]]" class="posterior-canvas" id="posteriorCanvas" role="img"></canvas>
+<div aria-label="[[body-beta-binomial-legend-row.aria-label]]" class="legend-row">[[body-beta-binomial-legend-row.rich]]</div>
+<p class="canvas-note">[[body-beta-binomial-canvas-note]]</p>
+<!-- english -->
+<p><a class="bp-text-link" href="/en/bayesplay/lab-02.html" id="continuePrediction">[[continuePrediction]]</a></p>
+<!-- otherwise -->
+<p><a class="bp-text-link" href="lab-02.html" id="continuePrediction">[[continuePrediction]]</a></p>
+<!-- end language --><div aria-live="polite" class="bp-intervals" id="intervalComparison"></div>
+<p class="canvas-note" hidden="" id="densityScaleNote">[[densityScaleNote]]</p>
+</div>
+<div aria-label="[[resultReadout.aria-label]]" class="result-readout" id="resultReadout">
+<span>
+<span>[[body-resultReadout-span]]</span>
+<strong id="posteriorMean">-</strong>
+</span>
+<span>
+<span>[[body-resultReadout-span.2]]</span>
+<strong id="credibleInterval">-</strong>
+</span>
+<span>
+<span>[[body-resultReadout-span.3]]</span>
+<strong id="nextSuccess">-</strong>
+</span>
+<span>
+<span>[[body-resultReadout-span.4]]</span>
+<strong id="priorWeight">-</strong>
+</span>
+</div>
+<div aria-label="[[body-beta-binomial-update-equation.aria-label]]" class="update-equation">
+<div class="equation-part equation-part--prior">
+<span class="flow-label">[[body-beta-binomial-flow-label]]</span>
+<strong id="flowPrior">[[flowPrior]]</strong>
+</div>
+<div class="flow-operator flow-operator--plus">×</div>
+<div class="equation-part equation-part--data">
+<span class="flow-label">[[body-beta-binomial-flow-label.2]]</span>
+<strong class="is-pending" id="flowEvidence">[[flowEvidence]]</strong>
+</div>
+<div class="flow-operator flow-operator--equals">[[body-beta-binomial-flow-operator]]</div>
+<div class="equation-part equation-part--posterior">
+<span class="flow-label">[[body-beta-binomial-flow-label.3]]</span>
+<strong class="is-pending" id="flowPosterior">[[flowPosterior]]</strong>
+</div>
+</div>
+<div aria-label="[[body-beta-binomial-observation-line.aria-label]]" class="observation-line">
+<span>[[body-beta-binomial-span.text]] <strong id="observedRatio">-</strong></span>
+<span aria-label="[[trialDots.aria-label]]" class="trial-summary" id="trialDots"></span>
+</div>
+</div>
+<aside aria-label="[[body-control-panel.aria-label]]" class="control-panel">
+<div class="control-panel__intro">
+<h2>[[body-control-panel-h2]]</h2>
+<p>[[body-control-panel-p]]</p>
+</div>
+<div class="control-group">
+<h3>[[body-control-panel-h3]]</h3>
+<label class="control">
+<span>[[body-control-span.text]] <output for="priorMean" id="priorMeanValue">0.50</output></span>
+<input id="priorMean" max="0.95" min="0.05" step="0.01" type="range" value="0.50"/>
+</label>
+<label class="control">
+<span>[[body-control-span.text.2]] <output for="priorStrength" id="priorStrengthValue">10</output></span>
+<input id="priorStrength" max="120" min="2" step="1" type="range" value="10"/>
+</label>
+</div>
+<div class="control-group">
+<h3>[[body-control-panel-h3.2]]</h3>
+<label class="control">
+<span>[[body-control-span.text.3]] <output for="successes" id="successesValue">7</output></span>
+<input id="successes" max="80" min="0" step="1" type="range" value="7"/>
+</label>
+<label class="control">
+<span>[[body-control-span.text.4]] <output for="failures" id="failuresValue">3</output></span>
+<input id="failures" max="80" min="0" step="1" type="range" value="3"/>
+</label>
+<div class="button-row">
+<button class="command-btn" id="addSuccess" type="button">[[addSuccess]]</button>
+<button class="command-btn" id="addFailure" type="button">[[addFailure]]</button>
+<button class="command-btn command-btn--ghost" id="resetData" type="button">[[resetData]]</button>
+</div>
+</div>
+<div class="control-group">
+<h3>[[body-control-panel-h3.3]]</h3>
+<label class="toggle-row">
+<input checked="" id="showLikelihood" type="checkbox"/>
+<span>[[body-toggle-row-span]]</span>
+</label>
+<label class="toggle-row">
+<input checked="" id="showCredible" type="checkbox"/>
+<span>[[body-toggle-row-span.2]]</span>
+</label>
+</div>
+</aside>
+</section>
+<section aria-labelledby="learn-after-01" class="learning-section learning-section--after reveal in">
+<h2 class="sec-title" id="learn-after-01">[[learn-after-01]]</h2>
+<div class="column-note-prose">
+<p>[[body-learning-section-p]]</p>
+</div>
+</section>
+<section aria-labelledby="statplay-related-title" class="learning-section reveal in">
+<div class="related-topics">
+<h3 id="statplay-related-title">[[statplay-related-title]]</h3>
+<ul>
+<!-- english -->
+<li><a href="/en/topics/bayes.html">[[body-learning-section-a]]</a> [[body-learning-section-li.text]]</li>
+<li><a href="/en/">[[body-learning-section-a.2]]</a> [[body-learning-section-li.text.2]]</li>
+<!-- otherwise -->
+<li><a href="../topics/bayes.html">[[body-learning-section-a]]</a> [[body-learning-section-li.text]]</li>
+<li><a href="/">[[body-learning-section-a.2]]</a> [[body-learning-section-li.text.2]]</li>
+<!-- end language --></ul>
+</div>
+</section>
+
+<nav aria-label="[[body-main-content-lab-page-nav.aria-label]]" class="lab-page-nav"><a href="./">[[body-main-content-a]]</a><a href="./">[[body-main-content-a.2]]</a><a href="lab-02.html">[[body-main-content-a.3]]</a></nav>

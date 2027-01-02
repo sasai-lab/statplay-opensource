@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Comes Closer to the Citywide Rate, a Biased Sample of 900 or a Random Sample of 100? | StatPlay</title>
+<meta name="description" content="Surveying 900 people may sound more reliable. What if you ask only a group where support is unusually high? Support is 50% citywide and 70% in the group. Run each survey 300 times and compare.">
+<meta name="author" content="Sasai Lab">
+<link rel="canonical" href="https://statplay.net/en/practice/sampling.html">
+<link rel="alternate" hreflang="ja" href="https://statplay.net/practice/sampling.html">
+<link rel="alternate" hreflang="en" href="https://statplay.net/en/practice/sampling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/practice/sampling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/practice/sampling.html">
+<link rel="alternate" hreflang="x-default" href="https://statplay.net/practice/sampling.html">
+<meta property="og:url" content="https://statplay.net/en/practice/sampling.html">
+<meta property="og:title" content="Which Comes Closer to the Citywide Rate, a Biased Sample of 900 or a Random Sample of 100? | StatPlay">
+<meta property="og:description" content="Surveying 900 people may sound more reliable. What if you ask only a group where support is unusually high? Support is 50% citywide and 70% in the group. Run each survey 300 times and compare.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="StatPlay">
+<meta name="twitter:title" content="Which Comes Closer to the Citywide Rate, a Biased Sample of 900 or a Random Sample of 100? | StatPlay">
+<meta name="twitter:description" content="Surveying 900 people may sound more reliable. What if you ask only a group where support is unusually high? Support is 50% citywide and 70% in the group. Run each survey 300 times and compare.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Which Comes Closer to the Citywide Rate, a Biased Sample of 900 or a Random Sample of 100? | StatPlay", "description": "Surveying 900 people may sound more reliable. What if you ask only a group where support is unusually high? Support is 50% citywide and 70% in the group. Run each survey 300 times and compare.", "url": "https://statplay.net/en/practice/sampling.html", "inLanguage": "en", "image": "https://statplay.net/og/en-practice-sampling-800cf54a339d.png", "license": "https://creativecommons.org/licenses/by-nc/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StatPlay", "item": "https://statplay.net/en/"}, {"@type": "ListItem", "position": 2, "name": "Reading data", "item": "https://statplay.net/en/practice/"}, {"@type": "ListItem", "position": 3, "name": "Which Comes Closer to the Citywide Rate, a Biased Sample of 900 or a Random Sample of 100? | StatPlay", "item": "https://statplay.net/en/practice/sampling.html"}]}]}</script>
+<link rel="stylesheet" href="/css/stat_cyber.css">
+<link rel="stylesheet" href="/math/css/exercise.css">
+<script type="module" src="/js/modules/site-shell.js"></script>
+<script type="module" src="/js/modules/practice.js"></script>
+<meta property="og:image" content="https://statplay.net/og/en-practice-sampling-800cf54a339d.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — Can a survey of 900 people still be biased?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-practice-sampling-800cf54a339d.png"/>
+<meta name="twitter:image:alt" content="StatPlay — Can a survey of 900 people still be biased?"/>
+</head>
+<body class="topic-page">
+<script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
+<a class="skip-to-main" href="#main-content">Skip to content</a>
+<nav aria-label="StatPlay navigation" class="site-nav" id="mainNav">
+<a aria-label="StatPlay home" class="logo" href="/en/">StatPlay</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Menu" class="nav-toggle" id="navToggle" type="button"><span aria-hidden="true" class="bars"></span></button>
+<div class="nav-links" id="navLinks"><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-columns" aria-expanded="false" class="nav-cat-link" data-cat="columns" type="button">COLUMN <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-columns"><a href="/en/#columns">Overview</a><a href="/en/columns/deviation.html">What Is Hensachi?</a><a href="/en/columns/birthday.html">Birthday Paradox</a><a href="/en/columns/standardization.html">What Is Standardization?</a><a href="/en/columns/income_prediction.html">Predicting Income</a><a href="/en/columns/error_types.html">Type I vs Type II</a><a href="/en/columns/se_vs_sd.html">SD vs SE</a><a href="/en/columns/multivariate_analysis.html">Uses of Multivariate Analysis</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-tools" aria-expanded="false" class="nav-cat-link" data-cat="tools" type="button">TOOLS <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-tools"><a href="/en/#dist-tables">Overview</a><a href="/en/tables/index.html">Interactive Distribution Tables</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-probability" aria-expanded="false" class="nav-cat-link" data-cat="probability" type="button">PROB <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-probability"><a href="/en/#cat-probability">Overview</a><a href="/en/topics/stdnorm.html">Standard Normal</a><a href="/en/topics/normal.html">Normal Distribution</a><a href="/en/topics/prob.html">Probability Rules</a><a href="/en/topics/morep.html">Discrete &amp; Exponential</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-inference" aria-expanded="false" class="nav-cat-link" data-cat="inference" type="button">INFER <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-inference"><a href="/en/#cat-inference">Overview</a><a href="/en/topics/clt.html">Central Limit Theorem</a><a href="/en/topics/lln.html">Law of Large Numbers</a><a href="/en/topics/ci.html">Confidence Interval</a><a href="/en/topics/test.html">Hypothesis Testing</a><a href="/en/topics/proptest.html">Proportion Test</a><a href="/en/topics/dists.html">Three Test Distributions</a><a href="/en/topics/chitest.html">Chi-Squared Test</a><a href="/en/topics/anova.html">ANOVA</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-modeling" aria-expanded="false" class="nav-cat-link" data-cat="modeling" type="button">MODEL <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-modeling"><a href="/en/#cat-modeling">Overview</a><a href="/en/topics/corr.html">Correlation</a><a href="/en/topics/reg.html">Simple Regression</a><a href="/en/topics/mreg.html">Multiple Regression</a></div></div><div class="nav-dropdown topic-dropdown"><button aria-controls="site-menu-bayes" aria-expanded="false" class="nav-cat-link" data-cat="bayes" type="button">BAYES <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu" id="site-menu-bayes"><a href="/en/bayesplay/">Bayesian statistics · BayesPlay</a><a href="/en/topics/bayes.html">Bayes' Theorem</a></div></div><a class="site-experience" href="/en/math/">High School Math</a><a href="/en/about.html">About</a></div>
+<div class="site-utilities">
+<button aria-label="Switch to dark theme" aria-pressed="true" class="lang-toggle theme-toggle" id="themeToggle" type="button">DARK</button>
+<details class="language-picker"><summary aria-label="Choose language · English" class="lang-toggle">English</summary><div class="language-list"><a data-site-lang="ja" href="/practice/sampling.html" hreflang="ja" id="langToggle" lang="ja">日本語</a><span aria-current="true" lang="en">English</span><a data-site-lang="zh" href="/zh/practice/sampling.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a data-site-lang="zh-hant" href="/zh-hant/practice/sampling.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+</div>
+</nav>
+<main class="workbook" data-exercise="sampling" id="main-content">
+<div class="wb-top"><a data-exercise-link="" href="/en/math/#chapter-reading">← Applications and Extensions / Aggregation and Sampling Bias</a><span>2 / 2</span></div>
+<div class="wb-layout">
+<div class="wb-intro">
+<p class="wb-label">StatPlay / Sample Surveys</p>
+<h1>Which comes closer to the citywide rate, a biased sample of 900 or a random sample of 100?</h1>
+<p>Surveying 900 people may sound more reliable. What if you ask only a group where support is unusually high? Support is 50% citywide and 70% in the group. The top survey samples 100 people from the whole city. For the bottom survey, choose who to sample and how many people to ask. Each survey runs 300 times.</p>
+<div id="wb-controls"></div>
+</div>
+<div class="wb-figure">
+<div id="wb-chart"></div>
+<div aria-atomic="true" id="wb-result" role="status"></div>
+<p class="wb-watch"><strong>What to watch </strong> Start the bottom survey at 100 people, then increase the sample size. Check where the bars cluster and how spread out they are. If you keep drawing from the same biased group, the spread narrows but the center stays away from the 50% line.</p>
+</div>
+</div>
+<p class="wb-note">The horizontal axis shows the percentage in favor. Bar heights count surveys. The dashed line marks the citywide rate of 50%, and the bars at the ends include results beyond the scale. Each person is sampled independently. Changing any setting reruns the surveys.</p>
+<details class="wb-more"><summary data-prompt="Try another question">How much variation would you see in random samples of 900 from the whole city?</summary><p>The standard deviation of the sample proportion is √(0.5 × 0.5 ÷ n). It’s 5 percentage points for 100 people and about 1.67 points for 900. That’s 1/3 as much variation when both samples come from the same population. Sample size affects how much the result varies when you draw a fresh sample from that population.</p></details>
+<div class="wb-end"><a data-exercise-link="" href="/en/practice/">← Previous · Simpson’s Paradox</a><a data-exercise-link="" href="/en/math/#chapter-reading">Back to the unit outline →</a></div>
+</main>
+
+<footer>
+<div class="foot-grid">
+<div class="foot-col">
+<div class="foot-head">// TECH STACK</div>
+<div class="built">
+        Vanilla JS · Canvas 2D · ES Modules<br/>
+<span class="foot-dim">Zero dependencies · PWA · Static hosting</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// BUILT WITH</div>
+<div class="built">
+        Crafted with Claude<br/>
+<span class="foot-dim">Anthropic · 2026</span>
+</div>
+</div>
+<div class="foot-col">
+<div class="foot-head">// LICENSE</div>
+<div class="built">
+<a class="ln-cyan" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0 ↗</a><br/>
+<a class="ln-cyan-sm" href="https://github.com/sasai-lab/statplay-opensource" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<div class="foot-copy">
+      © 2026 <b>Sasai Lab</b><br/>
+<span class="foot-dim-strong">
+<span>You may use these lessons, illustrations and code for noncommercial teaching and learning with attribution.</span>
+</span>
+</div>
+<div>StatPlay · <span class="mg" id="app-version-en"></span> · <a href="/en/privacy.html">Privacy Policy</a></div>
+</div>
+</footer>
+</body>
+</html>

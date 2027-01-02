@@ -14,8 +14,9 @@ initColumnShell();
 const heightInput = document.getElementById('compareHeight');
 if (heightInput) {
   const compare = () => {
-    const z = (heightInput.valueAsNumber - 171) / 6;
-    document.getElementById('heightValue').value = heightInput.value + ' cm';
+    const { mean, sd, unit } = heightInput.dataset;
+    const z = (heightInput.valueAsNumber - Number(mean)) / Number(sd);
+    document.getElementById('heightValue').value = heightInput.value + ' ' + unit;
     document.getElementById('heightBar').value = z;
     document.getElementById('heightZ').value = z.toFixed(2) + ' σ';
   };

@@ -1,5 +1,4 @@
-// The requested URL determines the language. Remember explicit selections
-// locally without redirecting a future visit to a different URL.
+// Use an explicit choice next time the reader visits the unprefixed home.
 function persistLangChoice(lang){
   try { localStorage.setItem('sp:lang', lang); } catch(_) {}
 }
@@ -11,7 +10,20 @@ function lessonLanguageURL(href) {
   const anchor = document.getElementById(window.location.hash.slice(1));
   const lesson = anchor?.closest('section[data-messages]') ||
     document.querySelector('body.topic-page section[data-messages]');
-  if (!lesson || target.origin !== window.location.origin) return href;
+  if (target.origin !== window.location.origin) return href;
+  if (document.body.matches('.mp-home,.math-lab-page')) {
+    const fragment = window.location.hash.slice(1);
+    if (anchor || [...document.querySelectorAll('[data-guide],[data-outline]')].some(
+      item => item.dataset.guide === fragment || item.dataset.outline === fragment
+    )) target.hash = fragment;
+    const source = new URLSearchParams(window.location.search).get('from');
+    const labels = document.querySelector('main[data-review-sources]')?.dataset.reviewSources;
+    if (source && labels && Object.hasOwn(JSON.parse(labels), source.replace(/^hub-/, ''))) {
+      target.searchParams.set('from', source);
+    }
+    return target.href;
+  }
+  if (!lesson) return href;
   if (lesson.contains(anchor)) target.hash = window.location.hash;
   for (const input of lesson.querySelectorAll('input[type="range"][id], select[id]')) {
     // Browsers normalize range values (e.g. "1.0" becomes "1").

@@ -1,4 +1,4 @@
-import { localize } from './localize.js';
+import { msg } from './strings-columns.js';
 /*!
  * StatPlay — se_vs_sd column module
  * Copyright (c) 2026 Sasai Lab * Licensed under CC BY-NC 4.0.
@@ -181,7 +181,6 @@ function initInteractiveA() {
     if (!ctx) return;
     drawGrid(ctx, w, h);
     const tc = themeColors();
-    const en = isEn();
 
     // Bottom padding leaves room for SD bar (12px) + bar label (16px) + axis ticks (16px).
     const padT = 26, padB = 56, padL = 36, padR = 16;
@@ -202,8 +201,7 @@ function initInteractiveA() {
     ctx.fillStyle = tc.magenta;
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
     ctx.fillText(
-      en ? 'TIER 1 — individual heights (n=' + state.n + ')'
-         : localize('TIER 1 — 個々の身長 (n=', "第 1 层 — 每个人的身高 (n=", "第 1 層 — 每個人的身高 (n=") + state.n + ')',
+      msg('se_vs_sd.tier-individual-heights-n', { n: state.n }),
       padL + 4, y0 - 8);
 
     // Population pdf as a faint reference curve.
@@ -258,7 +256,6 @@ function initInteractiveA() {
     if (!ctx) return;
     drawGrid(ctx, w, h);
     const tc = themeColors();
-    const en = isEn();
 
     const padT = 26, padB = 56, padL = 36, padR = 16;
     const innerW = w - padL - padR;
@@ -278,8 +275,7 @@ function initInteractiveA() {
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
     ctx.fillText(
-      en ? 'TIER 2 — sample means (' + state.drawCount + ' so far)'
-         : localize('TIER 2 — 標本平均 (', "第 2 层 — 样本均值 (", "第 2 層 — 樣本平均數 (") + state.drawCount + localize('回ぶん)', " 次)", " 次)"),
+      msg('se_vs_sd.tier-sample-means-so-far', { drawCount: state.drawCount }),
       padL + 4, my0 - 8);
 
     const se = SIGMA / Math.sqrt(state.n);
@@ -433,7 +429,6 @@ function initInteractiveB() {
     if (!ctx) return;
     drawGrid(ctx, w, h);
     const tc = themeColors();
-    const en = isEn();
 
     // x-axis spans μ ± 4·SE — anchored on TRUE μ (172) so the CI's drift
     // versus the parameter is visible.
@@ -454,7 +449,7 @@ function initInteractiveB() {
     // Title
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-    ctx.fillText(en ? '// CI : center ± 1.96 · SE' : localize('// 信頼区間 : 中心 ± 1.96 · SE', "// 置信区间 · 中心 ± 1.96 · SE", "// 信賴區間 · 中心 ± 1.96 · SE"),
+    ctx.fillText(msg('se_vs_sd.ci-center-se'),
       padL, padT - 12);
 
     // μ axis tick + label
@@ -549,7 +544,6 @@ function initInteractiveB() {
     if (!ctx) return;
     drawGrid(ctx, w, h);
     const tc = themeColors();
-    const en = isEn();
 
     const radius = Math.max(4 * se, 3);
     const lo = MU - radius;
@@ -567,7 +561,7 @@ function initInteractiveB() {
     // Title
     ctx.fillStyle = tc.cyan;
     ctx.font = 'bold 11px "Courier New","Segoe UI","Hiragino Sans",sans-serif';
-    ctx.fillText(en ? '// Test : (x̄ − μ₀) / SE' : localize('// 検定 : (x̄ − μ₀) / SE', "// 检验 · (x̄ − μ₀) / SE", "// 檢定 · (x̄ − μ₀) / SE"),
+    ctx.fillText(msg('se_vs_sd.test-x-se'),
       padL, padT - 12);
 
     // H₀ sampling distribution centered on μ₀ — the world the test lives in
@@ -652,7 +646,7 @@ function initInteractiveB() {
     ctx.font = '10px "Courier New"';
     const midX = (xToPx(mu0) + xToPx(xbar)) / 2;
     ctx.fillText(
-      (en ? 'gap = ' : localize('ズレ = ', "偏差 = ", "偏差 = ")) + Math.abs(xbar - mu0).toFixed(2) +
+      (msg('se_vs_sd.gap')) + Math.abs(xbar - mu0).toFixed(2) +
         ' cm  (= ' + Math.abs(z).toFixed(2) + ' × SE)',
       Math.max(padL + 4, midX - 80), arrowY - 8);
 

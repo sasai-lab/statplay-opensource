@@ -1,0 +1,200 @@
+{
+  "body-lab-page-header-sec-tag": {
+    "ja": "LAB 05 / GAMMA-POISSON UPDATE",
+    "zh-Hans": "实验 05 / 伽马分布与泊松分布的更新",
+    "zh-Hant": "實驗 05 / 伽馬分配與卜瓦松分配的更新",
+    "en": "LAB 05 / GAMMA-POISSON UPDATE"
+  },
+  "page-title-05": {
+    "ja": "件数の観測は、観測時間と一緒に扱う",
+    "zh-Hans": "估计发生率，既要看次数，也要看观测时长",
+    "zh-Hant": "估計發生率，既要看次數，也要看觀測時間",
+    "en": "Event counts need observation time"
+  },
+  "body-lab-page-header-p": {
+    "ja": "1時間で10件起きた場合と、10時間で10件起きた場合。1時間あたりの発生率は、それぞれどのくらいになりそうでしょうか。",
+    "zh-Hans": "1 小时内发生 10 次，和 10 小时内发生 10 次，每小时的平均发生次数各是多少？",
+    "zh-Hant": "1 小時內發生 10 次，和 10 小時內發生 10 次，每小時平均發生幾次？",
+    "en": "Suppose you observe 10 events in one hour, then imagine observing 10 over ten hours. What hourly rate would you estimate in each case?"
+  },
+  "body-lab-page-header-bp-breadcrumb": {
+    "ja": "← 7つのラボ / LAB 05",
+    "zh-Hans": "← 7 个实验 / 实验 05",
+    "zh-Hant": "← 7 個實驗 / 實驗 05",
+    "en": "← Seven labs / LAB 05"
+  },
+  "body-bp-reading-summary": {
+    "ja": "発生率の推定について",
+    "zh-Hans": "关于发生率的估算",
+    "zh-Hant": "關於發生率的估算",
+    "en": "About estimating an event rate"
+  },
+  "column-note-05": {
+    "ja": "件数と観測時間を組にして読む",
+    "zh-Hans": "把事件次数和观测时间放在一起看",
+    "zh-Hant": "把事件次數和觀測時間放在一起看",
+    "en": "Read counts together with exposure time"
+  },
+  "body-column-note-section-p": {
+    "ja": "推定するのは、1時間あたりに平均して何件起きるかという発生率です。Gamma-Poisson更新では、観測件数と観測時間の両方を事前分布に反映し、発生率の分布を更新します。",
+    "zh-Hans": "这里的发生率是指平均每小时发生多少次。用 Gamma–Poisson 模型更新时，观测次数和观测时长一起决定发生率的后验分布。",
+    "zh-Hant": "這裡的發生率是指平均每小時發生幾次。用 Gamma–Poisson 模型更新時，觀測次數和觀測時間一起決定發生率的後驗分配。",
+    "en": "The target is the average number of events per hour. A gamma–Poisson update combines the observed count and exposure time with the prior to update the distribution over event rates."
+  },
+  "gamma-poisson-title": {
+    "ja": "同じ件数で、観測時間を変える",
+    "zh-Hans": "使用相同数量，改变观测时间",
+    "zh-Hant": "使用相同數量，改變觀測時間",
+    "en": "Hold the count fixed and change the observation time"
+  },
+  "poissonCanvas.aria-label": {
+    "ja": "Gamma-Poisson 更新による発生率推定",
+    "zh-Hans": "基于Gamma-Poisson更新的发生率估计",
+    "zh-Hant": "基於Gamma-Poisson更新的發生率估計",
+    "en": "Event-rate estimation with a gamma–Poisson update"
+  },
+  "gpDensityScaleNote": {
+    "ja": "0付近の密度が大きいため、縦軸の表示上限で切り取っています。分布の面積の比較には使えません。",
+    "zh-Hans": "由于密度接近0的区域较大，因此被切掉了纵轴显示的上限。无法用于比较分布面积。",
+    "zh-Hant": "由於密度接近0的區域較大，因此被切掉了縱軸顯示的上限。無法用於比較分配面積。",
+    "en": "Density near zero can exceed the vertical plotting limit, so it is clipped. Do not use the plot to compare areas under the curves."
+  },
+  "body-gamma-poisson-legend-row.rich": {
+    "ja": "<span><i class=\"legend-swatch legend-prior\"></i>出発点（事前分布）</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>観測された発生率（縦線）</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>更新後（事後分布）</span>",
+    "zh-Hans": "<span><i class=\"legend-swatch legend-prior\"></i>出发点（先验分布）</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>观测到的发生率（纵线）</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>更新后（后验分布）</span>",
+    "zh-Hant": "<span><i class=\"legend-swatch legend-prior\"></i>出發點（先驗分配）</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>觀測到的發生率（縱線）</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>更新後（後驗分配）</span>",
+    "en": "<span><i class=\"legend-swatch legend-prior\"></i>Prior distribution</span>\n<span><i class=\"legend-swatch legend-likelihood\"></i>Observed event rate (vertical line)</span>\n<span><i class=\"legend-swatch legend-posterior\"></i>Posterior distribution</span>"
+  },
+  "body-gamma-poisson-span": {
+    "ja": "観測した発生率（件/時間）",
+    "zh-Hans": "观测发生率（次/小时）",
+    "zh-Hant": "觀察到的發生率（次/小時）",
+    "en": "Observed rate (events/hour)"
+  },
+  "body-gamma-poisson-span.2": {
+    "ja": "事後平均（件/時間）",
+    "zh-Hans": "后验均值（次/小时）",
+    "zh-Hant": "後驗平均數（次/小時）",
+    "en": "Posterior mean (events/hour)"
+  },
+  "body-gamma-poisson-span.3": {
+    "ja": "95%信用区間（件/時間）",
+    "zh-Hans": "95% 可信区间（次/小时）",
+    "zh-Hant": "95% 可信區間（次/小時）",
+    "en": "95% credible interval (events/hour)"
+  },
+  "body-bp-lab-controls.aria-label": {
+    "ja": "実験の条件",
+    "zh-Hans": "实验条件",
+    "zh-Hant": "實驗條件",
+    "en": "Experiment settings"
+  },
+  "body-bp-lab-controls-mini-guide.aria-label": {
+    "ja": "Lab 05 操作の流れ",
+    "zh-Hans": "实验 05 操作流程",
+    "zh-Hant": "實驗 05 操作流程",
+    "en": "Lab 05 activity steps"
+  },
+  "body-bp-lab-controls-mini-guide__label": {
+    "ja": "比べてみるところ",
+    "zh-Hans": "试着比一比",
+    "zh-Hant": "試著比一比",
+    "en": "What to compare"
+  },
+  "body-bp-lab-controls-mini-guide__prompt": {
+    "ja": "件数はそのままで、「{label:body-control-span.text.4}」を変えてみてください。黄色の山の位置と幅を見比べましょう。",
+    "zh-Hans": "保持事件数不变，试着改变「{label:body-control-span.text.4}」。比较黄色曲线的位置和宽度。",
+    "zh-Hant": "保持事件數不變，試著改變「{label:body-control-span.text.4}」。比較黃色曲線的位置和寬度。",
+    "en": "Keep the event count fixed and change “{label:body-control-span.text.4}”. Compare the position and width of the yellow curve."
+  },
+  "gpGuideText": {
+    "ja": "同じ件数でも、観測時間が変わると推定する発生率が変わります。",
+    "zh-Hans": "即使事件数相同，观测时长改变后，估计的发生率也会改变。",
+    "zh-Hant": "即使事件數相同，觀測時間改變後，估計的發生率也會改變。",
+    "en": "The same count suggests a different event rate when the observation time changes."
+  },
+  "body-bp-lab-controls-preset-row.aria-label": {
+    "ja": "観測時間 プリセット",
+    "zh-Hans": "观测时间 预设定",
+    "zh-Hant": "觀測時間 預設定",
+    "en": "Observation-time presets"
+  },
+  "body-preset-btn": {
+    "ja": "短い",
+    "zh-Hans": "短",
+    "zh-Hant": "短",
+    "en": "Short"
+  },
+  "body-preset-btn.2": {
+    "ja": "標準",
+    "zh-Hans": "标准",
+    "zh-Hant": "標準",
+    "en": "Default"
+  },
+  "body-preset-btn.3": {
+    "ja": "長い",
+    "zh-Hans": "长",
+    "zh-Hant": "長",
+    "en": "Long"
+  },
+  "body-control-span.text": {
+    "ja": "発生率の事前平均（件/時間）",
+    "zh-Hans": "先验均值（次/小时）",
+    "zh-Hant": "先驗平均數（次/小時）",
+    "en": "Prior mean (events/hour)"
+  },
+  "body-control-span.text.2": {
+    "ja": "事前の強さ",
+    "zh-Hans": "先验强度",
+    "zh-Hant": "先驗強度",
+    "en": "Prior strength"
+  },
+  "body-control-span.text.3": {
+    "ja": "観測件数",
+    "zh-Hans": "观测件数",
+    "zh-Hant": "觀測件數",
+    "en": "Observed events"
+  },
+  "body-control-span.text.4": {
+    "ja": "観測時間（時間）",
+    "zh-Hans": "观测时长（小时）",
+    "zh-Hant": "觀測時間（小時）",
+    "en": "Observation time (hours)"
+  },
+  "learn-after-05": {
+    "ja": "0件だったら、発生率も0？",
+    "zh-Hans": "一次都没观测到，发生率就一定是 0 吗？",
+    "zh-Hant": "一次都沒觀測到，發生率就一定是 0 嗎？",
+    "en": "Does zero observed events imply a zero event rate?"
+  },
+  "body-learning-section-p": {
+    "ja": "観測件数が0なら、観測時間が長いほど低い発生率を強く支持し、黄色の山の幅も狭くなります。0件だったことだけでは、発生率が0とは言い切れません。",
+    "zh-Hans": "一次也没观察到时，观察得越久，数据就越支持较低的发生率，黄色曲线也越窄。只凭 0 次，还不能断定发生率就是 0。",
+    "zh-Hant": "一次都沒觀測到時，觀測時間越長，資料就越支持較低的發生率，黃色曲線也越窄。只憑 0 次，還不能斷定發生率就是 0。",
+    "en": "With zero observed events, a longer observation time supports lower event rates more strongly and narrows the yellow curve. Zero events alone do not establish that the rate is zero."
+  },
+  "body-main-content-lab-page-nav.aria-label": {
+    "ja": "ラボページ移動",
+    "zh-Hans": "切换实验",
+    "zh-Hant": "切換實驗",
+    "en": "Lab navigation"
+  },
+  "body-main-content-a": {
+    "ja": "← Lab 04",
+    "zh-Hans": "← 实验 04",
+    "zh-Hant": "← 實驗 04",
+    "en": "← Lab 04"
+  },
+  "body-main-content-a.2": {
+    "ja": "目次へ戻る",
+    "zh-Hans": "返回目录",
+    "zh-Hant": "回到目錄",
+    "en": "Back to labs"
+  },
+  "body-main-content-a.3": {
+    "ja": "Lab 06 →",
+    "zh-Hans": "实验 06 →",
+    "zh-Hant": "實驗 06 →",
+    "en": "Lab 06 →"
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "beta-binomial.trials": {
+    "ja": "{priorStrength}件分",
+    "zh-Hans": "{priorStrength}条观测",
+    "zh-Hant": "{priorStrength}筆觀測",
+    "en": "{priorStrength} trials"
+  },
+  "beta-binomial.no-observations": {
+    "ja": "観測なし",
+    "zh-Hans": "暂无观测",
+    "zh-Hant": "暫無觀測",
+    "en": "No observations"
+  },
+  "beta-binomial.the-posterior-mean-success-rate": {
+    "ja": "成功率の事後平均は {mean}。次の {futureTrials} 回の成功数を予測します。",
+    "zh-Hans": "成功率的后验均值为 {mean}。预测接下来 {futureTrials} 次试验的成功次数。",
+    "zh-Hant": "成功率的後驗平均數為 {mean}。預測接下來 {futureTrials} 次試驗的成功次數。",
+    "en": "The posterior mean success rate is {mean}. Predict successes in the next {futureTrials} trials."
+  },
+  "beta-binomial.successes": {
+    "ja": "{mode}回",
+    "zh-Hans": "{mode}次",
+    "zh-Hant": "{mode}次",
+    "en": "{mode} successes"
+  },
+  "beta-binomial.successes-2": {
+    "ja": "{low} - {high}回",
+    "zh-Hans": "{low} - {high}次",
+    "zh-Hant": "{low} - {high}次",
+    "en": "{low}–{high} successes"
+  },
+  "beta-binomial.caption-successes-predicted-from-the": {
+    "ja": "<caption>同じ事後分布から予測した成功数</caption><thead><tr><th scope=\"col\">試行数</th><th scope=\"col\">平均</th><th scope=\"col\">80%予測範囲</th></tr></thead><tbody>",
+    "zh-Hans": "<caption>用同一个后验分布预测成功次数</caption><thead><tr><th scope=\"col\">试验次数</th><th scope=\"col\">均值</th><th scope=\"col\">80% 预测区间</th></tr></thead><tbody>",
+    "zh-Hant": "<caption>用同一個後驗分配預測成功次數</caption><thead><tr><th scope=\"col\">試驗次數</th><th scope=\"col\">平均數</th><th scope=\"col\">80% 預測區間</th></tr></thead><tbody>",
+    "en": "<caption>Successes predicted from the same posterior</caption><thead><tr><th scope=\"col\">Trials</th><th scope=\"col\">Mean</th><th scope=\"col\">80% predictive interval</th></tr></thead><tbody>"
+  },
+  "beta-binomial.tr-th-scope-row-th": {
+    "ja": "<tr><th scope=\"row\">{futureTrials}回</th><td>{mean}回</td><td>{low}–{high}回</td></tr>",
+    "zh-Hans": "<tr><th scope=\"row\">{futureTrials}次</th><td>{mean}次</td><td>{low}–{high}次</td></tr>",
+    "zh-Hant": "<tr><th scope=\"row\">{futureTrials}次</th><td>{mean}次</td><td>{low}–{high}次</td></tr>",
+    "en": "<tr><th scope=\"row\">{futureTrials}</th><td>{mean}</td><td>{low}–{high}</td></tr>"
+  },
+  "beta-binomial.this-uses-a-beta-posterior": {
+    "ja": "事前分布 Beta({alpha}, {beta}) と成功{successes}回・失敗{failures}回から得た Beta({posteriorAlpha}, {posteriorBeta}) を使います。",
+    "zh-Hans": "先验分布 Beta({alpha}, {beta}) 与成功 {successes} 次、失败 {failures} 次的观测得到后验分布 Beta({posteriorAlpha}, {posteriorBeta})。",
+    "zh-Hant": "先驗分配 Beta({alpha}, {beta}) 與成功 {successes} 次、失敗 {failures} 次的觀測得到後驗分配 Beta({posteriorAlpha}, {posteriorBeta})。",
+    "en": "This uses a Beta({posteriorAlpha}, {posteriorBeta}) posterior from a Beta({alpha}, {beta}) prior, {successes} successes, and {failures} failures."
+  },
+  "beta-binomial.hypothetical-success-weight-failure-weight": {
+    "ja": "仮の成功側 {alpha} / 仮の失敗側 {beta}",
+    "zh-Hans": "假设成功 {alpha} / 假设失败 {beta}",
+    "zh-Hant": "假設成功 {alpha} / 假設失敗 {beta}",
+    "en": "Hypothetical success weight {alpha} / failure weight {beta}"
+  },
+  "beta-binomial.successes-failures": {
+    "ja": "成功 {successes} / 失敗 {failures}",
+    "zh-Hans": "成功 {successes} / 失败 {failures}",
+    "zh-Hant": "成功 {successes} / 失敗 {failures}",
+    "en": "{successes} successes / {failures} failures"
+  },
+  "beta-binomial.weight-by-observations": {
+    "ja": "観測で重みづける",
+    "zh-Hans": "用观测结果加权",
+    "zh-Hant": "用觀測結果加權",
+    "en": "Weight by observations"
+  },
+  "beta-binomial.success-weight-failure-weight": {
+    "ja": "成功側 {posteriorAlpha} / 失敗側 {posteriorBeta}",
+    "zh-Hans": "成功 {posteriorAlpha} / 失败 {posteriorBeta}",
+    "zh-Hant": "成功 {posteriorAlpha} / 失敗 {posteriorBeta}",
+    "en": "Success weight {posteriorAlpha} / failure weight {posteriorBeta}"
+  },
+  "beta-binomial.appears-after-updating": {
+    "ja": "更新後で現れる",
+    "zh-Hans": "更新后显示",
+    "zh-Hant": "更新後顯示",
+    "en": "Appears after updating"
+  },
+  "beta-binomial.prior-strength-represents-hypothetical-weights": {
+    "ja": "強さ {priorStrength} 件分は、成功側 {alpha}・失敗側 {beta} に相当する仮の重みで、実際の観測ではありません。",
+    "zh-Hans": "先验强度相当于 {priorStrength} 条观测，其中成功和失败的权重分别是 {alpha} 和 {beta}。这些权重并非实际的观测记录。",
+    "zh-Hant": "先驗強度相當於 {priorStrength} 筆觀測，其中成功和失敗的權重分別是 {alpha} 和 {beta}。這些權重並非實際的觀測紀錄。",
+    "en": "Prior strength {priorStrength} represents hypothetical weights of {alpha} successes and {beta} failures, not actual observations."
+  },
+  "beta-binomial.there-are-successes-and-failures": {
+    "ja": "観測は成功 {successes} 回・失敗 {failures} 回。尤度の山は、観測割合の {dataRate} で最も高くなります。",
+    "zh-Hans": "观测到成功 {successes} 次、失败 {failures} 次。似然在观测比例 {dataRate} 处达到最大。",
+    "zh-Hant": "觀測到成功 {successes} 次、失敗 {failures} 次。概似在觀測比例 {dataRate} 處達到最大。",
+    "en": "There are {successes} successes and {failures} failures. The likelihood peaks at the observed rate, {dataRate}."
+  },
+  "beta-binomial.with-no-observations-the-likelihood": {
+    "ja": "観測がないため、尤度は一定です。",
+    "zh-Hans": "没有观测数据，似然为常数。",
+    "zh-Hant": "沒有觀測資料，概似為常數。",
+    "en": "With no observations, the likelihood is constant."
+  },
+  "beta-binomial.add-the-data-to-the": {
+    "ja": "出発点に観測を加えると、成功側は {alpha} + {successes}、失敗側は {beta} + {failures} になります。",
+    "zh-Hans": "将观测加入先验后，成功一侧的权重为 {alpha} + {successes}，失败一侧为 {beta} + {failures}。",
+    "zh-Hant": "將觀測加入先驗後，成功一側的權重為 {alpha} + {successes}，失敗一側為 {beta} + {failures}。",
+    "en": "Add the data to the prior: success weight {alpha} + {successes}, failure weight {beta} + {failures}."
+  },
+  "beta-binomial.the-credible-interval-is-under": {
+    "ja": "95%信用区間は {low}〜{high}。このモデルと事前分布のもとで、成功率がこの範囲にある確率は95%です。信頼区間とは定義が異なります。",
+    "zh-Hans": "95% 可信区间为 {low}〜{high}。在给定模型、先验和观测数据的条件下，成功率落在该区间的概率为 95%。这与置信区间的定义不同。",
+    "zh-Hant": "95% 可信區間為 {low}〜{high}。在給定模型、先驗和觀測資料的條件下，成功率落在該區間的機率為 95%。這與信賴區間的定義不同。",
+    "en": "The 95% credible interval is {low}–{high}. Under this model and prior, the success rate has 95% posterior probability of lying in that range. This differs from a confidence interval."
+  },
+  "beta-binomial.successes-failures-success-failure-each": {
+    "ja": "成功 {successes} / 失敗 {failures}（●成功・×失敗、1つが1回）",
+    "zh-Hans": "成功 {successes} / 失败 {failures}（● 成功，× 失败，每个标记代表一次试验）",
+    "zh-Hant": "成功 {successes} / 失敗 {failures}（● 成功，× 失敗，每個標記代表一次試驗）",
+    "en": "{successes} successes / {failures} failures (● success, × failure; each mark is one trial)"
+  },
+  "beta-binomial.no-observations-yet": {
+    "ja": "まだ観測はない",
+    "zh-Hans": "尚无观测",
+    "zh-Hant": "尚無觀測",
+    "en": "No observations yet"
+  },
+  "beta-binomial.current-posterior": {
+    "ja": "今回の更新後",
+    "zh-Hans": "本次更新后",
+    "zh-Hant": "本次更新後",
+    "en": "Current posterior"
+  },
+  "beta-binomial.to": {
+    "ja": "{low}から{high}",
+    "zh-Hans": "{low} 至 {high}",
+    "zh-Hant": "{low} 至 {high}",
+    "en": "{low} to {high}"
+  },
+  "beta-binomial.prior": {
+    "ja": "出発点",
+    "zh-Hans": "起点",
+    "zh-Hant": "起點",
+    "en": "Prior"
+  },
+  "beta-binomial.data": {
+    "ja": "観測",
+    "zh-Hans": "观测",
+    "zh-Hant": "觀測",
+    "en": "Data"
+  },
+  "beta-binomial.posterior": {
+    "ja": "更新後",
+    "zh-Hans": "更新后",
+    "zh-Hant": "更新後",
+    "en": "Posterior"
+  },
+  "beta-binomial.density": {
+    "ja": "密度",
+    "zh-Hans": "密度",
+    "zh-Hant": "密度",
+    "en": "Density"
+  },
+  "beta-binomial.step-prior": {
+    "ja": "STEP 1 / 出発点",
+    "zh-Hans": "第 1 步 / 起点",
+    "zh-Hant": "第 1 步 / 起點",
+    "en": "STEP 1 / Prior"
+  },
+  "beta-binomial.step-data": {
+    "ja": "STEP 2 / 観測",
+    "zh-Hans": "第 2 步 / 观测",
+    "zh-Hant": "第 2 步 / 觀測",
+    "en": "STEP 2 / Data"
+  },
+  "beta-binomial.step-posterior": {
+    "ja": "STEP 3 / 更新後",
+    "zh-Hans": "第 3 步 / 更新后",
+    "zh-Hant": "第 3 步 / 更新後",
+    "en": "STEP 3 / Posterior"
+  },
+  "beta-binomial.add-data-in-step": {
+    "ja": "STEP 2で観測を重ねる",
+    "zh-Hans": "第 2 步叠加观测结果",
+    "zh-Hant": "第 2 步疊加觀測結果",
+    "en": "Add data in Step 2"
+  },
+  "beta-binomial.magenta-likelihood-is-rescaled-to": {
+    "ja": "マゼンタの線は形の比較用に高さをそろえている",
+    "zh-Hans": "为比较形状，已调整品红色曲线的高度",
+    "zh-Hant": "為比較形狀，已調整品紅色曲線的高度",
+    "en": "Magenta likelihood is rescaled to compare shapes"
+  },
+  "beta-binomial.future-trials-predicted-mean-successes": {
+    "ja": "未来 {n}回 / 予測平均 {mean}回",
+    "zh-Hans": "未来 {n}次 / 预测均值 {mean}次",
+    "zh-Hant": "未來 {n}次 / 預測平均數 {mean}次",
+    "en": "{n} future trials / predicted mean {mean} successes"
+  },
+  "beta-binomial.probability": {
+    "ja": "確率",
+    "zh-Hans": "概率",
+    "zh-Hant": "機率",
+    "en": "Probability"
+  },
+  "beta-binomial.number-of-successes": {
+    "ja": "成功数（回）",
+    "zh-Hans": "成功次数（次）",
+    "zh-Hant": "成功次數（次）",
+    "en": "Number of successes"
+  },
+  "beta-binomial.compare-predictive-intervals-on-one": {
+    "ja": "80%予測範囲を同じ目盛りで比べる",
+    "zh-Hans": "用相同刻度比较 80% 预测区间",
+    "zh-Hant": "用相同刻度比較 80% 預測區間",
+    "en": "Compare 80% predictive intervals on one scale"
+  },
+  "beta-binomial.trials-2": {
+    "ja": "{futureTrials}回",
+    "zh-Hans": "{futureTrials}次",
+    "zh-Hant": "{futureTrials}次",
+    "en": "{futureTrials} trials"
+  },
+  "gamma-poisson.events-observation-time-each-dot": {
+    "ja": "{exposure}時間で{events}件（●1つが1件。位置は発生時刻を表しません）",
+    "zh-Hans": "{exposure} 小时内发生 {events} 次。每个圆点代表一次事件，位置不表示发生时间。",
+    "zh-Hant": "{exposure} 小時內發生 {events} 次。每個圓點代表一次事件，位置不代表發生時間。",
+    "en": "{events} events in {exposure} hours. Each dot represents one event. Its position does not indicate when it occurred."
+  },
+  "gamma-poisson.events-over-hours-the-observed": {
+    "ja": "{exposure}時間で{events}件を観測しました。1時間あたりの件数は、観測値が{exposure_2}件、更新後の平均が{posteriorMean}件です。",
+    "zh-Hans": "{exposure} 小时内观测到 {events} 次事件。平均每小时观测到 {exposure_2} 次，更新后的估计为每小时 {posteriorMean} 次。",
+    "zh-Hant": "{exposure} 小時內觀察到 {events} 次事件。平均每小時觀察到 {exposure_2} 次，更新後的估計為每小時 {posteriorMean} 次。",
+    "en": "You observed {events} events in {exposure} hours. The observed rate is {exposure_2} per hour. The posterior mean is {posteriorMean} per hour."
+  },
+  "gamma-poisson.prior": {
+    "ja": "出発点",
+    "zh-Hans": "起点",
+    "zh-Hant": "起點",
+    "en": "Prior"
+  },
+  "gamma-poisson.data": {
+    "ja": "観測",
+    "zh-Hans": "观测",
+    "zh-Hant": "觀測",
+    "en": "Data"
+  },
+  "gamma-poisson.posterior": {
+    "ja": "更新後",
+    "zh-Hans": "更新后",
+    "zh-Hant": "更新後",
+    "en": "Posterior"
+  },
+  "gamma-poisson.event-rate": {
+    "ja": "発生率",
+    "zh-Hans": "发生率",
+    "zh-Hant": "發生率",
+    "en": "Event rate"
+  },
+  "hero.prior": {
+    "ja": "出発点",
+    "zh-Hans": "起点",
+    "zh-Hant": "起點",
+    "en": "Prior"
+  },
+  "hero.data": {
+    "ja": "観測",
+    "zh-Hans": "观测",
+    "zh-Hant": "觀測",
+    "en": "Data"
+  },
+  "hero.posterior": {
+    "ja": "更新後",
+    "zh-Hans": "更新后",
+    "zh-Hant": "更新後",
+    "en": "Posterior"
+  },
+  "hierarchical-bayes.trials": {
+    "ja": "{poolingStrength}件分",
+    "zh-Hans": "{poolingStrength}条观测",
+    "zh-Hant": "{poolingStrength}筆觀測",
+    "en": "{poolingStrength} trials"
+  },
+  "hierarchical-bayes.the-shared-center-is-at": {
+    "ja": "全体の中心は {globalMean}。グループ間の違いが {spread} のとき、共有の強さは約 {poolingStrength} 件分です。",
+    "zh-Hans": "总体中心为 {globalMean}。组间差异为 {spread} 时，共享信息的强度约相当于 {poolingStrength} 条观测。",
+    "zh-Hant": "整體中心為 {globalMean}。組間差異為 {spread} 時，共享資訊的強度約相當於 {poolingStrength} 筆觀測。",
+    "en": "The shared center is {globalMean}. At between-group spread {spread}, sharing strength is equivalent to about {poolingStrength} trials in this illustration."
+  },
+  "likelihood-strength.ratio-unit": {
+    "ja": "倍",
+    "zh-Hans": "倍",
+    "zh-Hant": "倍",
+    "en": "×"
+  },
+  "likelihood-strength.case-a-is-case-b": {
+    "ja": "ケースAは {smallN}/{smallN_1}（{smallN_2}）、ケースBは {largeN}/{largeN_4}（{largeN_5}）。",
+    "zh-Hans": "案例 A 为 {smallN}/{smallN_1}（{smallN_2}），案例 B 为 {largeN}/{largeN_4}（{largeN_5}）。",
+    "zh-Hant": "案例 A 為 {smallN}/{smallN_1}（{smallN_2}），案例 B 為 {largeN}/{largeN_4}（{largeN_5}）。",
+    "en": "Case A is {smallN}/{smallN_1} ({smallN_2}); Case B is {largeN}/{largeN_4} ({largeN_5})."
+  },
+  "likelihood-strength.compare-sample-sizes-at-similar": {
+    "ja": "近い割合で観測数を比較",
+    "zh-Hans": "比例相近时比较观测次数",
+    "zh-Hant": "比例相近時比較觀測次數",
+    "en": "Compare sample sizes at similar rates"
+  },
+  "likelihood-strength.target-rate": {
+    "ja": "指定割合",
+    "zh-Hans": "指定比例",
+    "zh-Hant": "指定比例",
+    "en": "Target rate"
+  },
+  "likelihood-strength.success-rate": {
+    "ja": "成功率",
+    "zh-Hans": "成功率",
+    "zh-Hant": "成功率",
+    "en": "Success rate"
+  },
+  "normal-normal.prior": {
+    "ja": "シアンの出発点側",
+    "zh-Hans": "青色的先验",
+    "zh-Hant": "青色的先驗",
+    "en": "the cyan prior"
+  },
+  "normal-normal.data": {
+    "ja": "観測",
+    "zh-Hans": "观测",
+    "zh-Hant": "觀測",
+    "en": "Data"
+  },
+  "normal-normal.posterior": {
+    "ja": "更新後",
+    "zh-Hans": "更新后",
+    "zh-Hant": "更新後",
+    "en": "Posterior"
+  },
+  "normal-normal.mean": {
+    "ja": "平均",
+    "zh-Hans": "均值",
+    "zh-Hant": "平均數",
+    "en": "Mean"
+  },
+  "shrinkage.the-shared-center-is-prior": {
+    "ja": "全体の中心は {overallMean}。共有する強さは {priorStrength} 件分です。",
+    "zh-Hans": "总体中心为 {overallMean}。共享信息的强度相当于 {priorStrength} 条观测。",
+    "zh-Hant": "整體中心為 {overallMean}。共享資訊的強度相當於 {priorStrength} 筆觀測。",
+    "en": "The shared center is {overallMean}. Prior strength is equivalent to {priorStrength} trials."
+  },
+  "update-comparison.density": {
+    "ja": "密度",
+    "zh-Hans": "密度",
+    "zh-Hant": "密度",
+    "en": "Density"
+  },
+  "update-comparison.unknown-success-rate-p": {
+    "ja": "未知の成功率 p",
+    "zh-Hans": "未知的成功率 p",
+    "zh-Hant": "未知的成功率 p",
+    "en": "Unknown success rate p"
+  },
+  "update-comparison.prior": {
+    "ja": "1 / 事前分布",
+    "zh-Hans": "1 / 先验分布",
+    "zh-Hant": "1 / 先驗分配",
+    "en": "1 / Prior"
+  },
+  "update-comparison.before-observing-data-the-prior": {
+    "ja": "観測前は、50%を中心に成功率の候補を置く。",
+    "zh-Hans": "观测前，先把可能的成功率放在 50% 附近。",
+    "zh-Hant": "觀測前，先把可能的成功率放在 50% 附近。",
+    "en": "Before observing data, the prior centers possible success rates at 50%."
+  },
+  "update-comparison.the-beta-prior-carries-hypothetical": {
+    "ja": "事前分布はBeta(5, 5)。成功側5・失敗側5に相当する仮の重みで、実際の観測ではありません。",
+    "zh-Hans": "先验分布为 Beta(5, 5)。这相当于为成功和失败各赋予 5 的权重，并非实际观测。",
+    "zh-Hant": "先驗分配為 Beta(5, 5)。這相當於為成功和失敗各賦予 5 的權重，並非實際觀測。",
+    "en": "The Beta(5, 5) prior carries hypothetical weights of five successes and five failures. These are not observed trials."
+  },
+  "update-comparison.likelihood": {
+    "ja": "2 / 尤度",
+    "zh-Hans": "2 / 似然",
+    "zh-Hant": "2 / 概似",
+    "en": "2 / Likelihood"
+  },
+  "update-comparison.successes-and-failures-the-likelihood": {
+    "ja": "成功{successes}回・失敗{failures}回。尤度は{observed}付近で最大になる。",
+    "zh-Hans": "成功 {successes} 次、失败 {failures} 次。似然在 {observed} 附近达到最大。",
+    "zh-Hant": "成功 {successes} 次、失敗 {failures} 次。概似在 {observed} 附近達到最大。",
+    "en": "{successes} successes and {failures} failures. The likelihood peaks near {observed}."
+  },
+  "update-comparison.the-dashed-curve-is-rescaled": {
+    "ja": "破線の高さは比較用に調整しています。尤度は成功率の確率分布そのものではありません。",
+    "zh-Hans": "为方便比较，已调整虚线的高度。似然本身并不是成功率的概率分布。",
+    "zh-Hant": "為方便比較，已調整虛線的高度。概似本身並不是成功率的機率分配。",
+    "en": "The dashed curve is rescaled for comparison. The likelihood is not itself a probability distribution over success rates."
+  },
+  "update-comparison.posterior": {
+    "ja": "3 / 事後分布",
+    "zh-Hans": "3 / 后验分布",
+    "zh-Hant": "3 / 後驗分配",
+    "en": "3 / Posterior"
+  },
+  "update-comparison.combining-the-prior-and-data": {
+    "ja": "事前と観測を合わせると、事後平均は{mean}。",
+    "zh-Hans": "结合先验和观测，后验均值为 {mean}。",
+    "zh-Hant": "結合先驗和觀測，後驗平均數為 {mean}。",
+    "en": "Combining the prior and data gives a posterior mean of {mean}."
+  },
+  "update-comparison.the-credible-interval-is-it": {
+    "ja": "95%信用区間は{low}–{high}。このモデルと事前分布のもとで、成功率に残る不確実性を表します。",
+    "zh-Hans": "95% 可信区间为 {low}–{high}。它反映了在给定模型和先验下，观测后成功率仍有多少不确定性。",
+    "zh-Hant": "95% 可信區間為 {low}–{high}。它反映了在給定模型和先驗下，觀測後成功率仍有多少不確定性。",
+    "en": "The 95% credible interval is {low}–{high}. It describes remaining uncertainty about the success rate under this model and prior."
+  },
+  "update-comparison.successes-failures": {
+    "ja": "成功 {successes} / 失敗 {failures}",
+    "zh-Hans": "成功 {successes} / 失败 {failures}",
+    "zh-Hant": "成功 {successes} / 失敗 {failures}",
+    "en": "{successes} successes / {failures} failures"
+  },
+  "update-comparison.successes-is-the-success-rate": {
+    "ja": "{successes}回成功した。成功率は{observed}%？",
+    "zh-Hans": "{successes} 次成功。成功率是 {observed}%？",
+    "zh-Hant": "{successes} 次成功。成功率是 {observed}%？",
+    "en": "{successes} successes. Is the success rate {observed}%?"
+  },
+  "group-plot.success-rate": {
+    "ja": "成功率",
+    "zh-Hans": "成功率",
+    "zh-Hant": "成功率",
+    "en": "Success rate"
+  },
+  "group-plot.caption-observed-and-updated-values": {
+    "ja": "<caption>各グループの観測と更新後の値</caption><thead><tr><th scope=\"col\">群</th><th scope=\"col\">成功/n</th><th scope=\"col\">観測</th><th scope=\"col\">更新後</th><th scope=\"col\">移動幅</th>",
+    "zh-Hans": "<caption>各组的观测值与更新后的值</caption><thead><tr><th scope=\"col\">组</th><th scope=\"col\">成功次数/n</th><th scope=\"col\">观测</th><th scope=\"col\">更新后</th><th scope=\"col\">变化幅度</th>",
+    "zh-Hant": "<caption>各組的觀測值與更新後的值</caption><thead><tr><th scope=\"col\">組</th><th scope=\"col\">成功次數/n</th><th scope=\"col\">觀測</th><th scope=\"col\">更新後</th><th scope=\"col\">變化幅度</th>",
+    "en": "<caption>Observed and updated values by group</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">Successes/n</th><th scope=\"col\">Observed</th><th scope=\"col\">Posterior</th><th scope=\"col\">Shift</th>"
+  },
+  "group-plot.th-scope-col-interval-th": {
+    "ja": "<th scope=\"col\">95%区間</th>",
+    "zh-Hans": "<th scope=\"col\">95% 区间</th>",
+    "zh-Hant": "<th scope=\"col\">95% 區間</th>",
+    "en": "<th scope=\"col\">95% interval</th>"
+  },
+  "normal-normal.guide": {
+    "ja": "観測の重みは {weight}%。黄色の平均は {mean} で、{side}に近づいています。",
+    "en": "The observations receive {weight}% of the weight. The yellow posterior mean is {mean}, closer to {side}.",
+    "zh-Hans": "观测结果的权重为 {weight}%。黄色曲线的均值为 {mean}，更接近{side}。",
+    "zh-Hant": "觀測結果的權重為 {weight}%。黃色曲線的平均數為 {mean}，更接近{side}。"
+  },
+  "beta-binomial.interval": {
+    "ja": "0〜100%の共通目盛りで95%信用区間を比較。幅は {old} → {current} ポイントです。",
+    "en": "Compare 95% credible intervals on a shared 0–100% scale. Width: {old} → {current} percentage points.",
+    "zh-Hans": "在同一条 0～100% 的刻度上比较 95% 可信区间。宽度由 {old} 个百分点变为 {current} 个百分点。",
+    "zh-Hant": "在同一條 0～100% 的刻度上比較 95% 可信區間。寬度由 {old} 個百分點變為 {current} 個百分點。"
+  },
+  "normal-normal.observed": {
+    "ja": "マゼンタの観測側",
+    "zh-Hans": "品红色的观测结果",
+    "zh-Hant": "品紅色的觀測結果",
+    "en": "the magenta observation"
+  },
+  "beta-binomial.same": {
+    "ja": "この条件では幅はほぼ同じです。",
+    "en": " Under these conditions, the interval is about the same.",
+    "zh-Hans": "在这种条件下，区间基本不变。",
+    "zh-Hant": "在這種條件下，區間大致不變。"
+  },
+  "beta-binomial.narrower": {
+    "ja": "この条件では幅は狭くなりました。",
+    "en": " Under these conditions, the interval is narrower.",
+    "zh-Hans": "在这种条件下，区间变窄了。",
+    "zh-Hant": "在這種條件下，區間變窄了。"
+  },
+  "beta-binomial.wider": {
+    "ja": "この条件では幅は広くなりました。",
+    "en": " Under these conditions, the interval is wider.",
+    "zh-Hans": "在这种条件下，区间变宽了。",
+    "zh-Hant": "在這種條件下，區間變寬了。"
+  },
+  "beta-binomial.previous": {
+    "ja": "直前の更新後",
+    "zh-Hans": "上次更新后",
+    "zh-Hant": "上次更新後",
+    "en": "Previous posterior"
+  },
+  "beta-binomial.before": {
+    "ja": "観測前",
+    "zh-Hans": "观测前",
+    "zh-Hant": "觀測前",
+    "en": "Before observing"
+  },
+  "group-plot.partial-pooling-table": {
+    "ja": "<caption>各グループの観測と更新後の値</caption><thead><tr><th scope=\"col\">群</th><th scope=\"col\">成功/n</th><th scope=\"col\">観測</th><th scope=\"col\">部分プーリング後</th><th scope=\"col\">移動幅</th>",
+    "en": "<caption>Group estimates before and after partial pooling</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">Successes/n</th><th scope=\"col\">Observed</th><th scope=\"col\">After partial pooling</th><th scope=\"col\">Shift</th>",
+    "zh-Hans": "<caption>各组的观测值与更新后的值</caption><thead><tr><th scope=\"col\">组</th><th scope=\"col\">成功次数/n</th><th scope=\"col\">观测</th><th scope=\"col\">部分汇聚后</th><th scope=\"col\">变化幅度</th>",
+    "zh-Hant": "<caption>各組的觀測值與更新後的值</caption><thead><tr><th scope=\"col\">組</th><th scope=\"col\">成功次數/n</th><th scope=\"col\">觀測</th><th scope=\"col\">部分池化後</th><th scope=\"col\">變化幅度</th>"
+  }
+}

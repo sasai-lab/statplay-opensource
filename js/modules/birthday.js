@@ -1,10 +1,9 @@
-import { localize } from './localize.js';
+import { msg } from './strings-columns.js';
 // StatPlay — module: Birthday Paradox interactive column
 import { TAU, themeColors, resizeCanvas, throttledDraw, debouncedResize } from '../utils.js';
 import { initShare } from './share.js';
 import { initUrlParams } from './urlParams.js';
 
-const ja = () => document.documentElement.lang !== 'en';
 const lt = () => document.body.classList.contains('theme-light');
 
 
@@ -83,16 +82,9 @@ export function initBirthday() {
       btn.addEventListener('click', () => {
         const guess = parseInt(slider.value);
         const pct = (100 * exactP(guess)).toFixed(1) + '%';
-        const explanation = ja()
-          ? localize('22人で47.6%、23人で50.7%。初めて半分を超えるのは23人です。',
-            '22 人时为 47.6%，23 人时为 50.7%。到第 23 人时才首次超过一半。',
-            '22 人時為 47.6%，23 人時為 50.7%。到第 23 人時才首次超過一半。')
-          : 'At 22 people it is 47.6%. At 23 it reaches 50.7% and crosses halfway for the first time.';
-        const response = guess === 23 ? (ja()
-          ? localize('正解です。', '猜对了！', '猜對了！') : 'Exactly! ')
-          : guess === 22 ? '' : (ja()
-          ? guess + localize('人なら', ' 人时为 ', ' 人時為 ') + pct + '。'
-          : 'With ' + guess + ' people the chance is ' + pct + '. ');
+        const explanation = msg('birthday.at-people-it-is-at');
+        const response = guess === 23 ? (msg('birthday.exactly'))
+          : guess === 22 ? '' : (msg('birthday.with-people-the-chance-is', { guess, pct }));
         msgEl.textContent = response + explanation;
         reveal.style.display = 'block';
         reveal.style.opacity = '1';
@@ -156,9 +148,7 @@ export function initBirthday() {
         if (dup) {
           matched = true;
           if (autoId) { clearInterval(autoId); autoId = null; }
-          statusEl.textContent = ja()
-            ? `${birthdays.length}${localize("人目で一致！", " 人时生日相同！", " 人時生日相同！")}`
-            : `Match at person ${birthdays.length}!`;
+          statusEl.textContent = msg('birthday.match-at-person', { length: birthdays.length });
           statusEl.style.color = 'var(--magenta)';
         }
       }
@@ -168,7 +158,7 @@ export function initBirthday() {
         matched = false;
         if (autoId) { clearInterval(autoId); autoId = null; }
         countEl.textContent = '0';
-        statusEl.textContent = ja() ? localize('スクロールで自動スタート', "滚动到此处自动开始", "滾動到此處自動開始") : 'Auto-starts on scroll';
+        statusEl.textContent = msg('birthday.auto-starts-on-scroll');
         statusEl.style.color = 'var(--dim)';
         drawCal();
       }
@@ -307,9 +297,9 @@ export function initBirthday() {
         probEl.textContent = (prob * 100).toFixed(2);
 
         if (prob > 0.995) {
-          oddsEl.textContent = ja() ? localize('ほぼ確実', "几乎必然", "幾乎必然") : 'Nearly certain';
+          oddsEl.textContent = msg('birthday.nearly-certain');
         } else if (prob < 0.005) {
-          oddsEl.textContent = ja() ? localize('ほぼ0', "接近 0", "接近 0") : '≈ 0';
+          oddsEl.textContent = msg('birthday.almost-zero');
         } else {
           oddsEl.textContent = (prob * 100).toFixed(1) + '%';
         }
@@ -334,7 +324,7 @@ export function initBirthday() {
           ctx.textAlign = 'center';
           ctx.fillText(x, px, h - pad.b + 16);
         }
-        ctx.fillText(ja() ? localize('人数 n', "人数 n", "人數 n") : 'People n', pad.l + gw / 2, h - 4);
+        ctx.fillText(msg('birthday.people-n'), pad.l + gw / 2, h - 4);
 
         // fill area
         ctx.save();
@@ -490,7 +480,7 @@ export function initBirthday() {
         for (let x = 5; x <= 70; x += 5) {
           ctx.fillText(x, hp.l + (x - 1) * barW + barW / 2, h - hp.b + 14);
         }
-        ctx.fillText(ja() ? localize('初めて被った人数', "首次出现相同生日时的人数", "首次出現相同生日時的人數") : 'First match at n', hp.l + gw / 2, h - 2);
+        ctx.fillText(msg('birthday.first-match-at-n'), hp.l + gw / 2, h - 2);
       }
 
       function runSim() {

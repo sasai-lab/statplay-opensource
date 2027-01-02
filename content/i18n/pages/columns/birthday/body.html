@@ -1,0 +1,185 @@
+<div class="col-divider">[[s01-body-col-divider.rich]]</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ 01 INTUITION TEST ═══ -->
+<!-- end language --><div class="col-section" id="guess">
+<h2>[[s01-guess-h2]]</h2>
+<p>[[s01-guess-p]]</p>
+<div class="guess-wrap">
+<input aria-label="[[guessSlider.aria-label]]" id="guessSlider" max="200" min="2" step="1" type="range" value="50"/>
+<span class="guess-val" id="guessVal">50</span>
+<span class="guess-unit">[[s01-guess-guess-unit]]</span>
+</div>
+<button class="guess-btn" id="guessBtn" type="button">[[guessBtn]]</button>
+<div class="guess-reveal" id="guessReveal">
+<p id="guessMsg" role="status"></p>
+<p style="margin-top:8px;color:var(--dim);font-size:13px">[[s01-guessReveal-p]]</p>
+</div>
+</div>
+<div class="col-divider">[[s02-body-col-divider.rich]]</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ 02 STEP-BY-STEP CALENDAR ═══ -->
+<!-- end language --><div class="col-section" id="step-sim">
+<h2>[[s02-step-sim-h2]]</h2>
+<p>[[s02-step-sim-p.rich]]</p>
+<div class="step-controls">
+<button class="step-btn" id="bdayAuto" type="button">[[bdayAuto]]</button>
+<button class="step-btn" id="bdayReset" type="button">[[bdayReset]]</button>
+<span style="font-family:'Courier New',monospace;font-size:14px;color:var(--yellow);margin-left:auto"><span id="bdayStepCount">0</span> [[s02-step-sim-span.text]]</span>
+</div>
+<canvas aria-label="[[bdayCalendar.aria-label]]" id="bdayCalendar"></canvas>
+<p class="step-status" id="bdayStepStatus">[[bdayStepStatus]]</p>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="bdayCalendar" data-title="[[s02-share-btn.data-title]]">[[s02-share-btn]]</button>
+<button class="share-btn" data-kind="url" data-share="bdayCalendar" data-title="[[s02-share-btn.data-title.2]]">[[s02-share-btn.2]]</button>
+<button class="share-btn" data-kind="x" data-share="bdayCalendar" data-title="[[s02-share-btn.data-title.3]]">[[s02-share-btn.3]]</button>
+<button class="share-btn" data-kind="native" data-share="bdayCalendar" data-title="[[s02-share-btn.data-title.4]]">[[s02-share-btn.4]]</button>
+</div>
+</div>
+<div class="col-divider">[[s03-body-col-divider.rich]]</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ 03 PAIR EXPLOSION ═══ -->
+<!-- end language --><div class="col-section" id="pairs">
+<h2>[[s03-pairs-h2]]</h2>
+<!-- english -->
+<p>[[s03-pairs-p.text]] <b>[[s03-pairs-b]]</b> [[s03-pairs-p.text.2]] <b>[[s03-pairs-b.2]]</b> [[s03-pairs-p.text.3]]<br/>[[s03-pairs-p.text.4]] <a href="../../en/topics/prob.html">[[s03-pairs-a]]</a>[[s03-pairs-p.text.5]]</p>
+<!-- otherwise -->
+<p>
+    [[s03-pairs-p.text]]<br/>
+    [[s03-pairs-p.text.2]]<b style="color:var(--cyan)">[[s03-pairs-b]]</b>[[s03-pairs-p.text.3]]<a href="../topics/prob.html">[[s03-pairs-a]]</a>[[s03-pairs-p.text.4]]<br/>
+<b style="color:var(--yellow)">[[s03-pairs-b.2]]</b>[[s03-pairs-p.text.5]]
+  </p>
+<!-- end language --><div class="sim-ctrl">
+<label>[[s03-pairs-label]]</label>
+<input aria-label="[[pairN.aria-label]]" id="pairN" max="20" min="2" step="1" type="range" value="5"/>
+<span class="val" id="pairNVal">5</span>
+</div>
+<canvas aria-label="[[pairCanvas.aria-label]]" id="pairCanvas"></canvas>
+<div class="pair-result">
+<span class="pair-label">[[s03-pairs-pair-label]]</span>
+<span class="pair-val" id="pairCount">10</span>
+</div>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="pairCanvas" data-title="[[s03-share-btn.data-title]]">[[s03-share-btn]]</button>
+<button class="share-btn" data-kind="url" data-share="pairCanvas" data-title="[[s03-share-btn.data-title.2]]">[[s03-share-btn.2]]</button>
+<button class="share-btn" data-kind="x" data-share="pairCanvas" data-title="[[s03-share-btn.data-title.3]]">[[s03-share-btn.3]]</button>
+<button class="share-btn" data-kind="native" data-share="pairCanvas" data-title="[[s03-share-btn.data-title.4]]">[[s03-share-btn.4]]</button>
+</div>
+<div class="col-formula">[[s03-pairs-col-formula.rich]]</div>
+</div>
+<div class="col-divider">[[s04-body-col-divider.rich]]</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ 04 PROBABILITY CURVE ═══ -->
+<!-- end language --><div class="col-section" id="curve">
+<h2>[[s04-curve-h2]]</h2>
+<p>[[s04-curve-p.rich]]</p>
+<div class="sim-ctrl">
+<label>[[s04-curve-label]]</label>
+<input aria-label="[[bdayN.aria-label]]" id="bdayN" max="50" min="1" step="1" type="range" value="23"/>
+<span class="val" id="bdayNVal">23</span>
+</div>
+<canvas aria-label="[[bdayCurve.aria-label]]" id="bdayCurve"></canvas>
+<div class="sim-result">
+<div class="sim-item">
+<span class="sim-label">[[s04-curve-sim-label]]</span>
+<span class="sim-val highlight" id="bdayNDisp">23</span>
+</div>
+<div class="sim-item">
+<span class="sim-label">[[s04-curve-sim-label.2]]</span>
+<span class="sim-val" id="bdayProb">—</span><span style="color:var(--dim);font-size:14px">%</span>
+</div>
+<div class="sim-item">
+<span class="sim-label">[[s04-curve-sim-label.3]]</span>
+<span class="sim-val" id="bdayOdds" style="font-size:14px">—</span>
+</div>
+</div>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="bdayCurve" data-title="[[s04-share-btn.data-title]]">[[s04-share-btn]]</button>
+<button class="share-btn" data-kind="url" data-share="bdayCurve" data-title="[[s04-share-btn.data-title.2]]">[[s04-share-btn.2]]</button>
+<button class="share-btn" data-kind="x" data-share="bdayCurve" data-title="[[s04-share-btn.data-title.3]]">[[s04-share-btn.3]]</button>
+<button class="share-btn" data-kind="native" data-share="bdayCurve" data-title="[[s04-share-btn.data-title.4]]">[[s04-share-btn.4]]</button>
+</div>
+<div class="col-formula">[[s04-curve-col-formula.rich]]</div>
+</div>
+<div class="col-divider">[[s05-body-col-divider.rich]]</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ 05 MASS SIMULATION ═══ -->
+<!-- end language --><div class="col-section" id="mass-sim">
+<h2>[[s05-mass-sim-h2]]</h2>
+<!-- english -->
+<p>[[s05-mass-sim-p]]</p>
+<!-- otherwise -->
+<p>[[s05-mass-sim-p.rich]]</p>
+<!-- end language --><button class="mass-sim-btn" id="bdaySim" type="button">[[bdaySim]]</button>
+<canvas aria-label="[[bdayHistCanvas.aria-label]]" id="bdayHistCanvas"></canvas>
+<div class="mass-result">
+<div>
+<span class="sim-label">[[s05-mass-sim-sim-label]]</span>
+<span class="sim-val" id="bdaySimCount">0</span>
+</div>
+<div>
+<span class="sim-label">[[s05-mass-sim-sim-label.2]]</span>
+<span class="sim-val" id="bdaySimAvg">—</span>
+</div>
+</div>
+<div class="graph-share-bar">
+<button class="share-btn" data-kind="dl" data-share="bdayHistCanvas" data-title="[[s05-share-btn.data-title]]">[[s05-share-btn]]</button>
+<button class="share-btn" data-kind="url" data-share="bdayHistCanvas" data-title="[[s05-share-btn.data-title.2]]">[[s05-share-btn.2]]</button>
+<button class="share-btn" data-kind="x" data-share="bdayHistCanvas" data-title="[[s05-share-btn.data-title.3]]">[[s05-share-btn.3]]</button>
+<button class="share-btn" data-kind="native" data-share="bdayHistCanvas" data-title="[[s05-share-btn.data-title.4]]">[[s05-share-btn.4]]</button>
+</div>
+</div>
+<!-- ═══ TAKEAWAY ═══ -->
+<aside class="col-precede">
+<span class="precede-label">[[s05-col-precede-precede-label]]</span>
+<!-- english -->
+<a class="col-link-strong" data-target="topic" href="../../en/topics/prob.html">[[s05-col-precede-col-link-strong]]</a>
+<!-- otherwise -->
+<a class="col-link-strong" data-target="topic" href="../topics/prob.html">[[s05-col-precede-col-link-strong]]</a>
+<!-- end language --><span class="precede-note">[[s05-col-precede-precede-note]]</span>
+</aside>
+<div class="takeaway">
+<h3>[[s05-body-h3]]</h3>
+<ul>
+<li>[[s05-body-li.rich]]</li>
+<li>[[s05-body-li.rich.2]]</li>
+<li>[[s05-body-li.rich.3]]</li>
+<li>[[s05-body-li.rich.4]]</li>
+</ul>
+</div>
+<div class="col-divider">[[after-body-col-divider.rich]]</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ FAQ ═══ -->
+<!-- end language --><div class="col-section">
+<h2>[[after-body-h2]]</h2>
+<div class="faq-item">
+<button class="faq-q" type="button">[[after-faq-q]]</button>
+<div class="faq-a">
+<p>[[after-faq-item-p.rich]]</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">[[after-faq-q.2]]</button>
+<div class="faq-a">
+<p>[[after-faq-item-p.rich.2]]</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">[[after-faq-q.3]]</button>
+<div class="faq-a">
+<p>[[after-faq-item-p.rich.3]]</p>
+</div>
+</div>
+</div>
+<!-- english -->
+<!-- otherwise -->
+<!-- ═══ CTA ═══ -->
+<!-- end language --><div class="col-cta">
+<p class="cta-headline">[[after-body-cta-headline]]</p>
+<p class="cta-sub">[[after-body-cta-sub]]</p>
+</div>
