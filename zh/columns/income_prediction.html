@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="仅通过年龄、性别和都道府县这3个信息，能否对您的年收入进行预测呢？基于工资结构基本统计调查的公开数据，您可以直观体验出可进行的“预测范围”。" name="description"/>
+<meta content="调整年龄、性别、都道府县、学历和企业规模这五项，比较平均年收入的置信区间和个人年收入的预测区间。" name="description"/>
 <meta content="年收入预测，统计年收入，工资统计，置信区间，预测区间，多元线性回归" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
@@ -16,16 +16,13 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="年收入预测 — 统计学能猜多准？" property="og:title"/>
-<meta content="仅通过年龄、性别和都道府县这3个信息，能预测到多少收入水平呢？体验具有可交互性的、能够获取统计数据的“预测范围”。" property="og:description"/>
+<meta content="调整年龄、性别、都道府县、学历和企业规模这五项，比较平均年收入的置信区间和个人年收入的预测区间。" property="og:description"/>
 <meta content="https://statplay.net/zh/columns/income_prediction.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay——年收入预测" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="年收入预测 — 统计学能猜多准？" name="twitter:title"/>
-<meta content="仅通过年龄、性别和都道府县这3个信息，能预测到多少收入水平呢？体验具有可交互性的、能够获取统计数据的“预测范围”。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
+<meta content="调整年龄、性别、都道府县、学历和企业规模这五项，比较平均年收入的置信区间和个人年收入的预测区间。" name="twitter:description"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -373,7 +370,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     {
       "@type": "Article",
       "headline": "年收入预测 — 统计学能猜多准？",
-      "description": "仅通过年龄、性别和都道府县这3个信息，能否对您的年收入进行预测呢？基于工资结构基本统计调查的公开数据，您可以直观体验出可进行的“预测范围”。",
+      "description": "调整年龄、性别、都道府县、学历和企业规模这五项，比较平均年收入的置信区间和个人年收入的预测区间。",
       "inLanguage": "zh-Hans",
       "isPartOf": {
         "@type": "WebSite",
@@ -381,7 +378,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/columns/income_prediction.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-columns-income_prediction-cf6d30b91308.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -418,6 +415,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/income_prediction.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/income_prediction.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-columns-income_prediction-cf6d30b91308.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 预测年收入，区间为什么这么宽？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-columns-income_prediction-cf6d30b91308.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 预测年收入，区间为什么这么宽？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -436,45 +439,23 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">±196万</div>
-<h1 id="heroTitle">年龄、性别、居住地。<br/>只用这三项，<br/><em>能把年收入缩小到什么范围？</em></h1>
-<p class="hook-sub" id="heroSub">
-    同样一组条件，估计平均年收入和预测个人年收入，<br/>
-<strong>两种区间的宽度</strong>为什么不同？
-  </p>
+<h1 id="heroTitle">知道了平均年收入，就能预测一个人的收入吗？</h1>
+<p class="hook-sub" id="heroSub">这里假设预测误差的标准差为 100 万日元。个人的 95% 预测区间向平均值两侧各延伸 196 万日元。</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>5分钟就能读完</span>
 <span>交互式解析</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="对内容进行滚动浏览" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滚动</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#predictor" id="heroScroll">调整五项条件 <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="当前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh/#columns">专栏</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">年收入与统计学</span></div>
 <main>
-<aside class="col-precede">
-<span class="precede-label">// 先查看框架，再阅读？</span>
-<a class="col-link-strong" data-target="topic" href="/zh/topics/mreg.html">尝试用3个变量进行多元线性回归分析</a>
-<span class="precede-note">— 先以主题部分来介绍预测的框架，这样就能更直观地理解本文中的置信区间与预测区间之间的区别。</span>
-</aside>
-<!-- ═══ INTRO ═══ -->
-<div class="col-section">
-<p>
-    当被问到如何根据统计数据估算年收入时，可能会觉得像占卜一样。<br/>
-    不过，仅凭借年龄、性别和居住地区这三项信息，就能做出相当准确的判断。
-  </p>
-<p>
-    “按范围标注”而不是“精准定位”，这才是统计的诚实做法。
-  </p>
-<p>请实际操作一下吧。</p>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ PREDICTOR ═══ -->
 <div class="col-section" id="predictor">
 <h2>// 年收入预测模拟器</h2>
-<p>请选择您的属性。图表与数值会实时联动。</p>
+<p>调整年龄、性别、都道府县、学历和企业规模这五项，比较平均年收入的置信区间和个人年收入的预测区间。</p>
 <div class="sim-interact">
 <div class="sim-sliders">
 <div class="sim-ctrl">
@@ -588,9 +569,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <button class="share-btn" data-kind="native" data-share="incomeCanvas" data-title="年收入预测模拟器">📤 分享</button>
 </div>
 </div>
+<aside class="col-precede">
+<span class="precede-label">// 先查看框架，再阅读？</span>
+<a class="col-link-strong" data-target="topic" href="/zh/topics/mreg.html">试着调整多元回归的两个自变量</a>
+<span class="precede-note">— 先以主题部分来介绍预测的框架，这样就能更直观地理解本文中的置信区间与预测区间之间的区别。</span>
+</aside>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ HOW IT WORKS ═══ -->
-<div class="col-section">
+<div class="col-section" id="coefficients">
 <h2>// 是如何进行预测的</h2>
 <p>
 <a href="/zh/topics/mreg.html" style="color:var(--cyan)">多元线性回归</a>使用的是这种统计方法。这是一种从多个解释变量（年龄、性别、省份、学历、企业规模）来预测一个目标变量（年收入）的模型。
@@ -662,30 +648,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ AVERAGE vs INDIVIDUAL ═══ -->
 <div class="col-section">
 <h2>// “平均”和“你个人”是不同的</h2>
-<p>
-    再看看刚才的预测结果。
-  </p>
-<p>
-    “条件和你相同的人，平均年收入是 ○○ 万日元。”<br/>
-    “约 95% 的人，年收入在 △△ 万到 □□ 万日元之间。”
-  </p>
-<p>
-    这个范围有多宽，取决于条件相同的人之间，收入差距有多大。
-  </p>
-<p>
-    仅凭统计数据无法知道你个人位于其中的哪个位置。<br/>
-    职位、工作年限、运气、努力——<br/>
-    因为有很多未被纳入模型的要素。
-  </p>
-<p>换个说法来看看。</p>
-<blockquote>
-    假设找来 100 位和你条件相同的人，<br/>
-    按模型估计，大约有 95 位的年收入在 △△ 万到 □□ 万日元之间。
-  </blockquote>
-<p>
-    至于你的年收入究竟是多少，模型没法准确说出来。<br/>
-    把可能的范围也写出来，读起来是不是更踏实些？
-  </p>
+<p>改变年龄，两条色带会一起移动，宽度却不变。本例将平均值的标准误固定为 10 万日元，个人预测误差的标准差固定为 100 万日元。</p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ CONFIDENCE vs PREDICTION ═══ -->
@@ -702,22 +665,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <b style="color:var(--yellow)">置信区间</b>回答的问题：<br/>
     “所有符合这些条件的人，平均年收入究竟是多少？”
   </p>
-<p>
-    请试着想象一下。<br/>
-    假设有 1 万人和你的条件相同。
-  </p>
-<blockquote>
-    估计这 1 万人的<b>平均年收入</b> → 580 万至 620 万日元（置信区间，<b style="color:var(--yellow)">较窄</b>）<br/>
-    从这 1 万人中<b>选一位</b>，预测这位的年收入 → 404 万至 796 万日元（预测区间，<b style="color:var(--cyan)">宽得多</b>）
-  </blockquote>
-<p>
-    样本越大，平均收入的估计越稳定。可是，人与人之间的收入差距还在。<br/>
-    所以，预测一个人的收入，区间会比估计平均收入时宽。
-  </p>
-<p>
-    只说“有 95% 的把握”，很容易把两种区间混在一起。<br/>
-    下次看到 95%，可以先问一句，估的是一群人的平均收入，还是一个人的收入？
-  </p>
+<blockquote>假设估计的平均年收入为 600 万日元，95% 置信区间约为 580 万至 620 万日元。预测同样条件下一个人的年收入，95% 预测区间为 404 万至 796 万日元。</blockquote>
+<p>即使总体平均值估计得很精确，五个变量也无法解释所有人的收入差异。</p>
 </div>
 <div class="col-divider"><span class="divider-num">05</span></div>
 <!-- ═══ OPEN SOURCE ═══ -->
@@ -736,7 +685,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <li>企业规模别修正系数</li>
 </ul>
 <p>
-    这是一个简单的线性模型，将这些设定为固定值，然后根据输入值进行相加。关于系数的细节则……<a href="#" onclick="document.querySelector('.col-divider:nth-of-type(2)').scrollIntoView({behavior:'smooth'});return false" style="color:var(--cyan)">第02节</a>已刊登在上面。
+    这是一个简单的线性模型，将这些设定为固定值，然后根据输入值进行相加。关于系数的细节则……<a href="#coefficients" style="color:var(--cyan)">第02节</a>已刊登在上面。
   </p>
 <p>
     此外，Qiita还详细解释了该模拟器的背后逻辑，比如系数的推导过程、预测函数的整体结构，以及预测区间与置信区间的计算方法。<br/>
@@ -766,7 +715,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">增加变量数量能提升更多精度吗？</button>
 <div class="faq-a">
-<p>是的，增加变量数量，如职业、工作年限、行业等，模型的准确性就会提高。不过，这个专栏的目的是让读者感受“置信区间与预测区间之间的区别”。目前的5个变量（年龄、性别、所在省/市、教育背景、企业规模）已经足够复杂，足以帮助人们理解相关概念。</p>
+<p>增加变量可能只会让模型更贴合原来的样本。要看职业或工龄有没有帮助，可以用未参与拟合的数据比较预测误差。</p>
 </div>
 </div>
 <div class="faq-item">
@@ -880,11 +829,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

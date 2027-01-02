@@ -18,14 +18,11 @@
 <meta content="標準偏差と標準誤差の違い — SDとSEを1枚の絵で見分ける" property="og:title"/>
 <meta content="標準偏差（SD）は個々のばらつき、標準誤差（SE）は平均の精度。同じ σ から始めても、n を動かすと2つは別の方向に動き出す。" property="og:description"/>
 <meta content="https://statplay.net/columns/se_vs_sd.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — SD vs SE" property="og:image:alt"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="標準偏差と標準誤差の違い — SDとSEを1枚の絵で見分ける" name="twitter:title"/>
 <meta content="標準偏差（SD）は個々のばらつき、標準誤差（SE）は平均の精度。同じ σ から始めても、n を動かすと2つは別の方向に動き出す。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -838,7 +835,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 
       "url": "https://statplay.net/columns/se_vs_sd.html",
 
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-columns-se_vs_sd-ea74bb93ebf2.png",
 
       "author": { "@type": "Organization", "name": "Sasai Lab" },
 
@@ -929,6 +926,12 @@ body.theme-light .progress-bar { box-shadow: none; }
 </script>
 <script src="../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/se_vs_sd.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/se_vs_sd.html">
+<meta property="og:image" content="https://statplay.net/og/ja-columns-se_vs_sd-ea74bb93ebf2.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 標準偏差と標準誤差、何が違う？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-columns-se_vs_sd-ea74bb93ebf2.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 標準偏差と標準誤差、何が違う？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -947,29 +950,64 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// CASE FILE — STANDARD ERROR vs DEVIATION</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
-<h1 class="hero-in-target" id="heroTitle">「ばらつき」と<br/><em>「ばらつきの精度」</em>、似てるけど別物。</h1>
-<p class="hook-sub hero-in-target" id="heroSub">
-
-標準偏差と標準誤差、字も式も似ている。<br/>
-
-でも片方は <strong class="sd">目の前のデータの広がり</strong>、もう片方は <strong class="se">推定のゆらぎ</strong>。<br/>
-
-n を動かすと、2つは別の方向に動き出す。
-
-</p>
+<h1 class="hero-in-target" id="heroTitle">人数を増やすと、何のばらつきが小さくなる？</h1>
+<p class="hook-sub hero-in-target" id="heroSub">同じ集団から何度も標本を取ります。一人ずつの値の広がりと、毎回の平均値の広がりを見比べてみましょう。</p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5分で読める</span>
 <span>2つのインタラクティブ</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="コンテンツへスクロール" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#sample-size" id="heroScroll">人数を変えて比べる <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="パンくず" class="col-breadcrumb" style="margin-top:16px"><a href="/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/#columns">コラム</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">標準偏差と標準誤差</span></div>
 <main>
+<div class="col-divider"><span class="divider-num">INTERACTIVE</span></div>
+<div class="col-section" id="sample-size">
+<h2>// 触ってみる — n を動かすと、どこが縮む？</h2>
+<div class="intA-block">
+<div class="intA-controls">
+<div class="ctrl-row">
+<label>n = <span class="slider-val" id="seNVal">30</span>
+<input aria-label="サンプルサイズ n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
+</label>
+<div class="ctrl-buttons">
+<button id="seOneBtn" type="button">1回引く</button>
+<button id="seManyBtn" type="button">100回連続</button>
+<button id="seClearBtn" type="button">クリア</button>
+</div>
+</div>
+</div>
+<div class="intA-stack">
+<canvas aria-busy="true" aria-label="標本平均の分布とベルカーブ、下部にSEバー" id="seCanvasTier2" role="img"></canvas>
+<canvas aria-busy="true" aria-label="個々のデータの散布と母集団分布、下部にSDバー" id="seCanvasTier1" role="img"></canvas>
+<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
+</div>
+<div class="share-row" style="margin-top:14px">
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="標準偏差と標準誤差の違い">💾 個々のデータを保存</button>
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">💾 標本平均を保存</button>
+<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">🔗 URLコピー</button>
+<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">𝕏 でシェア</button>
+<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">📤 シェア</button>
+</div>
+</div>
+<p style="margin-top:24px">触ってみると、こんな動きが目に入ってくるはずです。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--magenta)">下のドットの広がり（SD）</b>は、n を動かしてもほぼ変わらない（σ ≈ 6cm）。これは「身長そのものの散らばり」の話だから、サンプルサイズでは縮まない。</li>
+<li><b style="color:var(--cyan)">上のヒストグラム（標本平均）の山</b>は、n を増やすと <b>√n で痩せる</b>。中心は μ のままで、幅だけが縮んでいく。</li>
+<li>横並びの SD/SE バーで見ると、SD バーはほぼ固定、SE バーだけが n=30→100→900 と段々短くなる。<b style="color:var(--yellow)">SD/SE = √n</b> がそのまま読み取れる関係です。</li>
+</ul>
+</div>
+<!-- ═══ 04. WHY √n ═══ --><p>
+
+題材は <b style="color:var(--text)">生徒30人の身体測定（身長）</b>。母集団は <code>μ=172cm, σ=6cm</code> の正規分布（<b style="color:var(--text)">μ</b>＝「ミュー」、母集団の平均値を表すギリシャ文字）。スライダーで <code>n</code>（1回に集める人数 ＝ サンプルサイズ）を動かしてみてください。
+
+</p>
+<p>
+
+注目してほしいのは <b style="color:var(--magenta)">下の絵（個々のデータ）の散らばりはほぼ変わらない</b>のに、<b style="color:var(--cyan)">上の絵（標本平均）の山だけが √n で痩せていく</b>こと。SD と SE が「別の方向に動く」とはこのことです。
+
+</p>
 <!-- ═══ 01. INTRO ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
@@ -1060,53 +1098,6 @@ SD は一人ひとりの値のばらつき、SE は標本を取り直したと�
 </p>
 </div>
 <!-- ═══ 03. INTERACTIVE A ═══ -->
-<div class="col-divider"><span class="divider-num">INTERACTIVE</span></div>
-<div class="col-section">
-<h2>// 触ってみる — n を動かすと、どこが縮む？</h2>
-<p>
-
-題材は <b style="color:var(--text)">生徒30人の身体測定（身長）</b>。母集団は <code>μ=172cm, σ=6cm</code> の正規分布（<b style="color:var(--text)">μ</b>＝「ミュー」、母集団の平均値を表すギリシャ文字）。スライダーで <code>n</code>（1回に集める人数 ＝ サンプルサイズ）を動かしてみてください。
-
-</p>
-<p>
-
-注目してほしいのは <b style="color:var(--magenta)">下の絵（個々のデータ）の散らばりはほぼ変わらない</b>のに、<b style="color:var(--cyan)">上の絵（標本平均）の山だけが √n で痩せていく</b>こと。SD と SE が「別の方向に動く」とはこのことです。
-
-</p>
-<div class="intA-block">
-<div class="intA-controls">
-<div class="ctrl-row">
-<label>n = <span class="slider-val" id="seNVal">30</span>
-<input aria-label="サンプルサイズ n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
-</label>
-<div class="ctrl-buttons">
-<button id="seOneBtn" type="button">1回引く</button>
-<button id="seManyBtn" type="button">100回連続</button>
-<button id="seClearBtn" type="button">クリア</button>
-</div>
-</div>
-</div>
-<div class="intA-stack">
-<canvas aria-busy="true" aria-label="標本平均の分布とベルカーブ、下部にSEバー" id="seCanvasTier2" role="img"></canvas>
-<canvas aria-busy="true" aria-label="個々のデータの散布と母集団分布、下部にSDバー" id="seCanvasTier1" role="img"></canvas>
-<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
-</div>
-<div class="share-row" style="margin-top:14px">
-<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="標準偏差と標準誤差の違い">💾 個々のデータを保存</button>
-<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">💾 標本平均を保存</button>
-<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">🔗 URLコピー</button>
-<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">𝕏 でシェア</button>
-<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="標準偏差と標準誤差の違い">📤 シェア</button>
-</div>
-</div>
-<p style="margin-top:24px">触ってみると、こんな動きが目に入ってくるはずです。</p>
-<ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--magenta)">下のドットの広がり（SD）</b>は、n を動かしてもほぼ変わらない（σ ≈ 6cm）。これは「身長そのものの散らばり」の話だから、サンプルサイズでは縮まない。</li>
-<li><b style="color:var(--cyan)">上のヒストグラム（標本平均）の山</b>は、n を増やすと <b>√n で痩せる</b>。中心は μ のままで、幅だけが縮んでいく。</li>
-<li>横並びの SD/SE バーで見ると、SD バーはほぼ固定、SE バーだけが n=30→100→900 と段々短くなる。<b style="color:var(--yellow)">SD/SE = √n</b> がそのまま読み取れる関係です。</li>
-</ul>
-</div>
-<!-- ═══ 04. WHY √n ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
 <h2>// √n の正体 — 増やしたぶん、まるごと効くわけではない</h2>

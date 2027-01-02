@@ -19,16 +19,11 @@
 <meta property="og:title" content="仮説検定 — p値・α・棄却域を可視化">
 <meta property="og:description" content="両側/片側検定、有意水準α、棄却域、p値のイメージをスライダー操作で直感化。z検定の基本構造を、グラフで一気にイメージする。">
 <meta property="og:url" content="https://statplay.net/topics/test.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — 仮説検定">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="仮説検定 — p値・α・棄却域を可視化">
 <meta name="twitter:description" content="両側/片側検定、有意水準α、棄却域、p値のイメージをスライダー操作で直感化。z検定の基本構造を、グラフで一気にイメージする。">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 仮説検定">
-
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -64,7 +59,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/topics/test.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-topics-test-cfa97e8979e5.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -104,6 +99,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/test.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/test.html">
+<meta property="og:image" content="https://statplay.net/og/ja-topics-test-cfa97e8979e5.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — p値はグラフのどの部分？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-topics-test-cfa97e8979e5.png"/>
+<meta name="twitter:image:alt" content="StatPlay — p値はグラフのどの部分？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -126,17 +127,8 @@
 
 <div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
 <h2 class="sec-title">仮説検定 <span class="sec-sub">— 棄却か、棄却できないか</span></h2>
-<div class="story-bridge">この差は、仮に差がないとしたらどれくらい珍しいでしょうか。<span class="next">仮説検定</span>では、その問いを分布の面積に置き換えます。</div>
-<p class="sec-desc"> <b>仮説を置いて、観測した差を見てみます</b>。<br/> たとえば <code>H₀</code>（<span class="term-gloss" title="帰無仮説：「効果なし」「差なし」という控えめな仮説。まずこれを正しいと仮定して検定する">帰無仮説</span>）を「平均は基準値と同じ」と置き、データから  <b>検定統計量 z</b> を求めます。それが、 <b>あらかじめ決めた棄却域</b>に入れば、 <b>帰無仮説を棄却</b>します。<br/> 図を二つに分けて、<b>① z 値と棄却域の位置</b>と <b>② 第1種・第2種の誤り</b>を順に見てみましょう。 </p>
-<a class="math-review" data-ja-only="" data-review="tails" href="/math/tails.html?from=test"><span>高校数学で復習</span><strong>片側と両側で、p値はどう変わる？</strong><span aria-hidden="true">→</span></a><div class="sim-layout">
-<div class="guided-steps">
-<b>実験ガイド — 順番に試してみましょう</b>
-<ol>
-<li><b>Step 1</b>　両側を選び、z を <b>1.96付近</b>、αを0.05にしてみてください。色が変わるあたりで、p値が約0.05になります。</li>
-<li><b>Step 2</b>　z を <b>2.5</b> にしてみてください。棄却域に入り、p値は小さくなります。</li>
-<li><b>Step 3</b>　観測 z が正のまま、「右側」に切り替えてみましょう。右側だけを数えるので、p値は両側の半分です。</li>
-</ol>
-</div>
+<p class="first-look">両側検定で α を0.05にして、z を1.96の前後で動かしてみましょう。判定はどこで変わりますか。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ① 基本：z値と棄却域</h3>
 <div class="controls">
@@ -181,7 +173,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="仮説検定"><span>💾 画像保存</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>実験ガイド — 順番に試してみましょう</b>
+<ol>
+<li><b>Step 1</b>　両側を選び、z を <b>1.96付近</b>、αを0.05にしてみてください。色が変わるあたりで、p値が約0.05になります。</li>
+<li><b>Step 2</b>　z を <b>2.5</b> にしてみてください。棄却域に入り、p値は小さくなります。</li>
+<li><b>Step 3</b>　観測 z が正のまま、「右側」に切り替えてみましょう。右側だけを数えるので、p値は両側の半分です。</li>
+</ol>
+</div></div>
+<a class="math-review" data-ja-only="" data-review="tails" href="/math/tails.html?from=test"><span>高校数学で復習</span><strong>片側と両側で、p値はどう変わる？</strong><span aria-hidden="true">→</span></a><div class="story-bridge">この差は、仮に差がないとしたらどれくらい珍しいでしょうか。<span class="next">仮説検定</span>では、その問いを分布の面積に置き換えます。</div>
+<p class="sec-desc"> <b>仮説を置いて、観測した差を見てみます</b>。<br/> たとえば <code>H₀</code>（<span class="term-gloss" title="帰無仮説：「効果なし」「差なし」という控えめな仮説。まずこれを正しいと仮定して検定する">帰無仮説</span>）を「平均は基準値と同じ」と置き、データから  <b>検定統計量 z</b> を求めます。それが、 <b>あらかじめ決めた棄却域</b>に入れば、 <b>帰無仮説を棄却</b>します。<br/> 図を二つに分けて、<b>① z 値と棄却域の位置</b>と <b>② 第1種・第2種の誤り</b>を順に見てみましょう。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — α・β・検出力</b>

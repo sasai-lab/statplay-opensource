@@ -18,14 +18,11 @@
 <meta content="A false alarm and a missed detection — they sound alike. They aren't the same." property="og:title"/>
 <meta content="α, β, power, effect size, sample size — sorted into four cases on one 2×2 table, the tangle becomes easier to keep straight." property="og:description"/>
 <meta content="https://statplay.net/en/columns/error_types.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — Type I vs Type II Errors" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="ja_JP" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="A false alarm and a missed detection — they sound alike. They aren't the same." name="twitter:title"/>
 <meta content="α, β, power, effect size, sample size — sorted into four cases on one 2×2 table, the tangle becomes easier to keep straight." name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -452,7 +449,7 @@ body.theme-light .progress-bar { box-shadow: none; }
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "StatPlay", "url": "https://statplay.net/" },
       "url": "https://statplay.net/en/columns/error_types.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/en-columns-error_types-ff503612e09f.png",
       "author": { "@type": "Organization", "name": "Sasai Lab" },
       "publisher": { "@type": "Organization", "name": "Sasai Lab" },
       "license": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -499,6 +496,12 @@ body.theme-light .progress-bar { box-shadow: none; }
 </script>
 <script src="../../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/error_types.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/error_types.html">
+<meta property="og:image" content="https://statplay.net/og/en-columns-error_types-ff503612e09f.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — Can we reduce both kinds of error?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-columns-error_types-ff503612e09f.png"/>
+<meta name="twitter:image:alt" content="StatPlay — Can we reduce both kinds of error?"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -517,28 +520,21 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// CASE FILE — TYPE I vs TYPE II</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-alpha">α</span><span class="hi-beta">β</span></div>
-<div aria-hidden="true" class="hero-mat">
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−α</span><span class="hm-prob">Correct</span><span class="hm-note">confidence</span></div>
-<div class="hero-mat-cell phase-1"><span class="hm-tag">α</span><span class="hm-prob">False alarm</span><span class="hm-note">Type I</span></div>
-<div class="hero-mat-cell phase-1"><span class="hm-tag">β</span><span class="hm-prob">Missed</span><span class="hm-note">Type II</span></div>
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">Power</span></span><span class="hm-note">detection</span></div>
+<div class="hero-mat">
+<button class="hero-mat-cell phase-2" data-outcome="00" type="button"><span class="hm-tag">1−α</span><span class="hm-prob">Correct</span><span class="hm-note">confidence</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="01" type="button"><span class="hm-tag">α</span><span class="hm-prob">False alarm</span><span class="hm-note">Type I</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="10" type="button"><span class="hm-tag">β</span><span class="hm-prob">Missed</span><span class="hm-note">Type II</span></button>
+<button class="hero-mat-cell phase-2" data-outcome="11" type="button"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">Power</span></span><span class="hm-note">detection</span></button>
 </div>
-<h1 class="hero-in-target" id="heroTitle">A false alarm or a missed effect?<br/><em>Where do α and β fit?</em></h1>
-<p class="hook-sub hero-in-target" id="heroSub">
-"Type I error." "Type II error." The names are familiar; the formulas are not unfamiliar either.<br/>
-Yet <strong>the moment a real problem shows up, the labels start to swap</strong>.<br/>
-This column tries <strong>sorting that tangle into four cases</strong> on a single 2×2 table.
-</p>
+<h1 class="hero-in-target" id="heroTitle">Which error means we missed a real effect?</h1>
+<p class="hook-sub hero-in-target" id="heroSub">Was there a difference? Did the test detect one? Select a cell to compare the four outcomes.</p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5-minute read</span>
 <span>3 interactives</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="Scroll to content" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#outcomes" id="heroScroll">Explore the four outcomes <span aria-hidden="true">↓</span></a>
 <div id="heroMatrixSentinel" style="position:absolute;bottom:-1px;width:1px;height:1px"></div>
 </div>
 <div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="/en/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/en/#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">Type I vs Type II</span></div>
@@ -613,7 +609,7 @@ This column tries <strong>sorting that tangle into four cases</strong> on a sing
 </div>
 <!-- ═══ 04 INTERACTIVE 1 ═══ -->
 <div class="col-divider"><span class="divider-num">04 · INTERACTIVE</span></div>
-<div class="col-section">
+<div class="col-section" id="outcomes">
 <h2>// Try it — where does each cell sit on the distributions?</h2>
 <p>The frame is in place: errors are 2×2. But the table alone doesn't show <i>where</i> on the distributions each cell lives. In the mini-visualization below, clicking any cell of the 2×2 lights up the matching region of the distribution. <b style="color:var(--cyan)">Predict first</b>, then click. Calling the shot in advance — "α is probably here, β over there" — is what makes the rest of the picture readable.</p>
 <div class="judge-block">
@@ -850,7 +846,7 @@ At n=30, the same effect size carries a high risk (β) of being judged "no effec
 <a href="./birthday.html" class="fr-card">
   <span class="fr-icon" aria-hidden="true">🎂</span>
   <span class="fr-body">
-    <span class="fr-title">The Birthday Paradox — 50% with Just 23 People</span>
+    <span class="fr-title">The Birthday Paradox — When does the chance exceed 50%?</span>
     <span class="fr-desc">See how quickly the number of pairs grows.</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>

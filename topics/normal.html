@@ -19,16 +19,11 @@
 <meta property="og:title" content="正規分布と標準化 — μ・σの役割を可視化">
 <meta property="og:description" content="一般の正規分布 N(μ,σ²) から任意区間 [a,b] の確率を計算し、標準化 Z=(X-μ)/σ との対応を直感的に理解。日常の計算の裏側を体感する。">
 <meta property="og:url" content="https://statplay.net/topics/normal.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — 正規分布と標準化">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="正規分布と標準化 — μ・σの役割を可視化">
 <meta name="twitter:description" content="一般の正規分布 N(μ,σ²) から任意区間 [a,b] の確率を計算し、標準化 Z=(X-μ)/σ との対応を直感的に理解。日常の計算の裏側を体感する。">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 正規分布と標準化">
-
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -64,7 +59,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/topics/normal.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-topics-normal-301f265e54c1.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -104,6 +99,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/normal.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/normal.html">
+<meta property="og:image" content="https://statplay.net/og/ja-topics-normal-301f265e54c1.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 平均も単位も違う。どう比べる？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-topics-normal-301f265e54c1.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 平均も単位も違う。どう比べる？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -126,18 +127,8 @@
 
 <div class="sec-tag">P.02 / NORMAL DISTRIBUTION</div>
 <h2 class="sec-title">正規分布と標準化 <span class="sec-sub">— 平均と散らばりを変えてみる</span></h2>
-<div class="story-bridge">どれくらいの人が区間に入るかは、平均が同じでも、散らばりが違えば変わります。<span class="next">μ と σ</span> を一つずつ動かして、曲線の何が変わるか見てみましょう。</div>
-<p class="sec-desc"> <b>正規分布 N(μ, σ²)</b> の μ は中心、σ は広がりを表します。165〜175 cm のように範囲が決まっているときは、区間に重なる曲線の面積が確率です。 </p>
-<a class="math-review" data-ja-only="" data-review="normal" href="/math/?from=normal#normal"><span>高校数学で復習</span><strong>70点は平均から標準偏差の何個分離れている？</strong><span aria-hidden="true">→</span></a><div class="sim-layout">
-<div class="guided-steps">
-<b>実験ガイド — 順番に試してみましょう</b>
-<ol>
-<li><b>Step 1</b>　μ = 0、σ = 1 のまま、区間を [−1, 1] にしてみてください。平均の左右に標準偏差1個分ずつ広げると、約68.3%が入ります。</li>
-<li><b>Step 2</b>　σ を <b>0.5</b> にしてみましょう。区間は同じでも、曲線の幅が狭くなるので中に約95.4%が入ります。</li>
-<li><b>Step 3</b>　μ を <b>2</b> に動かしてみてください。同じ区間に入る確率が減ります。今度は、曲線の中心が区間の外に移るためです。</li>
-<li><b>Step 4</b>　図の上で境界をドラッグしてみましょう。近いほうの境界 a または b が動き、塗られた面積も変わります。</li>
-</ol>
-</div>
+<p class="first-look">区間の端はそのままに、平均 μ を動かしてみましょう。色のついた面積はどう変わりますか。</p><div class="sim-layout">
+
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
@@ -167,7 +158,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="正規分布"><span>💾 画像保存</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>実験ガイド — 順番に試してみましょう</b>
+<ol>
+<li><b>Step 1</b>　μ = 0、σ = 1 のまま、区間を [−1, 1] にしてみてください。平均の左右に標準偏差1個分ずつ広げると、約68.3%が入ります。</li>
+<li><b>Step 2</b>　σ を <b>0.5</b> にしてみましょう。区間は同じでも、曲線の幅が狭くなるので中に約95.4%が入ります。</li>
+<li><b>Step 3</b>　μ を <b>2</b> に動かしてみてください。同じ区間に入る確率が減ります。今度は、曲線の中心が区間の外に移るためです。</li>
+<li><b>Step 4</b>　図の上で境界をドラッグしてみましょう。近いほうの境界 a または b が動き、塗られた面積も変わります。</li>
+</ol>
+</div></div>
+<a class="math-review" data-ja-only="" data-review="normal" href="/math/?from=normal#normal"><span>高校数学で復習</span><strong>70点は平均から標準偏差の何個分離れている？</strong><span aria-hidden="true">→</span></a><div class="story-bridge">どれくらいの人が区間に入るかは、平均が同じでも、散らばりが違えば変わります。<span class="next">μ と σ</span> を一つずつ動かして、曲線の何が変わるか見てみましょう。</div>
+<p class="sec-desc"> <b>正規分布 N(μ, σ²)</b> の μ は中心、σ は広がりを表します。165〜175 cm のように範囲が決まっているときは、区間に重なる曲線の面積が確率です。 </p>
+
 
 
 <div class="detail-section">

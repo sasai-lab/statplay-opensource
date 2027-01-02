@@ -18,14 +18,11 @@
 <meta content="第一类错误和第二类错误有什么区别？" property="og:title"/>
 <meta content="α・β・检验功效・效应量・样本量。按情况分类后重新排列成2×2表格，就能更轻松地整理混乱的数据。" property="og:description"/>
 <meta content="https://statplay.net/zh/columns/error_types.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 错误2×2" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="第一类错误和第二类错误有什么区别？" name="twitter:title"/>
 <meta content="α・β・检验功效・效应量・样本量。按情况分类后重新排列成2×2表格，就能更轻松地整理混乱的数据。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -512,7 +509,7 @@ body.theme-light .progress-bar { box-shadow: none; }
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/columns/error_types.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-columns-error_types-303d0c91911f.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -578,6 +575,12 @@ body.theme-light .progress-bar { box-shadow: none; }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/error_types.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/error_types.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-columns-error_types-303d0c91911f.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 误报和漏报能同时减少吗？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-columns-error_types-303d0c91911f.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 误报和漏报能同时减少吗？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -596,28 +599,21 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// 第一类错误与第二类错误</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-alpha">α</span><span class="hi-beta">β</span></div>
-<div aria-hidden="true" class="hero-mat">
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−α</span><span class="hm-prob">判断正确</span><span class="hm-note">置信水平</span></div>
-<div class="hero-mat-cell phase-1"><span class="hm-tag">α</span><span class="hm-prob">错判无辜</span><span class="hm-note">第一种</span></div>
-<div class="hero-mat-cell phase-1"><span class="hm-tag">β</span><span class="hm-prob">真凶逃走了</span><span class="hm-note">第二种</span></div>
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">检验功效</span></span><span class="hm-note">检验功效</span></div>
+<div class="hero-mat">
+<button class="hero-mat-cell phase-2" data-outcome="00" type="button"><span class="hm-tag">1−α</span><span class="hm-prob">判断正确</span><span class="hm-note">置信水平</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="01" type="button"><span class="hm-tag">α</span><span class="hm-prob">错判无辜</span><span class="hm-note">第一种</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="10" type="button"><span class="hm-tag">β</span><span class="hm-prob">真凶逃走了</span><span class="hm-note">第二种</span></button>
+<button class="hero-mat-cell phase-2" data-outcome="11" type="button"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">检验功效</span></span><span class="hm-note">检验功效</span></button>
 </div>
-<h1 class="hero-in-target" id="heroTitle">“冤枉好人”和“放过真凶”<br/><em>是两种不同的错误</em>。</h1>
-<p class="hook-sub hero-in-target" id="heroSub">
-第一类错误和第二类错误，名字听起来很像。<br/>
-读到具体例子，<strong>有时反而分不清哪一个是 α、哪一个是 β</strong>。<br/>
-试着把四种情况放进 <strong>一张 2×2 表</strong>里，逐格看一遍。
-</p>
+<h1 class="hero-in-target" id="heroTitle">第一类和第二类错误，哪一种是漏检？</h1>
+<p class="hook-sub hero-in-target" id="heroSub">有没有差异？检验有没有发现差异？试着点选四个格子。</p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5分钟就能读完</span>
 <span>3个交互式元素</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="对内容进行滚动浏览" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滚动</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#outcomes" id="heroScroll">查看四种结果 <span aria-hidden="true">↓</span></a>
 <!-- IntersectionObserver sentinel for Phase 2 cell reveal -->
 <div id="heroMatrixSentinel" style="position:absolute;bottom:-1px;width:1px;height:1px"></div>
 </div>
@@ -707,7 +703,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 </div>
 <!-- ═══ 04. INTERACTIVE 1 ═══ -->
 <div class="col-divider"><span class="divider-num">04 · 动手试试</span></div>
-<div class="col-section">
+<div class="col-section" id="outcomes">
 <h2>// 表里四个格子对应图上的哪些区域？</h2>
 <p>
 至此，“错误是2×2”这一框架已经形成。但仅看表格的话，无法知道这4个位置对应着分布中的哪个区域。在下面的迷你可视化中，点击表格上的4个位置后，对应的分布区域会被高亮显示。<b style="color:var(--cyan)">首先进行预测。</b>请点击一下吧。“这里可能是α”“这里可能是β”这种猜测的感觉，之后会派上用场。
@@ -952,7 +948,7 @@ body.theme-light .progress-bar { box-shadow: none; }
 <a class="fr-card" href="/zh/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
-<span class="fr-title">生日悖论 — 23人中超过50%</span>
+<span class="fr-title">生日悖论 — 多少人时概率会超过 50%？</span>
 <span class="fr-desc">从所有人的生日都不重复的概率，求出至少有一对生日重合的概率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>

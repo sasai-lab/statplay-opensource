@@ -19,16 +19,11 @@
 <meta property="og:title" content="単回帰分析 — 最小二乗法をビジュアルで">
 <meta property="og:description" content="キャンバスに点を配置して、最小二乗法による回帰直線が動くのを体感。残差、傾きβ₁、切片β₀、決定係数R²の関係を直感的に理解する。">
 <meta property="og:url" content="https://statplay.net/topics/reg.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — 単回帰分析">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="単回帰分析 — 最小二乗法をビジュアルで">
 <meta name="twitter:description" content="キャンバスに点を配置して、最小二乗法による回帰直線が動くのを体感。残差、傾きβ₁、切片β₀、決定係数R²の関係を直感的に理解する。">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 単回帰分析">
-
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -65,7 +60,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/topics/reg.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-topics-reg-d23bb6581f54.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -105,6 +100,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/reg.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/reg.html">
+<meta property="og:image" content="https://statplay.net/og/ja-topics-reg-d23bb6581f54.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 点の間にどんな直線を引く？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-topics-reg-d23bb6581f54.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 点の間にどんな直線を引く？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -127,17 +128,8 @@
 
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">単回帰分析 <span class="sec-sub">— 最小二乗法で線を引く</span></h2>
-<div class="story-bridge">よく合う直線を一本引くとしたら、どの点をどれくらい外してもよいでしょうか。<span class="next">単回帰</span>では、縦方向の誤差に注目します。</div>
-<p class="sec-desc"> 各点と回帰直線の縦の差が<b>残差</b>です。残差を二乗して足した値がいちばん小さくなる直線を選ぶのが最小二乗法です。点を足して、残差と直線が一緒に動くところを見てみてください。 </p>
-<a class="math-review" data-ja-only="" data-review="slope" href="/math/slope.html?from=reg"><span>高校数学で復習</span><strong>最小値を探すとき、傾きが0の点をどう調べる？</strong><span aria-hidden="true">→</span></a><div class="sim-layout">
-<div class="guided-steps">
-<b>実験ガイド</b>
-<ol>
-<li>外れた点を1個加え、破線と実線の傾きを比べます。</li>
-<li>追加した点から直線までの縦の線が残差です。別の位置をクリックして違いを見ます。</li>
-<li>ランダムな20点でも試せます。リセット後は好きな位置に点を追加できます。</li>
-</ol>
-</div>
+<p class="first-look">点の集まりから離れた場所を押してみましょう。点を一つ加えただけで、直線はどれくらい傾きますか。</p><div class="sim-layout">
+
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="単回帰分析の散布図と回帰直線。点をクリックして追加できる" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -166,7 +158,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="単回帰分析"><span>💾 画像保存</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>実験ガイド</b>
+<ol>
+<li>外れた点を1個加え、破線と実線の傾きを比べます。</li>
+<li>追加した点から直線までの縦の線が残差です。別の位置をクリックして違いを見ます。</li>
+<li>ランダムな20点でも試せます。リセット後は好きな位置に点を追加できます。</li>
+</ol>
+</div></div>
+<a class="math-review" data-ja-only="" data-review="slope" href="/math/slope.html?from=reg"><span>高校数学で復習</span><strong>最小値を探すとき、傾きが0の点をどう調べる？</strong><span aria-hidden="true">→</span></a><div class="story-bridge">よく合う直線を一本引くとしたら、どの点をどれくらい外してもよいでしょうか。<span class="next">単回帰</span>では、縦方向の誤差に注目します。</div>
+<p class="sec-desc"> 各点と回帰直線の縦の差が<b>残差</b>です。残差を二乗して足した値がいちばん小さくなる直線を選ぶのが最小二乗法です。点を足して、残差と直線が一緒に動くところを見てみてください。 </p>
+
 
 <div class="detail-section">
 <h3>// ここで使われる公式</h3>

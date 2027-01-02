@@ -18,15 +18,11 @@
 <meta content="機率的基本法則 — 用文氏圖理解機率" property="og:title"/>
 <meta content="用互動文氏圖觀察機率的加法公式、條件機率和獨立性。拖曳兩個圓，看看交集和並集如何變化。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/topics/prob.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 機率的基本法則" property="og:image:alt"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="機率的基本法則 — 用文氏圖理解機率" name="twitter:title"/>
 <meta content="用互動文氏圖觀察機率的加法公式、條件機率和獨立性。拖曳兩個圓，看看交集和並集如何變化。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 機率的基本法則" name="twitter:image:alt"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -59,7 +55,7 @@
         "url": "https://statplay.net/zh-hant/"
       },
       "url": "https://statplay.net/zh-hant/topics/prob.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-hant-topics-prob-bf4063a4d3cd.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -98,6 +94,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/prob.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/prob.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-topics-prob-bf4063a4d3cd.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 重疊的部分算了幾次？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-topics-prob-bf4063a4d3cd.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 重疊的部分算了幾次？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -118,19 +120,8 @@
 
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">機率的基本法則 <span class="sec-sub">— 用文氏圖理解機率</span></h2>
-<div class="story-bridge">“A 或 B”和“已知 B 發生時 A 也發生”涉及同樣兩個事件。兩次要看的區域有什麼不同？</div>
-<p class="sec-desc"> 試著移動兩個圓。算“A 或 B”時，重疊部分只算一次。已知 B 發生時，就把 B 的圓當作全部範圍。 </p>
-<div class="example-box"> <b>來看個例子</b><br/> 從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　先看初始值下的 P(A∪B)。減去重複計算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
-<li><b>步驟 2</b>　點選「設為相互獨立」，比較重疊部分的機率和 P(A) × P(B)。</li>
-<li><b>步驟 3</b>　把 P(A∩B) 調到接近 0。兩個圓不再重疊時，A 和 B 不能同時發生。</li>
-<li><b>步驟 4</b>　讓 P(A∩B) 接近 P(B)。這時 B 有多少落在 A 裡面？已知 B 發生時，A 也發生的機率接近 1。</li>
-</ol>
-</div>
+<p class="first-look">增大 A 和 B 重疊的部分，至少發生一個的機率怎麼變？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ 互動文氏圖</h3>
 <div class="controls">
@@ -163,7 +154,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="機率的基本法則"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　先看初始值下的 P(A∪B)。減去重複計算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
+<li><b>步驟 2</b>　點選「設為相互獨立」，比較重疊部分的機率和 P(A) × P(B)。</li>
+<li><b>步驟 3</b>　把 P(A∩B) 調到接近 0。兩個圓不再重疊時，A 和 B 不能同時發生。</li>
+<li><b>步驟 4</b>　讓 P(A∩B) 接近 P(B)。這時 B 有多少落在 A 裡面？已知 B 發生時，A 也發生的機率接近 1。</li>
+</ol>
+</div></div>
+<div class="story-bridge">“A 或 B”和“已知 B 發生時 A 也發生”涉及同樣兩個事件。兩次要看的區域有什麼不同？</div>
+<p class="sec-desc"> 試著移動兩個圓。算“A 或 B”時，重疊部分只算一次。已知 B 發生時，就把 B 的圓當作全部範圍。 </p>
+<div class="example-box"> <b>來看個例子</b><br/> 從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
+
 
 
 <div class="detail-section">
@@ -212,7 +215,7 @@
 <a class="fr-card" href="/zh-hant/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
-<span class="fr-title">生日悖論 — 23人中超過50%</span>
+<span class="fr-title">生日悖論 — 多少人時機率會超過 50%？</span>
 <span class="fr-desc">從每個人生日都不相同的情況出發，計算至少兩人生日相同的機率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>

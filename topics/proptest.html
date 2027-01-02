@@ -19,16 +19,11 @@
 <meta property="og:title" content="母比率の信頼区間とz検定 — 1標本・2標本を可視化">
 <meta property="og:description" content="標本比率から信頼区間を作り、1標本・2標本の比率のz検定をスライダーで確かめる。正規近似が使える条件も確認できる。">
 <meta property="og:url" content="https://statplay.net/topics/proptest.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — 母比率の検定と推定">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="母比率の信頼区間とz検定 — 1標本・2標本を可視化">
 <meta name="twitter:description" content="標本比率から信頼区間を作り、1標本・2標本の比率のz検定をスライダーで確かめる。正規近似が使える条件も確認できる。">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 母比率の信頼区間とz検定">
-
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -65,7 +60,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/topics/proptest.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-topics-proptest-1050528546b9.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -105,6 +100,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/proptest.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/proptest.html">
+<meta property="og:image" content="https://statplay.net/og/ja-topics-proptest-1050528546b9.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 15人中8人が賛成。全体では？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-topics-proptest-1050528546b9.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 15人中8人が賛成。全体では？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -127,18 +128,8 @@
 
 <div class="sec-tag">PROPORTION TEST &amp; ESTIMATION</div>
 <h2 class="sec-title">母比率の検定と推定 <span class="sec-sub">— 標本比率から母比率を探る</span></h2>
-<div class="story-bridge">同じ「賛成率60%」でも、何人に聞いたかで確かさが違います。母比率を推定するときと検定するときで、<span class="next">ばらつきの見積もり方</span>も変わります。</div>
-<p class="sec-desc"> 成功と失敗に分けられるデータでは、成功数 x を全体の数 n で割った <b>標本比率 p̂ = x/n</b> を使います。平均のときと似ていますが、標準誤差の見積もりには比率が入ります。まず一つの比率の区間を作り、そこから検定へ進んでみましょう。 </p>
-<a class="math-review" data-ja-only="" data-review="test" href="/math/?from=proptest#test"><span>高校数学で復習</span><strong>賛成者が何人なら、半数を超えたと言える？</strong><span aria-hidden="true">→</span></a><div class="sim-layout">
-<div class="guided-steps">
-<b>実験ガイド — 順番に試してみましょう</b>
-<ol>
-<li><b>Step 1</b>　15人中8人が賛成したとき、標本比率は53.3%です。95%信頼区間の両端を見てみてください。</li>
-<li><b>Step 2</b>　150人中80人にしてみてください。同じ割合でも、区間の幅はどう変わるでしょうか。</li>
-<li><b>Step 3</b>　150人中135人が賛成する場合を見てみてください。調査人数を同じにしたまま、賛成の割合だけを変えて幅を比べます。</li>
-<li><b>Step 4</b>　10人中9人にしてみましょう。賛成しなかった人が1人なので、正規近似について注意が出ます。</li>
-</ol>
-</div>
+<p class="first-look">15人中8人が賛成。賛成がもう1人増えたら、区間の両端はどこへ動きますか。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ① 母比率の区間推定</h3>
 <div class="controls">
@@ -184,7 +175,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="母比率の区間推定"><span>💾 画像保存</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>実験ガイド — 順番に試してみましょう</b>
+<ol>
+<li><b>Step 1</b>　15人中8人が賛成したとき、標本比率は53.3%です。95%信頼区間の両端を見てみてください。</li>
+<li><b>Step 2</b>　150人中80人にしてみてください。同じ割合でも、区間の幅はどう変わるでしょうか。</li>
+<li><b>Step 3</b>　150人中135人が賛成する場合を見てみてください。調査人数を同じにしたまま、賛成の割合だけを変えて幅を比べます。</li>
+<li><b>Step 4</b>　10人中9人にしてみましょう。賛成しなかった人が1人なので、正規近似について注意が出ます。</li>
+</ol>
+</div></div>
+<a class="math-review" data-ja-only="" data-review="test" href="/math/?from=proptest#test"><span>高校数学で復習</span><strong>賛成者が何人なら、半数を超えたと言える？</strong><span aria-hidden="true">→</span></a><div class="story-bridge">同じ「賛成率60%」でも、何人に聞いたかで確かさが違います。母比率を推定するときと検定するときで、<span class="next">ばらつきの見積もり方</span>も変わります。</div>
+<p class="sec-desc"> 成功と失敗に分けられるデータでは、成功数 x を全体の数 n で割った <b>標本比率 p̂ = x/n</b> を使います。平均のときと似ていますが、標準誤差の見積もりには比率が入ります。まず一つの比率の区間を作り、そこから検定へ進んでみましょう。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>シミュレーション — 「95%」の意味を確かめる</b>

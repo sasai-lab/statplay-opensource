@@ -19,16 +19,11 @@
 <meta property="og:title" content="重回帰分析 — いくつかの変数から予測する">
 <meta property="og:description" content="勉強時間と睡眠時間から成績を予測。説明変数を加えると係数がどう変わるか、単回帰との比較と回帰平面で確かめます。">
 <meta property="og:url" content="https://statplay.net/topics/mreg.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — 重回帰分析">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="重回帰分析 — いくつかの変数から予測する">
 <meta name="twitter:description" content="勉強時間と睡眠時間から成績を予測。説明変数を加えると係数がどう変わるか、単回帰との比較と回帰平面で確かめます。">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 重回帰分析">
-
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -65,7 +60,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/topics/mreg.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-topics-mreg-299e31d1729c.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -105,6 +100,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/mreg.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/mreg.html">
+<meta property="og:image" content="https://statplay.net/og/ja-topics-mreg-299e31d1729c.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — もう一つの変数を加えると？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-topics-mreg-299e31d1729c.png"/>
+<meta name="twitter:image:alt" content="StatPlay — もう一つの変数を加えると？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -127,18 +128,8 @@
 
 <div class="sec-tag">M2 / 重回帰分析</div>
 <h2 class="sec-title">重回帰分析 <span class="sec-sub">— 複数の変数で予測する</span></h2>
-<div class="story-bridge">勉強時間だけで成績を予測したときと、睡眠時間も加えたとき。<b>同じデータでも、勉強時間の係数が変わる</b>ことがあります。<span class="next">重回帰</span>で、複数の説明変数を一緒に扱ってみます。</div>
-<p class="sec-desc">説明変数が一つなら直線、二つなら3D空間の平面になります。まずは比較パネルで係数の変化を見てみましょう。ここでは架空のデータを使います。係数を因果効果と読めるかどうかは、別の検討が必要です。</p>
-<a class="math-review" data-ja-only="" data-review="advanced" href="/math/?from=mreg#advanced"><span>高校数学で復習</span><strong>一つの変数だけ動かすと、どの方向の傾きが分かる？</strong><span aria-hidden="true">→</span></a><div class="sim-layout">
-<div class="guided-steps">
-<b>実験ガイド — 係数の変化を見る</b>
-<ol>
-<li>相関が−0.5の設定で、二つのβ₁を見比べます。</li>
-<li>相関の設定を0にしてみます。差は小さくなりやすいですが、標本によるばらつきは残ります。</li>
-<li>相関を＋0.5にすると、差の向きはどう変わるでしょうか。再生成して確かめてみます。</li>
-<li>R²も比較します。同じデータへの当てはまりは、変数を加えても悪くなりません。未知のデータでの予測がよくなるとは限りません。</li>
-</ol>
-</div>
+<p class="first-look">説明変数どうしの相関を動かしてみましょう。同じデータを使った二つの β₁ はどこで離れますか。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 単回帰 vs 重回帰 — β₁が変わる瞬間</h3>
 <div class="drag-hint drag-hint--tight">
@@ -182,7 +173,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="単回帰 vs 重回帰"><span>💾 画像保存</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>実験ガイド — 係数の変化を見る</b>
+<ol>
+<li>相関が−0.5の設定で、二つのβ₁を見比べます。</li>
+<li>相関の設定を0にしてみます。差は小さくなりやすいですが、標本によるばらつきは残ります。</li>
+<li>相関を＋0.5にすると、差の向きはどう変わるでしょうか。再生成して確かめてみます。</li>
+<li>R²も比較します。同じデータへの当てはまりは、変数を加えても悪くなりません。未知のデータでの予測がよくなるとは限りません。</li>
+</ol>
+</div></div>
+<a class="math-review" data-ja-only="" data-review="advanced" href="/math/?from=mreg#advanced"><span>高校数学で復習</span><strong>一つの変数だけ動かすと、どの方向の傾きが分かる？</strong><span aria-hidden="true">→</span></a><div class="story-bridge">勉強時間だけで成績を予測したときと、睡眠時間も加えたとき。<b>同じデータでも、勉強時間の係数が変わる</b>ことがあります。<span class="next">重回帰</span>で、複数の説明変数を一緒に扱ってみます。</div>
+<p class="sec-desc">説明変数が一つなら直線、二つなら3D空間の平面になります。まずは比較パネルで係数の変化を見てみましょう。ここでは架空のデータを使います。係数を因果効果と読めるかどうかは、別の検討が必要です。</p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>実験ガイド — 3Dで回帰平面を体感する</b>

@@ -4,28 +4,25 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="如果有23個人，生日重疊的機率就會超過50%。通過模擬來體驗違背直覺的「生日悖論」。" name="description"/>
+<meta content="猜猜多少人中至少有一對生日相同的機率會首次超過一半。在日曆上一個人一個人地試試。" name="description"/>
 <meta content="生日悖論，生日機率，23人，機率，統計，剩餘事件，生日悖論" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>生日悖論 — 為什麼只要 23 人，機率就超過一半？ | StatPlay</title>
+<title>生日悖論 — 多少人時機率會超過 50%？ | StatPlay</title>
 <link href="https://statplay.net/zh-hant/columns/birthday.html" rel="canonical"/>
 <link href="https://statplay.net/columns/birthday.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/birthday.html" hreflang="en" rel="alternate"/>
 <link href="https://statplay.net/columns/birthday.html" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
-<meta content="23 個人裡，至少兩人生日相同的機率有多高？" property="og:title"/>
-<meta content="有23人時超過50%。以互動方式體驗違背直覺的「生日悖論」。" property="og:description"/>
+<meta content="生日悖論 — 多少人時機率會超過 50%？" property="og:title"/>
+<meta content="猜猜多少人中至少有一對生日相同的機率會首次超過一半。在日曆上一個人一個人地試試。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/columns/birthday.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 生日悖論" property="og:image:alt"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="23 個人裡，至少兩人生日相同的機率有多高？" name="twitter:title"/>
-<meta content="有23人時超過50%。以互動方式體驗違背直覺的「生日悖論」。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
+<meta content="生日悖論 — 多少人時機率會超過 50%？" name="twitter:title"/>
+<meta content="猜猜多少人中至少有一對生日相同的機率會首次超過一半。在日曆上一個人一個人地試試。" name="twitter:description"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -368,8 +365,8 @@ body.theme-light .hero-scroll { color: #4a5568; }
   "@graph": [
     {
       "@type": "Article",
-      "headline": "生日悖論——23人中有超過50%？",
-      "description": "如果有23個人，生日重疊的機率就會超過50%。通過模擬來體驗違背直覺的「生日悖論」。",
+      "headline": "生日悖論 — 多少人時機率會超過 50%？",
+      "description": "猜猜多少人中至少有一對生日相同的機率會首次超過一半。在日曆上一個人一個人地試試。",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -380,7 +377,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
       },
       "datePublished": "2026-04-19",
       "mainEntityOfPage": "https://statplay.net/zh-hant/columns/birthday.html",
-      "image": "https://statplay.net/stat_cyber_og.png"
+      "image": "https://statplay.net/og/zh-hant-columns-birthday-89af66f98500.png"
     },
     {
       "@type": "FAQPage",
@@ -437,6 +434,12 @@ body.theme-light .hero-scroll { color: #4a5568; }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/birthday.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/birthday.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-columns-birthday-89af66f98500.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 多少人當中容易有人生日相同？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-columns-birthday-89af66f98500.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 多少人當中容易有人生日相同？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -454,43 +457,24 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="hero-cinema" id="heroCinema">
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
-<div class="hero-impact" id="heroImpact">23</div>
-<h1 id="heroTitle">教室裡只有 23 人，<br/>至少兩個人生日相同的機率<br/><em>就超過了 50%。</em></h1>
-<p class="hook-sub" id="heroSub">
-      如果只找和自己同一天生日的人，能比較 22 次。<br/>
-      考慮任意兩個人，就有<strong>253 對</strong>可以比較。
-    </p>
+<div class="hero-impact" id="heroImpact">50%</div>
+<h1 id="heroTitle">多少人中至少有兩人同一天過生日的機率會超過 50%？</h1>
+<p class="hook-sub" id="heroSub">房間裡任意兩個人生日相同就算，不必和你同一天。</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分鐘就能讀完</span>
 <span>互動式解析</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="對內容進行滾動瀏覽" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滾動</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#guess" id="heroScroll">猜猜人數 <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">生日悖論</span></div>
 <main>
-<aside class="col-precede">
-<span class="precede-label">// 想先試一試嗎？</span>
-<a class="col-link-strong" data-target="topic" href="/zh-hant/topics/prob.html">在圖上試試機率的基本規則</a>
-<span class="precede-note">— 先算所有人生日都不同的機率，再從 1 中減去它。看看圖中對應的是哪塊面積。</span>
-</aside>
-<!-- ═══ INTRO ═══ -->
-<div class="col-section">
-<p>
-    多少人聚在一起時，至少有兩人同一天生日的機率會超過一半？<br/>
-    一年有365天，聽起來似乎需要不少人。<br/>
-    先數一數房間裡<b style="color:var(--cyan)">可以組成多少個兩人組合</b>。
-  </p>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ 01 INTUITION TEST ═══ -->
-<div class="col-section">
-<h2>// 先猜一下</h2>
-<p>要讓至少兩個人生日相同的機率超過 50%，<b style="color:var(--yellow)">最少需要</b>多少人？</p>
+<div class="col-section" id="guess">
+<h2>// 從第幾個人開始超過一半？</h2>
+<p>假設每個人的生日相互獨立，365 天中每一天的機率都相同。</p>
 <div class="guess-wrap">
 <input aria-label="猜猜需要多少人" id="guessSlider" max="200" min="2" step="1" type="range" value="50"/>
 <span class="guess-val" id="guessVal">50</span>
@@ -498,7 +482,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </div>
 <button class="guess-btn" id="guessBtn" type="button">查看答案</button>
 <div class="guess-reveal" id="guessReveal">
-<p id="guessMsg"></p>
+<p id="guessMsg" role="status"></p>
 <p style="margin-top:8px;color:var(--dim);font-size:13px">為什麼是這樣？在下方的模擬中試試看。</p>
 </div>
 </div>
@@ -612,6 +596,11 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </div>
 </div>
 <!-- ═══ TAKEAWAY ═══ -->
+<aside class="col-precede">
+<span class="precede-label">// 想先試一試嗎？</span>
+<a class="col-link-strong" data-target="topic" href="/zh-hant/topics/prob.html">在圖上試試機率的基本規則</a>
+<span class="precede-note">— 先算所有人生日都不同的機率，再從 1 中減去它。看看圖中對應的是哪塊面積。</span>
+</aside>
 <div class="takeaway">
 <h3>// 要點</h3>
 <ul>
@@ -731,9 +720,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  document.getElementById('heroScroll')?.addEventListener('click', () => {
-    document.querySelector('main')?.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

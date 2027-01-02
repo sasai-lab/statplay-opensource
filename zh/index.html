@@ -13,13 +13,9 @@
 <meta content="website" property="og:type"/>
 <meta content="StatPlay — 动手学统计，直观看懂公式" property="og:title"/>
 <meta content="对于被教材公式困住的统计学习者来说，这是重拾直觉的第一步。对95%置信区间的误解，以及t分布为何存在，通过移动滑块就能明白。如果公式的含义能通过图表理解，就回到教材上学习吧。" property="og:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 动手学统计，直观看懂公式" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="StatPlay — 动手学统计，直观看懂公式" name="twitter:title"/>
 <meta content="对于被教材公式困住的统计学习者来说，这是重拾直觉的第一步。对95%置信区间的误解，以及t分布为何存在，通过移动滑块就能明白。如果公式的含义能通过图表理解，就回到教材上学习吧。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 动手学统计，直观看懂公式" name="twitter:image:alt"/>
 <link href="https://statplay.net/zh/" rel="canonical"/>
 <meta content="https://statplay.net/zh/" property="og:url"/>
 <meta content="StatPlay" property="og:site_name"/>
@@ -96,6 +92,12 @@
 
 <link href="https://statplay.net/zh/" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-index-4893194a2caa.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 把统计公式变成能动的图"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-index-4893194a2caa.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 把统计公式变成能动的图"/>
 </head>
 <body>
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -113,29 +115,24 @@
 <!-- ============ HERO ============ -->
 <div class="hero">
 <canvas aria-busy="true" aria-label="动态粒子背景" id="heroCanvas"></canvas>
+<div class="hero-brand">
 <h1 class="hero-title glitch" data-text="STATPLAY">STATPLAY</h1>
 <div class="hero-sub hero-sub--gap">[ <span>概率</span> → <span>推断</span> → <span>建模</span> ]</div>
-<p class="hero-lead hero-lead--ja">
-    统计学其实挺好玩的。<br/>
-    把卡住的公式画出来，再一项一项动手试试。
-  </p>
+<p class="hero-lead">公式看懂了，还是想象不出图形？</p>
 
-<button class="hero-cta" id="heroStart"><span>▶ 开始探索</span></button>
-<p class="hero-tagline">
-  公式能看懂，脑子里却没有画面？来这里试试。
-</p>
-
+<a href="#quick-start" id="heroStart"><span>从问题找课程</span> ↓</a>
 </div>
-<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
-<section class="reveal section-tight--lead">
-<div class="story-bridge story-bridge--lead">
-<b>▼ 在这里可以学到什么？</b><br/>
-    看得懂公式，却想不出它在数什么？这套统计教材可以从这里开始。<br/>
-    重新抽样，95%置信区间会怎样移动？增加自由度，t分布的尾部会怎样变化？在图上找找和公式对应的部分。<br/>
-    看图有了头绪，可以再<b>回到书里的公式试试看</b>。
-  </div>
-
-</section>
+<div class="first-lab" hidden="" id="firstLab">
+<div class="first-switch" role="group"></div>
+<h2 id="firstQuestion"></h2>
+<p class="first-hint"></p>
+<div class="first-chart"></div>
+<div class="first-label"><label></label><output></output></div>
+<div class="first-input"></div>
+<p aria-live="polite" class="first-result"></p>
+<a class="first-more"></a>
+</div>
+</div>
 <!-- ============ QUICK START — どこから始める？ / Where do I start? ============ -->
 <section class="reveal section-tight" id="quick-start">
 <div class="story-bridge story-bridge--lead">
@@ -157,25 +154,30 @@
 </div>
 
 </section>
+<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
+<section class="reveal section-tight--lead">
+<div class="story-bridge story-bridge--lead">
+<b>▼ 在这里可以学到什么？</b><br/>
+    看得懂公式，却想不出它在数什么？这套统计教材可以从这里开始。<br/>
+    重新抽样，95%置信区间会怎样移动？增加自由度，t分布的尾部会怎样变化？在图上找找和公式对应的部分。<br/>
+    看图有了头绪，可以再<b>回到书里的公式试试看</b>。
+  </div>
+
+</section>
 <!-- ============ COLUMN PICKS ============ -->
 <section class="reveal section-tight" id="columns">
 <h2 class="sec-title sec-title--small">专栏</h2>
 
 <div class="col-intro">只看公式，有时很难弄清楚在比较什么。不妨从偏差值、生日等感兴趣的例子读起。</div>
 
-<!-- source-column:multivariate_analysis -->
-<div class="col-card"><a class="col-card__title" href="/zh/columns/multivariate_analysis.html">多变量分析能做什么？ →</a><br/><span class="col-card__desc">用一份咖啡馆问卷，看看怎样预测、提取信息、寻找关联和分组。</span>
-<span class="col-card__related">相关主题 <a href="#mreg">多元线性回归</a> · <a href="#corr">相关系数</a></span></div>
-
-<!-- /source-column:multivariate_analysis -->
 <div class="col-card" style="--col-accent:var(--yellow)">
 <a class="col-card__title" href="/zh/columns/deviation.html">什么是偏差值？60 和 70 差多少？ →</a><br/>
 <span class="col-card__desc">当得分服从正态分布时，偏差值 60 约位于前 16%，70 约位于前 2%。可以用曲线下的面积确认。</span>
 <span class="col-card__related">相关主题 <a href="#stdnorm">标准正态分布</a> · <a href="#normal">正态分布与标准化</a> · <a href="#clt">中心极限定理</a></span>
 </div>
 <div class="col-card" style="--col-accent:var(--magenta)">
-<a class="col-card__title" href="/zh/columns/birthday.html">生日悖论 — 只要 23 人，概率就超过一半？ →</a><br/>
-<span class="col-card__desc">23 人中至少两人生日相同的概率超过 50%。试着改变人数，看看概率在哪里超过一半。</span>
+<a class="col-card__title" href="/zh/columns/birthday.html">生日悖论 — 多少人时概率会超过 50%？ →</a><br/>
+<span class="col-card__desc">先猜人数，再把生日逐个记在日历上。</span>
 <span class="col-card__related">相关主题 <a href="#prob">概率的基本法则</a> · <a href="#morep">二项分布、泊松分布与指数分布</a> · <a href="#chitest">卡方检验</a></span>
 </div>
 <div class="col-card" style="--col-accent:var(--green)">
@@ -185,7 +187,7 @@
 </div>
 <div class="col-card" style="--col-accent:var(--cyan)">
 <a class="col-card__title" href="/zh/columns/income_prediction.html">年收入预测 — 统计学能猜多准？ →</a><br/>
-<span class="col-card__desc">只知道年龄、性别和居住的都道府县，能把年收入缩小到多大的范围？用日本的例子试试多元回归。</span>
+<span class="col-card__desc">调整五项条件，比较平均年收入和个人年收入的区间。</span>
 <span class="col-card__related">相关主题 <a href="#reg">一元线性回归</a> · <a href="#mreg">多元线性回归</a> · <a href="#corr">相关系数</a> · <a href="#ci">置信区间</a></span>
 </div>
 <div class="col-card" style="--col-accent:var(--yellow)">
@@ -228,17 +230,8 @@
 </div>
 <div class="sec-tag">P1 / 标准正态分布</div>
 <h2 class="sec-title">标准正态分布 <span class="sec-sub">— 中间有多少面积？</span></h2>
-<div class="story-bridge">检验和置信区间里常见的 <b>1.96</b>，在图上是哪个位置？试着改变<span class="next">标准正态曲线</span>下的阴影宽度，比较中间和两端的面积。</div>
-<p class="sec-desc"> 标准正态分布 N(0, 1) 的均值为 0，标准差为 1。把正态变量的值减去均值，再除以标准差，就能看出它高于或低于均值几个标准差。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　把 k 调到 <b>1.0</b>。均值左右各一个标准差的范围内，面积约占 68%。</li>
-<li><b>步骤 2</b>　把 k 调到 <b>2.0</b>，看看区间外还剩多少。左右两端合计约占 4.6%。</li>
-<li><b>步骤 3</b>　再试试 k = <b>3.0</b>。阴影面积现在约占 99.7%。</li>
-</ol>
-</div>
+<p class="first-look">1.96 把曲线下的面积分成了哪几部分？拖动 k，看看中间的面积。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ 68–95–99.7 法则</h3>
 <p class="sec-desc sec-desc--tight-sm"> 试着调整 <code>k</code>。阴影面积表示与均值相差不超过 k 个标准差的概率。<b>k = 1.96</b> 时，中间约占 95%，两端各约占 2.5%。 </p>
@@ -261,7 +254,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="snCanvas" data-title="标准正态分布"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　把 k 调到 <b>1.0</b>。均值左右各一个标准差的范围内，面积约占 68%。</li>
+<li><b>步骤 2</b>　把 k 调到 <b>2.0</b>，看看区间外还剩多少。左右两端合计约占 4.6%。</li>
+<li><b>步骤 3</b>　再试试 k = <b>3.0</b>。阴影面积现在约占 99.7%。</li>
+</ol>
+</div></div>
+<div class="story-bridge">检验和置信区间里常见的 <b>1.96</b>，在图上是哪个位置？试着改变<span class="next">标准正态曲线</span>下的阴影宽度，比较中间和两端的面积。</div>
+<p class="sec-desc"> 标准正态分布 N(0, 1) 的均值为 0，标准差为 1。把正态变量的值减去均值，再除以标准差，就能看出它高于或低于均值几个标准差。 </p>
+
 
 <div class="sim-layout">
 <div class="guided-steps">
@@ -330,18 +333,8 @@
 </div>
 <div class="sec-tag">P2 / 正态分布与标准化</div>
 <h2 class="sec-title">正态分布与标准化 <span class="sec-sub">— 阴影面积受什么影响？</span></h2>
-<div class="story-bridge">即使均值相同，落在同一区间内的比例也可能很不一样。试着分别调整 μ 和 σ。</div>
-<p class="sec-desc"> 在正态分布 N(μ, σ²) 中，μ 表示中心，σ 表示分散程度。要看身高在 165 至 175 厘米之间的概率，就看这两个端点之间曲线下的面积。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　保持 μ = 0、σ = 1，把区间设为 [−1, 1]。这段面积约占 68.3%。</li>
-<li><b>步骤 2</b>　把 σ 调到 0.5。曲线变窄，同一区间内的面积约占 95.4%。</li>
-<li><b>步骤 3</b>　把 μ 移到 2。这时中心已经移到区间外，阴影面积有什么变化？</li>
-<li><b>步骤 4</b>　试着在图上拖动边界。离得较近的端点 a 或 b 会跟着移动。</li>
-</ol>
-</div>
+<p class="first-look">固定区间两端，改变均值 μ。阴影面积怎么变？</p><div class="sim-layout">
+
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
@@ -371,7 +364,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="正态分布"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　保持 μ = 0、σ = 1，把区间设为 [−1, 1]。这段面积约占 68.3%。</li>
+<li><b>步骤 2</b>　把 σ 调到 0.5。曲线变窄，同一区间内的面积约占 95.4%。</li>
+<li><b>步骤 3</b>　把 μ 移到 2。这时中心已经移到区间外，阴影面积有什么变化？</li>
+<li><b>步骤 4</b>　试着在图上拖动边界。离得较近的端点 a 或 b 会跟着移动。</li>
+</ol>
+</div></div>
+<div class="story-bridge">即使均值相同，落在同一区间内的比例也可能很不一样。试着分别调整 μ 和 σ。</div>
+<p class="sec-desc"> 在正态分布 N(μ, σ²) 中，μ 表示中心，σ 表示分散程度。要看身高在 165 至 175 厘米之间的概率，就看这两个端点之间曲线下的面积。 </p>
+
 <div class="learn-more-link">
 <a href="/zh/topics/normal.html">📖 查看公式与详细讲解 →</a>
 </div>
@@ -391,19 +395,8 @@
 </div>
 <div class="sec-tag">P3 / 概率的基本法则</div>
 <h2 class="sec-title">概率的基本法则 <span class="sec-sub">— 用维恩图理解概率</span></h2>
-<div class="story-bridge">“A 或 B”和“已知 B 发生时 A 也发生”涉及同样两个事件。两次要看的区域有什么不同？</div>
-<p class="sec-desc"> 试着移动两个圆。算“A 或 B”时，重叠部分只算一次。已知 B 发生时，就把 B 的圆当作全部范围。 </p>
-<div class="example-box"> <b>来看个例子</b><br/> 从 52 张扑克牌中抽一张。A 代表抽到红桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到红桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看两个独立事件。掷两枚骰子，A 代表第一枚是偶数，B 代表第二枚不小于 3。前者不影响后者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　先看初始值下的 P(A∪B)。减去重复计算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
-<li><b>步骤 2</b>　点击「设为相互独立」，比较重叠部分的概率和 P(A) × P(B)。</li>
-<li><b>步骤 3</b>　把 P(A∩B) 调到接近 0。两个圆不再重叠时，A 和 B 不能同时发生。</li>
-<li><b>步骤 4</b>　让 P(A∩B) 接近 P(B)。这时 B 有多少落在 A 里面？已知 B 发生时，A 也发生的概率接近 1。</li>
-</ol>
-</div>
+<p class="first-look">增大 A 和 B 重叠的部分，至少发生一个的概率怎么变？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ 互动维恩图</h3>
 <div class="controls">
@@ -436,7 +429,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="概率的基本法则"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　先看初始值下的 P(A∪B)。减去重复计算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
+<li><b>步骤 2</b>　点击「设为相互独立」，比较重叠部分的概率和 P(A) × P(B)。</li>
+<li><b>步骤 3</b>　把 P(A∩B) 调到接近 0。两个圆不再重叠时，A 和 B 不能同时发生。</li>
+<li><b>步骤 4</b>　让 P(A∩B) 接近 P(B)。这时 B 有多少落在 A 里面？已知 B 发生时，A 也发生的概率接近 1。</li>
+</ol>
+</div></div>
+<div class="story-bridge">“A 或 B”和“已知 B 发生时 A 也发生”涉及同样两个事件。两次要看的区域有什么不同？</div>
+<p class="sec-desc"> 试着移动两个圆。算“A 或 B”时，重叠部分只算一次。已知 B 发生时，就把 B 的圆当作全部范围。 </p>
+<div class="example-box"> <b>来看个例子</b><br/> 从 52 张扑克牌中抽一张。A 代表抽到红桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到红桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看两个独立事件。掷两枚骰子，A 代表第一枚是偶数，B 代表第二枚不小于 3。前者不影响后者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
+
 <div class="learn-more-link">
 <a href="/zh/topics/prob.html">📖 查看公式与详细讲解 →</a>
 </div>
@@ -456,18 +461,8 @@
 </div>
 <div class="sec-tag">P4 / 贝叶斯定理</div>
 <h2 class="sec-title">贝叶斯定理 <span class="sec-sub">— 检测结果为阳性，意味着什么？</span></h2>
-<div class="story-bridge">检测能找出 99% 的患者。结果呈阳性的人中，患病的也占 99% 吗？试着只看结果为阳性的人。</div>
-<p class="sec-desc"> 假设患病率为1%、灵敏度为99%、特异度为95%。每1000人中，预计有9.9人真阳性、49.5人假阳性，合计59.4人呈阳性。<b>阳性者中约17%确实患病。</b> </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　把患病率从 <b>0.001</b> 调到 <b>0.4</b>。灵敏度保持 99%、特异度保持 95%，阳性预测值就从 <b>1.94%</b> 变为 <b>92.96%</b>。</li>
-<li><b>步骤 2</b>　把患病率调回 0.001。平均每 100 名阳性者中约有 2 人患病。</li>
-<li><b>步骤 3</b>　保持患病率为 0.001，把特异度提高到 99.9%。看看假阳性人数有什么变化。</li>
-<li><b>步骤 4</b>　在 1,000 人的图中，比较真阳性和假阳性的人数。</li>
-</ol>
-</div>
+<p class="first-look">检测性能不变，改变患病率，看看阳性结果中真正患病的比例。</p><div class="sim-layout">
+
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
@@ -512,7 +507,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="贝叶斯定理"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　把患病率从 <b>0.001</b> 调到 <b>0.4</b>。灵敏度保持 99%、特异度保持 95%，阳性预测值就从 <b>1.94%</b> 变为 <b>92.96%</b>。</li>
+<li><b>步骤 2</b>　把患病率调回 0.001。平均每 100 名阳性者中约有 2 人患病。</li>
+<li><b>步骤 3</b>　保持患病率为 0.001，把特异度提高到 99.9%。看看假阳性人数有什么变化。</li>
+<li><b>步骤 4</b>　在 1,000 人的图中，比较真阳性和假阳性的人数。</li>
+</ol>
+</div></div>
+<div class="story-bridge">检测能找出 99% 的患者。结果呈阳性的人中，患病的也占 99% 吗？试着只看结果为阳性的人。</div>
+<p class="sec-desc"> 假设患病率为1%、灵敏度为99%、特异度为95%。每1000人中，预计有9.9人真阳性、49.5人假阳性，合计59.4人呈阳性。<b>阳性者中约17%确实患病。</b> </p>
+
 <div class="learn-more-link">
 <a href="/zh/topics/bayes.html">📖 查看公式与详细讲解 →</a>
 </div>
@@ -529,17 +535,8 @@
 </div>
 <div class="sec-tag">P5 / 二项分布、泊松分布与指数分布</div>
 <h2 class="sec-title">二项分布、泊松分布与指数分布 <span class="sec-sub">— 怎样描述事件次数和等待时间？</span></h2>
-<div class="story-bridge">有多少人通过考试？一小时来了几位顾客？下一位还要等多久？试着比较三张图的横轴单位。</div>
-<div class="sec-desc">独立试验次数固定、每次成功概率相同时，成功次数服从二项分布。在速率恒定的泊松过程中，一段时间内的发生次数服从泊松分布，等到下一次发生的时间服从指数分布。</div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　保持 n = 20，把 p 从 0.5 调到 0.1。原本对称的柱形向右拖出长尾。</li>
-<li><b>步骤 2</b>　试试 n = 50、p = 0.06，和均值为 3 的泊松分布比一比。</li>
-<li><b>步骤 3</b>　增大 n、减小 p，让 np 保持在 3 附近。两组柱子有多接近？</li>
-</ol>
-</div>
+<p class="first-look">把 n 设为 20，把 p 从 0.5 调到 0.1。最高的柱子移到了哪里？</p><div class="sim-layout">
+
 <div class="panel">
 
 <div class="panel-title">二项分布 B(n, p)</div>
@@ -559,7 +556,17 @@
 </div>
 <div class="sec-bridge">当 n → ∞ 且 np → λ 时，二项式趋近于泊松分布。</div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　保持 n = 20，把 p 从 0.5 调到 0.1。原本对称的柱形向右拖出长尾。</li>
+<li><b>步骤 2</b>　试试 n = 50、p = 0.06，和均值为 3 的泊松分布比一比。</li>
+<li><b>步骤 3</b>　增大 n、减小 p，让 np 保持在 3 附近。两组柱子有多接近？</li>
+</ol>
+</div></div>
+<div class="story-bridge">有多少人通过考试？一小时来了几位顾客？下一位还要等多久？试着比较三张图的横轴单位。</div>
+<div class="sec-desc">独立试验次数固定、每次成功概率相同时，成功次数服从二项分布。在速率恒定的泊松过程中，一段时间内的发生次数服从泊松分布，等到下一次发生的时间服从指数分布。</div>
+
 
 <div class="sim-layout">
 <div class="guided-steps">
@@ -706,17 +713,8 @@
 </div>
 <div class="sec-tag">I1 / 中心极限定理</div>
 <h2 class="sec-title">中心极限定理 <span class="sec-sub">— 样本均值会怎样变化？</span></h2>
-<div class="story-bridge">原来的分布偏向一边，样本均值会排成什么形状？试着反复抽取一样大的样本。</div>
-<p class="sec-desc">每组紫点算出一个样本均值，用青色点表示。在这里，从同一分布独立抽样，样本均值的标准误为 σ/√n。试着增大每组的样本量 n，看看标准误怎么变。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试</b>
-<ol>
-<li>抽出 5 个值，算一次平均。每抽一组，直方图里就多一个样本均值。</li>
-<li>保持每组个数不变，重复 3,000 次。均值集中在哪里？</li>
-<li>把每组的个数从 5 增到 30。直方图的宽度怎么变？</li>
-</ol>
-</div>
+<p class="first-look">从偏斜的分布抽样，改变每组样本量，看看各组均值的分布。</p><div class="sim-layout">
+
 <div class="panel lesson-panel">
 <div class="controls">
 <div class="ctrl">
@@ -762,7 +760,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="cltCanvas" data-title="中心极限定理"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>抽出 5 个值，算一次平均。每抽一组，直方图里就多一个样本均值。</li>
+<li>保持每组个数不变，重复 3,000 次。均值集中在哪里？</li>
+<li>把每组的个数从 5 增到 30。直方图的宽度怎么变？</li>
+</ol>
+</div></div>
+<div class="story-bridge">原来的分布偏向一边，样本均值会排成什么形状？试着反复抽取一样大的样本。</div>
+<p class="sec-desc">每组紫点算出一个样本均值，用青色点表示。在这里，从同一分布独立抽样，样本均值的标准误为 σ/√n。试着增大每组的样本量 n，看看标准误怎么变。</p>
+
 <div class="learn-more-link">
 <a href="/zh/topics/clt.html">📖 查看公式与详细讲解 →</a>
 </div>
@@ -779,18 +787,8 @@
 </div>
 <div class="sec-tag">I2 / 大数定律</div>
 <h2 class="sec-title">大数定律 <span class="sec-sub">— 次数多了，平均值会接近哪里？</span></h2>
-<div class="story-bridge">反复独立抛同一枚硬币，正面朝上的比例会怎么变？<span class="next">大数定律</span>描述了这个比例如何接近正面朝上的概率。</div>
-<p class="sec-desc"> 一开始多抛出一次正面，比例就可能变动不少。试着多模拟几次，比较开头和末尾的变动幅度。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　设 p = 0.5，点击「▶ 模拟」。看看最初几次的比例怎么变。</li>
-<li><b>步骤 2</b>　重置后再试一次。两次开头的轨迹不同，抛很多次后呢？</li>
-<li><b>步骤 3</b>　把 p 改为 0.8。正面朝上的比例现在会趋近 0.8。</li>
-<li><b>步骤 4</b>　试试 p = 0.05。即使一开始没有正面，次数多了，比例也会逐渐接近 0.05。</li>
-</ol>
-</div>
+<p class="first-look">模拟抛硬币，比较刚开始和后来正面累计比例的波动。</p><div class="sim-layout">
+
 <div class="panel" data-autorun="llnRun">
 <div class="controls">
 <div class="ctrl">
@@ -830,7 +828,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="llnCanvas" data-title="大数定律"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　设 p = 0.5，点击「▶ 模拟」。看看最初几次的比例怎么变。</li>
+<li><b>步骤 2</b>　重置后再试一次。两次开头的轨迹不同，抛很多次后呢？</li>
+<li><b>步骤 3</b>　把 p 改为 0.8。正面朝上的比例现在会趋近 0.8。</li>
+<li><b>步骤 4</b>　试试 p = 0.05。即使一开始没有正面，次数多了，比例也会逐渐接近 0.05。</li>
+</ol>
+</div></div>
+<div class="story-bridge">反复独立抛同一枚硬币，正面朝上的比例会怎么变？<span class="next">大数定律</span>描述了这个比例如何接近正面朝上的概率。</div>
+<p class="sec-desc"> 一开始多抛出一次正面，比例就可能变动不少。试着多模拟几次，比较开头和末尾的变动幅度。 </p>
+
 <div class="learn-more-link">
 <a href="/zh/topics/lln.html">📖 查看公式与详细讲解 →</a>
 </div>
@@ -846,17 +855,8 @@
 <div class="sec-tag">I3 / 置信区间</div>
 
 <h2 class="sec-title">置信区间 <span class="sec-sub">— 95% 到底指什么？</span></h2>
-<div class="story-bridge">从均值为 0 的正态分布独立抽样。大数定律告诉我们样本均值趋近哪里。手头只有 30 个值时，围绕样本均值画多宽的区间合适呢？</div>
-<p class="sec-desc">用同一方法反复抽样并构造 <b>95% 置信区间</b>，长期来看，约 95% 的区间会包含真实的总体均值。试着每次生成 300 个区间，看看没包含总体均值的粉色区间占比如何在 5% 附近波动。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试</b>
-<ol>
-<li>先画一个区间，看看两端和 μ = 0 的虚线分别在哪里。</li>
-<li>点击“逐个查看未覆盖的区间”。区间端点离总体均值还差多少？</li>
-<li>生成 300 个区间。再做几次，覆盖率有什么变化？</li>
-</ol>
-</div>
+<p class="first-look">生成 300 个 95% 置信区间。有几个没有覆盖表示总体均值的竖虚线？</p><div class="sim-layout">
+
 <div class="panel lesson-panel ci-panel">
 <div class="controls">
 <div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
@@ -884,7 +884,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="ciCanvas" data-title="置信区间"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>先画一个区间，看看两端和 μ = 0 的虚线分别在哪里。</li>
+<li>点击“逐个查看未覆盖的区间”。区间端点离总体均值还差多少？</li>
+<li>生成 300 个区间。再做几次，覆盖率有什么变化？</li>
+</ol>
+</div></div>
+<div class="story-bridge">从均值为 0 的正态分布独立抽样。大数定律告诉我们样本均值趋近哪里。手头只有 30 个值时，围绕样本均值画多宽的区间合适呢？</div>
+<p class="sec-desc">用同一方法反复抽样并构造 <b>95% 置信区间</b>，长期来看，约 95% 的区间会包含真实的总体均值。试着每次生成 300 个区间，看看没包含总体均值的粉色区间占比如何在 5% 附近波动。</p>
+
 <div class="learn-more-link"><a href="/zh/topics/ci.html">📖 查看公式与详细讲解 →</a></div>
 
 
@@ -898,17 +908,8 @@
 </div>
 <div class="sec-tag">I4 / 假设检验</div>
 <h2 class="sec-title">假设检验 <span class="sec-sub">— 拒绝还是不拒绝？</span></h2>
-<div class="story-bridge">如果原本没有差异，观察到这么大的差异有多罕见？<span class="next">假设检验</span>把这个问题转化成曲线下的面积。</div>
-<p class="sec-desc"> <b>先想想什么结果能提供证据</b>，让我们有理由拒绝原假设。<br/> 假设 <code>H₀</code>（<span class="term-gloss" title="原假设：即“无效果”“无差异”这种较为简单的假设。首先假设这一假设成立，然后进行检验。">原假设</span>）成立。算出 <b>检验统计量 z</b> ，如果它落在 <b>事先选定的拒绝域</b>，就 <b>拒绝 H₀</b>。<br/> 试着比较<b>① z 和拒绝域的位置</b>，再看看 <b>② 两类错误的概率</b>。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　选择「双侧」，设 α = 0.05。把 z 移到 1.96 附近，颜色变化处的 p 值约为 0.05。</li>
-<li><b>步骤 2</b>　把 z 调到 2.5，进入拒绝域。p 值怎么变？</li>
-<li><b>步骤 3</b>　保持 z 为正，切换到「右侧」。只计算右尾，p 值是双侧检验的一半。</li>
-</ol>
-</div>
+<p class="first-look">选择双侧检验，设 α = 0.05。在 1.96 附近移动 z，结论何时改变？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ① 基础：z值与拒绝域</h3>
 <div class="controls">
@@ -953,7 +954,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="假设检验"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　选择「双侧」，设 α = 0.05。把 z 移到 1.96 附近，颜色变化处的 p 值约为 0.05。</li>
+<li><b>步骤 2</b>　把 z 调到 2.5，进入拒绝域。p 值怎么变？</li>
+<li><b>步骤 3</b>　保持 z 为正，切换到「右侧」。只计算右尾，p 值是双侧检验的一半。</li>
+</ol>
+</div></div>
+<div class="story-bridge">如果原本没有差异，观察到这么大的差异有多罕见？<span class="next">假设检验</span>把这个问题转化成曲线下的面积。</div>
+<p class="sec-desc"> <b>先想想什么结果能提供证据</b>，让我们有理由拒绝原假设。<br/> 假设 <code>H₀</code>（<span class="term-gloss" title="原假设：即“无效果”“无差异”这种较为简单的假设。首先假设这一假设成立，然后进行检验。">原假设</span>）成立。算出 <b>检验统计量 z</b> ，如果它落在 <b>事先选定的拒绝域</b>，就 <b>拒绝 H₀</b>。<br/> 试着比较<b>① z 和拒绝域的位置</b>，再看看 <b>② 两类错误的概率</b>。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>动手试试 — 按顺序操作</b>
@@ -1018,18 +1029,8 @@
 </div>
 <div class="sec-tag">I5 / 总体比例的检验与估计</div>
 <h2 class="sec-title">总体比例的检验与估计 <span class="sec-sub">— 样本比例有多精确？</span></h2>
-<div class="story-bridge">同样是 60% 的人赞成，问了多少人会影响估计的精度。估计比例和检验比例时，标准误的算法也有区别。</div>
-<p class="sec-desc"> 用成功次数 x 除以试验次数 n，得到<b>样本比例 p̂ = x/n</b>。先构造区间，再看看做检验时标准误用的是哪个比例。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　先看 15 人中有 8 人赞成的情况，比例为 53.3%。找找 95% 置信区间的两个端点。</li>
-<li><b>步骤 2</b>　改为 150 人中有 80 人赞成。比例相同，区间宽度呢？</li>
-<li><b>步骤 3</b>　再看 150 人中有 135 人赞成的情况。保持人数不变，比较两次的区间宽度。</li>
-<li><b>步骤 4</b>　试试 10 人中有 9 人赞成。只有 1 人不赞成，看看关于正态近似的提示。</li>
-</ol>
-</div>
+<p class="first-look">15 人中有 8 人赞成。再多 1 人赞成，区间的两端会怎样移动？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ①总体比例的区间估计</h3>
 <div class="controls">
@@ -1075,7 +1076,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="总体比例的区间估计"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　先看 15 人中有 8 人赞成的情况，比例为 53.3%。找找 95% 置信区间的两个端点。</li>
+<li><b>步骤 2</b>　改为 150 人中有 80 人赞成。比例相同，区间宽度呢？</li>
+<li><b>步骤 3</b>　再看 150 人中有 135 人赞成的情况。保持人数不变，比较两次的区间宽度。</li>
+<li><b>步骤 4</b>　试试 10 人中有 9 人赞成。只有 1 人不赞成，看看关于正态近似的提示。</li>
+</ol>
+</div></div>
+<div class="story-bridge">同样是 60% 的人赞成，问了多少人会影响估计的精度。估计比例和检验比例时，标准误的算法也有区别。</div>
+<p class="sec-desc"> 用成功次数 x 除以试验次数 n，得到<b>样本比例 p̂ = x/n</b>。先构造区间，再看看做检验时标准误用的是哪个比例。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>有多少区间包含总体比例？</b>
@@ -1270,19 +1282,8 @@
 </div>
 <div class="sec-tag"><span>I6 / t · χ² · F 分布</span></div>
 <h2 class="sec-title">三种常用的检验分布 <span class="sec-sub">— t、χ² 和 F 分布是怎么来的？</span></h2>
-<div class="story-bridge">前面检验均值时，假设已知总体标准差 σ。现实中，往往连 <b>σ 也得靠样本估计</b>。从正态总体独立抽样时，用样本标准差代替 σ，检验统计量就从标准正态分布变成了<span class="next"> t 分布</span>。要检验总体方差，用 <b>χ²</b>；要比较两个独立正态总体的方差，用 <b>F</b>。这三种分布都可以由 <span class="term-gloss" title="N(0,1)：平均值为0、标准差为1的标准正态分布。这是所有正态分布的基准。">N(0,1)</span> 构造出来。关键是看<b>哪些量未知</b>，以及要比较什么。</div>
-<p class="sec-desc"><b>t、χ² 和 F 分布</b> 都可以从<b>相互独立的标准正态变量</b>出发推导出来。该选哪一个呢？<br/> 可以试试 <b>t</b> 检验总体方差未知时的均值，用 <b>χ²</b> 检验方差或比较实际与预期的频数，用 <b>F</b> 比较两个方差的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在约束条件下仍能独立变化的数值个数。单样本 t 检验中它等于样本量减 1。自由度越小，t 分布的尾部越厚。">自由度</span>改变时，三条曲线的尾部各有什么变化？</span></p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　试试 n = <b>3</b>，自由度为 2。把两端和正态曲线的虚线比一比。</li>
-<li><b>步骤 2</b>　把 n 增到 <b>10</b>。自由度为 9 时，尾部仍比正态分布厚。差距缩小了吗？</li>
-<li><b>步骤 3</b>　试试 n = <b>31</b>。比较 t 曲线和 N(0, 1)，再看看两个区间的宽度。</li>
-</ol>
+<p class="first-look">从 3 开始增大 n，看看 t 分布和正态分布的尾部相差多少。</p><div class="sim-layout">
 
-
-</div>
 <div class="panel" id="dists-t">
 <h3 class="cy-head cy-head--compact">▶ t分布</h3>
 <div class="dist-card"> <b class="cy">制作方法：</b> t = Z / √(χ²ₖ/k) ， Z~N(0,1)。 <br/> <b class="cy">恰好的时机：</b> 总体方差未知的均值检验，回归系数的t值。<br/><span class="ctrl-note">例如：在调查30人的班级平均分是否与全国平均水平不同时。</span><br/> <b class="cy">特点：</b> t 分布的尾部比正态分布厚，出现极端值的概率更大。df 趋于无穷时，t 分布趋近于 N(0,1)。 </div>
@@ -1332,7 +1333,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分布"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　试试 n = <b>3</b>，自由度为 2。把两端和正态曲线的虚线比一比。</li>
+<li><b>步骤 2</b>　把 n 增到 <b>10</b>。自由度为 9 时，尾部仍比正态分布厚。差距缩小了吗？</li>
+<li><b>步骤 3</b>　试试 n = <b>31</b>。比较 t 曲线和 N(0, 1)，再看看两个区间的宽度。</li>
+</ol>
+
+
+</div></div>
+<div class="story-bridge">前面检验均值时，假设已知总体标准差 σ。现实中，往往连 <b>σ 也得靠样本估计</b>。从正态总体独立抽样时，用样本标准差代替 σ，检验统计量就从标准正态分布变成了<span class="next"> t 分布</span>。要检验总体方差，用 <b>χ²</b>；要比较两个独立正态总体的方差，用 <b>F</b>。这三种分布都可以由 <span class="term-gloss" title="N(0,1)：平均值为0、标准差为1的标准正态分布。这是所有正态分布的基准。">N(0,1)</span> 构造出来。关键是看<b>哪些量未知</b>，以及要比较什么。</div>
+<p class="sec-desc"><b>t、χ² 和 F 分布</b> 都可以从<b>相互独立的标准正态变量</b>出发推导出来。该选哪一个呢？<br/> 可以试试 <b>t</b> 检验总体方差未知时的均值，用 <b>χ²</b> 检验方差或比较实际与预期的频数，用 <b>F</b> 比较两个方差的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在约束条件下仍能独立变化的数值个数。单样本 t 检验中它等于样本量减 1。自由度越小，t 分布的尾部越厚。">自由度</span>改变时，三条曲线的尾部各有什么变化？</span></p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — χ²分布</b>
@@ -1480,18 +1493,8 @@
 </div>
 <div class="sec-tag"><span>I7 / 卡方检验</span></div>
 <h2 class="sec-title">卡方检验 <span class="sec-sub">— 将偏差量化为数值</span></h2>
-<div class="story-bridge">骰子各点数出现的次数，或问卷各选项的人数，与预期相差多少？先挑几类比一比。</div>
-<p class="sec-desc"> 拟合优度检验可以看骰子各面出现的概率是否相同。独立性检验可以看年龄组和问卷答案是否有关。两者都用 <b>χ² = Σ (O−E)²/E</b> 比较实际频数 O 和期望频数 E。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 按顺序操作</b>
-<ol>
-<li><b>步骤 1</b>　选择「公平骰子」，点击「▶ 自动试验」。即使骰子公平，χ² 和 p 值也会波动，有时仍会拒绝原假设。</li>
-<li><b>步骤 2</b>　换成更容易掷出 6 的骰子。随着点数 6 出现得越来越多，χ² 和 p 值怎么变？</li>
-<li><b>步骤 3</b>　把 α 降到 0.01。这时 p 值要多小，才会拒绝原假设？</li>
-<li><b>步骤 4</b>　重置后给每根柱子加上相同的次数。六个点数出现的次数相同时，χ² 是多少？</li>
-</ol>
-</div>
+<p class="first-look">多掷几次公平骰子，看看各点数的次数差异和 p 值的变化。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ① 拟合优度检验 — 骰子公平吗？</h3>
 <div class="drag-hint drag-hint--tight">
@@ -1538,7 +1541,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="chitestCanvas" data-title="拟合优度检验"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 按顺序操作</b>
+<ol>
+<li><b>步骤 1</b>　选择「公平骰子」，点击「▶ 自动试验」。即使骰子公平，χ² 和 p 值也会波动，有时仍会拒绝原假设。</li>
+<li><b>步骤 2</b>　换成更容易掷出 6 的骰子。随着点数 6 出现得越来越多，χ² 和 p 值怎么变？</li>
+<li><b>步骤 3</b>　把 α 降到 0.01。这时 p 值要多小，才会拒绝原假设？</li>
+<li><b>步骤 4</b>　重置后给每根柱子加上相同的次数。六个点数出现的次数相同时，χ² 是多少？</li>
+</ol>
+</div></div>
+<div class="story-bridge">骰子各点数出现的次数，或问卷各选项的人数，与预期相差多少？先挑几类比一比。</div>
+<p class="sec-desc"> 拟合优度检验可以看骰子各面出现的概率是否相同。独立性检验可以看年龄组和问卷答案是否有关。两者都用 <b>χ² = Σ (O−E)²/E</b> 比较实际频数 O 和期望频数 E。 </p>
+
 
 
 <div class="sim-layout">
@@ -1609,17 +1623,8 @@
 </div>
 <div class="sec-tag">I8 / 方差分析</div>
 <h2 class="sec-title">方差分析（ANOVA） <span class="sec-sub">— 组间差异有多大？</span></h2>
-<div class="story-bridge">要比较三组均值，如果每次只比两组，会怎样？先试几轮，再用方差分析一起比较三组。</div>
-<p class="sec-desc"> 方差分析把组间均值的差异和组内的波动放在一起比较。保持均值的差距不变，调整组内的分散程度。差异还明显吗？ </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 多重比较</b>
-<ol>
-<li><b>步骤 1</b>　点击「▶ 100次」。每次都从总体均值相同的三组抽样，两两做 3 次 t 检验。</li>
-<li><b>步骤 2</b>　数数有颜色的方格。每个这样的方格都代表至少出现一次假阳性的试验。</li>
-<li><b>步骤 3</b>　点击「▶ 1000次」。比较至少出现一次假阳性的试验比例和单次检验的 5% 显著性水平。</li>
-</ol>
-</div>
+<p class="first-look">三组总体均值相同。试 100 次，有多少次会检出差异？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 为什么不能反复进行t检验？</h3>
 <div class="drag-hint drag-hint--tight">
@@ -1649,7 +1654,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="多重比较模拟"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 多重比较</b>
+<ol>
+<li><b>步骤 1</b>　点击「▶ 100次」。每次都从总体均值相同的三组抽样，两两做 3 次 t 检验。</li>
+<li><b>步骤 2</b>　数数有颜色的方格。每个这样的方格都代表至少出现一次假阳性的试验。</li>
+<li><b>步骤 3</b>　点击「▶ 1000次」。比较至少出现一次假阳性的试验比例和单次检验的 5% 显著性水平。</li>
+</ol>
+</div></div>
+<div class="story-bridge">要比较三组均值，如果每次只比两组，会怎样？先试几轮，再用方差分析一起比较三组。</div>
+<p class="sec-desc"> 方差分析把组间均值的差异和组内的波动放在一起比较。保持均值的差距不变，调整组内的分散程度。差异还明显吗？ </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <p class="sim-warning">这种检验能够避免上述模拟中出现的“假阳性现象”，也就是通过一次检验就能实现这一点。</p>
@@ -1752,18 +1767,8 @@
 </div>
 <div class="sec-tag">M0 / 相关系数</div>
 <h2 class="sec-title">相关系数 <span class="sec-sub">— 测量两个变量的“关联”程度</span></h2>
-<div class="story-bridge">学习时间越长、分数往往越高时，散点图里的点大致向右上方排列。<b>相关系数 r</b> 能描述这种排列的哪些特点？</div>
-<p class="sec-desc"> 所有点都在一条上升直线上时，r = +1，下降直线则为 −1。试着在远离两条均值线的地方加一个点，看看它的位置怎样影响线性相关。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 改变相关系数</b>
-<ol>
-<li><b>步骤 1</b>　设 r = 0.80，点击「▶ 生成」，看看点怎样向右上方排列。</li>
-<li><b>步骤 2</b>　改为 r = −0.60，再点「▶ 生成」。这次点朝哪个方向排列？</li>
-<li><b>步骤 3</b>　设 r = 0.00，点击「▶ 生成」。还能看出明显的线性趋势吗？</li>
-<li><b>步骤 4</b>　点击「↺ 重置」，把点排成<b>对称的 U 形</b>。即使曲线很清楚，r 也可能接近 0。</li>
-</ol>
-</div>
+<p class="first-look">在向上倾斜的散点图右下角加一个点，相关系数改变了多少？</p><div class="sim-layout">
+
 <div class="panel" data-autorun="corrGen">
 <div class="controls">
 <div class="ctrl">
@@ -1797,7 +1802,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相关系数"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 改变相关系数</b>
+<ol>
+<li><b>步骤 1</b>　设 r = 0.80，点击「▶ 生成」，看看点怎样向右上方排列。</li>
+<li><b>步骤 2</b>　改为 r = −0.60，再点「▶ 生成」。这次点朝哪个方向排列？</li>
+<li><b>步骤 3</b>　设 r = 0.00，点击「▶ 生成」。还能看出明显的线性趋势吗？</li>
+<li><b>步骤 4</b>　点击「↺ 重置」，把点排成<b>对称的 U 形</b>。即使曲线很清楚，r 也可能接近 0。</li>
+</ol>
+</div></div>
+<div class="story-bridge">学习时间越长、分数往往越高时，散点图里的点大致向右上方排列。<b>相关系数 r</b> 能描述这种排列的哪些特点？</div>
+<p class="sec-desc"> 所有点都在一条上升直线上时，r = +1，下降直线则为 −1。试着在远离两条均值线的地方加一个点，看看它的位置怎样影响线性相关。 </p>
+
 
 <div class="sim-layout">
 <div class="guided-steps">
@@ -1836,17 +1852,8 @@
 </div>
 <div class="sec-tag">M1 / 一元线性回归分析</div>
 <h2 class="sec-title">一元线性回归 <span class="sec-sub">— 使用最小二乘法画直线</span></h2>
-<div class="story-bridge">用一条直线来拟合所有点，怎样衡量它偏离各点的程度？先看看纵向的差距。</div>
-<p class="sec-desc"> 观测值与回归线在纵向上的差就是<b>残差</b>。最小二乘法选择残差平方和最小的直线。试着加一个点，看看残差和直线怎样一起变。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试</b>
-<ol>
-<li>在远离其他点的地方加一个点。比较虚线和实线的斜率。</li>
-<li>看看新加的点到直线的竖线段。换个位置，比较两次的残差。</li>
-<li>试试随机生成 20 个点。重置后，再自己选位置加几个点。</li>
-</ol>
-</div>
+<p class="first-look">在远离点群的位置加一个点。直线的斜率改变了多少？</p><div class="sim-layout">
+
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="一元线性回归的散点图和回归直线。点击添加数据点。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -1875,7 +1882,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="一元线性回归"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>在远离其他点的地方加一个点。比较虚线和实线的斜率。</li>
+<li>看看新加的点到直线的竖线段。换个位置，比较两次的残差。</li>
+<li>试试随机生成 20 个点。重置后，再自己选位置加几个点。</li>
+</ol>
+</div></div>
+<div class="story-bridge">用一条直线来拟合所有点，怎样衡量它偏离各点的程度？先看看纵向的差距。</div>
+<p class="sec-desc"> 观测值与回归线在纵向上的差就是<b>残差</b>。最小二乘法选择残差平方和最小的直线。试着加一个点，看看残差和直线怎样一起变。 </p>
+
 <div class="learn-more-link">
 <a href="/zh/topics/reg.html">📖 查看公式与详细讲解 →</a>
 </div>
@@ -1892,18 +1909,8 @@
 </div>
 <div class="sec-tag">M2 / 多元线性回归</div>
 <h2 class="sec-title">多元线性回归 <span class="sec-sub">— 通过多个变量进行预测</span></h2>
-<div class="story-bridge">先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class="next">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。</div>
-<p class="sec-desc">一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 观察系数的变化</b>
-<ol>
-<li>在相关性为-0.5的设定下，比较两个β₁的值。</li>
-<li>将相关性设置为0试试。差异可能会变小，但基于样本的离散程度仍然存在。</li>
-<li>将相关性设为+0.5后，差异的方向会如何变化呢？重新生成一下来验证一下。</li>
-<li>也会进行R²的对比。对于相同的数据，即使增加变量也不会导致结果变差。在未知数据上的预测不一定会更好。</li>
-</ol>
-</div>
+<p class="first-look">改变自变量之间的相关性，看看两个 β₁ 估计值何时开始分开。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 一元线性回归 vs 多元线性回归 — β₁发生变化的时刻</h3>
 <div class="drag-hint drag-hint--tight">
@@ -1947,7 +1954,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="一元回归与多元回归"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 观察系数的变化</b>
+<ol>
+<li>在相关性为-0.5的设定下，比较两个β₁的值。</li>
+<li>将相关性设置为0试试。差异可能会变小，但基于样本的离散程度仍然存在。</li>
+<li>将相关性设为+0.5后，差异的方向会如何变化呢？重新生成一下来验证一下。</li>
+<li>也会进行R²的对比。对于相同的数据，即使增加变量也不会导致结果变差。在未知数据上的预测不一定会更好。</li>
+</ol>
+</div></div>
+<div class="story-bridge">先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class="next">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。</div>
+<p class="sec-desc">一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。</p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>试着转动三维回归平面</b>

@@ -18,15 +18,11 @@
 <meta content="多元线性回归 — 用多个变量预测成绩" property="og:title"/>
 <meta content="通过学习时间和睡眠时间来预测成绩。加入解释变量后系数会如何变化，会与一元线性回归进行比较，并在回归平面上进行验证。" property="og:description"/>
 <meta content="https://statplay.net/zh/topics/mreg.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 多元线性回归" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="多元线性回归 — 用多个变量预测成绩" name="twitter:title"/>
 <meta content="通过学习时间和睡眠时间来预测成绩。加入解释变量后系数会如何变化，会与一元线性回归进行比较，并在回归平面上进行验证。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 多元线性回归" name="twitter:image:alt"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -60,7 +56,7 @@
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/topics/mreg.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-topics-mreg-3136d07da613.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -99,6 +95,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/mreg.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/mreg.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-topics-mreg-3136d07da613.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 多加一个自变量会怎样？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-topics-mreg-3136d07da613.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 多加一个自变量会怎样？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -119,18 +121,8 @@
 
 <div class="sec-tag">M2 / 多元线性回归</div>
 <h2 class="sec-title">多元线性回归 <span class="sec-sub">— 通过多个变量进行预测</span></h2>
-<div class="story-bridge">先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class="next">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。</div>
-<p class="sec-desc">一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试 — 观察系数的变化</b>
-<ol>
-<li>在相关性为-0.5的设定下，比较两个β₁的值。</li>
-<li>将相关性设置为0试试。差异可能会变小，但基于样本的离散程度仍然存在。</li>
-<li>将相关性设为+0.5后，差异的方向会如何变化呢？重新生成一下来验证一下。</li>
-<li>也会进行R²的对比。对于相同的数据，即使增加变量也不会导致结果变差。在未知数据上的预测不一定会更好。</li>
-</ol>
-</div>
+<p class="first-look">改变自变量之间的相关性，看看两个 β₁ 估计值何时开始分开。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 一元线性回归 vs 多元线性回归 — β₁发生变化的时刻</h3>
 <div class="drag-hint drag-hint--tight">
@@ -174,7 +166,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="一元回归与多元回归"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试 — 观察系数的变化</b>
+<ol>
+<li>在相关性为-0.5的设定下，比较两个β₁的值。</li>
+<li>将相关性设置为0试试。差异可能会变小，但基于样本的离散程度仍然存在。</li>
+<li>将相关性设为+0.5后，差异的方向会如何变化呢？重新生成一下来验证一下。</li>
+<li>也会进行R²的对比。对于相同的数据，即使增加变量也不会导致结果变差。在未知数据上的预测不一定会更好。</li>
+</ol>
+</div></div>
+<div class="story-bridge">先用学习时间预测成绩，再把睡眠时间也加进去。<b>即便数据没变，学习时间的系数</b>也可能发生变化。用<span class="next">多元线性回归</span>把几个解释变量放进同一个模型，看看原因。</div>
+<p class="sec-desc">一个解释变量对应一条直线，两个解释变量就对应三维空间中的一个平面。先用下面的模拟数据比较系数。它们能否解释为因果效应，还得另作分析。</p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>试着转动三维回归平面</b>

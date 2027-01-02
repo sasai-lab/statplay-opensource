@@ -20,6 +20,7 @@
  *   assembles the full "what runs on the hub" set without marker imports.
  */
 import { initPrefs } from './modules/prefs.js';
+import { initFirstLab } from './modules/first-lab.js';
 import { initHero } from './modules/hero.js';
 import { initReveal } from './modules/reveal.js';
 import { initNav } from './modules/nav.js';
@@ -39,6 +40,7 @@ import { initTables } from './modules/tables.js';
 
 // --- Eager core: runs on every page ----------------------------------------
 initPrefs();
+initFirstLab();
 initHero();
 initReveal();
 initNav();

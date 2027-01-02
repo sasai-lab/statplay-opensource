@@ -4,28 +4,25 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="With just 23 people, the probability of a shared birthday exceeds 50%. Experience the Birthday Paradox through interactive simulation." name="description"/>
+<meta content="Guess when a birthday match first becomes more likely than not. Add one person at a time to the calendar." name="description"/>
 <meta content="birthday paradox, birthday problem, probability, 23 people, statistics, complement rule, simulation" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<title>The Birthday Paradox — 23 People, 50%+ Chance | StatPlay</title>
+<title>Birthday paradox — How many people for a better than even chance? | StatPlay</title>
 <link href="https://statplay.net/en/columns/birthday.html" rel="canonical"/>
 <link href="https://statplay.net/columns/birthday.html" hreflang="ja" rel="alternate"/>
 <link href="https://statplay.net/en/columns/birthday.html" hreflang="en" rel="alternate"/>
 <link href="https://statplay.net/columns/birthday.html" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
-<meta content="23 people. 50%+ chance of a shared birthday. Surprised?" property="og:title"/>
-<meta content="Experience the Birthday Paradox interactively. See why your intuition fails — and what 253 pairs have to do with it." property="og:description"/>
+<meta content="Birthday paradox — How many people for a better than even chance?" property="og:title"/>
+<meta content="Guess when a birthday match first becomes more likely than not. Add one person at a time to the calendar." property="og:description"/>
 <meta content="https://statplay.net/en/columns/birthday.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — The Birthday Paradox" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="ja_JP" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="23 people. 50%+ chance of a shared birthday. Surprised?" name="twitter:title"/>
-<meta content="Experience the Birthday Paradox interactively. See why your intuition fails." name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
+<meta content="Birthday paradox — How many people for a better than even chance?" name="twitter:title"/>
+<meta content="Guess when a birthday match first becomes more likely than not. Add one person at a time to the calendar." name="twitter:description"/>
 <link href="../../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -341,13 +338,13 @@ body.theme-light .hero-scroll { color: #4a5568; }
   "@graph": [
     {
       "@type": "Article",
-      "headline": "The Birthday Paradox — 23 People, 50%+ Chance",
-      "description": "With just 23 people, the probability of a shared birthday exceeds 50%. Experience the Birthday Paradox through interactive simulation.",
+      "headline": "Birthday paradox — How many people for a better than even chance?",
+      "description": "Guess when a birthday match first becomes more likely than not. Add one person at a time to the calendar.",
       "author": { "@type": "Organization", "name": "Sasai Lab" },
       "publisher": { "@type": "Organization", "name": "Sasai Lab" },
       "datePublished": "2026-04-19",
       "mainEntityOfPage": "https://statplay.net/en/columns/birthday.html",
-      "image": "https://statplay.net/stat_cyber_og.png"
+      "image": "https://statplay.net/og/en-columns-birthday-0ab5a4ddb653.png"
     },
     {
       "@type": "FAQPage",
@@ -391,6 +388,12 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </script>
 <script src="../../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/birthday.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/birthday.html">
+<meta property="og:image" content="https://statplay.net/og/en-columns-birthday-0ab5a4ddb653.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — How many people for a birthday match?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-columns-birthday-0ab5a4ddb653.png"/>
+<meta name="twitter:image:alt" content="StatPlay — How many people for a birthday match?"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -408,34 +411,23 @@ body.theme-light .hero-scroll { color: #4a5568; }
 <div class="hero-cinema" id="heroCinema">
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
-<div class="hero-impact" id="heroImpact">23</div>
-<h1 id="heroTitle">In a room of just 23 people,<br/>the chance of a shared birthday<br/><em>exceeds 50%.</em></h1>
-<p class="hook-sub" id="heroSub">How many pairs can you make from 23 people?<br/>A match between <strong>any two</strong> of them counts.</p>
+<div class="hero-impact" id="heroImpact">50%</div>
+<h1 id="heroTitle">How many people does it take for the chance of a birthday match to exceed 50%?</h1>
+<p class="hook-sub" id="heroSub">Any two people in the room can match. Neither one has to share your birthday.</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3 min read</span>
 <span>Interactive explainer</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="Scroll to content" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#guess" id="heroScroll">Make a guess <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="/en/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/en/#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">Birthday Paradox</span></div>
 <main>
-<aside class="col-precede">
-<span class="precede-label">// Want to touch first?</span>
-<a class="col-link-strong" data-target="topic" href="../../en/topics/prob.html">Play with the basic rules of probability</a>
-<span class="precede-note">— the complement rule and pair-counting trick this column leans on are right there to drag.</span>
-</aside>
-<div class="col-section">
-<p>How many people would you need in a room for the chance of a shared birthday to exceed 50%? A year has 365 days, so 23 people may sound like a small group. Try counting how many pairs they can form.</p>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
-<div class="col-section">
-<h2>// Guess First</h2>
-<p>For a <b style="color:var(--yellow)">50% chance</b> of a shared birthday, how many people do you need?</p>
+<div class="col-section" id="guess">
+<h2>// When does the chance first exceed 50%?</h2>
+<p>Assume independent birthdays, with all 365 days equally likely.</p>
 <div class="guess-wrap">
 <input aria-label="Guess number of people" id="guessSlider" max="200" min="2" step="1" type="range" value="50"/>
 <span class="guess-val" id="guessVal">50</span>
@@ -443,7 +435,7 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </div>
 <button class="guess-btn" id="guessBtn" type="button">Submit</button>
 <div class="guess-reveal" id="guessReveal">
-<p id="guessMsg"></p>
+<p id="guessMsg" role="status"></p>
 <p style="margin-top:8px;color:var(--dim);font-size:13px">Why does this happen? Try the simulation below.</p>
 </div>
 </div>
@@ -549,6 +541,11 @@ body.theme-light .hero-scroll { color: #4a5568; }
 </div>
 </div>
 <!-- ═══ TAKEAWAY ═══ -->
+<aside class="col-precede">
+<span class="precede-label">// Want to touch first?</span>
+<a class="col-link-strong" data-target="topic" href="../../en/topics/prob.html">Play with the basic rules of probability</a>
+<span class="precede-note">— the complement rule and pair-counting trick this column leans on are right there to drag.</span>
+</aside>
 <div class="takeaway">
 <h3>// KEY TAKEAWAY</h3>
 <ul>
@@ -665,9 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
   }, { passive: true });
 
-  document.getElementById('heroScroll')?.addEventListener('click', () => {
-    document.querySelector('main')?.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });

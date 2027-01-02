@@ -19,16 +19,11 @@
 <meta property="og:title" content="Probability Rules — Venn Diagrams">
 <meta property="og:description" content="Visualize addition rule, conditional probability, and independence with interactive Venn diagrams. See P(A∪B) and P(A|B) as areas.">
 <meta property="og:url" content="https://statplay.net/en/topics/prob.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — Probability Rules">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Probability Rules — Venn Diagrams">
 <meta name="twitter:description" content="Visualize addition rule, conditional probability, and independence with interactive Venn diagrams. See P(A∪B) and P(A|B) as areas.">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — Probability Rules">
-
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../../icons/icon-192.png">
@@ -64,7 +59,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/en/topics/prob.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/en-topics-prob-aa490ab06a7a.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -104,6 +99,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/prob.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/prob.html">
+<meta property="og:image" content="https://statplay.net/og/en-topics-prob-aa490ab06a7a.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — Did you count the overlap twice?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-topics-prob-aa490ab06a7a.png"/>
+<meta name="twitter:image:alt" content="StatPlay — Did you count the overlap twice?"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -126,19 +127,8 @@
 
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">Probability Rules <span class="sec-sub">— Intuition with Venn Diagrams</span></h2>
-<div class="story-bridge">“A or B” and “A given B” use the same two events. Which parts of the diagram count in each case?</div>
-<p class="sec-desc"> Try moving the circles. For A or B, count the overlap once. For A given B, the circle for B becomes the entire reference area. </p>
-<div class="example-box"> <b>Concrete example</b><br/> Draw one card from a 52-card deck. A = heart (13/52 = 0.25), B = face card (12/52 ≈ 0.23).<br/> A∩B = heart face card (3/52 ≈ 0.06). → P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>.<br/> <span class="inline-dim">Independence example: two dice. A = 1st is even, B = 2nd is ≥3. The 1st roll doesn't affect the 2nd, so independent. P(A∩B) = 1/2 × 2/3 = 1/3.</span> </div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>Experiment Guide — try these in order</b>
-<ol>
-<li><b>Step 1</b> Check P(A∪B) at the starting values. Subtract the overlap once to get 0.4 + 0.3 − 0.12 = 0.58.</li>
-<li><b>Step 2</b> Select “Set Independent”. Compare the overlap with P(A) × P(B).</li>
-<li><b>Step 3</b> Move P(A∩B) toward 0. When the circles no longer overlap, the two events cannot occur together.</li>
-<li><b>Step 4</b> Move P(A∩B) toward P(B). How much of B is inside A now? P(A given B) approaches 1.</li>
-</ol>
-</div>
+<p class="first-look">Increase the overlap. What happens to the probability of A or B?</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ Interactive Venn Diagram</h3>
 <div class="controls">
@@ -171,7 +161,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="Basic Rules of Probability"><span>💾 Save image</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>Experiment Guide — try these in order</b>
+<ol>
+<li><b>Step 1</b> Check P(A∪B) at the starting values. Subtract the overlap once to get 0.4 + 0.3 − 0.12 = 0.58.</li>
+<li><b>Step 2</b> Select “Set Independent”. Compare the overlap with P(A) × P(B).</li>
+<li><b>Step 3</b> Move P(A∩B) toward 0. When the circles no longer overlap, the two events cannot occur together.</li>
+<li><b>Step 4</b> Move P(A∩B) toward P(B). How much of B is inside A now? P(A given B) approaches 1.</li>
+</ol>
+</div></div>
+<div class="story-bridge">“A or B” and “A given B” use the same two events. Which parts of the diagram count in each case?</div>
+<p class="sec-desc"> Try moving the circles. For A or B, count the overlap once. For A given B, the circle for B becomes the entire reference area. </p>
+<div class="example-box"> <b>Concrete example</b><br/> Draw one card from a 52-card deck. A = heart (13/52 = 0.25), B = face card (12/52 ≈ 0.23).<br/> A∩B = heart face card (3/52 ≈ 0.06). → P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>.<br/> <span class="inline-dim">Independence example: two dice. A = 1st is even, B = 2nd is ≥3. The 1st roll doesn't affect the 2nd, so independent. P(A∩B) = 1/2 × 2/3 = 1/3.</span> </div>
+
 
 
 <div class="detail-section">
@@ -221,8 +223,8 @@
 <a class="fr-card" href="../../en/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
-<span class="fr-title">The Birthday Paradox — 50% with Just 23 People</span>
-<span class="fr-desc">In a room of 23 people there are 253 pairs. How many pairs include you, and how many are there altogether?</span>
+<span class="fr-title">The Birthday Paradox — When does the chance exceed 50%?</span>
+<span class="fr-desc">Guess the group size, then count the pairs in the room.</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>
 </a>

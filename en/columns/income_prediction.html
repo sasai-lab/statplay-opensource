@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Age, gender, and prefecture — with just three pieces of information, how accurately can statistics predict income in Japan? An interactive case study based on Japanese government data." name="description"/>
+<meta content="Change age, gender, prefecture, education and company size to compare the confidence interval for average income with a prediction interval for one person." name="description"/>
 <meta content="income prediction, statistics, prediction interval, confidence interval, regression analysis, Japan wage data" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
@@ -16,16 +16,13 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="How Far Can Statistics Predict Your Income?" property="og:title"/>
-<meta content="Age, gender, and prefecture — with just three pieces of information, how accurately can statistics predict income? An interactive case study using Japanese government data." property="og:description"/>
+<meta content="Change age, gender, prefecture, education and company size to compare the confidence interval for average income with a prediction interval for one person." property="og:description"/>
 <meta content="https://statplay.net/en/columns/income_prediction.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — Income Prediction" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="ja_JP" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="How Far Can Statistics Predict Your Income?" name="twitter:title"/>
-<meta content="Age, gender, and prefecture — with just three pieces of information, how accurately can statistics predict income? An interactive case study." name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
+<meta content="Change age, gender, prefecture, education and company size to compare the confidence interval for average income with a prediction interval for one person." name="twitter:description"/>
 <link href="../../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -370,7 +367,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     {
       "@type": "Article",
       "headline": "How Far Can Statistics Predict Your Income?",
-      "description": "Age, gender, and prefecture — with just three pieces of information, how accurately can statistics predict income in Japan? An interactive case study based on Japanese government data.",
+      "description": "Change age, gender, prefecture, education and company size to compare the confidence interval for average income with a prediction interval for one person.",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -378,7 +375,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/en/columns/income_prediction.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/en-columns-income_prediction-e0843acdc949.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -416,6 +413,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </script>
 <script src="../../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/income_prediction.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/income_prediction.html">
+<meta property="og:image" content="https://statplay.net/og/en-columns-income_prediction-e0843acdc949.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — Why is an income prediction so wide?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-columns-income_prediction-e0843acdc949.png"/>
+<meta name="twitter:image:alt" content="StatPlay — Why is an income prediction so wide?"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -434,54 +437,23 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">±¥1.96M</div>
-<h1 id="heroTitle">Age, gender, prefecture.<br/>Just three inputs reveal<br/><em>a range of income.</em></h1>
-<p class="hook-sub" id="heroSub">
-    Statistics isn't about pinpoint predictions.<br/>
-<strong>Being honest about uncertainty</strong> — that's its real power.
-  </p>
+<h1 id="heroTitle">How much does an average tell us about one person’s income?</h1>
+<p class="hook-sub" id="heroSub">With a prediction error SD of ¥1 million, the 95% prediction interval extends ¥1.96 million either side of the estimate.</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>5 min read</span>
 <span>Interactive</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="Scroll to content" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#predictor" id="heroScroll">Try the five inputs <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="/en/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/en/#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">Predicting Income</span></div>
 <main>
-<aside class="col-precede">
-<span class="precede-label">// See the gears first?</span>
-<a class="col-link-strong" data-target="topic" href="../../en/topics/mreg.html">Try multiple regression with three variables</a>
-<span class="precede-note">— touching the prediction skeleton up front makes the confidence-vs-prediction interval split easier to picture later.</span>
-</aside>
-<!-- ═══ INTRO ═══ -->
-<div class="col-section">
-<p>
-    Predicting income with statistics might sound like fortune-telling.
-    But with just three pieces of information — age, gender, and where
-    you live — you can get pretty close.
-  </p>
-<p>
-    Statistics doesn't predict pinpoint values. It shows a range. That's
-    its honest way of dealing with uncertainty.
-  </p>
-<p>Try it below.</p>
-<div class="japan-notice">
-<b>Note:</b> The data used here is from Japan's Basic Survey on Wage Structure
-    (Ministry of Health, Labour and Welfare). The numbers reflect Japan's
-    labor market and may not generalize to other countries.<br/><br/>
-    It's a case study in how statistics handles uncertainty — using one
-    country's data, but the methodology applies anywhere.
-  </div>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ PREDICTOR ═══ -->
 <div class="col-section" id="predictor">
 <h2>// Income Prediction Simulator</h2>
-<p>Select your attributes. The graph and numbers update in real time.</p>
+<p>Change age, gender, prefecture, education and company size to compare the confidence interval for average income with a prediction interval for one person.</p>
 <div class="sim-interact">
 <div class="sim-sliders">
 <div class="sim-ctrl">
@@ -595,9 +567,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <button class="share-btn" data-kind="native" data-share="incomeCanvas" data-title="Income Prediction Simulator">📤 Share</button>
 </div>
 </div>
+<aside class="col-precede">
+<span class="precede-label">// See the gears first?</span>
+<a class="col-link-strong" data-target="topic" href="../../en/topics/mreg.html">Try a regression with two predictors</a>
+<span class="precede-note">— touching the prediction skeleton up front makes the confidence-vs-prediction interval split easier to picture later.</span>
+</aside>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ HOW IT WORKS ═══ -->
-<div class="col-section">
+<div class="col-section" id="coefficients">
 <h2>// How the Prediction Works</h2>
 <p>
     This uses <a href="../../en/topics/mreg.html" style="color:var(--cyan)">multiple regression analysis</a>.
@@ -677,30 +654,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ AVERAGE vs INDIVIDUAL ═══ -->
 <div class="col-section">
 <h2>// "Average" vs. "You"</h2>
-<p>Look at the prediction again.</p>
-<p>
-    "Average income of people with the same attributes: ¥X.XM"<br/>
-    "95% fall between ¥X.XM and ¥X.XM"
-  </p>
-<p>
-    The key point: that range describes the spread <em>among
-    people with the same attributes</em>, not where you specifically are.
-  </p>
-<p>
-    Your own income could be anywhere in that range. Statistics alone
-    can't tell you. Occupation, years of experience, luck,
-    effort — there are countless factors the model doesn't
-    include.
-  </p>
-<p>So what statistics actually says is this:</p>
-<blockquote>
-    If you gather 100 people with the same attributes as you,
-    95 of them will be somewhere between ¥X.XM and ¥X.XM.
-  </blockquote>
-<p>
-    It's not a pinpoint prediction. But isn't it more honest than
-    fortune-telling?
-  </p>
+<p>Change age and both bands move, but neither changes width. In this example the standard error of the mean is fixed at ¥100,000 and the prediction error SD at ¥1 million.</p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ CONFIDENCE vs PREDICTION ═══ -->
@@ -718,21 +672,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <b style="color:var(--yellow)">Confidence interval</b> asks:<br/>
     "If you could gather everyone with these attributes, what would their true average income be?"
   </p>
-<p>Picture this: imagine 10,000 people who share your exact attributes.</p>
-<blockquote>
-    Estimating their <b>average income</b> → probably between ¥5.8M and ¥6.2M (confidence interval, <b style="color:var(--yellow)">narrow</b>)<br/>
-    Pointing at <b>one person</b> and guessing their income → between ¥4.04M and ¥7.96M (prediction interval, <b style="color:var(--cyan)">much wider</b>)
-  </blockquote>
-<p>
-    Averages stabilize as data grows, but individuals vary widely.
-    That's why the range for "guessing one person" is always wider
-    than the range for "estimating the average."
-  </p>
-<p>
-    Many explanations conflate the two and say "95% confident" without
-    distinguishing them. Getting this distinction right is a genuine
-    level-up in statistical literacy.
-  </p>
+<blockquote>Suppose the estimated mean is ¥6 million. The 95% confidence interval is roughly ¥5.80–6.20 million. For one person, the 95% prediction interval is ¥4.04–7.96 million.</blockquote>
+<p>Even when the mean is estimated precisely, five inputs cannot account for all the differences between individuals.</p>
 </div>
 <div class="col-divider"><span class="divider-num">05</span></div>
 <!-- ═══ OPEN SOURCE ═══ -->
@@ -752,7 +693,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </ul>
 <p>
     These are hardcoded and combined as a simple linear model.
-    Full coefficient details are in <a href="#" onclick="document.querySelector('.col-divider:nth-of-type(2)').scrollIntoView({behavior:'smooth'});return false" style="color:var(--cyan)">Section 02</a>.
+    Full coefficient details are in <a href="#coefficients" style="color:var(--cyan)">Section 02</a>.
   </p>
 <p>
     A detailed walkthrough of the derivation process, the full prediction function,
@@ -783,7 +724,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">Would more variables improve accuracy?</button>
 <div class="faq-a">
-<p>Yes — adding occupation, years of experience, industry, etc. would improve the model. But this column's purpose is to help you feel the difference between confidence intervals and prediction intervals. The current five variables (age, gender, prefecture, education, company size) provide enough complexity for that lesson.</p>
+<p>Adding predictors can fit the original sample too closely. Test whether occupation or tenure improves predictions by comparing errors on data held out from fitting.</p>
 </div>
 </div>
 <div class="faq-item">
@@ -898,11 +839,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

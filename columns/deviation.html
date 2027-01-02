@@ -18,14 +18,11 @@
 <meta content="偏差値70は「100人に2人」って知ってた？" property="og:title"/>
 <meta content="偏差値を動かして、上位の割合がどう変わるかを確かめます。" property="og:description"/>
 <meta content="https://statplay.net/columns/deviation.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 偏差値って何？" property="og:image:alt"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="偏差値70は「100人に2人」って知ってた？" name="twitter:title"/>
 <meta content="偏差値を動かして、上位の割合がどう変わるかを確かめます。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -426,7 +423,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/columns/deviation.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-columns-deviation-1a09622cdf43.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -517,6 +514,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </script>
 <script src="../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/deviation.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/deviation.html">
+<meta property="og:image" content="https://statplay.net/og/ja-columns-deviation-1a09622cdf43.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 偏差値60と70、上位何％？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-columns-deviation-1a09622cdf43.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 偏差値60と70、上位何％？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -535,32 +538,18 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">7x</div>
-<h1 id="heroTitle">偏差値60と偏差値70、<br/>差はたった10。<br/>でも<em>上位割合は約7倍</em>違う。</h1>
-<p class="hook-sub" id="heroSub">
-      偏差値は「頭の良さの点数」じゃない。<br/>
-      その正体は、<strong>正規分布の上での「あなたの位置」</strong>だ。
-    </p>
+<h1 id="heroTitle">偏差値60と70、上位の割合はどのくらい違う？</h1>
+<p class="hook-sub" id="heroSub">点数が正規分布に従うとすると、偏差値60以上は約16%、70以上は約2.3%です。分布の形が変わっても、この差は同じでしょうか。</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分で読める</span>
 <span>インタラクティブ解説</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="コンテンツへスクロール" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#simulator" id="heroScroll">点数を変えてみる <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="パンくず" class="col-breadcrumb" style="margin-top:16px"><a href="/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/#columns">コラム</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">偏差値って何？</span></div>
 <main>
-<!-- ═══ INTRO ═══ -->
-<div class="col-section">
-<p>
-    偏差値は見慣れた数字ですが、同じ70点でも平均点が違えば、偏差値は変わります。<br/>
-    平均点が同じなら、点数の散らばりも関係するのでしょうか。<br/>
-    点数を固定して、平均と標準偏差を一つずつ動かしてみてください。
-  </p>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ SIMULATOR (first — graphical hook) ═══ -->
 <div class="col-section" id="simulator">
@@ -860,11 +849,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

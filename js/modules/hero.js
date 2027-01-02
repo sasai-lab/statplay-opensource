@@ -2,13 +2,6 @@
 import { $, TAU, themeColors, withAlpha } from '../utils.js';
 
 export function initHero(){
-  const startBtn=document.getElementById('heroStart');
-  if(startBtn){
-    startBtn.addEventListener('click',()=>{
-      const t=document.getElementById('stdnorm');
-      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-  }
   if(!document.getElementById('heroCanvas')) return;
   /* --------------------------------------------------------------
      CONCEPT: 「公式の暗記」→「あ、そうか！」と気づく瞬間
@@ -20,8 +13,21 @@ export function initHero(){
      Loop with a different shape each cycle.
      -------------------------------------------------------------- */
   const c=$('heroCanvas');
-  let ctx,W,H;
+  const brand=c.parentElement.querySelector('.hero-brand');
+  let ctx,W,H,stageBox,plotBottom;
+  function fitStage(){
+    const canvas=c.getBoundingClientRect();
+    const label=brand?.getBoundingClientRect()||canvas;
+    const cx=label.left-canvas.left+label.width/2;
+    const available=brand ? parseFloat(getComputedStyle(brand).paddingTop) : H;
+    const cy=label.top-canvas.top+available/2;
+    const sw=Math.min(label.width*.94,available*3);
+    const sh=Math.min(sw/1.9,available*.95);
+    stageBox={sx:cx-sw/2,sy:cy-sh/2,sw,sh,cx,cy};
+    plotBottom=label.top-canvas.top+available;
+  }
   function fit(){
+    fitStage();
     W = c.clientWidth || window.innerWidth;
     H = c.clientHeight || window.innerHeight;
     const raw = window.devicePixelRatio || 1;
@@ -34,10 +40,12 @@ export function initHero(){
   }
   fit();
   let resizeTimer=null;
-  addEventListener('resize',()=>{
+  const resize=()=>{
     fit(); clearTimeout(resizeTimer);
     resizeTimer=setTimeout(()=>{phase--;setTarget();syncPlayback();},120);
-  });
+  };
+  if (typeof ResizeObserver==='function') new ResizeObserver(resize).observe(c);
+  else addEventListener('resize',resize);
 
   // --- floating formulas (the "rote memorization" layer) ---
   const FORMULAS=[
@@ -69,33 +77,24 @@ export function initHero(){
     tx:0, ty:0, vx:0, vy:0, col:themeColors().cyan
   }));
 
-  // Stage — fixed aspect-ratio virtual box, always centered, scaled to fit viewport.
-  // All shape functions draw into this stage, so they stay centered & uncropped regardless of viewport.
-  function stage(){
-    const aspect=1.7; // virtual stage aspect (wider than tall)
-    let sw,sh;
-    if(W/H>aspect){ sh=H*0.74; sw=sh*aspect; }
-    else { sw=W*0.92; sh=sw/aspect; }
-    return {sx:(W-sw)/2, sy:(H-sh)/2, sw, sh, cx:W/2, cy:H/2};
-  }
-
+  // Fit all five shapes above the site name, clear of the live controls.
   // target shape generators (stage-relative)
   function bell(i,n){
-    const s=stage(); const u=i/(n-1);
+    const s=stageBox; const u=i/(n-1);
     const x=s.sx+u*s.sw;
     const z=(u-0.5)*6;
     const y=s.sy+s.sh*0.78 - Math.exp(-z*z/2)*s.sh*0.55;
     return [x,y,themeColors().cyan];
   }
   function scatter(i,n){
-    const s=stage(); const u=i/(n-1);
+    const s=stageBox; const u=i/(n-1);
     const x=s.sx+u*s.sw;
     const y=s.sy+s.sh*0.85 - u*s.sh*0.7 + (Math.random()-0.5)*s.sh*0.08;
     const col=i%9===0?themeColors().magenta:themeColors().purple;
     return [x,y,col];
   }
   function bayesGrid(i,n){
-    const s=stage();
+    const s=stageBox;
     const cols=10, rows=Math.ceil(n/cols);
     const ix=i%cols, iy=Math.floor(i/cols);
     const gridW=Math.min(s.sw*0.5, s.sh*1.0), gridH=gridW;
@@ -105,7 +104,7 @@ export function initHero(){
     return [x0+ix*cw+cw/2, y0+iy*ch+ch/2, col];
   }
   function ciBars(i,n){
-    const s=stage();
+    const s=stageBox;
     const rows=n/2;
     const r=Math.floor(i/2);
     const side=i%2;
@@ -117,7 +116,7 @@ export function initHero(){
     return [x,y,col];
   }
   function tWave(i,n){
-    const s=stage(); const u=i/(n-1);
+    const s=stageBox; const u=i/(n-1);
     const x=s.sx+u*s.sw;
     const z=(u-0.5)*8;
     const y=s.sy+s.sh*0.65 - (1/(1+z*z/3))*s.sh*0.42;
@@ -139,6 +138,10 @@ export function initHero(){
 
   function loop(now){
     ctx.clearRect(0,0,W,H);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0,0,W,plotBottom);
+    ctx.clip();
     const elapsed=(now-t0)/1000;
     const progress=Math.min(1,elapsed/2.53); // migration progress (×1.5 faster)
     // when progress=1 we hold briefly then move to next
@@ -168,7 +171,7 @@ export function initHero(){
     });
 
     // connecting lines — intensify as they converge
-    const linkDist=60+progress*40;
+    const linkDist=Math.min(60+progress*40,stageBox.sw*.12);
     for(let i=0;i<N;i++){
       for(let j=i+1;j<N;j++){
         const a=pts[i],b=pts[j];
@@ -187,9 +190,9 @@ export function initHero(){
       ctx.fillStyle=p.col;
       ctx.shadowBlur=document.body.classList.contains('theme-light')?1+progress*2:8+progress*6;
       ctx.shadowColor=p.col;
-      ctx.beginPath();ctx.arc(p.x,p.y,1.8+progress*0.8,0,TAU);ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,Math.min(1.8+progress*.8,stageBox.sw/145),0,TAU);ctx.fill();
     });
-    ctx.shadowBlur=0;
+    ctx.restore();
 
     if(running) rafId=requestAnimationFrame(loop);
   }

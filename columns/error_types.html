@@ -18,14 +18,11 @@
 <meta content="第一種・第二種の過誤って何が違うの？" property="og:title"/>
 <meta content="α・β・検出力・効果量・サンプルサイズ。場合分けして2×2の表に置き直してみると、ごちゃつきが整理しやすくなる。" property="og:description"/>
 <meta content="https://statplay.net/columns/error_types.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 過誤の2×2" property="og:image:alt"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="第一種・第二種の過誤って何が違うの？" name="twitter:title"/>
 <meta content="α・β・検出力・効果量・サンプルサイズ。場合分けして2×2の表に置き直してみると、ごちゃつきが整理しやすくなる。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -513,7 +510,7 @@ body.theme-light .progress-bar { box-shadow: none; }
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/columns/error_types.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-columns-error_types-ab2fa4e78a57.png",
       "author": { "@type": "Organization", "name": "Sasai Lab" },
       "publisher": { "@type": "Organization", "name": "Sasai Lab" },
       "license": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -560,6 +557,12 @@ body.theme-light .progress-bar { box-shadow: none; }
 </script>
 <script src="../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/error_types.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/error_types.html">
+<meta property="og:image" content="https://statplay.net/og/ja-columns-error_types-ab2fa4e78a57.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 見逃しと誤判定、両方減らせる？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-columns-error_types-ab2fa4e78a57.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 見逃しと誤判定、両方減らせる？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -578,28 +581,21 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// CASE FILE — TYPE I vs TYPE II</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-alpha">α</span><span class="hi-beta">β</span></div>
-<div aria-hidden="true" class="hero-mat">
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−α</span><span class="hm-prob">正解</span><span class="hm-note">信頼度</span></div>
-<div class="hero-mat-cell phase-1"><span class="hm-tag">α</span><span class="hm-prob">冤罪</span><span class="hm-note">第一種</span></div>
-<div class="hero-mat-cell phase-1"><span class="hm-tag">β</span><span class="hm-prob">真犯人逃し</span><span class="hm-note">第二種</span></div>
-<div class="hero-mat-cell phase-2"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">検出力</span></span><span class="hm-note">power</span></div>
+<div class="hero-mat">
+<button class="hero-mat-cell phase-2" data-outcome="00" type="button"><span class="hm-tag">1−α</span><span class="hm-prob">正解</span><span class="hm-note">信頼度</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="01" type="button"><span class="hm-tag">α</span><span class="hm-prob">冤罪</span><span class="hm-note">第一種</span></button>
+<button class="hero-mat-cell phase-1" data-outcome="10" type="button"><span class="hm-tag">β</span><span class="hm-prob">真犯人逃し</span><span class="hm-note">第二種</span></button>
+<button class="hero-mat-cell phase-2" data-outcome="11" type="button"><span class="hm-tag">1−β</span><span class="hm-prob"><span class="hm-power">検出力</span></span><span class="hm-note">power</span></button>
 </div>
-<h1 class="hero-in-target" id="heroTitle">「冤罪」と「真犯人逃し」、<br/><em>似てるけど別物</em>。</h1>
-<p class="hook-sub hero-in-target" id="heroSub">
-「第一種の過誤」「第二種の過誤」。名前は知っている。式も眺めたことがある。<br/>
-それなのに、<strong>いざ問題に向き合うと、毎回ラベルがぶれる</strong>。<br/>
-このコラムは、その揺らぎを <strong>場合分けして 2×2 の表 1 枚</strong>に置き直してみる試みです。
-</p>
+<h1 class="hero-in-target" id="heroTitle">第一種と第二種の過誤、どちらが見逃し？</h1>
+<p class="hook-sub hero-in-target" id="heroSub">「差があるか」と「差があると判断したか」。二つを分けて、表の四つのマスを選んでみてください。</p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5分で読める</span>
 <span>3つのインタラクティブ</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="コンテンツへスクロール" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#outcomes" id="heroScroll">4マスの表を試す <span aria-hidden="true">↓</span></a>
 <!-- IntersectionObserver sentinel for Phase 2 cell reveal -->
 <div id="heroMatrixSentinel" style="position:absolute;bottom:-1px;width:1px;height:1px"></div>
 </div>
@@ -690,7 +686,7 @@ StatPlay の中にも過誤を扱うセクションがあるんですが、「α
 </div>
 <!-- ═══ 04. INTERACTIVE 1 ═══ -->
 <div class="col-divider"><span class="divider-num">04 · INTERACTIVE</span></div>
-<div class="col-section">
+<div class="col-section" id="outcomes">
 <h2>// 触ってみる — 4 マスはそれぞれ分布のどこ？</h2>
 <p>
 ここまでで「過誤は 2×2」という枠は揃いました。でも表だけだと、4 マスが分布のどこに対応するのかは見えてきません。
@@ -941,7 +937,7 @@ n=30 では同じ大きさの効果でも「効果なし」と判定するリス
 <a href="./birthday.html" class="fr-card">
   <span class="fr-icon" aria-hidden="true">🎂</span>
   <span class="fr-body">
-    <span class="fr-title">誕生日のパラドックス — 23人で50%超え</span>
+    <span class="fr-title">誕生日のパラドックス — 何人で50%を超える？</span>
     <span class="fr-desc">誰も誕生日が重ならない確率から、少なくとも1組が重なる確率を考えます。</span>
   </span>
   <span class="fr-arrow" aria-hidden="true">&rarr;</span>

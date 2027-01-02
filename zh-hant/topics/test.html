@@ -18,15 +18,11 @@
 <meta content="假設檢定 — p值、α、拒絕域的視覺化" property="og:title"/>
 <meta content="通過滑桿操作，直觀理解雙尾/單尾檢定、顯著水準α、拒絕域以及p值的概念。還能通過圖表快速理解z檢定的基本結構。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/topics/test.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 假設檢定" property="og:image:alt"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="假設檢定 — p值、α、拒絕域的視覺化" name="twitter:title"/>
 <meta content="通過滑桿操作，直觀理解雙尾/單尾檢定、顯著水準α、拒絕域以及p值的概念。還能通過圖表快速理解z檢定的基本結構。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 假設檢定" name="twitter:image:alt"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -59,7 +55,7 @@
         "url": "https://statplay.net/zh-hant/"
       },
       "url": "https://statplay.net/zh-hant/topics/test.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-hant-topics-test-aebe59671d58.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -98,6 +94,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/test.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/test.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-topics-test-aebe59671d58.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — p 值是曲線下的哪塊面積？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-topics-test-aebe59671d58.png"/>
+<meta name="twitter:image:alt" content="StatPlay — p 值是曲線下的哪塊面積？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -118,17 +120,8 @@
 
 <div class="sec-tag">I.04 / HYPOTHESIS TESTING</div>
 <h2 class="sec-title">假設檢定 <span class="sec-sub">— 拒絕還是不拒絕？</span></h2>
-<div class="story-bridge">如果原本沒有差異，觀察到這麼大的差異有多罕見？<span class="next">假設檢定</span>把這個問題轉化成曲線下的面積。</div>
-<p class="sec-desc"> <b>先想想什麼結果能提供證據</b>，讓我們有理由拒絕虛無假設。<br/> 假設 <code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）成立。算出 <b>檢定統計量 z</b> ，如果它落在 <b>事先選定的拒絕域</b>，就 <b>拒絕 H₀</b>。<br/> 試著比較<b>① z 和拒絕域的位置</b>，再看看 <b>② 兩類錯誤的機率</b>。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　選擇「雙尾」，設 α = 0.05。把 z 移到 1.96 附近，顏色變化處的 p 值約為 0.05。</li>
-<li><b>步驟 2</b>　把 z 調到 2.5，進入拒絕域。p 值怎麼變？</li>
-<li><b>步驟 3</b>　保持 z 為正，切換到「右側」。只計算右尾，p 值是雙尾檢定的一半。</li>
-</ol>
-</div>
+<p class="first-look">選擇雙尾檢定，設 α = 0.05。在 1.96 附近移動 z，結論何時改變？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ① 基礎：z值與拒絕域</h3>
 <div class="controls">
@@ -173,7 +166,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="假設檢定"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　選擇「雙尾」，設 α = 0.05。把 z 移到 1.96 附近，顏色變化處的 p 值約為 0.05。</li>
+<li><b>步驟 2</b>　把 z 調到 2.5，進入拒絕域。p 值怎麼變？</li>
+<li><b>步驟 3</b>　保持 z 為正，切換到「右側」。只計算右尾，p 值是雙尾檢定的一半。</li>
+</ol>
+</div></div>
+<div class="story-bridge">如果原本沒有差異，觀察到這麼大的差異有多罕見？<span class="next">假設檢定</span>把這個問題轉化成曲線下的面積。</div>
+<p class="sec-desc"> <b>先想想什麼結果能提供證據</b>，讓我們有理由拒絕虛無假設。<br/> 假設 <code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）成立。算出 <b>檢定統計量 z</b> ，如果它落在 <b>事先選定的拒絕域</b>，就 <b>拒絕 H₀</b>。<br/> 試著比較<b>① z 和拒絕域的位置</b>，再看看 <b>② 兩類錯誤的機率</b>。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — α・β・檢定力</b>

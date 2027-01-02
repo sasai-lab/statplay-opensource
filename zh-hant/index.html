@@ -13,13 +13,9 @@
 <meta content="website" property="og:type"/>
 <meta content="StatPlay — 動手學統計，直觀看懂公式" property="og:title"/>
 <meta content="對於被教材公式困住的統計學習者來說，這是重拾直覺的第一步。對95%信賴區間的誤解，以及t分配為何存在，通過移動滑桿就能明白。如果公式的含義能通過圖表理解，就回到教材上學習吧。" property="og:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 動手學統計，直觀看懂公式" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="StatPlay — 動手學統計，直觀看懂公式" name="twitter:title"/>
 <meta content="對於被教材公式困住的統計學習者來說，這是重拾直覺的第一步。對95%信賴區間的誤解，以及t分配為何存在，通過移動滑桿就能明白。如果公式的含義能通過圖表理解，就回到教材上學習吧。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 動手學統計，直觀看懂公式" name="twitter:image:alt"/>
 <link href="https://statplay.net/zh-hant/" rel="canonical"/>
 <meta content="https://statplay.net/zh-hant/" property="og:url"/>
 <meta content="StatPlay" property="og:site_name"/>
@@ -96,6 +92,12 @@
 
 <link href="https://statplay.net/zh/" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-index-d6cc1049b003.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 把統計公式變成能動的圖"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-index-d6cc1049b003.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 把統計公式變成能動的圖"/>
 </head>
 <body>
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -113,29 +115,24 @@
 <!-- ============ HERO ============ -->
 <div class="hero">
 <canvas aria-busy="true" aria-label="動態粒子背景" id="heroCanvas"></canvas>
+<div class="hero-brand">
 <h1 class="hero-title glitch" data-text="STATPLAY">STATPLAY</h1>
 <div class="hero-sub hero-sub--gap">[ <span>機率</span> → <span>推論</span> → <span>建模</span> ]</div>
-<p class="hero-lead hero-lead--ja">
-    統計學其實挺好玩的。<br/>
-    把卡住的公式畫出來，再一項一項動手試試。
-  </p>
+<p class="hero-lead">看得懂公式，卻想像不出圖形？</p>
 
-<button class="hero-cta" id="heroStart"><span>▶ 開始探索</span></button>
-<p class="hero-tagline">
-  公式能看懂，腦子裡卻沒有畫面？來這裡試試。
-</p>
-
+<a href="#quick-start" id="heroStart"><span>從問題找教材</span> ↓</a>
 </div>
-<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
-<section class="reveal section-tight--lead">
-<div class="story-bridge story-bridge--lead">
-<b>▼ 在這裡可以學到什麼？</b><br/>
-    看得懂公式，卻想不出它在數什麼？這套統計教材可以從這裡開始。<br/>
-    重新抽樣，95%信賴區間會怎樣移動？增加自由度，t分配的尾部會怎樣變化？在圖上找找和公式對應的部分。<br/>
-    看圖有了頭緒，可以再<b>回到書裡的公式試試看</b>。
-  </div>
-
-</section>
+<div class="first-lab" hidden="" id="firstLab">
+<div class="first-switch" role="group"></div>
+<h2 id="firstQuestion"></h2>
+<p class="first-hint"></p>
+<div class="first-chart"></div>
+<div class="first-label"><label></label><output></output></div>
+<div class="first-input"></div>
+<p aria-live="polite" class="first-result"></p>
+<a class="first-more"></a>
+</div>
+</div>
 <!-- ============ QUICK START — どこから始める？ / Where do I start? ============ -->
 <section class="reveal section-tight" id="quick-start">
 <div class="story-bridge story-bridge--lead">
@@ -157,25 +154,30 @@
 </div>
 
 </section>
+<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
+<section class="reveal section-tight--lead">
+<div class="story-bridge story-bridge--lead">
+<b>▼ 在這裡可以學到什麼？</b><br/>
+    看得懂公式，卻想不出它在數什麼？這套統計教材可以從這裡開始。<br/>
+    重新抽樣，95%信賴區間會怎樣移動？增加自由度，t分配的尾部會怎樣變化？在圖上找找和公式對應的部分。<br/>
+    看圖有了頭緒，可以再<b>回到書裡的公式試試看</b>。
+  </div>
+
+</section>
 <!-- ============ COLUMN PICKS ============ -->
 <section class="reveal section-tight" id="columns">
 <h2 class="sec-title sec-title--small">專欄</h2>
 
 <div class="col-intro">只看公式，有時很難弄清楚在比較什麼。不妨從偏差值、生日等感興趣的例子讀起。</div>
 
-<!-- source-column:multivariate_analysis -->
-<div class="col-card"><a class="col-card__title" href="/zh-hant/columns/multivariate_analysis.html">多變量分析能做什麼？ →</a><br/><span class="col-card__desc">用一份咖啡館問卷，看看怎樣預測、提取資訊、尋找關聯和分組。</span>
-<span class="col-card__related">相關主題 <a href="#mreg">多元線性迴歸</a> · <a href="#corr">相關係數</a></span></div>
-
-<!-- /source-column:multivariate_analysis -->
 <div class="col-card" style="--col-accent:var(--yellow)">
 <a class="col-card__title" href="/zh-hant/columns/deviation.html">什麼是偏差值？60 和 70 差多少？ →</a><br/>
 <span class="col-card__desc">當得分服從常態分配時，偏差值 60 約位於前 16%，70 約位於前 2%。可以用曲線下的面積確認。</span>
 <span class="col-card__related">相關主題 <a href="#stdnorm">標準常態分配</a> · <a href="#normal">常態分配與標準化</a> · <a href="#clt">中央極限定理</a></span>
 </div>
 <div class="col-card" style="--col-accent:var(--magenta)">
-<a class="col-card__title" href="/zh-hant/columns/birthday.html">生日悖論 — 只要 23 人，機率就超過一半？ →</a><br/>
-<span class="col-card__desc">23 人中至少兩人生日相同的機率超過 50%。試著改變人數，看看機率在哪裡超過一半。</span>
+<a class="col-card__title" href="/zh-hant/columns/birthday.html">生日悖論 — 多少人時機率會超過 50%？ →</a><br/>
+<span class="col-card__desc">先猜人數，再把生日逐個記在日曆上。</span>
 <span class="col-card__related">相關主題 <a href="#prob">機率的基本法則</a> · <a href="#morep">二項分配、卜瓦松分配與指數分配</a> · <a href="#chitest">卡方檢定</a></span>
 </div>
 <div class="col-card" style="--col-accent:var(--green)">
@@ -185,7 +187,7 @@
 </div>
 <div class="col-card" style="--col-accent:var(--cyan)">
 <a class="col-card__title" href="/zh-hant/columns/income_prediction.html">年收入預測 — 統計學能猜多準？ →</a><br/>
-<span class="col-card__desc">只知道年齡、性別和居住的都道府縣，能把年收入縮小到多大的範圍？用日本的例子試試多元迴歸。</span>
+<span class="col-card__desc">調整五項條件，比較平均年收入和個人年收入的區間。</span>
 <span class="col-card__related">相關主題 <a href="#reg">簡單線性迴歸</a> · <a href="#mreg">多元線性迴歸</a> · <a href="#corr">相關係數</a> · <a href="#ci">信賴區間</a></span>
 </div>
 <div class="col-card" style="--col-accent:var(--yellow)">
@@ -228,17 +230,8 @@
 </div>
 <div class="sec-tag">P1 / 標準常態分配</div>
 <h2 class="sec-title">標準常態分配 <span class="sec-sub">— 中間有多少面積？</span></h2>
-<div class="story-bridge">檢定和信賴區間裡常見的 <b>1.96</b>，在圖上是哪個位置？試著改變<span class="next">標準常態曲線</span>下的陰影寬度，比較中間和兩端的面積。</div>
-<p class="sec-desc"> 標準常態分配 N(0, 1) 的平均數為 0，標準差為 1。把常態變數的值減去平均數，再除以標準差，就能看出它高於或低於平均數幾個標準差。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　把 k 調到 <b>1.0</b>。平均數左右各一個標準差的範圍內，面積約佔 68%。</li>
-<li><b>步驟 2</b>　把 k 調到 <b>2.0</b>，看看區間外還剩多少。左右兩端合計約佔 4.6%。</li>
-<li><b>步驟 3</b>　再試試 k = <b>3.0</b>。陰影面積現在約佔 99.7%。</li>
-</ol>
-</div>
+<p class="first-look">1.96 把曲線下的面積分成哪幾部分？拖曳 k，看看中間的面積。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ 68–95–99.7 法則</h3>
 <p class="sec-desc sec-desc--tight-sm"> 試著調整 <code>k</code>。陰影面積表示與平均數相差不超過 k 個標準差的機率。<b>k = 1.96</b> 時，中間約佔 95%，兩端各約佔 2.5%。 </p>
@@ -261,7 +254,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="snCanvas" data-title="標準常態分配"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　把 k 調到 <b>1.0</b>。平均數左右各一個標準差的範圍內，面積約佔 68%。</li>
+<li><b>步驟 2</b>　把 k 調到 <b>2.0</b>，看看區間外還剩多少。左右兩端合計約佔 4.6%。</li>
+<li><b>步驟 3</b>　再試試 k = <b>3.0</b>。陰影面積現在約佔 99.7%。</li>
+</ol>
+</div></div>
+<div class="story-bridge">檢定和信賴區間裡常見的 <b>1.96</b>，在圖上是哪個位置？試著改變<span class="next">標準常態曲線</span>下的陰影寬度，比較中間和兩端的面積。</div>
+<p class="sec-desc"> 標準常態分配 N(0, 1) 的平均數為 0，標準差為 1。把常態變數的值減去平均數，再除以標準差，就能看出它高於或低於平均數幾個標準差。 </p>
+
 
 <div class="sim-layout">
 <div class="guided-steps">
@@ -330,18 +333,8 @@
 </div>
 <div class="sec-tag">P2 / 常態分配與標準化</div>
 <h2 class="sec-title">常態分配與標準化 <span class="sec-sub">— 陰影面積受什麼影響？</span></h2>
-<div class="story-bridge">即使平均數相同，落在同一區間內的比例也可能很不一樣。試著分別調整 μ 和 σ。</div>
-<p class="sec-desc"> 在常態分配 N(μ, σ²) 中，μ 表示中心，σ 表示分散程度。要看身高在 165 至 175 公分之間的機率，就看這兩個端點之間曲線下的面積。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　保持 μ = 0、σ = 1，把區間設為 [−1, 1]。這段面積約佔 68.3%。</li>
-<li><b>步驟 2</b>　把 σ 調到 0.5。曲線變窄，同一區間內的面積約佔 95.4%。</li>
-<li><b>步驟 3</b>　把 μ 移到 2。這時中心已經移到區間外，陰影面積有什麼變化？</li>
-<li><b>步驟 4</b>　試著在圖上拖曳邊界。離得較近的端點 a 或 b 會跟著移動。</li>
-</ol>
-</div>
+<p class="first-look">固定區間兩端，改變平均數 μ。陰影面積怎麼變？</p><div class="sim-layout">
+
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
@@ -371,7 +364,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="normalCanvas" data-title="常態分配"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　保持 μ = 0、σ = 1，把區間設為 [−1, 1]。這段面積約佔 68.3%。</li>
+<li><b>步驟 2</b>　把 σ 調到 0.5。曲線變窄，同一區間內的面積約佔 95.4%。</li>
+<li><b>步驟 3</b>　把 μ 移到 2。這時中心已經移到區間外，陰影面積有什麼變化？</li>
+<li><b>步驟 4</b>　試著在圖上拖曳邊界。離得較近的端點 a 或 b 會跟著移動。</li>
+</ol>
+</div></div>
+<div class="story-bridge">即使平均數相同，落在同一區間內的比例也可能很不一樣。試著分別調整 μ 和 σ。</div>
+<p class="sec-desc"> 在常態分配 N(μ, σ²) 中，μ 表示中心，σ 表示分散程度。要看身高在 165 至 175 公分之間的機率，就看這兩個端點之間曲線下的面積。 </p>
+
 <div class="learn-more-link">
 <a href="/zh-hant/topics/normal.html">📖 查看公式與詳細講解 →</a>
 </div>
@@ -391,19 +395,8 @@
 </div>
 <div class="sec-tag">P3 / 機率的基本法則</div>
 <h2 class="sec-title">機率的基本法則 <span class="sec-sub">— 用文氏圖理解機率</span></h2>
-<div class="story-bridge">“A 或 B”和“已知 B 發生時 A 也發生”涉及同樣兩個事件。兩次要看的區域有什麼不同？</div>
-<p class="sec-desc"> 試著移動兩個圓。算“A 或 B”時，重疊部分只算一次。已知 B 發生時，就把 B 的圓當作全部範圍。 </p>
-<div class="example-box"> <b>來看個例子</b><br/> 從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　先看初始值下的 P(A∪B)。減去重複計算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
-<li><b>步驟 2</b>　點選「設為相互獨立」，比較重疊部分的機率和 P(A) × P(B)。</li>
-<li><b>步驟 3</b>　把 P(A∩B) 調到接近 0。兩個圓不再重疊時，A 和 B 不能同時發生。</li>
-<li><b>步驟 4</b>　讓 P(A∩B) 接近 P(B)。這時 B 有多少落在 A 裡面？已知 B 發生時，A 也發生的機率接近 1。</li>
-</ol>
-</div>
+<p class="first-look">增大 A 和 B 重疊的部分，至少發生一個的機率怎麼變？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ 互動文氏圖</h3>
 <div class="controls">
@@ -436,7 +429,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="機率的基本法則"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　先看初始值下的 P(A∪B)。減去重複計算的部分，得到 0.4 + 0.3 − 0.12 = 0.58。</li>
+<li><b>步驟 2</b>　點選「設為相互獨立」，比較重疊部分的機率和 P(A) × P(B)。</li>
+<li><b>步驟 3</b>　把 P(A∩B) 調到接近 0。兩個圓不再重疊時，A 和 B 不能同時發生。</li>
+<li><b>步驟 4</b>　讓 P(A∩B) 接近 P(B)。這時 B 有多少落在 A 裡面？已知 B 發生時，A 也發生的機率接近 1。</li>
+</ol>
+</div></div>
+<div class="story-bridge">“A 或 B”和“已知 B 發生時 A 也發生”涉及同樣兩個事件。兩次要看的區域有什麼不同？</div>
+<p class="sec-desc"> 試著移動兩個圓。算“A 或 B”時，重疊部分只算一次。已知 B 發生時，就把 B 的圓當作全部範圍。 </p>
+<div class="example-box"> <b>來看個例子</b><br/> 從 52 張撲克牌中抽一張。A 代表抽到紅桃（13/52 = 0.25），B 代表抽到 J、Q 或 K（12/52 ≈ 0.23）。<br/> A∩B 就是抽到紅桃 J、Q 或 K（3/52 ≈ 0.06）。所以 P(A∪B) ≈ 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">再看兩個獨立事件。擲兩枚骰子，A 代表第一枚是偶數，B 代表第二枚不小於 3。前者不影響後者，所以 P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
+
 <div class="learn-more-link">
 <a href="/zh-hant/topics/prob.html">📖 查看公式與詳細講解 →</a>
 </div>
@@ -456,18 +461,8 @@
 </div>
 <div class="sec-tag">P4 / 貝氏定理</div>
 <h2 class="sec-title">貝氏定理 <span class="sec-sub">— 檢測結果為陽性，意味著什麼？</span></h2>
-<div class="story-bridge">檢測能找出 99% 的患者。結果呈陽性的人中，患病的也佔 99% 嗎？試著只看結果為陽性的人。</div>
-<p class="sec-desc"> 假設盛行率為1%、敏感度為99%、特異度為95%。每1000人中，預計有9.9人真陽性、49.5人偽陽性，合計59.4人呈陽性。<b>陽性者中約17%確實罹病。</b> </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　把盛行率從 <b>0.001</b> 調到 <b>0.4</b>。敏感度保持 99%、特異度保持 95%，陽性預測值就從 <b>1.94%</b> 變為 <b>92.96%</b>。</li>
-<li><b>步驟 2</b>　把盛行率調回 0.001。平均每 100 名陽性者中約有 2 人患病。</li>
-<li><b>步驟 3</b>　保持盛行率為 0.001，把特異度提高到 99.9%。看看偽陽性人數有什麼變化。</li>
-<li><b>步驟 4</b>　在 1,000 人的圖中，比較真陽性和偽陽性的人數。</li>
-</ol>
-</div>
+<p class="first-look">檢測效能不變，改變盛行率，看看陽性結果中真正患病的比例。</p><div class="sim-layout">
+
 <div class="panel">
 <div class="controls">
 <div class="ctrl">
@@ -512,7 +507,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="bayesCanvas" data-title="貝氏定理"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　把盛行率從 <b>0.001</b> 調到 <b>0.4</b>。敏感度保持 99%、特異度保持 95%，陽性預測值就從 <b>1.94%</b> 變為 <b>92.96%</b>。</li>
+<li><b>步驟 2</b>　把盛行率調回 0.001。平均每 100 名陽性者中約有 2 人患病。</li>
+<li><b>步驟 3</b>　保持盛行率為 0.001，把特異度提高到 99.9%。看看偽陽性人數有什麼變化。</li>
+<li><b>步驟 4</b>　在 1,000 人的圖中，比較真陽性和偽陽性的人數。</li>
+</ol>
+</div></div>
+<div class="story-bridge">檢測能找出 99% 的患者。結果呈陽性的人中，患病的也佔 99% 嗎？試著只看結果為陽性的人。</div>
+<p class="sec-desc"> 假設盛行率為1%、敏感度為99%、特異度為95%。每1000人中，預計有9.9人真陽性、49.5人偽陽性，合計59.4人呈陽性。<b>陽性者中約17%確實罹病。</b> </p>
+
 <div class="learn-more-link">
 <a href="/zh-hant/topics/bayes.html">📖 查看公式與詳細講解 →</a>
 </div>
@@ -529,17 +535,8 @@
 </div>
 <div class="sec-tag">P5 / 二項分配、卜瓦松分配與指數分配</div>
 <h2 class="sec-title">二項分配、卜瓦松分配與指數分配 <span class="sec-sub">— 怎樣描述事件次數和等待時間？</span></h2>
-<div class="story-bridge">有多少人通過考試？一小時來了幾位顧客？下一位還要等多久？試著比較三張圖的橫軸單位。</div>
-<div class="sec-desc">獨立試驗次數固定、每次成功機率相同時，成功次數服從二項分配。在速率固定的卜瓦松過程中，一段時間內的發生次數服從卜瓦松分配，等到下一次發生的時間服從指數分配。</div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　保持 n = 20，把 p 從 0.5 調到 0.1。原本對稱的柱形向右拖出長尾。</li>
-<li><b>步驟 2</b>　試試 n = 50、p = 0.06，和平均數為 3 的卜瓦松分配比一比。</li>
-<li><b>步驟 3</b>　增大 n、減小 p，讓 np 保持在 3 附近。兩組柱子有多接近？</li>
-</ol>
-</div>
+<p class="first-look">將 n 設為 20，把 p 從 0.5 調到 0.1。最高的長條移到了哪裡？</p><div class="sim-layout">
+
 <div class="panel">
 
 <div class="panel-title">二項分配 B(n, p)</div>
@@ -559,7 +556,17 @@
 </div>
 <div class="sec-bridge">當 n → ∞ 且 np → λ 時，二項式趨近於卜瓦松分配。</div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　保持 n = 20，把 p 從 0.5 調到 0.1。原本對稱的柱形向右拖出長尾。</li>
+<li><b>步驟 2</b>　試試 n = 50、p = 0.06，和平均數為 3 的卜瓦松分配比一比。</li>
+<li><b>步驟 3</b>　增大 n、減小 p，讓 np 保持在 3 附近。兩組柱子有多接近？</li>
+</ol>
+</div></div>
+<div class="story-bridge">有多少人通過考試？一小時來了幾位顧客？下一位還要等多久？試著比較三張圖的橫軸單位。</div>
+<div class="sec-desc">獨立試驗次數固定、每次成功機率相同時，成功次數服從二項分配。在速率固定的卜瓦松過程中，一段時間內的發生次數服從卜瓦松分配，等到下一次發生的時間服從指數分配。</div>
+
 
 <div class="sim-layout">
 <div class="guided-steps">
@@ -706,17 +713,8 @@
 </div>
 <div class="sec-tag">I1 / 中央極限定理</div>
 <h2 class="sec-title">中央極限定理 <span class="sec-sub">— 樣本平均數會怎樣變化？</span></h2>
-<div class="story-bridge">原來的分配偏向一邊，樣本平均數會排成什麼形狀？試著反覆抽取一樣大的樣本。</div>
-<p class="sec-desc">每組紫點算出一個樣本平均數，用青色點表示。在這裡，從同一分配獨立抽樣，樣本平均數的標準誤為 σ/√n。試著增大每組的樣本數 n，看看標準誤怎麼變。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試</b>
-<ol>
-<li>抽出 5 個值，算一次平均。每抽一組，直方圖裡就多一個樣本平均數。</li>
-<li>保持每組個數不變，重複 3,000 次。平均數集中在哪裡？</li>
-<li>把每組的個數從 5 增到 30。直方圖的寬度怎麼變？</li>
-</ol>
-</div>
+<p class="first-look">從偏斜的分配抽樣，改變每組樣本數，看看各組平均數的分配。</p><div class="sim-layout">
+
 <div class="panel lesson-panel">
 <div class="controls">
 <div class="ctrl">
@@ -762,7 +760,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="cltCanvas" data-title="中央極限定理"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試</b>
+<ol>
+<li>抽出 5 個值，算一次平均。每抽一組，直方圖裡就多一個樣本平均數。</li>
+<li>保持每組個數不變，重複 3,000 次。平均數集中在哪裡？</li>
+<li>把每組的個數從 5 增到 30。直方圖的寬度怎麼變？</li>
+</ol>
+</div></div>
+<div class="story-bridge">原來的分配偏向一邊，樣本平均數會排成什麼形狀？試著反覆抽取一樣大的樣本。</div>
+<p class="sec-desc">每組紫點算出一個樣本平均數，用青色點表示。在這裡，從同一分配獨立抽樣，樣本平均數的標準誤為 σ/√n。試著增大每組的樣本數 n，看看標準誤怎麼變。</p>
+
 <div class="learn-more-link">
 <a href="/zh-hant/topics/clt.html">📖 查看公式與詳細講解 →</a>
 </div>
@@ -779,18 +787,8 @@
 </div>
 <div class="sec-tag">I2 / 大數法則</div>
 <h2 class="sec-title">大數法則 <span class="sec-sub">— 次數多了，平平均數會接近哪裡？</span></h2>
-<div class="story-bridge">反覆獨立拋同一枚硬幣，正面朝上的比例會怎麼變？<span class="next">大數法則</span>描述了這個比例如何接近正面朝上的機率。</div>
-<p class="sec-desc"> 一開始多拋出一次正面，比例就可能變動不少。試著多模擬幾次，比較開頭和末尾的變動幅度。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　設 p = 0.5，點選「▶ 模擬」。看看最初幾次的比例怎麼變。</li>
-<li><b>步驟 2</b>　重設後再試一次。兩次開頭的軌跡不同，拋很多次後呢？</li>
-<li><b>步驟 3</b>　把 p 改為 0.8。正面朝上的比例現在會趨近 0.8。</li>
-<li><b>步驟 4</b>　試試 p = 0.05。即使一開始沒有正面，次數多了，比例也會逐漸接近 0.05。</li>
-</ol>
-</div>
+<p class="first-look">模擬擲硬幣，比較剛開始和後來正面累計比例的波動。</p><div class="sim-layout">
+
 <div class="panel" data-autorun="llnRun">
 <div class="controls">
 <div class="ctrl">
@@ -830,7 +828,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="llnCanvas" data-title="大數法則"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　設 p = 0.5，點選「▶ 模擬」。看看最初幾次的比例怎麼變。</li>
+<li><b>步驟 2</b>　重設後再試一次。兩次開頭的軌跡不同，拋很多次後呢？</li>
+<li><b>步驟 3</b>　把 p 改為 0.8。正面朝上的比例現在會趨近 0.8。</li>
+<li><b>步驟 4</b>　試試 p = 0.05。即使一開始沒有正面，次數多了，比例也會逐漸接近 0.05。</li>
+</ol>
+</div></div>
+<div class="story-bridge">反覆獨立拋同一枚硬幣，正面朝上的比例會怎麼變？<span class="next">大數法則</span>描述了這個比例如何接近正面朝上的機率。</div>
+<p class="sec-desc"> 一開始多拋出一次正面，比例就可能變動不少。試著多模擬幾次，比較開頭和末尾的變動幅度。 </p>
+
 <div class="learn-more-link">
 <a href="/zh-hant/topics/lln.html">📖 查看公式與詳細講解 →</a>
 </div>
@@ -846,17 +855,8 @@
 <div class="sec-tag">I3 / 信賴區間</div>
 
 <h2 class="sec-title">信賴區間 <span class="sec-sub">— 95% 到底指什麼？</span></h2>
-<div class="story-bridge">從平均數為 0 的常態分配獨立抽樣。大數法則告訴我們樣本平均數趨近哪裡。手頭只有 30 個值時，圍繞樣本平均數畫多寬的區間合適呢？</div>
-<p class="sec-desc">用同一方法反覆抽樣並構造 <b>95% 信賴區間</b>，長期來看，約 95% 的區間會包含真實的母體平均數。試著每次產生 300 個區間，看看沒包含母體平均數的粉色區間佔比如何在 5% 附近波動。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試</b>
-<ol>
-<li>先畫一個區間，看看兩端和 μ = 0 的虛線分別在哪裡。</li>
-<li>點選「逐個查看未涵蓋的區間」。區間端點離母體平均數還差多少？</li>
-<li>產生 300 個區間。再做幾次，涵蓋率有什麼變化？</li>
-</ol>
-</div>
+<p class="first-look">產生 300 個 95% 信賴區間。有幾個沒有涵蓋代表母體平均數的垂直虛線？</p><div class="sim-layout">
+
 <div class="panel lesson-panel ci-panel">
 <div class="controls">
 <div class="ctrl"><label>n = <span class="val" id="ciNVal">30</span></label>
@@ -884,7 +884,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="ciCanvas" data-title="信賴區間"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試</b>
+<ol>
+<li>先畫一個區間，看看兩端和 μ = 0 的虛線分別在哪裡。</li>
+<li>點選「逐個查看未涵蓋的區間」。區間端點離母體平均數還差多少？</li>
+<li>產生 300 個區間。再做幾次，涵蓋率有什麼變化？</li>
+</ol>
+</div></div>
+<div class="story-bridge">從平均數為 0 的常態分配獨立抽樣。大數法則告訴我們樣本平均數趨近哪裡。手頭只有 30 個值時，圍繞樣本平均數畫多寬的區間合適呢？</div>
+<p class="sec-desc">用同一方法反覆抽樣並構造 <b>95% 信賴區間</b>，長期來看，約 95% 的區間會包含真實的母體平均數。試著每次產生 300 個區間，看看沒包含母體平均數的粉色區間佔比如何在 5% 附近波動。</p>
+
 <div class="learn-more-link"><a href="/zh-hant/topics/ci.html">📖 查看公式與詳細講解 →</a></div>
 
 
@@ -898,17 +908,8 @@
 </div>
 <div class="sec-tag">I4 / 假設檢定</div>
 <h2 class="sec-title">假設檢定 <span class="sec-sub">— 拒絕還是不拒絕？</span></h2>
-<div class="story-bridge">如果原本沒有差異，觀察到這麼大的差異有多罕見？<span class="next">假設檢定</span>把這個問題轉化成曲線下的面積。</div>
-<p class="sec-desc"> <b>先想想什麼結果能提供證據</b>，讓我們有理由拒絕虛無假設。<br/> 假設 <code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）成立。算出 <b>檢定統計量 z</b> ，如果它落在 <b>事先選定的拒絕域</b>，就 <b>拒絕 H₀</b>。<br/> 試著比較<b>① z 和拒絕域的位置</b>，再看看 <b>② 兩類錯誤的機率</b>。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　選擇「雙尾」，設 α = 0.05。把 z 移到 1.96 附近，顏色變化處的 p 值約為 0.05。</li>
-<li><b>步驟 2</b>　把 z 調到 2.5，進入拒絕域。p 值怎麼變？</li>
-<li><b>步驟 3</b>　保持 z 為正，切換到「右側」。只計算右尾，p 值是雙尾檢定的一半。</li>
-</ol>
-</div>
+<p class="first-look">選擇雙尾檢定，設 α = 0.05。在 1.96 附近移動 z，結論何時改變？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ① 基礎：z值與拒絕域</h3>
 <div class="controls">
@@ -953,7 +954,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="testCanvas" data-title="假設檢定"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　選擇「雙尾」，設 α = 0.05。把 z 移到 1.96 附近，顏色變化處的 p 值約為 0.05。</li>
+<li><b>步驟 2</b>　把 z 調到 2.5，進入拒絕域。p 值怎麼變？</li>
+<li><b>步驟 3</b>　保持 z 為正，切換到「右側」。只計算右尾，p 值是雙尾檢定的一半。</li>
+</ol>
+</div></div>
+<div class="story-bridge">如果原本沒有差異，觀察到這麼大的差異有多罕見？<span class="next">假設檢定</span>把這個問題轉化成曲線下的面積。</div>
+<p class="sec-desc"> <b>先想想什麼結果能提供證據</b>，讓我們有理由拒絕虛無假設。<br/> 假設 <code>H₀</code>（<span class="term-gloss" title="虛無假設：即「無效果」「無差異」這種較為簡單的假設。首先假設這一假設成立，然後進行檢定。">虛無假設</span>）成立。算出 <b>檢定統計量 z</b> ，如果它落在 <b>事先選定的拒絕域</b>，就 <b>拒絕 H₀</b>。<br/> 試著比較<b>① z 和拒絕域的位置</b>，再看看 <b>② 兩類錯誤的機率</b>。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>動手試試 — 按順序操作</b>
@@ -1018,18 +1029,8 @@
 </div>
 <div class="sec-tag">I5 / 母體比例的檢定與估計</div>
 <h2 class="sec-title">母體比例的檢定與估計 <span class="sec-sub">— 樣本比例有多精確？</span></h2>
-<div class="story-bridge">同樣是 60% 的人贊成，問了多少人會影響估計的精度。估計比例和檢定比例時，標準誤的算法也有區別。</div>
-<p class="sec-desc"> 用成功次數 x 除以試驗次數 n，得到<b>樣本比例 p̂ = x/n</b>。先構造區間，再看看做檢定時標準誤用的是哪個比例。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　先看 15 人中有 8 人贊成的情況，比例為 53.3%。找找 95% 信賴區間的兩個端點。</li>
-<li><b>步驟 2</b>　改為 150 人中有 80 人贊成。比例相同，區間寬度呢？</li>
-<li><b>步驟 3</b>　再看 150 人中有 135 人贊成的情況。保持人數不變，比較兩次的區間寬度。</li>
-<li><b>步驟 4</b>　試試 10 人中有 9 人贊成。只有 1 人不贊成，看看關於常態近似的提示。</li>
-</ol>
-</div>
+<p class="first-look">15 人中有 8 人贊成。再多 1 人贊成，區間的兩端會怎麼移動？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ ①母體比例的區間估計</h3>
 <div class="controls">
@@ -1075,7 +1076,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="ptCiCanvas" data-title="母體比例的區間估計"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　先看 15 人中有 8 人贊成的情況，比例為 53.3%。找找 95% 信賴區間的兩個端點。</li>
+<li><b>步驟 2</b>　改為 150 人中有 80 人贊成。比例相同，區間寬度呢？</li>
+<li><b>步驟 3</b>　再看 150 人中有 135 人贊成的情況。保持人數不變，比較兩次的區間寬度。</li>
+<li><b>步驟 4</b>　試試 10 人中有 9 人贊成。只有 1 人不贊成，看看關於常態近似的提示。</li>
+</ol>
+</div></div>
+<div class="story-bridge">同樣是 60% 的人贊成，問了多少人會影響估計的精度。估計比例和檢定比例時，標準誤的算法也有區別。</div>
+<p class="sec-desc"> 用成功次數 x 除以試驗次數 n，得到<b>樣本比例 p̂ = x/n</b>。先構造區間，再看看做檢定時標準誤用的是哪個比例。 </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>有多少區間包含母體比例？</b>
@@ -1270,19 +1282,8 @@
 </div>
 <div class="sec-tag"><span>I6 / t · χ² · F 分配</span></div>
 <h2 class="sec-title">三種常用的檢定分配 <span class="sec-sub">— t、χ² 和 F 分配是怎麼來的？</span></h2>
-<div class="story-bridge">前面檢定平均數時，假設已知母體標準差 σ。現實中，往往連 <b>σ 也得靠樣本估計</b>。從常態母體獨立抽樣時，用樣本標準差代替 σ，檢定統計量就從標準常態分配變成了<span class="next"> t 分配</span>。要檢定母體變異數，用 <b>χ²</b>；要比較兩個獨立常態母體的變異數，用 <b>F</b>。這三種分配都可以由 <span class="term-gloss" title="N(0,1)：平均數為0、標準差為1的標準常態分配。這是所有常態分配的基準。">N(0,1)</span> 構造出來。關鍵是看<b>哪些量未知</b>，以及要比較什麼。</div>
-<p class="sec-desc"><b>t、χ² 和 F 分配</b> 都可以從<b>相互獨立的標準常態變數</b>出發推導出來。該選哪一個呢？<br/> 可以試試 <b>t</b> 檢定母體變異數未知時的平均數，用 <b>χ²</b> 檢定變異數或比較實際與預期的次數，用 <b>F</b> 比較兩個變異數的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在約束條件下仍能獨立變化的數值個數。單樣本 t 檢定中它等於樣本數減 1。自由度越小，t 分配的尾部越厚。">自由度</span>改變時，三條曲線的尾部各有什麼變化？</span></p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　試試 n = <b>3</b>，自由度為 2。把兩端和常態曲線的虛線比一比。</li>
-<li><b>步驟 2</b>　把 n 增到 <b>10</b>。自由度為 9 時，尾部仍比常態分配厚。差距縮小了嗎？</li>
-<li><b>步驟 3</b>　試試 n = <b>31</b>。比較 t 曲線和 N(0, 1)，再看看兩個區間的寬度。</li>
-</ol>
+<p class="first-look">從 3 開始增大 n，看看 t 分配和常態分配的尾端相差多少。</p><div class="sim-layout">
 
-
-</div>
 <div class="panel" id="dists-t">
 <h3 class="cy-head cy-head--compact">▶ t分配</h3>
 <div class="dist-card"> <b class="cy">製作方法：</b> t = Z / √(χ²ₖ/k) ， Z~N(0,1)。 <br/> <b class="cy">恰好的時機：</b> 母體變異數未知的平均數檢定，迴歸係數的t值。<br/><span class="ctrl-note">例如：在調查30人的班級平均分是否與全國平均水平不同時。</span><br/> <b class="cy">特點：</b> t 分配的尾部比常態分配厚，出現極端值的機率更大。df 趨於無窮時，t 分配趨近於 N(0,1)。 </div>
@@ -1332,7 +1333,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分配"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　試試 n = <b>3</b>，自由度為 2。把兩端和常態曲線的虛線比一比。</li>
+<li><b>步驟 2</b>　把 n 增到 <b>10</b>。自由度為 9 時，尾部仍比常態分配厚。差距縮小了嗎？</li>
+<li><b>步驟 3</b>　試試 n = <b>31</b>。比較 t 曲線和 N(0, 1)，再看看兩個區間的寬度。</li>
+</ol>
+
+
+</div></div>
+<div class="story-bridge">前面檢定平均數時，假設已知母體標準差 σ。現實中，往往連 <b>σ 也得靠樣本估計</b>。從常態母體獨立抽樣時，用樣本標準差代替 σ，檢定統計量就從標準常態分配變成了<span class="next"> t 分配</span>。要檢定母體變異數，用 <b>χ²</b>；要比較兩個獨立常態母體的變異數，用 <b>F</b>。這三種分配都可以由 <span class="term-gloss" title="N(0,1)：平均數為0、標準差為1的標準常態分配。這是所有常態分配的基準。">N(0,1)</span> 構造出來。關鍵是看<b>哪些量未知</b>，以及要比較什麼。</div>
+<p class="sec-desc"><b>t、χ² 和 F 分配</b> 都可以從<b>相互獨立的標準常態變數</b>出發推導出來。該選哪一個呢？<br/> 可以試試 <b>t</b> 檢定母體變異數未知時的平均數，用 <b>χ²</b> 檢定變異數或比較實際與預期的次數，用 <b>F</b> 比較兩個變異數的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在約束條件下仍能獨立變化的數值個數。單樣本 t 檢定中它等於樣本數減 1。自由度越小，t 分配的尾部越厚。">自由度</span>改變時，三條曲線的尾部各有什麼變化？</span></p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>實驗指南 — χ²分配</b>
@@ -1480,18 +1493,8 @@
 </div>
 <div class="sec-tag"><span>I7 / 卡方檢定</span></div>
 <h2 class="sec-title">卡方檢定 <span class="sec-sub">— 將偏差量化為數值</span></h2>
-<div class="story-bridge">骰子各點數出現的次數，或問卷各選項的人數，與預期相差多少？先挑幾類比一比。</div>
-<p class="sec-desc"> 適合度檢定可以看骰子各面出現的機率是否相同。獨立性檢定可以看年齡組和問卷答案是否有關。兩者都用 <b>χ² = Σ (O−E)²/E</b> 比較實際次數 O 和期望次數 E。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 按順序操作</b>
-<ol>
-<li><b>步驟 1</b>　選擇「公平骰子」，點選「▶ 自動試驗」。即使骰子公平，χ² 和 p 值也會波動，有時仍會拒絕虛無假設。</li>
-<li><b>步驟 2</b>　換成更容易擲出 6 的骰子。隨著點數 6 出現得越來越多，χ² 和 p 值怎麼變？</li>
-<li><b>步驟 3</b>　把 α 降到 0.01。這時 p 值要多小，才會拒絕虛無假設？</li>
-<li><b>步驟 4</b>　重設後給每根柱子加上相同的次數。六個點數出現的次數相同時，χ² 是多少？</li>
-</ol>
-</div>
+<p class="first-look">多擲幾次公平骰子，看看各點數的次數差異和 p 值的變化。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ ① 適合度檢定 — 骰子公平嗎？</h3>
 <div class="drag-hint drag-hint--tight">
@@ -1538,7 +1541,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="chitestCanvas" data-title="適合度檢定"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 按順序操作</b>
+<ol>
+<li><b>步驟 1</b>　選擇「公平骰子」，點選「▶ 自動試驗」。即使骰子公平，χ² 和 p 值也會波動，有時仍會拒絕虛無假設。</li>
+<li><b>步驟 2</b>　換成更容易擲出 6 的骰子。隨著點數 6 出現得越來越多，χ² 和 p 值怎麼變？</li>
+<li><b>步驟 3</b>　把 α 降到 0.01。這時 p 值要多小，才會拒絕虛無假設？</li>
+<li><b>步驟 4</b>　重設後給每根柱子加上相同的次數。六個點數出現的次數相同時，χ² 是多少？</li>
+</ol>
+</div></div>
+<div class="story-bridge">骰子各點數出現的次數，或問卷各選項的人數，與預期相差多少？先挑幾類比一比。</div>
+<p class="sec-desc"> 適合度檢定可以看骰子各面出現的機率是否相同。獨立性檢定可以看年齡組和問卷答案是否有關。兩者都用 <b>χ² = Σ (O−E)²/E</b> 比較實際次數 O 和期望次數 E。 </p>
+
 
 
 <div class="sim-layout">
@@ -1609,17 +1623,8 @@
 </div>
 <div class="sec-tag">I8 / 變異數分析</div>
 <h2 class="sec-title">變異數分析（ANOVA） <span class="sec-sub">— 組間差異有多大？</span></h2>
-<div class="story-bridge">要比較三組平均數，如果每次只比兩組，會怎樣？先試幾輪，再用變異數分析一起比較三組。</div>
-<p class="sec-desc"> 變異數分析把組間平均數的差異和組內的波動放在一起比較。保持平均數的差距不變，調整組內的分散程度。差異還明顯嗎？ </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 多重比較</b>
-<ol>
-<li><b>步驟 1</b>　點選「▶ 100次」。每次都從母體平均數相同的三組抽樣，兩兩做 3 次 t 檢定。</li>
-<li><b>步驟 2</b>　數數有顏色的方格。每個這樣的方格都代表至少出現一次偽陽性的試驗。</li>
-<li><b>步驟 3</b>　點選「▶ 1000次」。比較至少出現一次偽陽性的試驗比例和單次檢定的 5% 顯著水準。</li>
-</ol>
-</div>
+<p class="first-look">三組母體平均數相同。試 100 次，有幾次會檢出差異？</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 為什麼不能反覆進行t檢定？</h3>
 <div class="drag-hint drag-hint--tight">
@@ -1649,7 +1654,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="mcSimCanvas" data-title="多重比較模擬"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 多重比較</b>
+<ol>
+<li><b>步驟 1</b>　點選「▶ 100次」。每次都從母體平均數相同的三組抽樣，兩兩做 3 次 t 檢定。</li>
+<li><b>步驟 2</b>　數數有顏色的方格。每個這樣的方格都代表至少出現一次偽陽性的試驗。</li>
+<li><b>步驟 3</b>　點選「▶ 1000次」。比較至少出現一次偽陽性的試驗比例和單次檢定的 5% 顯著水準。</li>
+</ol>
+</div></div>
+<div class="story-bridge">要比較三組平均數，如果每次只比兩組，會怎樣？先試幾輪，再用變異數分析一起比較三組。</div>
+<p class="sec-desc"> 變異數分析把組間平均數的差異和組內的波動放在一起比較。保持平均數的差距不變，調整組內的分散程度。差異還明顯嗎？ </p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <p class="sim-warning">這種檢定能夠避免上述模擬中出現的「偽陽性現象」，也就是通過一次檢定就能實現這一點。</p>
@@ -1752,18 +1767,8 @@
 </div>
 <div class="sec-tag">M0 / 相關係數</div>
 <h2 class="sec-title">相關係數 <span class="sec-sub">— 測量兩個變數的「關聯」程度</span></h2>
-<div class="story-bridge">學習時間越長、分數往往越高時，散佈圖裡的點大致向右上方排列。<b>相關係數 r</b> 能描述這種排列的哪些特點？</div>
-<p class="sec-desc"> 所有點都在一條上升直線上時，r = +1，下降直線則為 −1。試著在遠離兩條平均數線的地方加一個點，看看它的位置怎樣影響線性相關。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 改變相關係數</b>
-<ol>
-<li><b>步驟 1</b>　設 r = 0.80，點選「▶ 產生」，看看點怎樣向右上方排列。</li>
-<li><b>步驟 2</b>　改為 r = −0.60，再點「▶ 產生」。這次點朝哪個方向排列？</li>
-<li><b>步驟 3</b>　設 r = 0.00，點選「▶ 產生」。還能看出明顯的線性趨勢嗎？</li>
-<li><b>步驟 4</b>　點選「↺ 重設」，把點排成<b>對稱的 U 形</b>。即使曲線很清楚，r 也可能接近 0。</li>
-</ol>
-</div>
+<p class="first-look">在向上傾斜的散佈圖右下角加一個點，相關係數改變了多少？</p><div class="sim-layout">
+
 <div class="panel" data-autorun="corrGen">
 <div class="controls">
 <div class="ctrl">
@@ -1797,7 +1802,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="corrCanvas" data-title="相關係數"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 改變相關係數</b>
+<ol>
+<li><b>步驟 1</b>　設 r = 0.80，點選「▶ 產生」，看看點怎樣向右上方排列。</li>
+<li><b>步驟 2</b>　改為 r = −0.60，再點「▶ 產生」。這次點朝哪個方向排列？</li>
+<li><b>步驟 3</b>　設 r = 0.00，點選「▶ 產生」。還能看出明顯的線性趨勢嗎？</li>
+<li><b>步驟 4</b>　點選「↺ 重設」，把點排成<b>對稱的 U 形</b>。即使曲線很清楚，r 也可能接近 0。</li>
+</ol>
+</div></div>
+<div class="story-bridge">學習時間越長、分數往往越高時，散佈圖裡的點大致向右上方排列。<b>相關係數 r</b> 能描述這種排列的哪些特點？</div>
+<p class="sec-desc"> 所有點都在一條上升直線上時，r = +1，下降直線則為 −1。試著在遠離兩條平均數線的地方加一個點，看看它的位置怎樣影響線性相關。 </p>
+
 
 <div class="sim-layout">
 <div class="guided-steps">
@@ -1836,17 +1852,8 @@
 </div>
 <div class="sec-tag">M1 / 簡單線性迴歸分析</div>
 <h2 class="sec-title">簡單線性迴歸 <span class="sec-sub">— 使用最小平方法畫直線</span></h2>
-<div class="story-bridge">用一條直線來配適所有點，怎樣衡量它偏離各點的程度？先看看縱向的差距。</div>
-<p class="sec-desc"> 觀測值與迴歸線在縱向上的差就是<b>殘差</b>。最小平方法選擇殘差平方和最小的直線。試著加一個點，看看殘差和直線怎樣一起變。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試</b>
-<ol>
-<li>在遠離其他點的地方加一個點。比較虛線和實線的斜率。</li>
-<li>看看新加的點到直線的豎線段。換個位置，比較兩次的殘差。</li>
-<li>試試隨機產生 20 個點。重設後，再自己選位置加幾個點。</li>
-</ol>
-</div>
+<p class="first-look">在遠離點群的位置加一個點。直線的斜率改變了多少？</p><div class="sim-layout">
+
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="簡單線性迴歸的散佈圖和迴歸線。點選新增資料點。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -1875,7 +1882,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="簡單線性迴歸"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試</b>
+<ol>
+<li>在遠離其他點的地方加一個點。比較虛線和實線的斜率。</li>
+<li>看看新加的點到直線的豎線段。換個位置，比較兩次的殘差。</li>
+<li>試試隨機產生 20 個點。重設後，再自己選位置加幾個點。</li>
+</ol>
+</div></div>
+<div class="story-bridge">用一條直線來配適所有點，怎樣衡量它偏離各點的程度？先看看縱向的差距。</div>
+<p class="sec-desc"> 觀測值與迴歸線在縱向上的差就是<b>殘差</b>。最小平方法選擇殘差平方和最小的直線。試著加一個點，看看殘差和直線怎樣一起變。 </p>
+
 <div class="learn-more-link">
 <a href="/zh-hant/topics/reg.html">📖 查看公式與詳細講解 →</a>
 </div>
@@ -1892,18 +1909,8 @@
 </div>
 <div class="sec-tag">M2 / 多元線性迴歸</div>
 <h2 class="sec-title">多元線性迴歸 <span class="sec-sub">— 通過多個變數進行預測</span></h2>
-<div class="story-bridge">先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class="next">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。</div>
-<p class="sec-desc">一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 觀察係數的變化</b>
-<ol>
-<li>在相關性為-0.5的設定下，比較兩個β₁的值。</li>
-<li>將相關性設定為0試試。差異可能會變小，但基於樣本的離散程度仍然存在。</li>
-<li>將相關性設為+0.5後，差異的方向會如何變化呢？重新產生一下來驗證一下。</li>
-<li>也會進行R²的對比。對於相同的資料，即使增加變數也不會導致結果變差。在未知資料上的預測不一定會更好。</li>
-</ol>
-</div>
+<p class="first-look">改變解釋變數之間的相關性，看看兩個 β₁ 估計值何時開始分開。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 簡單線性迴歸 vs 多元線性迴歸 — β₁發生變化的時刻</h3>
 <div class="drag-hint drag-hint--tight">
@@ -1947,7 +1954,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="簡單迴歸與多元迴歸"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 觀察係數的變化</b>
+<ol>
+<li>在相關性為-0.5的設定下，比較兩個β₁的值。</li>
+<li>將相關性設定為0試試。差異可能會變小，但基於樣本的離散程度仍然存在。</li>
+<li>將相關性設為+0.5後，差異的方向會如何變化呢？重新產生一下來驗證一下。</li>
+<li>也會進行R²的對比。對於相同的資料，即使增加變數也不會導致結果變差。在未知資料上的預測不一定會更好。</li>
+</ol>
+</div></div>
+<div class="story-bridge">先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class="next">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。</div>
+<p class="sec-desc">一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。</p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>試著轉動三維迴歸平面</b>

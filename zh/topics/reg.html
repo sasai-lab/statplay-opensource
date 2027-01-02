@@ -18,15 +18,11 @@
 <meta content="一元线性回归 — 用最小二乘法拟合直线" property="og:title"/>
 <meta content="在画布上放置点，体验基于最小二乘法的回归直线的变化过程。直观理解残差、斜率β₁、截距β₀以及决定系数R²之间的关系。" property="og:description"/>
 <meta content="https://statplay.net/zh/topics/reg.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 一元线性回归分析" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="一元线性回归 — 用最小二乘法拟合直线" name="twitter:title"/>
 <meta content="在画布上放置点，体验基于最小二乘法的回归直线的变化过程。直观理解残差、斜率β₁、截距β₀以及决定系数R²之间的关系。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 一元线性回归分析" name="twitter:image:alt"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -60,7 +56,7 @@
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/topics/reg.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-topics-reg-850872f3745c.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -99,6 +95,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/reg.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/reg.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-topics-reg-850872f3745c.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 哪条直线最贴近这些点？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-topics-reg-850872f3745c.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 哪条直线最贴近这些点？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -119,17 +121,8 @@
 
 <div class="sec-tag">M.01 / SIMPLE REGRESSION</div>
 <h2 class="sec-title">一元线性回归 <span class="sec-sub">— 使用最小二乘法画直线</span></h2>
-<div class="story-bridge">用一条直线来拟合所有点，怎样衡量它偏离各点的程度？先看看纵向的差距。</div>
-<p class="sec-desc"> 观测值与回归线在纵向上的差就是<b>残差</b>。最小二乘法选择残差平方和最小的直线。试着加一个点，看看残差和直线怎样一起变。 </p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>动手试试</b>
-<ol>
-<li>在远离其他点的地方加一个点。比较虚线和实线的斜率。</li>
-<li>看看新加的点到直线的竖线段。换个位置，比较两次的残差。</li>
-<li>试试随机生成 20 个点。重置后，再自己选位置加几个点。</li>
-</ol>
-</div>
+<p class="first-look">在远离点群的位置加一个点。直线的斜率改变了多少？</p><div class="sim-layout">
+
 <div class="panel lesson-panel">
 <canvas aria-busy="true" aria-label="一元线性回归的散点图和回归直线。点击添加数据点。" class="canvas-crosshair" height="280" id="regCanvas"></canvas>
 <div class="lesson-actions">
@@ -158,7 +151,17 @@
 <button class="share-btn dl" data-kind="dl" data-share="regCanvas" data-title="一元线性回归"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>动手试试</b>
+<ol>
+<li>在远离其他点的地方加一个点。比较虚线和实线的斜率。</li>
+<li>看看新加的点到直线的竖线段。换个位置，比较两次的残差。</li>
+<li>试试随机生成 20 个点。重置后，再自己选位置加几个点。</li>
+</ol>
+</div></div>
+<div class="story-bridge">用一条直线来拟合所有点，怎样衡量它偏离各点的程度？先看看纵向的差距。</div>
+<p class="sec-desc"> 观测值与回归线在纵向上的差就是<b>残差</b>。最小二乘法选择残差平方和最小的直线。试着加一个点，看看残差和直线怎样一起变。 </p>
+
 
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>

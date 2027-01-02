@@ -18,15 +18,11 @@
 <meta content="多元線性迴歸 — 用多個變數預測成績" property="og:title"/>
 <meta content="通過學習時間和睡眠時間來預測成績。加入解釋變數後係數會如何變化，會與簡單線性迴歸進行比較，並在迴歸平面上進行驗證。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/topics/mreg.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 多元線性迴歸" property="og:image:alt"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="多元線性迴歸 — 用多個變數預測成績" name="twitter:title"/>
 <meta content="通過學習時間和睡眠時間來預測成績。加入解釋變數後係數會如何變化，會與簡單線性迴歸進行比較，並在迴歸平面上進行驗證。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 多元線性迴歸" name="twitter:image:alt"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -60,7 +56,7 @@
         "url": "https://statplay.net/zh-hant/"
       },
       "url": "https://statplay.net/zh-hant/topics/mreg.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-hant-topics-mreg-b015a15a1c43.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -99,6 +95,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/mreg.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/mreg.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-topics-mreg-b015a15a1c43.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 多加一個解釋變數會怎樣？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-topics-mreg-b015a15a1c43.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 多加一個解釋變數會怎樣？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -119,18 +121,8 @@
 
 <div class="sec-tag">M2 / 多元線性迴歸</div>
 <h2 class="sec-title">多元線性迴歸 <span class="sec-sub">— 通過多個變數進行預測</span></h2>
-<div class="story-bridge">先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class="next">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。</div>
-<p class="sec-desc">一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。</p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>動手試試 — 觀察係數的變化</b>
-<ol>
-<li>在相關性為-0.5的設定下，比較兩個β₁的值。</li>
-<li>將相關性設定為0試試。差異可能會變小，但基於樣本的離散程度仍然存在。</li>
-<li>將相關性設為+0.5後，差異的方向會如何變化呢？重新產生一下來驗證一下。</li>
-<li>也會進行R²的對比。對於相同的資料，即使增加變數也不會導致結果變差。在未知資料上的預測不一定會更好。</li>
-</ol>
-</div>
+<p class="first-look">改變解釋變數之間的相關性，看看兩個 β₁ 估計值何時開始分開。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head cy-head--compact">▶ 簡單線性迴歸 vs 多元線性迴歸 — β₁發生變化的時刻</h3>
 <div class="drag-hint drag-hint--tight">
@@ -174,7 +166,18 @@
 <button class="share-btn dl" data-kind="dl" data-share="mvCanvas" data-title="簡單迴歸與多元迴歸"><span>💾 儲存圖片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>動手試試 — 觀察係數的變化</b>
+<ol>
+<li>在相關性為-0.5的設定下，比較兩個β₁的值。</li>
+<li>將相關性設定為0試試。差異可能會變小，但基於樣本的離散程度仍然存在。</li>
+<li>將相關性設為+0.5後，差異的方向會如何變化呢？重新產生一下來驗證一下。</li>
+<li>也會進行R²的對比。對於相同的資料，即使增加變數也不會導致結果變差。在未知資料上的預測不一定會更好。</li>
+</ol>
+</div></div>
+<div class="story-bridge">先用學習時間預測成績，再把睡眠時間也加進去。<b>即便資料沒變，學習時間的係數</b>也可能發生變化。用<span class="next">多元線性迴歸</span>把幾個解釋變數放進同一個模型，看看原因。</div>
+<p class="sec-desc">一個解釋變數對應一條直線，兩個解釋變數就對應三維空間中的一個平面。先用下面的模擬資料比較係數。它們能否解釋為因果效應，還得另作分析。</p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>試著轉動三維迴歸平面</b>

@@ -106,40 +106,24 @@
 <!-- ============ HERO ============ -->
 <div class="hero">
   <canvas id="heroCanvas" aria-label="Animated particle background" aria-busy="true"></canvas>
+  <div class="hero-brand">
   <h1 class="hero-title glitch" data-text="STATPLAY">STATPLAY</h1>
   <div class="hero-sub hero-sub--gap">[ <span>PROBABILITY</span> → <span>INFERENCE</span> → <span>MODELING</span> ]</div>
-  <p data-lang="ja" class="hero-lead hero-lead--ja">
-    統計って、じつはめっちゃ面白い。<br>
-    式で止まったところを図にして、一つずつ動かしてみましょう。
-  </p>
-  <p data-lang="en" class="hero-lead">
-    Statistics is way more fun than it looks.<br>
-    Forget rote formulas — here the graphs move on their own, and the idea takes shape as you watch.
-  </p>
-  <button class="hero-cta" id="heroStart"><span>▶ START</span></button>
-<p data-lang="ja" class="hero-tagline">
-  式は追える。でも絵が浮かばない——そう感じたタイミングで来てください。
-</p>
-<p data-lang="en" class="hero-tagline">
-  Come here when your textbook makes sense — but nothing becomes a picture.
-</p>
+    <p data-lang="ja" class="hero-lead">式は追える。でも絵が浮かばない。</p>
+    <p data-lang="en" class="hero-lead">You can follow the formula. Can you picture it?</p>
+    <a id="heroStart" href="#quick-start"><span data-lang="ja">疑問から教材を探す</span><span data-lang="en">Find a lesson by question</span> ↓</a>
+  </div>
+  <div id="firstLab" class="first-lab" hidden>
+    <div class="first-switch" role="group"></div>
+    <h2 id="firstQuestion"></h2>
+    <p class="first-hint"></p>
+    <div class="first-chart"></div>
+    <div class="first-label"><label></label><output></output></div>
+    <div class="first-input"></div>
+    <p class="first-result" aria-live="polite"></p>
+    <a class="first-more"></a>
+  </div>
 </div>
-
-<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
-<section class="reveal section-tight--lead">
-  <div class="story-bridge story-bridge--lead" data-lang="ja">
-    <b>▼ このサイトの立ち位置</b><br>
-    参考書の数式は読めるのに、何を数えているのか浮かばない。そんなところから始められる統計の教材です。<br>
-    95%信頼区間なら、標本を取り直すたびに区間がどこに動くか。t分布なら、自由度を増やすと裾がどう変わるか。式と照らせるところを、図で試してみてください。<br>
-    図で見当がついたら、もう一度<b>参考書の式に戻ってみてください</b>。
-  </div>
-  <div class="story-bridge story-bridge--lead" data-lang="en">
-    <b>▼ What this site is for</b><br>
-    If you're learning statistics on your own and got stuck at <b>"wait, what does this formula even mean?"</b> — this is your first step back.<br>
-    This is a place to <b>rebuild intuition</b>. Systematic study and calculation drills belong to your textbook and problem set. But the "classic misreading" of the 95% confidence interval, or why the t-distribution even exists — <b>drag a slider and you'll see it</b>.<br>
-    Once "oh, that's what it means" clicks, <b>go back to your textbook</b> with confidence. That's the whole point.
-  </div>
-</section>
 
 <!-- ============ QUICK START — どこから始める？ / Where do I start? ============ -->
 <section id="quick-start" class="reveal section-tight">
@@ -179,6 +163,22 @@
   </div>
 </section>
 
+<!-- ============ POSITIONING — このサイトの立ち位置 / What this site is for ============ -->
+<section class="reveal section-tight--lead">
+  <div class="story-bridge story-bridge--lead" data-lang="ja">
+    <b>▼ このサイトの立ち位置</b><br>
+    参考書の数式は読めるのに、何を数えているのか浮かばない。そんなところから始められる統計の教材です。<br>
+    95%信頼区間なら、標本を取り直すたびに区間がどこに動くか。t分布なら、自由度を増やすと裾がどう変わるか。式と照らせるところを、図で試してみてください。<br>
+    図で見当がついたら、もう一度<b>参考書の式に戻ってみてください</b>。
+  </div>
+  <div class="story-bridge story-bridge--lead" data-lang="en">
+    <b>▼ What this site is for</b><br>
+    If you're learning statistics on your own and got stuck at <b>"wait, what does this formula even mean?"</b> — this is your first step back.<br>
+    This is a place to <b>rebuild intuition</b>. Systematic study and calculation drills belong to your textbook and problem set. But the "classic misreading" of the 95% confidence interval, or why the t-distribution even exists — <b>drag a slider and you'll see it</b>.<br>
+    Once "oh, that's what it means" clicks, <b>go back to your textbook</b> with confidence. That's the whole point.
+  </div>
+</section>
+
 <!-- ============ COLUMN PICKS ============ -->
 <section id="columns" class="reveal section-tight">
   <h2 class="sec-title sec-title--small" data-lang="ja">コラム</h2>
@@ -191,8 +191,8 @@
     <span class="col-card__related">関連: <a href="#stdnorm">標準正規分布</a> &middot; <a href="#normal">正規分布と標準化</a> &middot; <a href="#clt">中心極限定理</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--magenta)">
-    <a href="columns/birthday.html" class="col-card__title">誕生日のパラドックス &mdash; 23人で50%超え？ &rarr;</a><br>
-    <span class="col-card__desc">同じ誕生日の人がいる確率は、23人で50%を超えます。人数を変えながら、どこで半分を超えるか見てみましょう。</span>
+    <a href="columns/birthday.html" class="col-card__title">誕生日のパラドックス — 何人で50%を超える？ →</a><br>
+    <span class="col-card__desc">人数を予想してから、カレンダーに誕生日を一つずつ書き込んでみましょう。</span>
     <span class="col-card__related">関連: <a href="#prob">確率の基本法則</a> &middot; <a href="#morep">二項・ポアソン・指数分布</a> &middot; <a href="#chitest">カイ二乗検定</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--green)">
@@ -202,7 +202,7 @@
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--cyan)">
     <a href="columns/income_prediction.html" class="col-card__title">年収予測 &mdash; 統計でどこまで当てられるか &rarr;</a><br>
-    <span class="col-card__desc">年齢・性別・都道府県の3つだけで年収の「幅」が見える。重回帰分析の実践コラム。</span>
+    <span class="col-card__desc">5項目を変えて、平均年収と一人分の年収、それぞれの幅を見比べます。</span>
     <span class="col-card__related">関連: <a href="#reg">単回帰分析</a> &middot; <a href="#mreg">重回帰分析</a> &middot; <a href="#corr">相関係数</a> &middot; <a href="#ci">信頼区間</a></span>
   </div>
   <div data-lang="ja" class="col-card" style="--col-accent:var(--yellow)">
@@ -221,8 +221,8 @@
     <span class="col-card__related">Related: <a href="#stdnorm">Standard Normal</a> &middot; <a href="#normal">Normal Distribution</a> &middot; <a href="#clt">Central Limit Theorem</a></span>
   </div>
   <div data-lang="en" class="col-card" style="--col-accent:var(--magenta)">
-    <a href="en/columns/birthday.html" class="col-card__title">The Birthday Paradox &mdash; 23 People, 50%+ Chance &rarr;</a><br>
-    <span class="col-card__desc">With just 23 people, a shared birthday is more likely than not. Experience the paradox interactively.</span>
+    <a href="en/columns/birthday.html" class="col-card__title">Birthday paradox — When does the chance exceed 50%? →</a><br>
+    <span class="col-card__desc">Make a guess, then add birthdays to the calendar one at a time.</span>
     <span class="col-card__related">Related: <a href="#prob">Probability Rules</a> &middot; <a href="#morep">Discrete & Exponential</a> &middot; <a href="#chitest">Chi-Squared Test</a></span>
   </div>
   <div data-lang="en" class="col-card" style="--col-accent:var(--green)">
@@ -232,7 +232,7 @@
   </div>
   <div data-lang="en" class="col-card" style="--col-accent:var(--cyan)">
     <a href="en/columns/income_prediction.html" class="col-card__title">Income Prediction &mdash; How Far Can Statistics Go? &rarr;</a><br>
-    <span class="col-card__desc">Age, gender, prefecture — just three inputs reveal a range of income. A hands-on column on multiple regression.</span>
+    <span class="col-card__desc">Change five inputs to compare the ranges for an average and for one person.</span>
     <span class="col-card__related">Related: <a href="#reg">Simple Regression</a> &middot; <a href="#mreg">Multiple Regression</a> &middot; <a href="#corr">Correlation</a> &middot; <a href="#ci">Confidence Interval</a></span>
   </div>
   <div data-lang="en" class="col-card" style="--col-accent:var(--yellow)">

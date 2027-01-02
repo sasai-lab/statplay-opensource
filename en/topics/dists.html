@@ -19,16 +19,11 @@
 <meta property="og:title" content="The Three Test Distributions — t, χ², and F">
 <meta property="og:description" content="Compare the t, chi-squared, and F distributions side by side. Drag degrees of freedom to see how each curve morphs — and why each appears in its own corner of statistical inference.">
 <meta property="og:url" content="https://statplay.net/en/topics/dists.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — The Three Test Distributions">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Three Test Distributions — t, χ², and F">
 <meta name="twitter:description" content="Compare the t, chi-squared, and F distributions side by side. Drag degrees of freedom to see how each curve morphs — and why each appears in its own corner of statistical inference.">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — The Three Test Distributions">
-
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../../icons/icon-192.png">
@@ -65,7 +60,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/en/topics/dists.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/en-topics-dists-62b3e76c986d.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -105,6 +100,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/dists.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/dists.html">
+<meta property="og:image" content="https://statplay.net/og/en-topics-dists-62b3e76c986d.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — How do degrees of freedom change a curve?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-topics-dists-62b3e76c986d.png"/>
+<meta name="twitter:image:alt" content="StatPlay — How do degrees of freedom change a curve?"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -127,23 +128,8 @@
 
 <div class="sec-tag">I.05 / t · χ² · F DISTRIBUTIONS</div>
 <h2 class="sec-title">Three Test Distributions <span class="sec-sub">— Meet t, χ² &amp; F</span></h2>
-<div class="story-bridge">To test a mean, what if we need to <b>estimate σ</b> from the same sample? For independent observations from a normal population, we use <span class="next">t</span>. To test the variance itself, try <b>χ²</b>, and for the ratio of variances in two independent normal samples, try <b>F</b>. Compare the shapes as you change the <b>degrees of freedom</b>.</div>
-<p class="sec-desc"><b>The t, χ² and F distributions</b> can all be built from <b>independent standard normal variables</b>. Which one fits the question at hand?<br/> Try  <b>t</b> for a mean with unknown population variance, <b>χ²</b> for a variance or for discrepancies in counts, and <b>F</b> for a ratio of variances.<br/> <span class="text-sub">Change the degrees of freedom and watch what happens to the tails of each curve.</span></p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>Experiment Guide — t distribution</b>
-<ol>
-<li><b>Step 1</b> Try n = <b>3</b>, so df=2. Compare the tails with the dashed normal curve.</li>
-<li><b>Step 2</b> Raise n to <b>10</b>. At 9 degrees of freedom, the tails are still heavier than normal. Has the gap narrowed?</li>
-<li><b>Step 3</b> Try n = <b>31</b>. Compare the t curve with N(0, 1) and the widths of the two intervals.</li>
-</ol>
-<b>Compare interval widths</b>
-<ol start="4">
-<li><b>Step A</b> Set n = 5 and confidence to 95%. Which interval is wider?</li>
-<li><b>Step B</b> Increase n to 50. The two widths get closer.</li>
-<li><b>Step C</b> Return to a small sample and try 99% confidence. Is the gap easier to see?</li>
-</ol>
-</div>
+<p class="first-look">Raise n from 3. How far apart are the tails of the t and normal curves?</p><div class="sim-layout">
+
 <div class="panel" id="dists-t">
 <h3 class="cy-head cy-head--compact">▶ t distribution</h3>
 <div class="dist-card"> <b class="cy">Built from:</b> t = Z / √(χ²ₖ/k), Z~N(0,1).<br/> <b class="cy">Use for:</b> testing means with unknown variance, regression t-values.<br/> <b class="cy">Flavor:</b> heavier tails than N(0,1); matches N(0,1) as df→∞. </div>
@@ -193,7 +179,23 @@
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t-Distribution"><span>💾 Save image</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>Experiment Guide — t distribution</b>
+<ol>
+<li><b>Step 1</b> Try n = <b>3</b>, so df=2. Compare the tails with the dashed normal curve.</li>
+<li><b>Step 2</b> Raise n to <b>10</b>. At 9 degrees of freedom, the tails are still heavier than normal. Has the gap narrowed?</li>
+<li><b>Step 3</b> Try n = <b>31</b>. Compare the t curve with N(0, 1) and the widths of the two intervals.</li>
+</ol>
+<b>Compare interval widths</b>
+<ol start="4">
+<li><b>Step A</b> Set n = 5 and confidence to 95%. Which interval is wider?</li>
+<li><b>Step B</b> Increase n to 50. The two widths get closer.</li>
+<li><b>Step C</b> Return to a small sample and try 99% confidence. Is the gap easier to see?</li>
+</ol>
+</div></div>
+<div class="story-bridge">To test a mean, what if we need to <b>estimate σ</b> from the same sample? For independent observations from a normal population, we use <span class="next">t</span>. To test the variance itself, try <b>χ²</b>, and for the ratio of variances in two independent normal samples, try <b>F</b>. Compare the shapes as you change the <b>degrees of freedom</b>.</div>
+<p class="sec-desc"><b>The t, χ² and F distributions</b> can all be built from <b>independent standard normal variables</b>. Which one fits the question at hand?<br/> Try  <b>t</b> for a mean with unknown population variance, <b>χ²</b> for a variance or for discrepancies in counts, and <b>F</b> for a ratio of variances.<br/> <span class="text-sub">Change the degrees of freedom and watch what happens to the tails of each curve.</span></p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>Experiment Guide — χ² distribution</b>

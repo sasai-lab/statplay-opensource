@@ -18,15 +18,11 @@
 <meta content="二項分配、卜瓦松分配與指數分配" property="og:title"/>
 <meta content="卜瓦松分配的重複次數、二項分配表示罕見事件發生的次數，以及表示無記憶等待時間的指數分配。通過滑桿可以體驗離散與連續之間的過渡。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/topics/morep.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 二項分配・卜瓦松分配・指數分配" property="og:image:alt"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="二項分配、卜瓦松分配與指數分配" name="twitter:title"/>
 <meta content="卜瓦松分配的重複次數、二項分配表示罕見事件發生的次數，以及表示無記憶等待時間的指數分配。通過滑桿可以體驗離散與連續之間的過渡。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 二項分配・卜瓦松分配・指數分配" name="twitter:image:alt"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -59,7 +55,7 @@
         "url": "https://statplay.net/zh-hant/"
       },
       "url": "https://statplay.net/zh-hant/topics/morep.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-hant-topics-morep-e37be43744ac.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -98,6 +94,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/morep.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/morep.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-topics-morep-e37be43744ac.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 發生幾次？下次還要等多久？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-topics-morep-e37be43744ac.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 發生幾次？下次還要等多久？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -118,17 +120,8 @@
 
 <div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
 <h2 class="sec-title">二項分配、卜瓦松分配與指數分配 <span class="sec-sub">— 怎樣描述事件次數和等待時間？</span></h2>
-<div class="story-bridge">有多少人通過考試？一小時來了幾位顧客？下一位還要等多久？試著比較三張圖的橫軸單位。</div>
-<div class="sec-desc">獨立試驗次數固定、每次成功機率相同時，成功次數服從二項分配。在速率固定的卜瓦松過程中，一段時間內的發生次數服從卜瓦松分配，等到下一次發生的時間服從指數分配。</div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>實驗指南 — 二項分配</b>
-<ol>
-<li><b>步驟 1</b>　保持 n = 20，把 p 從 0.5 調到 0.1。原本對稱的柱形向右拖出長尾。</li>
-<li><b>步驟 2</b>　試試 n = 50、p = 0.06，和平均數為 3 的卜瓦松分配比一比。</li>
-<li><b>步驟 3</b>　增大 n、減小 p，讓 np 保持在 3 附近。兩組柱子有多接近？</li>
-</ol>
-</div>
+<p class="first-look">將 n 設為 20，把 p 從 0.5 調到 0.1。最高的長條移到了哪裡？</p><div class="sim-layout">
+
 <div class="panel">
 
 <div class="panel-title">二項分配 B(n, p)</div>
@@ -148,7 +141,17 @@
 </div>
 <div class="sec-bridge">當 n → ∞ 且 np → λ 時，二項式趨近於卜瓦松分配。</div>
 </div>
-</div>
+<div class="guided-steps">
+<b>實驗指南 — 二項分配</b>
+<ol>
+<li><b>步驟 1</b>　保持 n = 20，把 p 從 0.5 調到 0.1。原本對稱的柱形向右拖出長尾。</li>
+<li><b>步驟 2</b>　試試 n = 50、p = 0.06，和平均數為 3 的卜瓦松分配比一比。</li>
+<li><b>步驟 3</b>　增大 n、減小 p，讓 np 保持在 3 附近。兩組柱子有多接近？</li>
+</ol>
+</div></div>
+<div class="story-bridge">有多少人通過考試？一小時來了幾位顧客？下一位還要等多久？試著比較三張圖的橫軸單位。</div>
+<div class="sec-desc">獨立試驗次數固定、每次成功機率相同時，成功次數服從二項分配。在速率固定的卜瓦松過程中，一段時間內的發生次數服從卜瓦松分配，等到下一次發生的時間服從指數分配。</div>
+
 <div class="detail-section">
 <h3>// 此處使用的公式</h3>
 <div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}</annotation></semantics></math></div>
@@ -271,7 +274,7 @@
 <a class="fr-card" href="/zh-hant/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
-<span class="fr-title">生日悖論 — 23人中超過50%</span>
+<span class="fr-title">生日悖論 — 多少人時機率會超過 50%？</span>
 <span class="fr-desc">從每個人生日都不相同的情況出發，計算至少兩人生日相同的機率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>

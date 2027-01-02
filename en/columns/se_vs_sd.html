@@ -18,14 +18,11 @@
 <meta content="Standard Deviation vs Standard Error — Telling SD and SE Apart in One Picture" property="og:title"/>
 <meta content="Standard deviation (SD) measures the spread of individuals; standard error (SE) measures the precision of the mean. Slide n and the two pull apart." property="og:description"/>
 <meta content="https://statplay.net/en/columns/se_vs_sd.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — SD vs SE" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="ja_JP" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Standard Deviation vs Standard Error — Telling SD and SE Apart in One Picture" name="twitter:title"/>
 <meta content="Standard deviation (SD) measures the spread of individuals; standard error (SE) measures the precision of the mean. Slide n and the two pull apart." name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -428,7 +425,7 @@ body.theme-light .progress-bar { box-shadow: none; }
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/en/columns/se_vs_sd.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/en-columns-se_vs_sd-a7572246d9aa.png",
       "author": { "@type": "Organization", "name": "Sasai Lab" },
       "publisher": { "@type": "Organization", "name": "Sasai Lab" },
       "license": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -475,6 +472,12 @@ body.theme-light .progress-bar { box-shadow: none; }
 </script>
 <script src="../../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/se_vs_sd.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/se_vs_sd.html">
+<meta property="og:image" content="https://statplay.net/og/en-columns-se_vs_sd-a7572246d9aa.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — Standard deviation or standard error?"/>
+<meta name="twitter:image" content="https://statplay.net/og/en-columns-se_vs_sd-a7572246d9aa.png"/>
+<meta name="twitter:image:alt" content="StatPlay — Standard deviation or standard error?"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -493,25 +496,60 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// CASE FILE — STANDARD ERROR vs DEVIATION</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
-<h1 class="hero-in-target" id="heroTitle">How much do the values vary?<br/><em>How much does their mean vary?</em></h1>
-<p class="hook-sub hero-in-target" id="heroSub">
-SD and SE — nearly identical names and formulas.<br/>
-Yet one captures <strong class="sd">data spread</strong>, the other captures <strong class="se">estimate uncertainty</strong>.<br/>
-Slide n and the two start pulling apart.
-</p>
+<h1 class="hero-in-target" id="heroTitle">What varies less when the sample grows?</h1>
+<p class="hook-sub hero-in-target" id="heroSub">Draw repeated samples from the same population. Compare the spread of individual values with the spread of the sample means.</p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5-minute read</span>
 <span>2 interactives</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="Scroll to content" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#sample-size" id="heroScroll">Change sample size <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="Breadcrumb" class="col-breadcrumb" style="margin-top:16px"><a href="/en/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/en/#columns">Columns</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">SD vs SE</span></div>
 <main>
+<div class="col-divider"><span class="divider-num">INTERACTIVE</span></div>
+<div class="col-section" id="sample-size">
+<h2>// Try it — slide n and watch which one shrinks</h2>
+<div class="intA-block">
+<div class="intA-controls">
+<div class="ctrl-row">
+<label>n = <span class="slider-val" id="seNVal">30</span>
+<input aria-label="Sample size n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
+</label>
+<div class="ctrl-buttons">
+<button id="seOneBtn" type="button">Draw once</button>
+<button id="seManyBtn" type="button">Run 100×</button>
+<button id="seClearBtn" type="button">Clear</button>
+</div>
+</div>
+</div>
+<div class="intA-stack">
+<canvas aria-busy="true" aria-label="Sample-mean distribution and bell curve with SE bar below" id="seCanvasTier2" role="img"></canvas>
+<canvas aria-busy="true" aria-label="Individual data scatter and population curve with SD bar below" id="seCanvasTier1" role="img"></canvas>
+<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
+</div>
+<div class="share-row" style="margin-top:14px">
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="Standard Deviation vs Standard Error">💾 Save individuals</button>
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">💾 Save sample means</button>
+<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">🔗 Copy URL</button>
+<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">Share on 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">📤 Share</button>
+</div>
+</div>
+<p style="margin-top:24px">A few things tend to surface once n moves around:</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--magenta)">The bottom dot spread (SD)</b> stays roughly the same as n changes (σ ≈ 6 cm). That's a property of heights themselves and doesn't shrink with sample size.</li>
+<li><b style="color:var(--cyan)">The top mean histogram</b> thins by <b>√n</b> as n grows. The center stays at μ; only the width shrinks.</li>
+<li>The side-by-side SD/SE bar makes the relation literal: the SD bar barely moves while the SE bar shortens as n goes 30 → 100 → 900. <b style="color:var(--yellow)">SD/SE = √n</b> is readable straight off the bars.</li>
+</ul>
+</div>
+<!-- ═══ 04. WHY √n ═══ --><p>
+The setting: <b style="color:var(--text)">heights of 30 students</b>, drawn from a normal population with <code>μ = 172 cm</code> and <code>σ = 6 cm</code> (<b style="color:var(--text)">μ</b> — the Greek letter "mu," the population mean). Use the slider to vary <code>n</code> (how many people in one batch — the sample size).
+</p>
+<p>
+The thing to watch is that <b style="color:var(--magenta)">the lower picture (individual data) barely changes its spread</b>, while <b style="color:var(--cyan)">the upper picture (sample means) thins out by √n</b>. SD and SE "moving in different directions" is exactly this.
+</p>
 <!-- ═══ 01. INTRO ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
@@ -583,49 +621,6 @@ On paper, one symbol separates them. But seeing that one symbol (√n) as the di
 </p>
 </div>
 <!-- ═══ 03. INTERACTIVE A ═══ -->
-<div class="col-divider"><span class="divider-num">INTERACTIVE</span></div>
-<div class="col-section">
-<h2>// Try it — slide n and watch which one shrinks</h2>
-<p>
-The setting: <b style="color:var(--text)">heights of 30 students</b>, drawn from a normal population with <code>μ = 172 cm</code> and <code>σ = 6 cm</code> (<b style="color:var(--text)">μ</b> — the Greek letter "mu," the population mean). Use the slider to vary <code>n</code> (how many people in one batch — the sample size).
-</p>
-<p>
-The thing to watch is that <b style="color:var(--magenta)">the lower picture (individual data) barely changes its spread</b>, while <b style="color:var(--cyan)">the upper picture (sample means) thins out by √n</b>. SD and SE "moving in different directions" is exactly this.
-</p>
-<div class="intA-block">
-<div class="intA-controls">
-<div class="ctrl-row">
-<label>n = <span class="slider-val" id="seNVal">30</span>
-<input aria-label="Sample size n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
-</label>
-<div class="ctrl-buttons">
-<button id="seOneBtn" type="button">Draw once</button>
-<button id="seManyBtn" type="button">Run 100×</button>
-<button id="seClearBtn" type="button">Clear</button>
-</div>
-</div>
-</div>
-<div class="intA-stack">
-<canvas aria-busy="true" aria-label="Sample-mean distribution and bell curve with SE bar below" id="seCanvasTier2" role="img"></canvas>
-<canvas aria-busy="true" aria-label="Individual data scatter and population curve with SD bar below" id="seCanvasTier1" role="img"></canvas>
-<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
-</div>
-<div class="share-row" style="margin-top:14px">
-<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="Standard Deviation vs Standard Error">💾 Save individuals</button>
-<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">💾 Save sample means</button>
-<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">🔗 Copy URL</button>
-<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">Share on 𝕏</button>
-<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="Standard Deviation vs Standard Error">📤 Share</button>
-</div>
-</div>
-<p style="margin-top:24px">A few things tend to surface once n moves around:</p>
-<ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--magenta)">The bottom dot spread (SD)</b> stays roughly the same as n changes (σ ≈ 6 cm). That's a property of heights themselves and doesn't shrink with sample size.</li>
-<li><b style="color:var(--cyan)">The top mean histogram</b> thins by <b>√n</b> as n grows. The center stays at μ; only the width shrinks.</li>
-<li>The side-by-side SD/SE bar makes the relation literal: the SD bar barely moves while the SE bar shortens as n goes 30 → 100 → 900. <b style="color:var(--yellow)">SD/SE = √n</b> is readable straight off the bars.</li>
-</ul>
-</div>
-<!-- ═══ 04. WHY √n ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
 <h2>// What √n really does — the cost is linear, the gain is not</h2>

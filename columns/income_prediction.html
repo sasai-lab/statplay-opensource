@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/><script async="" data-ga-id="G-KSDDV3KMKL" data-gtm-id="GTM-W9J59VST" src="../js/modules/analytics.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="年齢・性別・都道府県という3つの情報だけで、あなたの年収はどこまで予測できるのか。賃金構造基本統計調査の公開データをもとに、統計が出せる「予測の幅」をインタラクティブに体感する。" name="description"/>
+<meta content="年齢・性別・都道府県・学歴・企業規模の5項目を変えて、平均年収の信頼区間と一人分の予測区間を比べます。" name="description"/>
 <meta content="年収予測, 統計 年収, 賃金統計, 信頼区間, 予測区間, 重回帰分析" name="keywords"/>
 <meta content="Sasai Lab" name="author"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
@@ -16,16 +16,13 @@
 <meta content="article" property="og:type"/>
 <meta content="StatPlay" property="og:site_name"/>
 <meta content="あなたの年収は、統計でどこまで当てられるか" property="og:title"/>
-<meta content="年齢・性別・都道府県という3つの情報だけで、年収はどこまで予測できるのか。統計が出せる「予測の幅」をインタラクティブに体感。" property="og:description"/>
+<meta content="年齢・性別・都道府県・学歴・企業規模の5項目を変えて、平均年収の信頼区間と一人分の予測区間を比べます。" property="og:description"/>
 <meta content="https://statplay.net/columns/income_prediction.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 年収予測" property="og:image:alt"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="あなたの年収は、統計でどこまで当てられるか" name="twitter:title"/>
-<meta content="年齢・性別・都道府県という3つの情報だけで、年収はどこまで予測できるのか。統計が出せる「予測の幅」をインタラクティブに体感。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
+<meta content="年齢・性別・都道府県・学歴・企業規模の5項目を変えて、平均年収の信頼区間と一人分の予測区間を比べます。" name="twitter:description"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -374,7 +371,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
     {
       "@type": "Article",
       "headline": "あなたの年収は、統計でどこまで当てられるか",
-      "description": "年齢・性別・都道府県という3つの情報だけで、あなたの年収はどこまで予測できるのか。賃金構造基本統計調査の公開データをもとに、統計が出せる「予測の幅」をインタラクティブに体感する。",
+      "description": "年齢・性別・都道府県・学歴・企業規模の5項目を変えて、平均年収の信頼区間と一人分の予測区間を比べます。",
       "inLanguage": "ja",
       "isPartOf": {
         "@type": "WebSite",
@@ -382,7 +379,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/columns/income_prediction.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-columns-income_prediction-b62fe6a25228.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -420,6 +417,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </script>
 <script src="../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/income_prediction.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/income_prediction.html">
+<meta property="og:image" content="https://statplay.net/og/ja-columns-income_prediction-b62fe6a25228.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 年収の予測に、なぜ幅がある？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-columns-income_prediction-b62fe6a25228.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 年収の予測に、なぜ幅がある？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -438,47 +441,23 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">±196万</div>
-<h1 id="heroTitle">年齢・性別・都道府県。<br/>たった3つで、<br/><em>年収の「幅」が見える。</em></h1>
-<p class="hook-sub" id="heroSub">
-    統計は「ズバリ当てる」道具じゃない。<br/>
-<strong>不確かさを正直に示す</strong>のが、統計の誠実さだ。
-  </p>
+<h1 id="heroTitle">平均年収が分かると、一人分の年収も分かる？</h1>
+<p class="hook-sub" id="heroSub">この例では、予測誤差の標準偏差を100万円と仮定しています。一人分の95%予測区間は、平均から上下に196万円ずつ広がります。</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>5分で読める</span>
 <span>インタラクティブ解説</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="コンテンツへスクロール" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#predictor" id="heroScroll">5項目を変えて比べる <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="パンくず" class="col-breadcrumb" style="margin-top:16px"><a href="/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/#columns">コラム</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">年収と統計</span></div>
 <main>
-<aside class="col-precede">
-<span class="precede-label">// 仕組みを見てから読む？</span>
-<a class="col-link-strong" data-target="topic" href="../topics/mreg.html">重回帰分析を3変数で動かしてみる</a>
-<span class="precede-note">— 先にトピックで予測の骨組みに触れておくと、本文の信頼区間と予測区間の違いが立体的に見えてきます</span>
-</aside>
-<!-- ═══ INTRO ═══ -->
-<div class="col-section">
-<p>
-    統計で年収を当てると聞くと、占いみたいに感じるかもしれません。<br/>
-    でも、年齢・性別・住んでいる地域という3つの情報だけで、
-    かなりのところまで言える。
-  </p>
-<p>
-    「ピンポイントで当てる」のではなく「幅で示す」というのが、
-    統計の正直なやり方です。
-  </p>
-<p>実際に動かしてみてください。</p>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ PREDICTOR ═══ -->
 <div class="col-section" id="predictor">
 <h2>// 年収予測シミュレーター</h2>
-<p>あなたの属性を選んでください。グラフと数値がリアルタイムで連動します。</p>
+<p>年齢・性別・都道府県・学歴・企業規模の5項目を変えて、平均年収の信頼区間と一人分の予測区間を比べます。</p>
 <div class="sim-interact">
 <div class="sim-sliders">
 <div class="sim-ctrl">
@@ -592,9 +571,14 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <button class="share-btn" data-kind="native" data-share="incomeCanvas" data-title="年収予測シミュレーター">📤 シェア</button>
 </div>
 </div>
+<aside class="col-precede">
+<span class="precede-label">// 仕組みを見てから読む？</span>
+<a class="col-link-strong" data-target="topic" href="../topics/mreg.html">重回帰分析で二つの説明変数を動かす</a>
+<span class="precede-note">— 先にトピックで予測の骨組みに触れておくと、本文の信頼区間と予測区間の違いが立体的に見えてきます</span>
+</aside>
 <div class="col-divider"><span class="divider-num">02</span></div>
 <!-- ═══ HOW IT WORKS ═══ -->
-<div class="col-section">
+<div class="col-section" id="coefficients">
 <h2>// どうやって予測しているか</h2>
 <p>
 <a href="../topics/mreg.html" style="color:var(--cyan)">重回帰分析</a>という統計手法を使っています。
@@ -672,32 +656,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <!-- ═══ AVERAGE vs INDIVIDUAL ═══ -->
 <div class="col-section">
 <h2>// 「平均」と「あなた個人」は違う</h2>
-<p>
-    さっきの予測結果をもう一度見てみます。
-  </p>
-<p>
-    「あなたと同じ属性の人の年収は、平均 ○○万円」<br/>
-    「95%の人が △△万円 〜 □□万円」
-  </p>
-<p>
-    ここで重要なのは、この幅は
-    「同じ属性の人の中での散らばり」だということです。
-  </p>
-<p>
-    あなた個人がこの中のどこにいるかは、
-    統計だけではわかりません。<br/>
-    職種・勤続年数・運・努力——<br/>
-    モデルに入っていない要素が、いくらでもあるからです。
-  </p>
-<p>だから統計が言えるのは、こういうことです。</p>
-<blockquote>
-    あなたと同じ属性の人を100人集めたら、<br/>
-    そのうち95人は △△万円〜□□万円 のどこかにいる。
-  </blockquote>
-<p>
-    ピンポイントで当てているわけじゃない。<br/>
-    でも、占いより誠実な答え方だと思いませんか。
-  </p>
+<p>年齢を動かすと、二つの帯が一緒に動きます。でも、帯の幅は変わりません。ここでは平均の標準誤差を10万円、一人分の予測誤差の標準偏差を100万円に固定しているためです。</p>
 </div>
 <div class="col-divider"><span class="divider-num">04</span></div>
 <!-- ═══ CONFIDENCE vs PREDICTION ═══ -->
@@ -715,23 +674,8 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <b style="color:var(--yellow)">信頼区間</b>が答える問い：<br/>
     「同じ属性の人を全員集めたとき、その全員の平均年収は本当はいくら？」
   </p>
-<p>
-    イメージしてみてください。<br/>
-    あなたと同じ属性の人が1万人いるとします。
-  </p>
-<blockquote>
-    1万人の<b>平均年収</b>を推定する → たぶん580万円〜620万円のどこか（信頼区間、<b style="color:var(--yellow)">狭い</b>）<br/>
-    1万人の中の<b>1人を指さして</b>年収を当てる → 404万円〜796万円（予測区間、<b style="color:var(--cyan)">ずっと広い</b>）
-  </blockquote>
-<p>
-    平均はデータが増えるほど安定するけれど、
-    個人は一人ひとり違うからばらつきが大きい。<br/>
-    だから「1人を当てる幅」は、「平均を推定する幅」より常に広くなります。
-  </p>
-<p>
-    両者を混同したまま「95%信頼できる」と言っている解説は少なくありません。<br/>
-    ここをスッキリ区別できると、統計の読み方がワンランク上がります。
-  </p>
+<blockquote>平均の推定値が600万円なら、この例の95%信頼区間は約580万〜620万円です。同じ条件の一人分を予測すると、95%予測区間は404万〜796万円になります。</blockquote>
+<p>集団の平均をかなり細かく推定できても、一人ひとりの年収には、五つの項目だけでは説明できない違いが残ります。</p>
 </div>
 <div class="col-divider"><span class="divider-num">05</span></div>
 <!-- ═══ OPEN SOURCE ═══ -->
@@ -752,7 +696,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <p>
     これらをハードコードして、入力に応じて足し合わせる
     シンプルな線形モデルです。
-    係数の詳細は<a href="#" onclick="document.querySelector('.col-divider:nth-of-type(2)').scrollIntoView({behavior:'smooth'});return false" style="color:var(--cyan)">セクション02</a>に掲載しています。
+    係数の詳細は<a href="#coefficients" style="color:var(--cyan)">セクション02</a>に掲載しています。
   </p>
 <p>
     また、係数の導出過程や予測関数の全体像、予測区間・信頼区間の計算方法など、
@@ -783,7 +727,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="faq-item">
 <button class="faq-q" type="button">変数を増やせばもっと精度は上がる？</button>
 <div class="faq-a">
-<p>はい、職種・勤続年数・業種など変数を増やせばモデルの精度は上がります。ただし、このコラムの目的は「信頼区間と予測区間の違いを体感してもらう」こと。現在の5変数（年齢・性別・都道府県・学歴・企業規模）は、概念を理解するのに十分な複雑さです。</p>
+<p>項目を増やすと、手元のデータにだけよく合うこともあります。職種や勤続年数を加えて予測がよくなるかは、モデル作りに使わなかったデータで誤差を比べてみます。</p>
 </div>
 </div>
 <div class="faq-item">
@@ -900,11 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

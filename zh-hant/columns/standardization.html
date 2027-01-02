@@ -18,14 +18,11 @@
 <meta content="什麼是標準化？用 z 分數比較不同單位的資料" property="og:title"/>
 <meta content="標準化是指通過從數值中減去平均數後除以標準差，從而將不同單位的數值進行同等比較的方法。會將身高和考試分數轉換為z分數來加以驗證。" property="og:description"/>
 <meta content="https://statplay.net/zh-hant/columns/standardization.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay —— 標準化是什麼？" property="og:image:alt"/>
 <meta content="zh_TW" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="什麼是標準化？用 z 分數比較不同單位的資料" name="twitter:title"/>
 <meta content="標準化是指通過從數值中減去平均數後除以標準差，從而將不同單位的數值進行同等比較的方法。會將身高和考試分數轉換為z分數來加以驗證。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="/zh-hant/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -319,7 +316,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/zh-hant/"
       },
       "url": "https://statplay.net/zh-hant/columns/standardization.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-hant-columns-standardization-8d27360fd02e.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -409,6 +406,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/standardization.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/standardization.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-hant-columns-standardization-8d27360fd02e.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 182 公分和 860 分，哪個更罕見？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-hant-columns-standardization-8d27360fd02e.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 182 公分和 860 分，哪個更罕見？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -428,23 +431,24 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
 <h1 id="heroTitle">什麼是標準化？<br/>身高 182 公分和多益 860 分，<em>哪一個離平均水平更遠？</em></h1>
-<p class="hook-sub" id="heroSub">
-      身高和分數的單位不同，該怎麼比較？<br/>
-      試著把兩個數都做一次<strong>標準化</strong>。
-    </p>
+<p class="hook-sub" id="heroSub">假設平均身高為 171 cm，標準差為 6 cm。多高的人與 860 分離各自平均值一樣遠？</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分鐘就能讀完</span>
 <span>互動式解析</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="對內容進行滾動瀏覽" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滾動</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#try-z" id="heroScroll">調整身高作比較 <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="當前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh-hant/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh-hant/#columns">專欄</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">什麼是標準化？</span></div>
 <main>
+<div class="try-z" id="try-z">
+<label for="compareHeight">身高</label> <output for="compareHeight" id="heightValue">182 cm</output>
+<input aria-describedby="heightNote" id="compareHeight" max="189" min="171" step="0.1" type="range" value="182"/>
+<div><span>cm</span><meter aria-label="身高" id="heightBar" max="3" min="0" value="1.8333"></meter><output for="compareHeight" id="heightZ">1.83 σ</output></div>
+<div><span>TOEIC</span><meter aria-label="TOEIC" max="3" min="0" value="1.4706"></meter><span>1.47 σ</span></div>
+<p id="heightNote">比較各自高於平均值幾個標準差。假設考試平均分為 610 分，標準差為 170 分。</p>
+</div>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
@@ -837,11 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

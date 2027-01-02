@@ -78,28 +78,24 @@ export function initBirthday() {
     const reveal = document.getElementById('guessReveal');
     const msgEl = document.getElementById('guessMsg');
     if (slider && btn) {
-      slider.addEventListener('input', () => { valEl.textContent = slider.value; });
+      slider.addEventListener('input', () => { valEl.textContent = slider.value; reveal.style.display = 'none'; });
 
       btn.addEventListener('click', () => {
         const guess = parseInt(slider.value);
-        btn.disabled = true;
-        btn.style.opacity = '.5';
-        slider.disabled = true;
+        const pct = (100 * exactP(guess)).toFixed(1) + '%';
+        const explanation = ja()
+          ? localize('22人で47.6%、23人で50.7%。初めて半分を超えるのは23人です。',
+            '22 人时为 47.6%，23 人时为 50.7%。到第 23 人时才首次超过一半。',
+            '22 人時為 47.6%，23 人時為 50.7%。到第 23 人時才首次超過一半。')
+          : 'At 22 people it is 47.6%. At 23 it reaches 50.7% and crosses halfway for the first time.';
+        const response = guess === 23 ? (ja()
+          ? localize('正解です。', '猜对了！', '猜對了！') : 'Exactly! ')
+          : guess === 22 ? '' : (ja()
+          ? guess + localize('人なら', ' 人时为 ', ' 人時為 ') + pct + '。'
+          : 'With ' + guess + ' people the chance is ' + pct + '. ');
+        msgEl.textContent = response + explanation;
         reveal.style.display = 'block';
-        reveal.style.opacity = '0';
-        requestAnimationFrame(() => { reveal.style.transition = 'opacity .6s'; reveal.style.opacity = '1'; });
-        const diff = Math.abs(guess - 23);
-        if (diff <= 3) {
-          msgEl.innerHTML = ja()
-            ? localize('<b style="color:var(--green)">すごい！ほぼ正解。</b>正解は <b style="color:var(--cyan)">23人</b>。', "<b style=\"color:var(--green)\">猜得很准！</b>答案是 <b style=\"color:var(--cyan)\">23 人</b>。", "<b style=\"color:var(--green)\">猜得很準！</b>答案是 <b style=\"color:var(--cyan)\">23 人</b>。")
-            : '<b style="color:var(--green)">Impressive!</b> The answer is <b style="color:var(--cyan)">23</b>.';
-        } else {
-          msgEl.innerHTML = ja()
-            ? localize('あなたの予想：<b style="color:var(--cyan)">', "你猜的是 <b style=\"color:var(--cyan)\">", "你猜的是 <b style=\"color:var(--cyan)\">") + guess + localize('人</b>。正解は <b style="color:var(--cyan)">23人</b>。', " 人</b>。答案是 <b style=\"color:var(--cyan)\">23 人</b>。", " 人</b>。答案是 <b style=\"color:var(--cyan)\">23 人</b>。") +
-              (guess > 23 ? localize('思ったより少ない人数でしたね。誰と誰が同じでも数えるので、比べる組は一気に増えます。', "人数比你猜的少。因为任意两人同一天生日都算，需要比较的组合很快就会变多。", "人數比你猜的少。因為任意兩人同一天生日都算，需要比較的組合很快就會變多。") : localize('少なく見積もるのは珍しい！', "试着数一数，23 人能组成多少对？", "試著數一數，23 人能組成多少對？"))
-            : 'Your guess: <b style="color:var(--cyan)">' + guess + '</b>. Answer: <b style="color:var(--cyan)">23</b>. ' +
-              (guess > 23 ? 'Fewer than you expected? Every pair counts, so the number of comparisons grows quickly.' : 'Try counting all the pairs in a group of 23.');
-        }
+        reveal.style.opacity = '1';
       });
     }
   }

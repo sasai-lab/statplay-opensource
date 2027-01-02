@@ -19,16 +19,11 @@
 <meta property="og:title" content="確率の基本法則 — ベン図で直感をつかむ">
 <meta property="og:description" content="加法定理、条件付き確率、独立性をインタラクティブなベン図で可視化。P(A∪B)やP(A|B)を面積として直感的に理解する。">
 <meta property="og:url" content="https://statplay.net/topics/prob.html">
-<meta property="og:image" content="https://statplay.net/stat_cyber_og.png">
-<meta property="og:image:alt" content="StatPlay — 確率の基本法則">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="確率の基本法則 — ベン図で直感をつかむ">
 <meta name="twitter:description" content="加法定理、条件付き確率、独立性をインタラクティブなベン図で可視化。P(A∪B)やP(A|B)を面積として直感的に理解する。">
-<meta name="twitter:image" content="https://statplay.net/stat_cyber_og.png">
-<meta name="twitter:image:alt" content="StatPlay — 確率の基本法則">
-
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#00f3ff">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -64,7 +59,7 @@
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/topics/prob.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-topics-prob-4e4bb1e1bd00.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -104,6 +99,12 @@
 </script>
 <link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/topics/prob.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/topics/prob.html">
+<meta property="og:image" content="https://statplay.net/og/ja-topics-prob-4e4bb1e1bd00.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — AとB、重なる部分は何回数えた？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-topics-prob-4e4bb1e1bd00.png"/>
+<meta name="twitter:image:alt" content="StatPlay — AとB、重なる部分は何回数えた？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -126,19 +127,8 @@
 
 <div class="sec-tag">P.03 / PROBABILITY RULES</div>
 <h2 class="sec-title">確率の基本法則 <span class="sec-sub">— ベン図で直感をつかむ</span></h2>
-<div class="story-bridge">「A または B」と「B だと分かったときの A」。同じ二つの出来事でも、数える範囲が違います。<span class="next">ベン図</span>で、どの部分を数えるのか比べてみましょう。</div>
-<p class="sec-desc"> 重なった円を動かしてみてください。「A または B」では円の重なりを1回だけ数えます。「B のもとで A」では、B の円だけを全体として考えます。 </p>
-<div class="example-box"> <b>具体例で考えてみましょう</b><br/> 52枚のトランプから1枚引く。A = ハートが出る（13/52 = 0.25）、B = 絵札が出る（12/52 ≈ 0.23）。<br/> A∩B = ハートの絵札（3/52 ≈ 0.06）。→ P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">独立の例：サイコロ2個。A = 1個目が偶数、B = 2個目が3以上。1個目の結果は2個目に影響しないので独立。P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
-<a class="math-review" data-ja-only="" data-review="draw" href="/math/draw.html?from=prob"><span>高校数学で復習</span><strong>1球目を袋に戻すと、2球目の確率はどう変わる？</strong><span aria-hidden="true">→</span></a><div class="sim-layout">
-<div class="guided-steps">
-<b>実験ガイド — 順番に試してみましょう</b>
-<ol>
-<li><b>Step 1</b>　初期値のまま、<b>P(A∪B)</b> を見てみてください。両方に入る0.12の重複を引くので、0.4 + 0.3 − 0.12 = 0.58 になります。</li>
-<li><b>Step 2</b>　「独立にする」を押してみましょう。重なりの確率が P(A) × P(B) になります。</li>
-<li><b>Step 3</b>　P(A∩B) を <b>0</b> に近づけてみてください。円が離れると、A と B が同時に起きる確率は0になります。</li>
-<li><b>Step 4</b>　P(A∩B) を P(B) に近づけてみましょう。B が起きたときに A も起きる確率 <b>P(A|B)</b> が1に近づきます。</li>
-</ol>
-</div>
+<p class="first-look">AにもBにも入る部分を広げると、少なくとも一方に入る確率はどう変わるでしょう。</p><div class="sim-layout">
+
 <div class="panel">
 <h3 class="cy-head">▶ インタラクティブ・ベン図</h3>
 <div class="controls">
@@ -171,7 +161,19 @@
 <button class="share-btn dl" data-kind="dl" data-share="probCanvas" data-title="確率の基本法則"><span>💾 画像保存</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>実験ガイド — 順番に試してみましょう</b>
+<ol>
+<li><b>Step 1</b>　初期値のまま、<b>P(A∪B)</b> を見てみてください。両方に入る0.12の重複を引くので、0.4 + 0.3 − 0.12 = 0.58 になります。</li>
+<li><b>Step 2</b>　「独立にする」を押してみましょう。重なりの確率が P(A) × P(B) になります。</li>
+<li><b>Step 3</b>　P(A∩B) を <b>0</b> に近づけてみてください。円が離れると、A と B が同時に起きる確率は0になります。</li>
+<li><b>Step 4</b>　P(A∩B) を P(B) に近づけてみましょう。B が起きたときに A も起きる確率 <b>P(A|B)</b> が1に近づきます。</li>
+</ol>
+</div></div>
+<a class="math-review" data-ja-only="" data-review="draw" href="/math/draw.html?from=prob"><span>高校数学で復習</span><strong>1球目を袋に戻すと、2球目の確率はどう変わる？</strong><span aria-hidden="true">→</span></a><div class="story-bridge">「A または B」と「B だと分かったときの A」。同じ二つの出来事でも、数える範囲が違います。<span class="next">ベン図</span>で、どの部分を数えるのか比べてみましょう。</div>
+<p class="sec-desc"> 重なった円を動かしてみてください。「A または B」では円の重なりを1回だけ数えます。「B のもとで A」では、B の円だけを全体として考えます。 </p>
+<div class="example-box"> <b>具体例で考えてみましょう</b><br/> 52枚のトランプから1枚引く。A = ハートが出る（13/52 = 0.25）、B = 絵札が出る（12/52 ≈ 0.23）。<br/> A∩B = ハートの絵札（3/52 ≈ 0.06）。→ P(A∪B) = 0.25 + 0.23 − 0.06 = <b>0.42</b>。<br/> <span class="inline-dim">独立の例：サイコロ2個。A = 1個目が偶数、B = 2個目が3以上。1個目の結果は2個目に影響しないので独立。P(A∩B) = 1/2 × 2/3 = 1/3。</span> </div>
+
 
 
 <div class="detail-section">
@@ -221,7 +223,7 @@
 <a class="fr-card" href="../columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
-<span class="fr-title">誕生日のパラドックス — 23人で50%超え</span>
+<span class="fr-title">誕生日のパラドックス — 何人で50%を超える？</span>
 <span class="fr-desc">同じ誕生日の人がいる確率を、全員の誕生日が違う場合から考えます。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>

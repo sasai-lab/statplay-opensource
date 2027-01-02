@@ -18,14 +18,11 @@
 <meta content="標準化とは？ — zスコアで異なる単位を比べる" property="og:title"/>
 <meta content="標準化とは、値から平均を引いて標準偏差で割り、単位の異なる数値を同じ尺度で比べる方法。身長とテストの得点をzスコアに直して確かめる。" property="og:description"/>
 <meta content="https://statplay.net/columns/standardization.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 標準化とは？" property="og:image:alt"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="標準化とは？ — zスコアで異なる単位を比べる" name="twitter:title"/>
 <meta content="標準化とは、値から平均を引いて標準偏差で割り、単位の異なる数値を同じ尺度で比べる方法。身長とテストの得点をzスコアに直して確かめる。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -320,7 +317,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/"
       },
       "url": "https://statplay.net/columns/standardization.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/ja-columns-standardization-d68fd8e06e41.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -411,6 +408,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 </script>
 <script src="../js/modules/column-shell.js" type="module"></script><link rel="alternate" hreflang="zh-Hans" href="https://statplay.net/zh/columns/standardization.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://statplay.net/zh-hant/columns/standardization.html">
+<meta property="og:image" content="https://statplay.net/og/ja-columns-standardization-d68fd8e06e41.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 182cmと860点、平均から遠いのは？"/>
+<meta name="twitter:image" content="https://statplay.net/og/ja-columns-standardization-d68fd8e06e41.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 182cmと860点、平均から遠いのは？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -430,23 +433,24 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
 <h1 id="heroTitle">標準化とは？<br/>身長182cmとTOEIC 860点、<em>どちらが「ふつう」から遠い？</em></h1>
-<p class="hook-sub" id="heroSub">
-      単位も平均もバラバラなのに、比べられる。<br/>
-      その魔法の名前は、<strong>標準化</strong>。
-    </p>
+<p class="hook-sub" id="heroSub">身長の平均を171 cm、標準偏差を6 cmとします。身長を何cmにすると、860点と同じくらい平均から離れるでしょうか。</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分で読める</span>
 <span>インタラクティブ解説</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="コンテンツへスクロール" class="hero-scroll" id="heroScroll" type="button">
-<span>SCROLL</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#try-z" id="heroScroll">身長を動かして比べる <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="パンくず" class="col-breadcrumb" style="margin-top:16px"><a href="/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/#columns">コラム</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">標準化とは？</span></div>
 <main>
+<div class="try-z" id="try-z">
+<label for="compareHeight">身長</label> <output for="compareHeight" id="heightValue">182 cm</output>
+<input aria-describedby="heightNote" id="compareHeight" max="189" min="171" step="0.1" type="range" value="182"/>
+<div><span>cm</span><meter aria-label="身長" id="heightBar" max="3" min="0" value="1.8333"></meter><output for="compareHeight" id="heightZ">1.83 σ</output></div>
+<div><span>TOEIC</span><meter aria-label="TOEIC" max="3" min="0" value="1.4706"></meter><span>1.47 σ</span></div>
+<p id="heightNote">平均から標準偏差の何個分だけ上にいるかを比べます。得点は平均610点、標準偏差170点とした例です。</p>
+</div>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
@@ -842,11 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

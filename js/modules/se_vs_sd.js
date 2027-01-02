@@ -746,13 +746,6 @@ function initHero() {
   requestAnimationFrame(loop);
 }
 
-function initHeroScroll() {
-  const btn = document.getElementById('heroScroll');
-  btn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-  });
-}
 
 // ──────────────────────────────────────────────────────────────────────
 // Boot
@@ -762,7 +755,6 @@ function boot() {
   if (!document.getElementById('seHero') && !document.getElementById('seCanvasTier1')) return;
   initProgressBar();
   initScrollReveal();
-  initHeroScroll();
   initHero();
   initInteractiveA();
   initInteractiveB();

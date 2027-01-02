@@ -18,15 +18,11 @@
 <meta content="二项分布、泊松分布与指数分布" property="og:title"/>
 <meta content="泊松分布的重复次数、二项分布表示罕见事件发生的次数，以及表示无记忆等待时间的指数分布。通过滑块可以体验离散与连续之间的过渡。" property="og:description"/>
 <meta content="https://statplay.net/zh/topics/morep.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 二项分布・泊松分布・指数分布" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="二项分布、泊松分布与指数分布" name="twitter:title"/>
 <meta content="泊松分布的重复次数、二项分布表示罕见事件发生的次数，以及表示无记忆等待时间的指数分布。通过滑块可以体验离散与连续之间的过渡。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — 二项分布・泊松分布・指数分布" name="twitter:image:alt"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -59,7 +55,7 @@
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/topics/morep.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-topics-morep-666d424d433a.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -98,6 +94,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/morep.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/morep.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-topics-morep-666d424d433a.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 发生多少次？下次还要等多久？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-topics-morep-666d424d433a.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 发生多少次？下次还要等多久？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -118,17 +120,8 @@
 
 <div class="sec-tag">P.05 / DISCRETE + EXPONENTIAL</div>
 <h2 class="sec-title">二项分布、泊松分布与指数分布 <span class="sec-sub">— 怎样描述事件次数和等待时间？</span></h2>
-<div class="story-bridge">有多少人通过考试？一小时来了几位顾客？下一位还要等多久？试着比较三张图的横轴单位。</div>
-<div class="sec-desc">独立试验次数固定、每次成功概率相同时，成功次数服从二项分布。在速率恒定的泊松过程中，一段时间内的发生次数服从泊松分布，等到下一次发生的时间服从指数分布。</div>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>实验指南 — 二项分布</b>
-<ol>
-<li><b>步骤 1</b>　保持 n = 20，把 p 从 0.5 调到 0.1。原本对称的柱形向右拖出长尾。</li>
-<li><b>步骤 2</b>　试试 n = 50、p = 0.06，和均值为 3 的泊松分布比一比。</li>
-<li><b>步骤 3</b>　增大 n、减小 p，让 np 保持在 3 附近。两组柱子有多接近？</li>
-</ol>
-</div>
+<p class="first-look">把 n 设为 20，把 p 从 0.5 调到 0.1。最高的柱子移到了哪里？</p><div class="sim-layout">
+
 <div class="panel">
 
 <div class="panel-title">二项分布 B(n, p)</div>
@@ -148,7 +141,17 @@
 </div>
 <div class="sec-bridge">当 n → ∞ 且 np → λ 时，二项式趋近于泊松分布。</div>
 </div>
-</div>
+<div class="guided-steps">
+<b>实验指南 — 二项分布</b>
+<ol>
+<li><b>步骤 1</b>　保持 n = 20，把 p 从 0.5 调到 0.1。原本对称的柱形向右拖出长尾。</li>
+<li><b>步骤 2</b>　试试 n = 50、p = 0.06，和均值为 3 的泊松分布比一比。</li>
+<li><b>步骤 3</b>　增大 n、减小 p，让 np 保持在 3 附近。两组柱子有多接近？</li>
+</ol>
+</div></div>
+<div class="story-bridge">有多少人通过考试？一小时来了几位顾客？下一位还要等多久？试着比较三张图的横轴单位。</div>
+<div class="sec-desc">独立试验次数固定、每次成功概率相同时，成功次数服从二项分布。在速率恒定的泊松过程中，一段时间内的发生次数服从泊松分布，等到下一次发生的时间服从指数分布。</div>
+
 <div class="detail-section">
 <h3>// 此处使用的公式</h3>
 <div class="formula" data-tex="P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}</annotation></semantics></math></div>
@@ -271,7 +274,7 @@
 <a class="fr-card" href="/zh/columns/birthday.html">
 <span aria-hidden="true" class="fr-icon">🎂</span>
 <span class="fr-body">
-<span class="fr-title">生日悖论 — 23人中超过50%</span>
+<span class="fr-title">生日悖论 — 多少人时概率会超过 50%？</span>
 <span class="fr-desc">从每个人生日都不相同的情况出发，计算至少两人生日相同的概率。</span>
 </span>
 <span aria-hidden="true" class="fr-arrow">→</span>

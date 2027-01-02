@@ -18,15 +18,11 @@
 <meta content="t、χ² 和 F 分布 — 三种检验分布有什么区别？" property="og:title"/>
 <meta content="以自由度为参数展示不同形态的t分布、用于方差检验的χ²分布，以及方差比的F分布，通过排列展示使其清晰可见。通过滑块调整自由度，即可一次性了解这三种分布之间的关系与差异。" property="og:description"/>
 <meta content="https://statplay.net/zh/topics/dists.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — t分布・χ²分布・F分布" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="t、χ² 和 F 分布 — 三种检验分布有什么区别？" name="twitter:title"/>
 <meta content="以自由度为参数展示不同形态的t分布、用于方差检验的χ²分布，以及方差比的F分布，通过排列展示使其清晰可见。通过滑块调整自由度，即可一次性了解这三种分布之间的关系与差异。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
-<meta content="StatPlay — t分布・χ²分布・F分布" name="twitter:image:alt"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -60,7 +56,7 @@
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/topics/dists.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-topics-dists-31023818db4b.png",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "EducationalAudience",
@@ -99,6 +95,12 @@
 }</script>
 <link href="https://statplay.net/zh/topics/dists.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/topics/dists.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-topics-dists-31023818db4b.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 自由度如何改变分布的形状？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-topics-dists-31023818db4b.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 自由度如何改变分布的形状？"/>
 </head>
 <body class="topic-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -119,23 +121,8 @@
 
 <div class="sec-tag">I.05 / t · χ² · F DISTRIBUTIONS</div>
 <h2 class="sec-title">三种常用的检验分布 <span class="sec-sub">— t、χ² 和 F 分布是怎么来的？</span></h2>
-<div class="story-bridge">前面检验均值时，假设已知总体标准差 σ。现实中，往往连 <b>σ 也得靠样本估计</b>。从正态总体独立抽样时，用样本标准差代替 σ，检验统计量就从标准正态分布变成了<span class="next"> t 分布</span>。要检验总体方差，用 <b>χ²</b>；要比较两个独立正态总体的方差，用 <b>F</b>。这三种分布都可以由 <span class="term-gloss" title="N(0,1)：平均值为0、标准差为1的标准正态分布。这是所有正态分布的基准。">N(0,1)</span> 构造出来。关键是看<b>哪些量未知</b>，以及要比较什么。</div>
-<p class="sec-desc"><b>t、χ² 和 F 分布</b> 都可以从<b>相互独立的标准正态变量</b>出发推导出来。该选哪一个呢？<br/> 可以试试 <b>t</b> 检验总体方差未知时的均值，用 <b>χ²</b> 检验方差或比较实际与预期的频数，用 <b>F</b> 比较两个方差的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在约束下仍能独立变化的数值个数。这里用样本均值估计总体均值后，剩下 n−1 个自由度。自由度越小，t 分布的尾部越厚。">自由度</span>改变时，三条曲线的尾部各有什么变化？</span></p>
-<div class="sim-layout">
-<div class="guided-steps">
-<b>实验指南 — t分布</b>
-<ol>
-<li><b>步骤 1</b>　试试 n = <b>3</b>，自由度为 2。把两端和正态曲线的虚线比一比。</li>
-<li><b>步骤 2</b>　把 n 增到 <b>10</b>。自由度为 9 时，尾部仍比正态分布厚。差距缩小了吗？</li>
-<li><b>步骤 3</b>　试试 n = <b>31</b>。比较 t 曲线和 N(0, 1)，再看看两个区间的宽度。</li>
-</ol>
-<b>比较区间宽度</b>
-<ol start="4">
-<li><b>步骤 A</b>　设 n = 5、置信水平为 95%。哪个区间更宽？</li>
-<li><b>步骤 B</b>　把 n 增到 50，看看两个区间的宽度如何接近。</li>
-<li><b>步骤 C</b>　把 n 调回较小的值，再把置信水平调到 99%。差距更明显了吗？</li>
-</ol>
-</div>
+<p class="first-look">从 3 开始增大 n，看看 t 分布和正态分布的尾部相差多少。</p><div class="sim-layout">
+
 <div class="panel" id="dists-t">
 <h3 class="cy-head cy-head--compact">▶ t分布</h3>
 <div class="dist-card"> <b class="cy">制作方法：</b> t = Z / √(χ²ₖ/k) ， Z~N(0,1)。 <br/> <b class="cy">恰好的时机：</b> 总体方差未知的均值检验，回归系数的t值。<br/><span class="ctrl-note">例如：在调查30人的班级平均分是否与全国平均水平不同时。</span><br/> <b class="cy">特点：</b> t 分布的尾部比正态分布厚，出现极端值的概率更大。df 趋于无穷时，t 分布趋近于 N(0,1)。 </div>
@@ -185,7 +172,23 @@
 <button class="share-btn dl" data-kind="dl" data-share="tDistCanvas" data-title="t 分布"><span>💾 保存图片</span></button>
 </div>
 </div>
-</div>
+<div class="guided-steps">
+<b>实验指南 — t分布</b>
+<ol>
+<li><b>步骤 1</b>　试试 n = <b>3</b>，自由度为 2。把两端和正态曲线的虚线比一比。</li>
+<li><b>步骤 2</b>　把 n 增到 <b>10</b>。自由度为 9 时，尾部仍比正态分布厚。差距缩小了吗？</li>
+<li><b>步骤 3</b>　试试 n = <b>31</b>。比较 t 曲线和 N(0, 1)，再看看两个区间的宽度。</li>
+</ol>
+<b>比较区间宽度</b>
+<ol start="4">
+<li><b>步骤 A</b>　设 n = 5、置信水平为 95%。哪个区间更宽？</li>
+<li><b>步骤 B</b>　把 n 增到 50，看看两个区间的宽度如何接近。</li>
+<li><b>步骤 C</b>　把 n 调回较小的值，再把置信水平调到 99%。差距更明显了吗？</li>
+</ol>
+</div></div>
+<div class="story-bridge">前面检验均值时，假设已知总体标准差 σ。现实中，往往连 <b>σ 也得靠样本估计</b>。从正态总体独立抽样时，用样本标准差代替 σ，检验统计量就从标准正态分布变成了<span class="next"> t 分布</span>。要检验总体方差，用 <b>χ²</b>；要比较两个独立正态总体的方差，用 <b>F</b>。这三种分布都可以由 <span class="term-gloss" title="N(0,1)：平均值为0、标准差为1的标准正态分布。这是所有正态分布的基准。">N(0,1)</span> 构造出来。关键是看<b>哪些量未知</b>，以及要比较什么。</div>
+<p class="sec-desc"><b>t、χ² 和 F 分布</b> 都可以从<b>相互独立的标准正态变量</b>出发推导出来。该选哪一个呢？<br/> 可以试试 <b>t</b> 检验总体方差未知时的均值，用 <b>χ²</b> 检验方差或比较实际与预期的频数，用 <b>F</b> 比较两个方差的比值。<br/> <span class="text-sub"><span class="term-gloss" title="自由度（df）表示在约束下仍能独立变化的数值个数。这里用样本均值估计总体均值后，剩下 n−1 个自由度。自由度越小，t 分布的尾部越厚。">自由度</span>改变时，三条曲线的尾部各有什么变化？</span></p>
+
 <div class="sim-layout">
 <div class="guided-steps">
 <b>实验指南 — χ²分布</b>

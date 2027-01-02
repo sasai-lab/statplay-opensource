@@ -9,3 +9,16 @@ export function initColumnShell() {
   initScrolltop();
 }
 initColumnShell();
+
+// Compare both values in standard-deviation units, using the examples below.
+const heightInput = document.getElementById('compareHeight');
+if (heightInput) {
+  const compare = () => {
+    const z = (heightInput.valueAsNumber - 171) / 6;
+    document.getElementById('heightValue').value = heightInput.value + ' cm';
+    document.getElementById('heightBar').value = z;
+    document.getElementById('heightZ').value = z.toFixed(2) + ' σ';
+  };
+  heightInput.addEventListener('input', compare);
+  compare();
+}

@@ -18,14 +18,11 @@
 <meta content="偏差值 70，在 100 人里大约有几人能达到？" property="og:title"/>
 <meta content="试着改变偏差值，看看排名比例如何变化。" property="og:description"/>
 <meta content="https://statplay.net/zh/columns/deviation.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — 偏差值是什么？" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="偏差值 70，在 100 人里大约有几人能达到？" name="twitter:title"/>
 <meta content="试着改变偏差值，看看排名比例如何变化。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -425,7 +422,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/columns/deviation.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-columns-deviation-90d95d06a938.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -515,6 +512,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/deviation.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/deviation.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-columns-deviation-90d95d06a938.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 偏差值 60 和 70 排在前百分之几？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-columns-deviation-90d95d06a938.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 偏差值 60 和 70 排在前百分之几？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -533,32 +536,18 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <canvas aria-hidden="true" id="heroCanvas"></canvas>
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">7x</div>
-<h1 id="heroTitle">偏差值 60 和 70，<br/>只差 10 分。<br/>在正态分布下，达到这两个分数的<em>人数比例相差约 7 倍</em>。</h1>
-<p class="hook-sub" id="heroSub">
-      偏差值表示一项成绩在这群人中的相对位置。<br/>
-      要从偏差值推算<strong>排在前百分之几</strong>，还得看分布的形状。
-    </p>
+<h1 id="heroTitle">偏差值 60 和 70，排名在前的比例相差多少？</h1>
+<p class="hook-sub" id="heroSub">如果分数服从正态分布，偏差值达到 60 的约有 16%，达到 70 的约有 2.3%。换一种分布会怎样？</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分钟就能读完</span>
 <span>交互式解析</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="对内容进行滚动浏览" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滚动</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#simulator" id="heroScroll">调整分数 <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="当前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh/#columns">专栏</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">偏差值是什么？</span></div>
 <main>
-<!-- ═══ INTRO ═══ -->
-<div class="col-section">
-<p>
-    偏差值是个常见的数字，但同样考70分，班级平均分不同，偏差值也会变。<br/>
-    如果平均分相同，分数的离散程度还会影响结果吗？<br/>
-    保持分数不变，分别改变平均分和标准差试试看。
-  </p>
-</div>
 <div class="col-divider"><span class="divider-num">01</span></div>
 <!-- ═══ SIMULATOR (first — graphical hook) ═══ -->
 <div class="col-section" id="simulator">
@@ -855,11 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

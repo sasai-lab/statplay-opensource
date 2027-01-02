@@ -219,3 +219,24 @@ body.bayesplay-page .lab-workspace { grid-template-columns: minmax(0, 1fr) 280px
 .bp-labs[data-ja-only] .bp-card-model { margin:0; color:var(--cyan); font:700 14px/1.5 system-ui,sans-serif }
 .bp-labs[data-ja-only] .bp-lab-card h3 { margin:12px 0 7px }
 .bp-labs[data-ja-only] .bp-lab-card p { padding-bottom:0; font-size:14px }
+
+/* Put the presets immediately above the plot on narrow screens. */
+@media(max-width:800px) {
+  .bayesplay-page .bp-compact-lab .bp-lab-controls { display:contents }
+  .bayesplay-page .bp-compact-lab .control-preset { grid-row:1; margin:0 }
+  .bayesplay-page .bp-compact-lab .mini-guide { margin:0 }
+}
+@media(max-width:800px) {
+  .lab-page-main .predictive-panel > .preset-row {grid-row:1}
+  .lab-page-main .predictive-panel > .predictive-control {grid-row:2}
+  .lab-page-main .predictive-panel > canvas {grid-row:3}
+}
+@media(max-width:540px) {
+  .bayesplay-page .lab-page-main {padding-top:10px}
+  body.bayesplay-page .lab-page-main > .lab-page-header {padding:8px 0 12px;gap:6px}
+  .lab-page-header .bp-breadcrumb {margin-bottom:2px}
+  body.bayesplay-page .lab-page-main > section {padding-top:14px}
+  .lab-page-header h1 {line-height:1.34}
+  .bp-workspace-heading .sec-title {line-height:1.45}
+  .lab-page-main :is(.mini-lab-card,.predictive-panel) {margin-top:14px}
+}

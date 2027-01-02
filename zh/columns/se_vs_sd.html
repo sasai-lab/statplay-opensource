@@ -18,14 +18,11 @@
 <meta content="标准差与标准误的区别——通过一张图区分SD和SE" property="og:title"/>
 <meta content="标准差（SD）代表个体的离散程度，标准误（SE）则代表平均值的精确度。即使以相同的σ为起点，改变n的值后，两者也会朝不同的方向变化。" property="og:description"/>
 <meta content="https://statplay.net/zh/columns/se_vs_sd.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay — SD vs SE" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="标准差与标准误的区别——通过一张图区分SD和SE" name="twitter:title"/>
 <meta content="标准差（SD）代表个体的离散程度，标准误（SE）则代表平均值的精确度。即使以相同的σ为起点，改变n的值后，两者也会朝不同的方向变化。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -822,7 +819,7 @@ body.theme-light .progress-bar { box-shadow: none; }
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/columns/se_vs_sd.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-columns-se_vs_sd-d876753c11ce.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -888,6 +885,12 @@ body.theme-light .progress-bar { box-shadow: none; }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/se_vs_sd.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/se_vs_sd.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-columns-se_vs_sd-d876753c11ce.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 标准差和标准误有什么区别？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-columns-se_vs_sd-d876753c11ce.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 标准差和标准误有什么区别？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -906,29 +909,64 @@ body.theme-light .progress-bar { box-shadow: none; }
 <div class="hero-content">
 <div class="hero-eyebrow hero-in-target">// 标准误与标准差</div>
 <div class="hero-impact hero-in-target" id="heroImpact"><span class="hi-sigma">σ</span><span class="hi-slash">/</span><span class="hi-rootn">√n</span></div>
-<h1 class="hero-in-target" id="heroTitle">单个数据有多分散？<br/><em>样本均值</em>又会变动多少？</h1>
-<p class="hook-sub hero-in-target" id="heroSub">
-
-标准差和标准误，名字很像。<br/>
-
-一个描述 <strong class="sd">这批数据的分散程度</strong>，另一个描述 <strong class="se">反复抽样时估计值的波动</strong>。<br/>
-
-试着增大 n，哪个会变小？
-
-</p>
+<h1 class="hero-in-target" id="heroTitle">增加样本量，什么的波动会变小？</h1>
+<p class="hook-sub hero-in-target" id="heroSub">从同一总体反复抽样。比较个人数值的离散程度和各次样本平均值的离散程度。</p>
 <div class="article-meta hero-in-target" id="heroMeta">
 <span>5分钟就能读完</span>
 <span>2个交互式元素</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="对内容进行滚动浏览" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滚动</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#sample-size" id="heroScroll">调整样本量 <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="当前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh/#columns">专栏</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">标准差与标准误</span></div>
 <main>
+<div class="col-divider"><span class="divider-num">动手试试</span></div>
+<div class="col-section" id="sample-size">
+<h2>// 增大 n，哪张图会变窄？</h2>
+<div class="intA-block">
+<div class="intA-controls">
+<div class="ctrl-row">
+<label>n = <span class="slider-val" id="seNVal">30</span>
+<input aria-label="样本量 n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
+</label>
+<div class="ctrl-buttons">
+<button id="seOneBtn" type="button">抽样一次</button>
+<button id="seManyBtn" type="button">连续抽样 100 次</button>
+<button id="seClearBtn" type="button">清空</button>
+</div>
+</div>
+</div>
+<div class="intA-stack">
+<canvas aria-busy="true" aria-label="样本均值的分布与贝尔曲线，下方为SE条带" id="seCanvasTier2" role="img"></canvas>
+<canvas aria-busy="true" aria-label="各数据的分布与总体分布，下方为标准差条" id="seCanvasTier1" role="img"></canvas>
+<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
+</div>
+<div class="share-row" style="margin-top:14px">
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="标准差与标准误的区别">💾 保存个体数据图</button>
+<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="标准差与标准误的区别">💾 保存样本均值图</button>
+<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="标准差与标准误的区别">🔗 复制链接</button>
+<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="标准差与标准误的区别">分享到 𝕏</button>
+<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="标准差与标准误的区别">📤 分享</button>
+</div>
+</div>
+<p style="margin-top:24px">触摸之后，应该会看到这样的动作。</p>
+<ul style="color:var(--dim); line-height:2; margin:16px 0;">
+<li><b style="color:var(--magenta)">下方点的分布（SD）</b>即使移动n，变化也几乎不大（σ ≈ 6cm）。这是关于“身高本身的分布”问题，因此在样本大小范围内不会缩小。</li>
+<li><b style="color:var(--cyan)">上方的直方图（样本均值）的峰</b>当n增加时 <b>通过√n来减肥</b>中心保持为μ，仅宽度会缩小。</li>
+<li>从并排的 SD/SE 条状图来看，SD条几乎保持不变，只有SE条从n=30→100→900逐渐变短。<b style="color:var(--yellow)">SD/SE = √n</b> 这就是可以如此解读的关系。</li>
+</ul>
+</div>
+<!-- ═══ 04. WHY √n ═══ --><p>
+
+主题是 <b style="color:var(--text)">30名学生身体测量（身高）</b>。总体 <code>μ=172cm, σ=6cm</code> 正态分布<b style="color:var(--text)">μ</b>＝“μ”，表示总体平均值的希腊字母）。通过滑块进行 <code>n</code>请尝试调整“每次收集的人数＝样本大小”这一数值。
+
+</p>
+<p>
+
+希望大家关注的是 <b style="color:var(--magenta)">下图的（各个数据）分布几乎没有变化。</b>但是，<b style="color:var(--cyan)">只有上图中样本均值的分布变窄了，宽度与 1/√n 成正比。</b>即SD和SE“向不同的方向移动”就是这个意思。
+
+</p>
 <!-- ═══ 01. INTRO ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
@@ -1019,53 +1057,6 @@ SD 描述单个取值的波动，SE 描述重新抽样时估计值的波动。
 </p>
 </div>
 <!-- ═══ 03. INTERACTIVE A ═══ -->
-<div class="col-divider"><span class="divider-num">动手试试</span></div>
-<div class="col-section">
-<h2>// 增大 n，哪张图会变窄？</h2>
-<p>
-
-主题是 <b style="color:var(--text)">30名学生身体测量（身高）</b>。总体 <code>μ=172cm, σ=6cm</code> 正态分布<b style="color:var(--text)">μ</b>＝“μ”，表示总体平均值的希腊字母）。通过滑块进行 <code>n</code>请尝试调整“每次收集的人数＝样本大小”这一数值。
-
-</p>
-<p>
-
-希望大家关注的是 <b style="color:var(--magenta)">下图的（各个数据）分布几乎没有变化。</b>但是，<b style="color:var(--cyan)">只有上图中样本均值的分布变窄了，宽度与 1/√n 成正比。</b>即SD和SE“向不同的方向移动”就是这个意思。
-
-</p>
-<div class="intA-block">
-<div class="intA-controls">
-<div class="ctrl-row">
-<label>n = <span class="slider-val" id="seNVal">30</span>
-<input aria-label="样本量 n" id="seN" max="900" min="10" step="10" type="range" value="30"/>
-</label>
-<div class="ctrl-buttons">
-<button id="seOneBtn" type="button">抽样一次</button>
-<button id="seManyBtn" type="button">连续抽样 100 次</button>
-<button id="seClearBtn" type="button">清空</button>
-</div>
-</div>
-</div>
-<div class="intA-stack">
-<canvas aria-busy="true" aria-label="样本均值的分布与贝尔曲线，下方为SE条带" id="seCanvasTier2" role="img"></canvas>
-<canvas aria-busy="true" aria-label="各数据的分布与总体分布，下方为标准差条" id="seCanvasTier1" role="img"></canvas>
-<div class="intA-ratio" id="seRatioCaption">SD / SE = √n ≈ 5.48</div>
-</div>
-<div class="share-row" style="margin-top:14px">
-<button class="share-btn" data-kind="dl" data-share="seCanvasTier1" data-title="标准差与标准误的区别">💾 保存个体数据图</button>
-<button class="share-btn" data-kind="dl" data-share="seCanvasTier2" data-title="标准差与标准误的区别">💾 保存样本均值图</button>
-<button class="share-btn" data-kind="url" data-share="seCanvasTier2" data-title="标准差与标准误的区别">🔗 复制链接</button>
-<button class="share-btn" data-kind="x" data-share="seCanvasTier2" data-title="标准差与标准误的区别">分享到 𝕏</button>
-<button class="share-btn" data-kind="native" data-share="seCanvasTier2" data-title="标准差与标准误的区别">📤 分享</button>
-</div>
-</div>
-<p style="margin-top:24px">触摸之后，应该会看到这样的动作。</p>
-<ul style="color:var(--dim); line-height:2; margin:16px 0;">
-<li><b style="color:var(--magenta)">下方点的分布（SD）</b>即使移动n，变化也几乎不大（σ ≈ 6cm）。这是关于“身高本身的分布”问题，因此在样本大小范围内不会缩小。</li>
-<li><b style="color:var(--cyan)">上方的直方图（样本均值）的峰</b>当n增加时 <b>通过√n来减肥</b>中心保持为μ，仅宽度会缩小。</li>
-<li>从并排的 SD/SE 条状图来看，SD条几乎保持不变，只有SE条从n=30→100→900逐渐变短。<b style="color:var(--yellow)">SD/SE = √n</b> 这就是可以如此解读的关系。</li>
-</ul>
-</div>
-<!-- ═══ 04. WHY √n ═══ -->
 <div class="col-divider"></div>
 <div class="col-section">
 <h2>// 样本量增加到 4 倍，标准误为什么只减半？</h2>

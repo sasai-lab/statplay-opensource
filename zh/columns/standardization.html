@@ -18,14 +18,11 @@
 <meta content="什么是标准化？用 z 分数比较不同单位的数据" property="og:title"/>
 <meta content="标准化是指通过从数值中减去平均值后除以标准差，从而将不同单位的数值进行同等比较的方法。会将身高和考试分数转换为z分数来加以验证。" property="og:description"/>
 <meta content="https://statplay.net/zh/columns/standardization.html" property="og:url"/>
-<meta content="https://statplay.net/stat_cyber_og.png" property="og:image"/>
-<meta content="StatPlay —— 标准化是什么？" property="og:image:alt"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="什么是标准化？用 z 分数比较不同单位的数据" name="twitter:title"/>
 <meta content="标准化是指通过从数值中减去平均值后除以标准差，从而将不同单位的数值进行同等比较的方法。会将身高和考试分数转换为z分数来加以验证。" name="twitter:description"/>
-<meta content="https://statplay.net/stat_cyber_og.png" name="twitter:image"/>
 <link href="/zh/manifest.webmanifest" rel="manifest"/>
 <meta content="#00f3ff" name="theme-color"/>
 <link href="/icons/icon-192.png" rel="apple-touch-icon"/>
@@ -319,7 +316,7 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
         "url": "https://statplay.net/zh/"
       },
       "url": "https://statplay.net/zh/columns/standardization.html",
-      "image": "https://statplay.net/stat_cyber_og.png",
+      "image": "https://statplay.net/og/zh-columns-standardization-81c86b727833.png",
       "author": {
         "@type": "Organization",
         "name": "Sasai Lab"
@@ -409,6 +406,12 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 }</script>
 <script src="/js/modules/column-shell.js" type="module"></script><link href="https://statplay.net/zh/columns/standardization.html" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://statplay.net/zh-hant/columns/standardization.html" hreflang="zh-Hant" rel="alternate"/>
+<meta property="og:image" content="https://statplay.net/og/zh-columns-standardization-81c86b727833.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="StatPlay — 182 厘米和 860 分，哪个更罕见？"/>
+<meta name="twitter:image" content="https://statplay.net/og/zh-columns-standardization-81c86b727833.png"/>
+<meta name="twitter:image:alt" content="StatPlay — 182 厘米和 860 分，哪个更罕见？"/>
 </head>
 <body class="column-page">
 <script id="themeBootstrap" src="/js/modules/theme-bootstrap.js"></script>
@@ -428,23 +431,24 @@ body.theme-light .hero-scroll .chevron { border-color: rgba(0,100,130,.5); }
 <div class="hero-content">
 <div class="hero-impact" id="heroImpact">Z</div>
 <h1 id="heroTitle">什么是标准化？<br/>身高 182 厘米和托业 860 分，<em>哪一个离平均水平更远？</em></h1>
-<p class="hook-sub" id="heroSub">
-      身高和分数的单位不同，该怎么比较？<br/>
-      试着把两个数都做一次<strong>标准化</strong>。
-    </p>
+<p class="hook-sub" id="heroSub">假设平均身高为 171 cm，标准差为 6 cm。多高的人与 860 分离各自平均值一样远？</p>
 <div class="article-meta" id="heroMeta" style="opacity:0">
 <span>3分钟就能读完</span>
 <span>交互式解析</span>
 <span>Sasai Lab</span>
 </div>
 </div>
-<button aria-label="对内容进行滚动浏览" class="hero-scroll" id="heroScroll" type="button">
-<span>向下滚动</span>
-<div class="chevron"></div>
-</button>
+<a class="hero-scroll" href="#try-z" id="heroScroll">调整身高作比较 <span aria-hidden="true">↓</span></a>
 </div>
 <div aria-label="当前位置" class="col-breadcrumb" style="margin-top:16px"><a href="/zh/">StatPlay</a><span aria-hidden="true" class="sep">›</span><a href="/zh/#columns">专栏</a><span aria-hidden="true" class="sep">›</span><span aria-current="page">什么是标准化？</span></div>
 <main>
+<div class="try-z" id="try-z">
+<label for="compareHeight">身高</label> <output for="compareHeight" id="heightValue">182 cm</output>
+<input aria-describedby="heightNote" id="compareHeight" max="189" min="171" step="0.1" type="range" value="182"/>
+<div><span>cm</span><meter aria-label="身高" id="heightBar" max="3" min="0" value="1.8333"></meter><output for="compareHeight" id="heightZ">1.83 σ</output></div>
+<div><span>TOEIC</span><meter aria-label="TOEIC" max="3" min="0" value="1.4706"></meter><span>1.47 σ</span></div>
+<p id="heightNote">比较各自高于平均值几个标准差。假设考试平均分为 610 分，标准差为 170 分。</p>
+</div>
 <!-- ═══ INTRO ═══ -->
 <div class="col-section">
 <p>
@@ -837,11 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // Scroll button
-  const scrollBtn = document.getElementById('heroScroll');
-  scrollBtn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: 'smooth' });
-  });
+
 
   // Scroll reveal
   const obs = new IntersectionObserver((entries) => {

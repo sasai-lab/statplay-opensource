@@ -255,6 +255,17 @@ function initInteractive1() {
     });
   });
 
+  // The opening and the detailed table share the same four outcomes.
+  document.querySelectorAll('[data-outcome]').forEach(button => {
+    button.addEventListener('click', () => {
+      const target = cells.find(c => c.dataset.cell === button.dataset.outcome);
+      if (!target) return;
+      selectCell(target.dataset.cell, false);
+      target.focus({preventScroll:true});
+      matrix.scrollIntoView({block:'center', behavior:reduced()?'auto':'smooth'});
+    });
+  });
+
   // Initialize visible state.
   selectCell(state.cell, false);
 
@@ -470,13 +481,6 @@ function initScrollReveal() {
 }
 
 // ─── Hero scroll button ────────────────────────────────────────────────
-function initHeroScroll() {
-  const btn = document.getElementById('heroScroll');
-  btn?.addEventListener('click', () => {
-    const main = document.querySelector('main');
-    if (main) main.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-  });
-}
 
 // ─── Boot ──────────────────────────────────────────────────────────────
 function boot() {
@@ -484,7 +488,6 @@ function boot() {
   if (!document.getElementById('etHero') && !document.getElementById('judgeMatrix')) return;
   initProgressBar();
   initScrollReveal();
-  initHeroScroll();
   initHero();
   initInteractive1();
   initInteractive2();
